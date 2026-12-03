@@ -81,8 +81,8 @@ export const api = {
   startRunDemo: (payload: {
     query: string;
     mode: "remote" | "local";
-    planner_mode: "offline" | "llm";
-    routing_mode: "routed" | "independent" | "naive_continuous";
+    planner_mode: "offline" | "llm" | "auto";
+    routing_mode: "ours" | "ablation" | "no_ref" | "no_routing" | "no_rag";
     dry_run: boolean;
   }) =>
     requestJson<BackgroundTask>("/api/run-demo", {
