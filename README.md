@@ -72,19 +72,5 @@ python3 src/plan_generator.py --export-all-causvid
 
 ## 变更记录（Changelog）
 
-### 2026-12-03：正式确立框架名称与目录更名（`artifact_narrative_gen` → `HeritageFlow`）
-- **更名原因**：确立整套毕设方法论与工程框架的正式名称 **HeritageFlow**（Heritage 文化遗产 + Flow 生成流/KV 调度流），便于论文写作与开源展示。
-- **路径变更**：`/Users/theqin/XDU/毕业设计/artifact_narrative_gen` → `/Users/theqin/XDU/毕业设计/HeritageFlow`
-- **同步更新文件**：`README.md`、`阶段性成果与核心贡献汇总.md`、`schema/artifact.schema.json`、`src/plan_generator.py`、`scripts/causvid_multishot_router.py`、`scripts/causvid_deploy_and_run.md`、`.env` 与 `.env.example`。
-
-### 2026-12-02：项目目录更名（`artifact_rag` → `artifact_narrative_gen`）
-- **更名原因**：本项目已从单纯的文物 RAG 检索原型扩展为涵盖“文物知识库 RAG + 多镜头叙事分镜规划 + CausVid 因果视频生成路由（`scripts/`）+ 自动评测基准”的完整毕设核心工程，原名 `artifact_rag` 不足以概括下游多镜头生成与路由控制能力。
-- **路径变更**：`/Users/theqin/XDU/毕业设计/artifact_rag` → `/Users/theqin/XDU/毕业设计/artifact_narrative_gen`
-- **同步更新文件**：
-  - `README.md`（标题、目录结构、复现命令及本变更记录）
-  - `schema/artifact.schema.json`（更新 `$id` 路径）
-  - `src/plan_generator.py`（更新 `.env` 错误提示路径）
-  - `scripts/causvid_multishot_router.py`（更新文档注释中的来源路径）
-  - `scripts/causvid_deploy_and_run.md`（更新所有本地 `scp` 与上游导出路径）
-  - `.env.example` 与 `.env`（仅更新顶部路径注释，未改动密钥配置）
-- **兼容性说明**：所有 Python 脚本均通过 `Path(__file__).resolve().parent.parent` 动态定位项目根目录，且远程服务器目录 `~/projects/artifact_causvid/` 与 `~/projects/CausVid/` 不受本地更名影响。
+### 2026-12-03：`HeritageFlow` 框架立项与初始版本发布
+- **框架定位**：确立知识增强的文物叙事视频生成核心框架 **HeritageFlow**（Heritage 文化遗产 + Flow 生成流/KV 调度流），整合 12 件权威文物知识库、多路混合检索（RAG）、DeepSeek 叙事规划与协议编译、CausVid 内核级 KV-Cache 多镜头路由引擎以及定量评测基准。
