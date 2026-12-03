@@ -153,7 +153,7 @@ export function EvaluationView() {
           subtitle={
             activeExp
               ? `实验批次：${activeExp.experiment_id} · Engine ${activeExp.engine_version} · Seed=${activeExp.seed} · max_carry_chain=${activeExp.max_carry_chain}`
-              : "读取 code_outputs/CausVid_outputs/ 真实渲染成片"
+              : "读取 outputs/videos/ 真实渲染成片"
           }
           action={
             <div className="flex flex-wrap items-center gap-2">
@@ -228,7 +228,7 @@ export function EvaluationView() {
             <EmptyState
               icon={<Film className="h-6 w-6" />}
               title="未检测到视频对比实验"
-              description="请确认 code_outputs/CausVid_outputs/ 中存在包含 comparison_report.json 的实验目录。"
+              description="请确认 outputs/videos/ 中存在包含 comparison_report.json 的实验目录。"
             />
           ) : (
             <div key={`${activeExp.experiment_id}-${viewMode}`} className="animate-panel-enter grid grid-cols-1 gap-4 lg:grid-cols-2">

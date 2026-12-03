@@ -533,7 +533,7 @@ def build_parser() -> argparse.ArgumentParser:
     # 4. 输出与辅助工具
     g_out = p.add_argument_group("输出控制与查询辅助")
     g_out.add_argument("--run-name", type=str, default=None, help="本次实验输出目录名（默认 <artifact_id>_<mode>_<时间戳>）")
-    g_out.add_argument("--output-dir", type=str, default=None, help="自定义本地输出目录路径（默认 code_outputs/CausVid_outputs/<run_name>）")
+    g_out.add_argument("--output-dir", type=str, default=None, help="自定义本地输出目录路径（默认 outputs/videos/<run_name>）")
     g_out.add_argument("--skip-sheet", action="store_true", help="跳过生成每秒抽帧总览图 (*_sheet.jpg)")
     g_out.add_argument("--dry-run", action="store_true", help="仅执行本地 RAG 编译并打印完整同步/推理命令，不实际运行 GPU")
     g_out.add_argument("--list-servers", action="store_true", help="列出当前已配置的全部服务器配置并退出")

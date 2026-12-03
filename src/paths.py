@@ -45,8 +45,5 @@ VIDEOS_DIR: Path = OUTPUTS_DIR / "videos"
 
 
 def default_video_output_base() -> Path:
-    """Use outer thesis workspace code_outputs/CausVid_outputs/ when present, else outputs/videos/."""
-    workspace_outputs = ROOT.parent / "code_outputs" / "CausVid_outputs"
-    if workspace_outputs.exists():
-        return workspace_outputs
+    """Default local directory for generated video runs inside the project (`outputs/videos/`)."""
     return VIDEOS_DIR
