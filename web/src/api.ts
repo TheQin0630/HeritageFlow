@@ -5,7 +5,10 @@ import type {
   EvalSummary,
   OverviewData,
   PlanResponse,
+  PromoteResponse,
   StagingItem,
+  Tier3Detail,
+  Tier3ListResponse,
   VideoExperiment,
 } from "./types";
 
@@ -65,6 +68,40 @@ export const api = {
     }),
 
   listStaging: () => requestJson<{ items: StagingItem[]; total: number }>("/api/kb/staging"),
+
+  listTier3: (params?: {
+    q?: string;
+    dynasty?: string;
+    category?: string;
+    source?: string;
+    page?: number;
+    page_size?: number;
+  }) => {
+    const sp = new URLSearchParams();
+    if (params?.q) sp.set("q", params.q);
+    if (params?.dynasty) sp.set("dynasty", params.dynasty);
+    if (params?.category) sp.set("category", params.category);
+    if (params?.source) sp.set("source", params.source);
+    if (params?.page) sp.set("page", String(params.page));
+    if (params?.page_size) sp.set("page_size", String(params.page_size));
+    const qs = sp.toString();
+    return requestJson<Tier3ListResponse>(`/api/kb/tier3${qs ? `?${qs}` : ""}`);
+  },
+
+  getTier3Detail: (id: string) =>
+    requestJson<Tier3Detail>(`/api/kb/tier3/${encodeURIComponent(id)}`),
+
+  promoteArtifact: (payload: {
+    direction: "tier3_to_tier2" | "tier2_to_tier1";
+    artifact_id: string;
+    use_llm?: boolean;
+    force?: boolean;
+    allow_ook?: boolean;
+  }) =>
+    requestJson<PromoteResponse>("/api/kb/promote", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   startBatchIngest: (payload: { limit?: number; workers?: number; dry_run?: boolean; only_ids?: string[] }) =>
     requestJson<BackgroundTask>("/api/kb/batch-ingest", {

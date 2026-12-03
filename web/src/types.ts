@@ -16,7 +16,69 @@ export interface OverviewData {
     total: number;
     pending: number;
   };
+  tier3_corpus?: {
+    dir: string;
+    total: number;
+    promoted: number;
+    sources: Record<string, number>;
+    files: string[];
+  };
   video_experiments_count: number;
+}
+
+export interface Tier3Summary {
+  artifact_id: string;
+  name_zh: string;
+  name_en: string;
+  dynasty: string;
+  dynasty_norm: string;
+  category: string;
+  category_norm: string;
+  collection_museum: string;
+  source_dataset: string;
+  source_file: string;
+  source_url: string;
+  summary: string;
+  promoted: boolean;
+  promoted_artifact_id: string | null;
+}
+
+export interface Tier3ListResponse {
+  items: Tier3Summary[];
+  total: number;
+  corpus_total: number;
+  promoted_total: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  dynasties: Record<string, number>;
+  categories: Record<string, number>;
+  sources: Record<string, number>;
+}
+
+export interface Tier3Detail {
+  artifact_id: string;
+  source_dataset: string;
+  source_file: string;
+  promoted: boolean;
+  promoted_artifact_id: string | null;
+  ook_collisions: string[];
+  record: ArtifactDetail["record"] & {
+    kg_triples?: KgTriple[];
+  };
+}
+
+export interface PromoteResponse {
+  status: "promoted" | "already_promoted" | "already_gold" | "needs_confirmation" | "blocked_ook" | "failed";
+  mode?: string;
+  from_tier?: string;
+  to_tier?: string;
+  bronze_id?: string;
+  artifact_id?: string;
+  name_zh?: string;
+  missing_requirements?: string[];
+  message?: string;
+  error?: string;
 }
 
 export interface ArtifactSummary {

@@ -52,9 +52,11 @@ from src.kb.taxonomy import (
     normalize_category,
     normalize_dynasty,
 )
+from src.kb.validate_kb import basic_validate
 from src.paths import (
     ARTIFACTS_DIR,
     CHUNKS_PATH,
+    CORPUS_EXTENDED_DIR,
     PLAN_COMPARISONS_DIR,
     REFERENCE_IMAGES_DIR,
     ROOT,
@@ -154,6 +156,8 @@ class WorkbenchState:
         self.retriever = ArtifactHybridRetriever()
         self.tasks = TaskManager()
         self._eval_cache: dict[str, Any] | None = None
+        self._tier3_cache: list[dict[str, Any]] | None = None
+        self._tier3_by_id: dict[str, dict[str, Any]] = {}
 
     def reload_kb(self, rebuild: bool = False) -> dict[str, Any]:
         with self._lock:
@@ -290,6 +294,15 @@ class WorkbenchState:
             except Exception:
                 pass
 
+        t3_items = self._ensure_tier3_loaded()
+        promoted_map = self._promoted_tier3_map()
+        t3_sources = dict(Counter(it["_source_dataset"] for it in t3_items))
+        t3_files = (
+            [p.name for p in sorted(CORPUS_EXTENDED_DIR.glob("*.jsonl"))]
+            if CORPUS_EXTENDED_DIR.exists()
+            else []
+        )
+
         return {
             "num_artifacts": len(artifacts),
             "num_chunks": num_chunks,
@@ -308,8 +321,361 @@ class WorkbenchState:
                 "total": staging_total,
                 "pending": staging_pending,
             },
+            "tier3_corpus": {
+                "dir": str(CORPUS_EXTENDED_DIR.relative_to(ROOT)),
+                "total": len(t3_items),
+                "promoted": len(promoted_map),
+                "sources": t3_sources,
+                "files": t3_files,
+            },
             "video_experiments_count": len(self.list_video_experiments()),
         }
+
+    def _ensure_tier3_loaded(self) -> list[dict[str, Any]]:
+        with self._lock:
+            if self._tier3_cache is not None:
+                return self._tier3_cache
+            items: list[dict[str, Any]] = []
+            by_id: dict[str, dict[str, Any]] = {}
+            if CORPUS_EXTENDED_DIR.exists():
+                for fp in sorted(CORPUS_EXTENDED_DIR.glob("*.jsonl")):
+                    ds = "npm_opendata" if "npm" in fp.name.lower() else "ciqi_vqa"
+                    try:
+                        with fp.open("r", encoding="utf-8") as f:
+                            for line in f:
+                                line = line.strip()
+                                if not line:
+                                    continue
+                                rec = json.loads(line)
+                                aid = rec.get("artifact_id", "")
+                                if not aid or aid in by_id:
+                                    continue
+                                rec["_source_file"] = fp.name
+                                rec["_source_dataset"] = ds
+                                items.append(rec)
+                                by_id[aid] = rec
+                    except Exception:
+                        continue
+            self._tier3_cache = items
+            self._tier3_by_id = by_id
+            return items
+
+    def _promoted_tier3_map(self) -> dict[str, str]:
+        """Return mapping {bronze_id: core_artifact_id} for Tier-3 items already promoted into core KB."""
+        with self._lock:
+            core_artifacts = self.retriever.artifacts
+            mapping: dict[str, str] = {}
+            for aid, rec in core_artifacts.items():
+                origin = (rec.get("metadata") or {}).get("promoted_from_tier3_id")
+                if origin:
+                    mapping[origin] = aid
+                if aid in self._tier3_by_id:
+                    mapping[aid] = aid
+            return mapping
+
+    def list_tier3(
+        self,
+        q: str = "",
+        dynasty: str = "",
+        category: str = "",
+        source: str = "",
+        page: int = 1,
+        page_size: int = 20,
+    ) -> dict[str, Any]:
+        all_items = self._ensure_tier3_loaded()
+        promoted_map = self._promoted_tier3_map()
+        q_low = q.strip().lower()
+        page = max(1, page)
+        page_size = max(1, min(page_size, 100))
+
+        dyn_counter: Counter[str] = Counter()
+        cat_counter: Counter[str] = Counter()
+        src_counter: Counter[str] = Counter()
+        for rec in all_items:
+            m = rec.get("metadata", {})
+            dyn_counter[m.get("dynasty_norm") or normalize_dynasty(m.get("dynasty", ""))] += 1
+            cat_counter[m.get("category_norm") or normalize_category(m.get("category", ""))] += 1
+            src_counter[rec.get("_source_dataset", "other")] += 1
+
+        filtered: list[dict[str, Any]] = []
+        for rec in all_items:
+            m = rec.get("metadata", {})
+            vs = rec.get("visual_spec", {})
+            ds = rec.get("_source_dataset", "other")
+            dyn_norm = m.get("dynasty_norm") or normalize_dynasty(m.get("dynasty", ""))
+            cat_norm = m.get("category_norm") or normalize_category(m.get("category", ""))
+            if source and ds != source:
+                continue
+            if dynasty and dyn_norm != dynasty and dynasty not in (m.get("dynasty") or ""):
+                continue
+            if category and cat_norm != category and category not in (m.get("category") or ""):
+                continue
+            if q_low:
+                passages = rec.get("source_passages") or []
+                p0 = passages[0].get("content", "") if passages else ""
+                hay = " ".join(
+                    [
+                        rec.get("artifact_id", ""),
+                        m.get("name_zh", ""),
+                        m.get("name_en", ""),
+                        m.get("dynasty", ""),
+                        m.get("collection_museum", ""),
+                        vs.get("material_and_craft", ""),
+                        p0[:220],
+                    ]
+                ).lower()
+                if q_low not in hay:
+                    continue
+            filtered.append(rec)
+
+        total = len(filtered)
+        total_pages = max(1, (total + page_size - 1) // page_size)
+        page = min(page, total_pages)
+        start = (page - 1) * page_size
+        page_slice = filtered[start : start + page_size]
+
+        out_items: list[dict[str, Any]] = []
+        for rec in page_slice:
+            aid = rec["artifact_id"]
+            m = rec.get("metadata", {})
+            vs = rec.get("visual_spec", {})
+            passages = rec.get("source_passages") or []
+            raw_summary = (passages[0].get("content", "") if passages else "") or vs.get("shape_structure", "")
+            sources = m.get("sources") or []
+            out_items.append(
+                {
+                    "artifact_id": aid,
+                    "name_zh": m.get("name_zh", aid),
+                    "name_en": m.get("name_en", ""),
+                    "dynasty": m.get("dynasty", ""),
+                    "dynasty_norm": m.get("dynasty_norm") or normalize_dynasty(m.get("dynasty", "")),
+                    "category": m.get("category", ""),
+                    "category_norm": m.get("category_norm") or normalize_category(m.get("category", "")),
+                    "collection_museum": m.get("collection_museum", ""),
+                    "source_dataset": rec.get("_source_dataset", "other"),
+                    "source_file": rec.get("_source_file", ""),
+                    "source_url": (sources[0].get("url", "") if sources else ""),
+                    "summary": raw_summary[:160],
+                    "promoted": aid in promoted_map,
+                    "promoted_artifact_id": promoted_map.get(aid),
+                }
+            )
+
+        return {
+            "items": out_items,
+            "total": total,
+            "corpus_total": len(all_items),
+            "promoted_total": len(promoted_map),
+            "page": page,
+            "page_size": page_size,
+            "total_pages": total_pages,
+            "dynasties": dict(dyn_counter.most_common()),
+            "categories": dict(cat_counter.most_common()),
+            "sources": dict(src_counter),
+        }
+
+    def get_tier3_detail(self, artifact_id: str) -> dict[str, Any] | None:
+        self._ensure_tier3_loaded()
+        rec = self._tier3_by_id.get(artifact_id)
+        if not rec:
+            return None
+        promoted_map = self._promoted_tier3_map()
+        m = rec.get("metadata", {})
+        clean_rec = {k: v for k, v in rec.items() if not k.startswith("_")}
+        return {
+            "artifact_id": artifact_id,
+            "source_dataset": rec.get("_source_dataset", "other"),
+            "source_file": rec.get("_source_file", ""),
+            "promoted": artifact_id in promoted_map,
+            "promoted_artifact_id": promoted_map.get(artifact_id),
+            "ook_collisions": check_ook_collision(m.get("name_zh", ""), m.get("aliases") or []),
+            "record": clean_rec,
+        }
+
+    def promote_tier3_to_tier2(
+        self,
+        bronze_id: str,
+        use_llm: bool = True,
+        allow_ook: bool = False,
+    ) -> tuple[dict[str, Any], int]:
+        self._ensure_tier3_loaded()
+        rec = self._tier3_by_id.get(bronze_id)
+        if not rec:
+            return {"error": f"Tier-3 资料库中未找到记录：{bronze_id}"}, 404
+
+        promoted_map = self._promoted_tier3_map()
+        if bronze_id in promoted_map:
+            return {
+                "status": "already_promoted",
+                "bronze_id": bronze_id,
+                "artifact_id": promoted_map[bronze_id],
+                "message": f"该文物已升级至核心库 ({promoted_map[bronze_id]})",
+            }, 200
+
+        m = rec.get("metadata", {})
+        vs = rec.get("visual_spec", {})
+        hc = rec.get("historical_context", {})
+        name_zh = m.get("name_zh", bronze_id)
+        ook_hits = check_ook_collision(name_zh, m.get("aliases") or [])
+        if ook_hits and not allow_ook:
+            return {
+                "status": "blocked_ook",
+                "error": "OOK 防污染拦截：" + "; ".join(ook_hits),
+            }, 400
+
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        passages = rec.get("source_passages") or []
+        sources = m.get("sources") or []
+        primary_src = sources[0] if sources else {}
+
+        if use_llm and has_valid_llm_key():
+            source_text_parts = [
+                f"品名：{name_zh}",
+                f"朝代：{m.get('dynasty', '')}",
+                f"类别：{m.get('category', '')}",
+                f"收藏机构：{m.get('collection_museum', '')}",
+                f"尺寸：{vs.get('dimensions', '')}",
+                f"材质与工艺：{vs.get('material_and_craft', '')}",
+                f"器型与纹饰：{vs.get('shape_structure', '')}",
+                f"历史背景：{hc.get('era_background', '')}",
+            ]
+            for p in passages:
+                if p.get("content"):
+                    source_text_parts.append(p["content"])
+            item = {
+                "artifact_id": None,
+                "name_zh": name_zh,
+                "dynasty": m.get("dynasty_norm") or m.get("dynasty", ""),
+                "category": m.get("category_norm") or m.get("category", ""),
+                "collection_museum": m.get("collection_museum", ""),
+                "source_title": primary_src.get("title"),
+                "source_institution": primary_src.get("institution_or_author") or m.get("collection_museum", ""),
+                "source_url": primary_src.get("url"),
+                "source_text": "\n".join(x for x in source_text_parts if x.strip()),
+                "kb_tier": "silver",
+            }
+            res = ingest_single_item(
+                item=item,
+                schema=schema,
+                model=os.environ.get("LLM_MODEL", "deepseek-chat"),
+                overwrite=False,
+                dry_run=False,
+                allow_ook=allow_ook,
+            )
+            if res.get("status") not in {"ingested", "skipped_existing"}:
+                return {"status": "failed", "error": res.get("reason") or "LLM 结构化升级失败"}, 400
+            new_aid = res["artifact_id"]
+            saved_fp = ARTIFACTS_DIR / f"{new_aid}.json"
+            if saved_fp.exists():
+                saved_rec = json.loads(saved_fp.read_text(encoding="utf-8"))
+                saved_rec.setdefault("metadata", {})["promoted_from_tier3_id"] = bronze_id
+                saved_rec["kb_tier"] = "silver"
+                saved_fp.write_text(json.dumps(saved_rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            self.reload_kb(rebuild=True)
+            return {
+                "status": "promoted",
+                "mode": "llm_structured",
+                "from_tier": "bronze",
+                "to_tier": "silver",
+                "bronze_id": bronze_id,
+                "artifact_id": new_aid,
+                "name_zh": res.get("name_zh", name_zh),
+                "message": f"已通过 LLM 精编升级至 Tier-2 (Silver)：{res.get('name_zh', name_zh)} ({new_aid})",
+            }, 200
+
+        # Fast structured promotion (without LLM call)
+        candidate = json.loads(json.dumps({k: v for k, v in rec.items() if not k.startswith("_")}))
+        candidate["kb_tier"] = "silver"
+        cm = candidate.setdefault("metadata", {})
+        cm["dynasty_norm"] = normalize_dynasty(cm.get("dynasty_norm") or cm.get("dynasty", ""))
+        cm["category_norm"] = normalize_category(cm.get("category_norm") or cm.get("category", ""))
+        cm["promoted_from_tier3_id"] = bronze_id
+        nc = candidate.setdefault("narrative_cues", {})
+        src_ids = [s.get("source_id", "src_tier3") for s in (cm.get("sources") or []) if s.get("source_id")] or [
+            "src_tier3"
+        ]
+        if not nc.get("suggested_shots"):
+            nc["suggested_shots"] = [
+                {
+                    "shot_id": 1,
+                    "shot_role": "establishing",
+                    "scene_summary": f"博物馆静物镜头全景呈现{cm.get('dynasty_norm', '')}{name_zh}整体器型与材质特征。",
+                    "key_entities": [name_zh, cm.get("category_norm", "文物")],
+                    "primary_motion": "slow dolly-in across the authentic artifact in museum lighting",
+                    "evidence_source_ids": src_ids[:1],
+                },
+                {
+                    "shot_id": 2,
+                    "shot_role": "detail",
+                    "scene_summary": f"微距特写呈现{name_zh}局部工艺纹理与核心纹饰细节。",
+                    "key_entities": [name_zh, *(candidate.get("visual_spec", {}).get("key_motifs") or [])[:2]],
+                    "primary_motion": "gentle close-up tilt revealing surface craftsmanship and motifs",
+                    "evidence_source_ids": src_ids[:1],
+                },
+            ]
+        if not candidate.get("kg_triples"):
+            candidate["kg_triples"] = extract_kg_triples(candidate)
+        errs = basic_validate(candidate, schema)
+        if errs:
+            return {"status": "failed", "error": "Schema 校验未通过：" + "; ".join(errs[:3])}, 400
+
+        out_fp = ARTIFACTS_DIR / f"{bronze_id}.json"
+        out_fp.write_text(json.dumps(candidate, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.reload_kb(rebuild=True)
+        return {
+            "status": "promoted",
+            "mode": "fast_structured",
+            "from_tier": "bronze",
+            "to_tier": "silver",
+            "bronze_id": bronze_id,
+            "artifact_id": bronze_id,
+            "name_zh": name_zh,
+            "message": f"已快速结构化升级至 Tier-2 (Silver)：{name_zh} ({bronze_id})",
+        }, 200
+
+    def promote_tier2_to_tier1(self, artifact_id: str, force: bool = False) -> tuple[dict[str, Any], int]:
+        fp = ARTIFACTS_DIR / f"{artifact_id}.json"
+        if not fp.exists():
+            return {"error": f"核心知识库中未找到文物：{artifact_id}"}, 404
+        rec = json.loads(fp.read_text(encoding="utf-8"))
+        cur_tier = infer_kb_tier(rec)
+        name_zh = rec.get("metadata", {}).get("name_zh", artifact_id)
+        if cur_tier == "gold":
+            return {
+                "status": "already_gold",
+                "artifact_id": artifact_id,
+                "name_zh": name_zh,
+                "message": f"{name_zh} 已经是 Tier-1 (Gold) 精编文物",
+            }, 200
+
+        ref_urls = self._resolve_ref_image_urls(artifact_id, rec)
+        shots = rec.get("narrative_cues", {}).get("suggested_shots") or []
+        missing: list[str] = []
+        if not ref_urls:
+            missing.append("缺少本地真品参考图（data/reference_images/<artifact_id>/）")
+        if len(shots) < 2:
+            missing.append(f"推荐分镜数不足 2 条（当前 {len(shots)} 条）")
+
+        if missing and not force:
+            return {
+                "status": "needs_confirmation",
+                "artifact_id": artifact_id,
+                "name_zh": name_zh,
+                "missing_requirements": missing,
+                "message": "该文物尚未完全满足 Tier-1 (Gold) 推荐条件：" + "；".join(missing),
+            }, 200
+
+        rec["kb_tier"] = "gold"
+        fp.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.reload_kb(rebuild=True)
+        return {
+            "status": "promoted",
+            "from_tier": cur_tier,
+            "to_tier": "gold",
+            "artifact_id": artifact_id,
+            "name_zh": name_zh,
+            "message": f"已成功将 {name_zh} 升级为 Tier-1 (Gold) 核心精编文物并重建索引",
+        }, 200
 
     def list_staging_manifest(self) -> list[dict[str, Any]]:
         if not DEFAULT_MANIFEST_PATH.exists():
@@ -554,6 +920,27 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 self._send_json({"items": items, "total": len(items)})
                 return
 
+            if path == "/api/kb/tier3":
+                res = STATE.list_tier3(
+                    q=qs.get("q", [""])[0],
+                    dynasty=qs.get("dynasty", [""])[0],
+                    category=qs.get("category", [""])[0],
+                    source=qs.get("source", [""])[0],
+                    page=int(qs.get("page", ["1"])[0] or "1"),
+                    page_size=int(qs.get("page_size", ["20"])[0] or "20"),
+                )
+                self._send_json(res)
+                return
+
+            if path.startswith("/api/kb/tier3/"):
+                aid = urllib.parse.unquote(path[len("/api/kb/tier3/") :]).strip("/")
+                detail = STATE.get_tier3_detail(aid)
+                if not detail:
+                    self._send_json({"error": f"Tier-3 item not found: {aid}"}, status=404)
+                    return
+                self._send_json(detail)
+                return
+
             if path == "/api/eval/summary":
                 refresh = qs.get("refresh", ["0"])[0] in {"1", "true", "yes"}
                 self._send_json(STATE.get_eval_summary(refresh=refresh))
@@ -786,6 +1173,33 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
             if path == "/api/kb/rebuild-index":
                 res = STATE.reload_kb(rebuild=True)
                 self._send_json(res)
+                return
+
+            if path == "/api/kb/promote":
+                direction = (body.get("direction") or "").strip()
+                aid = (body.get("artifact_id") or "").strip()
+                if not aid:
+                    self._send_json({"error": "artifact_id 不能为空"}, status=400)
+                    return
+                if direction == "tier3_to_tier2":
+                    use_llm = bool(body.get("use_llm", True))
+                    allow_ook = bool(body.get("allow_ook", False))
+                    res, status_code = STATE.promote_tier3_to_tier2(
+                        bronze_id=aid,
+                        use_llm=use_llm,
+                        allow_ook=allow_ook,
+                    )
+                    self._send_json(res, status=status_code)
+                    return
+                if direction == "tier2_to_tier1":
+                    force = bool(body.get("force", False))
+                    res, status_code = STATE.promote_tier2_to_tier1(artifact_id=aid, force=force)
+                    self._send_json(res, status=status_code)
+                    return
+                self._send_json(
+                    {"error": f"不支持的升级方向：{direction}（可选 tier3_to_tier2 / tier2_to_tier1）"},
+                    status=400,
+                )
                 return
 
             if path == "/api/run-demo":

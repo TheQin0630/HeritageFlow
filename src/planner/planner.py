@@ -1381,6 +1381,80 @@ def run_plan_comparison(
 # ---------------------------------------------------------------------------
 
 
+def print_plan_comparison_diff(comparison_path: Path) -> None:
+    """Print a concise, terminal-friendly side-by-side summary of No-RAG vs RAG prompts."""
+    data = json.loads(comparison_path.read_text(encoding="utf-8"))
+    no_rag = data.get("no_rag") or {}
+    rag = data.get("rag") or {}
+    nr_shots = no_rag.get("shots") or []
+    rg_shots = rag.get("shots") or []
+
+    def _cites(shot: dict) -> list:
+        return shot.get("verified_source_ids") or shot.get("evidence_source_ids") or []
+
+    def _cite_rate(shots: list[dict]) -> float:
+        if not shots:
+            return 0.0
+        return sum(1 for s in shots if _cites(s)) / len(shots)
+
+    def _avg_words(shots: list[dict]) -> float:
+        if not shots:
+            return 0.0
+        return sum(len((s.get("shot_prompt_en") or "").split()) for s in shots) / len(shots)
+
+    sep = "=" * 78
+    sub = "-" * 78
+    print(f"\n{sep}")
+    print(f"No-RAG vs RAG 提示词差距对比：{data.get('artifact_name_zh', '')} ({data.get('artifact_id', '')})")
+    print(f"模型：{data.get('model', '')} | 时间：{data.get('created_at', '')}")
+    print(f"文件：{comparison_path}")
+    print(sep)
+    print(f"[统计对比]")
+    print(
+        f"  镜头数        : No-RAG = {len(nr_shots)} 镜   |   RAG = {len(rg_shots)} 镜"
+    )
+    print(
+        f"  可验证溯源率  : No-RAG = {_cite_rate(nr_shots)*100:5.1f}%  |   RAG = {_cite_rate(rg_shots)*100:5.1f}%"
+    )
+    print(
+        f"  平均英文词数  : No-RAG = {_avg_words(nr_shots):5.1f} 词 |   RAG = {_avg_words(rg_shots):5.1f} 词"
+    )
+    fvi = rag.get("fact_vs_inference") or {}
+    print(
+        f"  史实/推演拆分 : No-RAG = 无      |   RAG = {len(fvi.get('verified_facts') or [])} 条史实 / {len(fvi.get('reasonable_dramatization') or [])} 条合理演绎"
+    )
+    print(f"\n[全局视觉锚点对比]")
+    print(f"  No-RAG: {no_rag.get('global_visual_anchor_en', '(空)')}")
+    print(f"  RAG   : {rag.get('global_visual_anchor_en', '(空)')}")
+
+    max_n = max(len(nr_shots), len(rg_shots))
+    for i in range(max_n):
+        print(f"\n{sub}")
+        print(f"Shot {i + 1}")
+        print(sub)
+        if i < len(nr_shots):
+            s = nr_shots[i]
+            wc = len((s.get("shot_prompt_en") or "").split())
+            print(
+                f"  [No-RAG] ({s.get('shot_role', '')} | {s.get('transition_type', '')} / {s.get('kv_cache_policy', '')} | {wc} words | cites={_cites(s)})"
+            )
+            print(f"    摘要: {s.get('scene_summary_zh', '')}")
+            print(f"    Prompt: {s.get('shot_prompt_en', '')}")
+        else:
+            print("  [No-RAG] (无对应镜头)")
+        if i < len(rg_shots):
+            s = rg_shots[i]
+            wc = len((s.get("shot_prompt_en") or "").split())
+            print(
+                f"  [RAG   ] ({s.get('shot_role', '')} | {s.get('transition_type', '')} / {s.get('kv_cache_policy', '')} | {wc} words | cites={_cites(s)})"
+            )
+            print(f"    摘要: {s.get('scene_summary_zh', '')}")
+            print(f"    Prompt: {s.get('shot_prompt_en', '')}")
+        else:
+            print("  [RAG   ] (无对应镜头)")
+    print(f"\n{sep}\n")
+
+
 def main() -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(description="HeritageFlow Unified Narrative Planner & Protocol Compiler")
@@ -1395,7 +1469,12 @@ def main() -> None:
     parser.add_argument(
         "--compare-no-rag",
         action="store_true",
-        help="同场运行 No-RAG 基线 vs RAG 知识增强规划对比，输出至 outputs/plan_comparisons/",
+        help="同场运行 No-RAG 基线 vs RAG 知识增强规划对比，输出至 outputs/plan_comparisons/ 并打印差距",
+    )
+    parser.add_argument(
+        "--show-diff",
+        action="store_true",
+        help="直接查看已有 No-RAG vs RAG 两套提示词的逐镜差距（零 LLM 消耗；不传 query 则列出全部已有对比）",
     )
     parser.add_argument(
         "--export-manifest",
@@ -1451,8 +1530,45 @@ def main() -> None:
         print(json.dumps({"exported_count": len(exported), "items": exported}, ensure_ascii=False, indent=2))
         return
 
+    if args.show_diff:
+        if not args.query:
+            files = sorted(PLAN_COMPARISONS_DIR.glob("*_plan_comparison.json")) if PLAN_COMPARISONS_DIR.exists() else []
+            if not files:
+                print("outputs/plan_comparisons/ 中尚无对比文件。请先执行：python3 -m src.planner \"<文物名>\" --compare-no-rag")
+                return
+            print(f"已生成的 No-RAG vs RAG 对比共 {len(files)} 份（传入文物名或 artifact_id 加 --show-diff 查看逐镜差距）：")
+            for fp in files:
+                d = json.loads(fp.read_text(encoding="utf-8"))
+                nr_s = (d.get("no_rag") or {}).get("shots") or []
+                rg_s = (d.get("rag") or {}).get("shots") or []
+                rg_cite = sum(
+                    1 for s in rg_s if (s.get("verified_source_ids") or s.get("evidence_source_ids"))
+                ) / max(len(rg_s), 1) * 100
+                print(
+                    f"  - {d.get('artifact_id'):<36} | {d.get('artifact_name_zh', ''):<16} | "
+                    f"No-RAG {len(nr_s)}镜 vs RAG {len(rg_s)}镜 (溯源率 {rg_cite:.0f}%)"
+                )
+            return
+        # Allow passing artifact_id directly or a natural language query
+        direct_fp = PLAN_COMPARISONS_DIR / f"{args.query.strip()}_plan_comparison.json"
+        if direct_fp.exists():
+            print_plan_comparison_diff(direct_fp)
+            return
+        pack = retriever.get_knowledge_pack(args.query, top_k=args.top_k)
+        if not pack.get("primary_artifact"):
+            raise SystemExit(pack.get("unmatched_reason") or "未在知识库中检索到匹配文物。")
+        aid = pack["primary_artifact"]["artifact_id"]
+        fp = PLAN_COMPARISONS_DIR / f"{aid}_plan_comparison.json"
+        if not fp.exists():
+            raise SystemExit(
+                f"尚未生成 {aid} 的对比缓存 ({fp})。\n"
+                f"请先运行：python3 -m src.planner \"{args.query}\" --compare-no-rag"
+            )
+        print_plan_comparison_diff(fp)
+        return
+
     if not args.query:
-        parser.error("请提供查询语句 query，或使用 --export-all。")
+        parser.error("请提供查询语句 query，或使用 --export-all / --show-diff。")
 
     pack = retriever.get_knowledge_pack(args.query, top_k=args.top_k)
     if not pack.get("primary_artifact"):
@@ -1463,6 +1579,7 @@ def main() -> None:
             args.query, pack, model=args.model, num_shots=args.num_shots
         )
         print(f"已完成同场 No-RAG vs RAG 规划对比：\n  JSON: {paths['json']}\n  MD:   {paths['markdown']}")
+        print_plan_comparison_diff(paths["json"])
         return
 
     plan = generate_plan(
