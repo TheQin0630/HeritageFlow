@@ -1,0 +1,193 @@
+{
+  "artifact_id": "western_han_inlaid_bronze_rhinoceros_zun",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "西汉错金银云纹铜犀尊",
+    "name_en": "Western Han Bronze Rhinoceros Zun with Gold and Silver Inlaid Cloud Patterns",
+    "aliases": [
+      "错金银云纹铜犀尊",
+      "铜犀尊"
+    ],
+    "dynasty": "西汉",
+    "dynasty_norm": "西汉",
+    "date_range": "西汉时期",
+    "excavation_site": "陕西兴平豆马村",
+    "excavation_year": "1963",
+    "collection_museum": "中国国家博物馆",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "chnmuseum_rhino_zun",
+        "title": "中国国家博物馆馆藏档案：错金银云纹铜犀尊",
+        "institution_or_author": "中国国家博物馆",
+        "type": "museum_official",
+        "url": "https://www.chnmuseum.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高34.1厘米，长58.1厘米，重13.3公斤",
+    "material_and_craft": "青铜铸造，通体错金银工艺，镶嵌黑色料珠",
+    "shape_structure": "写实犀牛形尊，昂首伫立，双角，体态雄健厚重，嘴右侧有短流，背部有椭圆活盖",
+    "key_motifs": [
+      "流云纹",
+      "错金银",
+      "犀牛形象"
+    ],
+    "color_palette": "青铜深色肌理，金银交错生辉，黑色料珠点缀",
+    "visual_prompt_en": "A highly realistic bronze rhinoceros-shaped wine vessel (zun) from the Western Han dynasty, standing with head raised, two horns, robust and heavy body, short spout on the right side of the mouth, oval removable lid on the back, entire surface inlaid with extremely fine gold and silver wires forming flowing cloud patterns, gold and silver shimmering against the dark bronze texture, eyes inlaid with black glass beads, museum artifact photography, high detail, studio lighting, neutral background.",
+    "negative_constraints": [
+      "禁止出现现代焊接或铸造痕迹",
+      "禁止犀牛形态出现卡通化或夸张变形",
+      "禁止金银丝纹饰出现断裂或模糊不清",
+      "禁止添加非西汉时期的纹饰或文字"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西汉时期，青铜器逐渐从礼器转向实用器，错金银工艺达到高峰，中原与西南地区交流频繁，犀牛作为珍稀动物被引入中原。",
+    "typical_setting": "汉代贵族宴饮或祭祀场合，用于盛酒或注酒。",
+    "associated_figures_and_attire": "汉代贵族或工匠，身着深衣或袍服，使用青铜器进行礼仪或宴饮活动。",
+    "anachronism_warnings": [
+      "禁止出现汉代以后的服饰或器物",
+      "禁止将犀尊置于现代场景中",
+      "禁止出现非汉代风格的装饰元素"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "西汉时期用于盛酒或注酒的实用青铜器，反映了汉代错金银工艺的高超水平和对犀牛形态的精确观察。",
+    "visualizable_action_chain": [
+      "工匠精心错嵌金银丝，制作流云纹",
+      "贵族在宴饮中使用犀尊倒酒",
+      "犀尊被埋入地下，历经千年",
+      "考古发掘出土，进入博物馆收藏"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1963年陕西兴平豆马村出土",
+        "现藏中国国家博物馆",
+        "高34.1厘米，长58.1厘米，重13.3公斤",
+        "写实双角犀牛形象，双眼镶嵌黑色料珠",
+        "嘴右侧有短流，背部有椭圆活盖",
+        "通体错金银云纹"
+      ],
+      "reasonable_dramatization": [
+        "西汉工匠可能直接观察过犀牛",
+        "犀尊可能用于贵族宴饮或祭祀",
+        "犀尊的制作过程可能涉及多道工序"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "文物展示",
+        "scene_summary": "博物馆展柜中，灯光聚焦于错金银云纹铜犀尊，缓慢旋转展示其全貌，突出金银丝流云纹的细节。",
+        "key_entities": [
+          "错金银云纹铜犀尊",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢旋转",
+        "evidence_source_ids": [
+          "chnmuseum_rhino_zun"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景",
+        "scene_summary": "汉代宫廷宴饮场景，贵族宾客围坐，侍者用犀尊为宾客斟酒，犀尊的短流流出酒液。",
+        "key_entities": [
+          "犀尊",
+          "汉代贵族",
+          "宴席",
+          "酒液"
+        ],
+        "primary_motion": "斟酒动作",
+        "evidence_source_ids": [
+          "chnmuseum_rhino_zun"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "工艺特写",
+        "scene_summary": "特写镜头展示犀尊表面的错金银云纹，金丝银丝在青铜上蜿蜒，工匠的手持工具进行错嵌。",
+        "key_entities": [
+          "犀尊表面",
+          "金丝银丝",
+          "工匠手",
+          "工具"
+        ],
+        "primary_motion": "错嵌动作",
+        "evidence_source_ids": [
+          "chnmuseum_rhino_zun"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "chnmuseum_rhino_zun",
+      "topic": "overview",
+      "content": "西汉错金银云纹铜犀尊，1963年陕西兴平豆马村出土，现藏中国国家博物馆，高34.1厘米，长58.1厘米，重13.3公斤。写实塑造成一头昂首伫立的双角苏门答腊犀牛形象，体态雄健厚重。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "chnmuseum_rhino_zun",
+      "topic": "craft_and_appearance",
+      "content": "双眼镶嵌黑色料珠，嘴右侧伸出短流用于倒酒，背部开椭圆活盖可盛酒。通体以极精细的金丝与银丝错嵌流云纹，金银交辉与青铜深色肌理形成极强质感对比。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "chnmuseum_rhino_zun",
+      "topic": "historical_record",
+      "content": "证明西汉时期中原工匠对犀牛解剖形态有直接观察。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "西汉错金银云纹铜犀尊",
+      "relation": "belongs_to_dynasty",
+      "object": "西汉",
+      "evidence_source_id": "chnmuseum_rhino_zun"
+    },
+    {
+      "subject": "西汉错金银云纹铜犀尊",
+      "relation": "excavated_at",
+      "object": "陕西兴平豆马村",
+      "evidence_source_id": "chnmuseum_rhino_zun"
+    },
+    {
+      "subject": "西汉错金银云纹铜犀尊",
+      "relation": "housed_in",
+      "object": "中国国家博物馆",
+      "evidence_source_id": "chnmuseum_rhino_zun"
+    },
+    {
+      "subject": "西汉错金银云纹铜犀尊",
+      "relation": "crafted_with",
+      "object": "错金银工艺",
+      "evidence_source_id": "chnmuseum_rhino_zun"
+    },
+    {
+      "subject": "西汉错金银云纹铜犀尊",
+      "relation": "depicts_motif",
+      "object": "流云纹",
+      "evidence_source_id": "chnmuseum_rhino_zun"
+    },
+    {
+      "subject": "西汉错金银云纹铜犀尊",
+      "relation": "set_in_scene",
+      "object": "汉代宴饮",
+      "evidence_source_id": "chnmuseum_rhino_zun"
+    }
+  ]
+}

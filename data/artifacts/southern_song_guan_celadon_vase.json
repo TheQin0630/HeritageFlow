@@ -1,0 +1,219 @@
+{
+  "artifact_id": "southern_song_guan_celadon_vase",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "南宋官窑青釉弦纹瓶",
+    "name_en": "Southern Song Guan Celadon Vase with Bow-String Bands",
+    "aliases": [
+      "官窑弦纹瓶",
+      "南宋官窑粉青釉弦纹瓶"
+    ],
+    "dynasty": "南宋",
+    "dynasty_norm": "南宋",
+    "date_range": "南宋（1127–1279）",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：南宋官窑青釉弦纹瓶",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "song_ritual_text",
+        "title": "《宋史·礼志》及南宋礼制文献关于以瓷代铜的记载",
+        "institution_or_author": "脱脱等（元）",
+        "type": "historical_text"
+      },
+      {
+        "source_id": "guan_yao_study",
+        "title": "南宋官窑研究：老虎洞与郊坛下窑址考古报告",
+        "institution_or_author": "浙江省文物考古研究所",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高33.6厘米，口径9.9厘米，足径14.2厘米",
+    "material_and_craft": "瓷质，通体施粉青色厚釉，釉层肥润失透，满布自然冰裂开片；口沿与足端露胎呈紫褐色，形成‘紫口铁足’特征。",
+    "shape_structure": "仿汉代青铜壶造型：盘口，长颈，溜肩，垂鼓腹，高圈足外撇，足墙两侧各开一长方形镂孔用于穿系；颈部至腹部饰多道凸起弦纹。",
+    "key_motifs": [
+      "凸起弦纹",
+      "冰裂开片",
+      "紫口铁足",
+      "长方形镂孔"
+    ],
+    "color_palette": "粉青色釉，紫褐色口沿与足端，胎色灰黑",
+    "visual_prompt_en": "A Southern Song Guan ware celadon vase, 33.6 cm tall, imitating a Han bronze hu shape: dish-shaped mouth, long neck, sloping shoulder, bulging belly, high flared ring foot with a rectangular pierced hole on each side. Multiple raised bow-string bands encircle the neck and belly. Covered overall in a thick, opaque powder-blue celadon glaze with a natural ice-crackle pattern; the rim and foot ring expose a purplish-brown body, creating the classic 'purple mouth and iron foot' effect. Museum studio lighting, soft shadows, high detail, photorealistic.",
+    "negative_constraints": [
+      "禁止出现现代机械或电子设备",
+      "禁止出现玻璃或塑料反光质感",
+      "禁止出现非宋代风格的彩绘或贴金装饰",
+      "禁止出现人物手持或使用该瓶的现代场景",
+      "禁止改变器物的盘口、长颈、垂鼓腹和高圈足外撇的基本造型",
+      "禁止添加釉面不存在的鲜艳色彩或图案"
+    ]
+  },
+  "historical_context": {
+    "era_background": "南宋皇室南渡临安后，因铜料匮乏，以瓷代铜制作礼祭用器，官窑瓷器承担了重要的礼制功能。",
+    "typical_setting": "南宋宫廷祭祀、陈设或文人雅集场景，多置于案几或神位前。",
+    "associated_figures_and_attire": "南宋皇室成员、官员或文人，身着宋代典型交领右衽长袍，头戴幞头或巾帽。",
+    "anachronism_warnings": [
+      "禁止出现明清风格的彩瓷或青花装饰",
+      "禁止出现现代服饰或现代建筑背景",
+      "禁止出现铜质或金银质地的同类器物替代该瓷瓶",
+      "禁止出现宋代以后才有的玻璃镜面或电灯照明"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "南宋官窑瓷器主要用于宫廷祭祀、陈设及日常生活，此瓶仿青铜壶造型，体现以瓷代铜的礼制背景。",
+    "visualizable_action_chain": [
+      "窑工在老虎洞或郊坛下窑址精心修坯、施釉",
+      "瓷器入窑烧制，釉面形成冰裂开片",
+      "出窑后经挑选进入宫廷，置于祭案或案几之上",
+      "南宋官员或皇室成员在祭祀仪式中行礼"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "现藏故宫博物院，高33.6厘米，口径9.9厘米，足径14.2厘米",
+        "仿汉代青铜壶造型，盘口、长颈、溜肩、垂鼓腹、高圈足外撇，足墙两侧各开长方形镂孔",
+        "颈部至腹部饰多道凸起弦纹",
+        "通体施粉青色厚釉，釉层肥润失透，满布冰裂开片",
+        "口沿与足端呈‘紫口铁足’特征",
+        "体现南宋皇室南渡临安后因铜料匮乏以瓷代铜行礼祭的礼制背景"
+      ],
+      "reasonable_dramatization": [
+        "窑工在窑址内精心修坯、施釉的具体动作与场景",
+        "宫廷祭祀时官员行礼的细节与氛围",
+        "瓷器从窑场运输至宫廷的过程"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "器物特写",
+        "scene_summary": "在柔和的博物馆灯光下，镜头缓慢环绕南宋官窑青釉弦纹瓶，展现其粉青色釉面、冰裂开片和紫口铁足特征。",
+        "key_entities": [
+          "南宋官窑青釉弦纹瓶"
+        ],
+        "primary_motion": "缓慢环绕",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景再现",
+        "scene_summary": "南宋宫廷祭祀场景，官员身着宋代服饰，在祭案前行礼，案上陈设官窑青釉弦纹瓶。",
+        "key_entities": [
+          "南宋官员",
+          "祭案",
+          "南宋官窑青釉弦纹瓶"
+        ],
+        "primary_motion": "官员躬身行礼",
+        "evidence_source_ids": [
+          "song_ritual_text",
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "工艺展示",
+        "scene_summary": "窑工在窑址内修坯、施釉，随后瓷器入窑烧制，釉面逐渐形成冰裂开片。",
+        "key_entities": [
+          "窑工",
+          "瓷坯",
+          "窑炉"
+        ],
+        "primary_motion": "手工修坯与施釉",
+        "evidence_source_ids": [
+          "guan_yao_study"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "南宋官窑青釉弦纹瓶，现藏故宫博物院，高33.6厘米，口径9.9厘米，足径14.2厘米。仿汉代青铜壶造型，盘口，长颈，溜肩，垂鼓腹，高圈足外撇，足墙两侧各开一长方形镂孔用于穿系。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "颈部至腹部饰多道凸起弦纹。通体施粉青色厚釉，釉层肥润失透，满布自然冰裂开片，口沿与足端呈‘紫口铁足’特征。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "song_ritual_text",
+      "topic": "historical_record",
+      "content": "南宋皇室南渡临安后，因铜料匮乏，以瓷代铜制作礼祭用器，官窑瓷器承担了重要的礼制功能。",
+      "fact_level": "primary_historical_text"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "guan_yao_study",
+      "topic": "excavation_and_value",
+      "content": "南宋官窑窑址主要包括老虎洞窑和郊坛下窑，考古发掘揭示了官窑瓷器的制作工艺与烧造规模，此类弦纹瓶为典型传世品。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "南宋官窑青釉弦纹瓶",
+      "relation": "belongs_to_dynasty",
+      "object": "南宋",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "南宋官窑青釉弦纹瓶",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "南宋官窑青釉弦纹瓶",
+      "relation": "crafted_with",
+      "object": "粉青色厚釉",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "南宋官窑青釉弦纹瓶",
+      "relation": "depicts_motif",
+      "object": "凸起弦纹",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "南宋官窑青釉弦纹瓶",
+      "relation": "depicts_motif",
+      "object": "冰裂开片",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "南宋官窑青釉弦纹瓶",
+      "relation": "associated_with_event",
+      "object": "南宋以瓷代铜礼制",
+      "evidence_source_id": "song_ritual_text"
+    },
+    {
+      "subject": "南宋官窑青釉弦纹瓶",
+      "relation": "similar_to",
+      "object": "汉代青铜壶",
+      "evidence_source_id": "dpm_digicol"
+    }
+  ]
+}

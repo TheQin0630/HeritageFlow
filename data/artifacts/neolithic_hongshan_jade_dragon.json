@@ -1,0 +1,191 @@
+{
+  "artifact_id": "neolithic_hongshan_jade_dragon",
+  "metadata": {
+    "name_zh": "红山文化碧玉C形龙",
+    "name_en": "Hongshan Culture C-shaped Jade Dragon",
+    "aliases": [
+      "中华第一龙",
+      "三星他拉玉龙"
+    ],
+    "dynasty": "新石器时代红山文化",
+    "dynasty_norm": "新石器时代",
+    "date_range": "距今约5000-6000年",
+    "excavation_site": "内蒙古翁牛特旗三星他拉村",
+    "excavation_year": "1971",
+    "collection_museum": "中国国家博物馆",
+    "collection_grade": "一级文物",
+    "category": "玉器",
+    "category_norm": "玉器",
+    "sources": [
+      {
+        "source_id": "chnmuseum_archive",
+        "title": "中国国家博物馆馆藏档案：红山文化玉龙",
+        "institution_or_author": "中国国家博物馆",
+        "type": "museum_official",
+        "url": "https://www.chnmuseum.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高26厘米",
+    "material_and_craft": "墨绿色岫岩玉，圆雕抛光",
+    "shape_structure": "龙体蜷曲呈C形，吻部前伸上翘，梭形双目微凸，无角无足无鳞，颈背有长鬣向后上方卷起，背部中央有一小圆孔",
+    "key_motifs": [
+      "C形龙身",
+      "梭形双目",
+      "飘逸长鬣",
+      "穿绳圆孔"
+    ],
+    "color_palette": "墨绿色，局部有沁色",
+    "visual_prompt_en": "A C-shaped jade dragon carved from a single piece of dark green Xiuyan jade, with a curved body, protruding snout, almond-shaped eyes, and a long mane flowing backward, a small hole at the center of the back, polished surface, museum lighting, high detail, 8K, photorealistic.",
+    "negative_constraints": [
+      "禁止添加龙角、龙爪或鳞片",
+      "禁止改变C形蜷曲的基本形态",
+      "禁止使用非墨绿色的玉质颜色",
+      "禁止出现现代工具痕迹或非古代工艺特征"
+    ]
+  },
+  "historical_context": {
+    "era_background": "新石器时代红山文化晚期，距今约5000-6000年，辽河流域原始社会晚期，农业与祭祀活动发达。",
+    "typical_setting": "红山文化祭祀遗址，如积石冢、祭坛等，常用于祈雨、图腾崇拜等仪式。",
+    "associated_figures_and_attire": "红山文化先民，身着兽皮或麻布衣物，佩戴玉饰，巫师可能持玉器进行祭祀。",
+    "anachronism_warnings": [
+      "禁止出现青铜器、铁器等金属器物",
+      "禁止出现后世龙纹中的角、爪、鳞等特征",
+      "禁止出现现代服饰或建筑",
+      "禁止出现文字或符号"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "红山文化先民用于图腾崇拜和祈雨祭祀的礼器，被誉为‘中华第一龙’。",
+    "visualizable_action_chain": [
+      "先民在祭祀仪式中悬挂玉龙",
+      "巫师祈祷降雨",
+      "玉龙在阳光下呈现墨绿色光泽"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1971年出土于内蒙古翁牛特旗三星他拉村",
+        "现藏中国国家博物馆",
+        "高26厘米，墨绿色岫岩玉，圆雕抛光",
+        "C形龙身，无角无足无鳞，背部有圆孔"
+      ],
+      "reasonable_dramatization": [
+        "先民悬挂玉龙进行祈雨仪式的具体场景",
+        "巫师佩戴玉龙舞蹈的动作细节"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "文物特写",
+        "scene_summary": "博物馆展柜中，玉龙在灯光下呈现墨绿色光泽，镜头缓慢环绕展示C形轮廓。",
+        "key_entities": [
+          "玉龙",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "镜头环绕",
+        "evidence_source_ids": [
+          "chnmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景再现",
+        "scene_summary": "红山文化祭祀遗址，先民将玉龙悬挂于木架，巫师起舞祈雨。",
+        "key_entities": [
+          "玉龙",
+          "先民",
+          "巫师",
+          "祭坛"
+        ],
+        "primary_motion": "巫师舞蹈，玉龙轻微晃动",
+        "evidence_source_ids": [
+          "chnmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "细节展示",
+        "scene_summary": "特写玉龙背部的圆孔和穿绳方式，展示其悬挂功能。",
+        "key_entities": [
+          "玉龙",
+          "圆孔",
+          "绳索"
+        ],
+        "primary_motion": "镜头推进",
+        "evidence_source_ids": [
+          "chnmuseum_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "chnmuseum_archive",
+      "topic": "overview",
+      "content": "新石器时代红山文化碧玉C形龙，1971年内蒙古翁牛特旗三星他拉村出土，现藏中国国家博物馆，高26厘米，通体由一整块墨绿色岫岩玉圆雕抛光而成。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "chnmuseum_archive",
+      "topic": "craft_and_appearance",
+      "content": "龙体蜷曲如英文字母C形，吻部前伸略微上翘，梭形双目微凸，无角无足无鳞，颈背有一条飘逸长鬣向后上方卷起，背部中央钻有一小圆孔用于穿绳悬挂。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "chnmuseum_archive",
+      "topic": "usage_and_ritual",
+      "content": "被誉为‘中华第一龙’，反映距今约五千至六千年前北方红山先民的图腾崇拜与祈雨祭祀。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "红山文化碧玉C形龙",
+      "relation": "belongs_to_dynasty",
+      "object": "新石器时代",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "红山文化碧玉C形龙",
+      "relation": "excavated_at",
+      "object": "内蒙古翁牛特旗三星他拉村",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "红山文化碧玉C形龙",
+      "relation": "housed_in",
+      "object": "中国国家博物馆",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "红山文化碧玉C形龙",
+      "relation": "crafted_with",
+      "object": "岫岩玉",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "红山文化碧玉C形龙",
+      "relation": "depicts_motif",
+      "object": "C形龙身",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "红山文化碧玉C形龙",
+      "relation": "associated_with_event",
+      "object": "祈雨祭祀",
+      "evidence_source_id": "chnmuseum_archive"
+    }
+  ]
+}

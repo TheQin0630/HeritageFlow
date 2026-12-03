@@ -1,0 +1,203 @@
+{
+  "artifact_id": "han_five_stars_rise_east_brocade",
+  "metadata": {
+    "name_zh": "汉代“五星出东方利中国”锦护膊",
+    "name_en": "Brocade Arm Guard with 'Five Stars Rise in the East, Benefiting China' Inscription",
+    "aliases": [
+      "五星锦护膊",
+      "尼雅锦护膊"
+    ],
+    "dynasty": "汉晋时期（东汉至魏晋）",
+    "dynasty_norm": "东汉",
+    "date_range": "东汉至魏晋（约公元1-4世纪）",
+    "excavation_site": "新疆民丰尼雅遗址（古精绝国）一号墓地",
+    "excavation_year": "1995",
+    "collection_museum": "新疆维吾尔自治区博物馆",
+    "collection_grade": "首批禁止出境展览文物",
+    "category": "织绣",
+    "category_norm": "漆木纺织",
+    "sources": [
+      {
+        "source_id": "xjmuseum_archive",
+        "title": "新疆博物馆馆藏档案：“五星出东方利中国”锦护膊",
+        "institution_or_author": "新疆维吾尔自治区博物馆",
+        "type": "museum_official",
+        "url": "https://www.xjmuseum.com.cn/"
+      },
+      {
+        "source_id": "shiji_tianguanshu",
+        "title": "《史记·天官书》",
+        "institution_or_author": "司马迁",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "长18.5厘米，宽12.5厘米",
+    "material_and_craft": "五色丝线（宝蓝、绯红、绛紫、明黄、纯白）经重平纹五色提花工艺织造，四角系绢带",
+    "shape_structure": "长方形护膊，四角附有绢带，用于射箭时护臂",
+    "key_motifs": [
+      "云气",
+      "孔雀",
+      "仙鹤",
+      "辟邪",
+      "猛虎",
+      "汉隶吉语“五星出东方利中国”"
+    ],
+    "color_palette": "宝蓝、绯红、绛紫、明黄、纯白",
+    "visual_prompt_en": "A rectangular brocade arm guard from the Han-Jin period, 18.5 cm long and 12.5 cm wide, woven with five-color silk threads (sapphire blue, crimson, purple, bright yellow, pure white) in a warp-faced compound plain weave. The brocade features intricate patterns of clouds, peacocks, cranes, mythical beasts (bixie), and tigers, along with Chinese characters in clerical script reading 'Five Stars Rise in the East, Benefiting China'. The arm guard has silk ribbons attached at the four corners. The texture is rich and detailed, with vibrant colors and fine weaving, showcasing the pinnacle of Shu brocade craftsmanship.",
+    "negative_constraints": [
+      "禁止出现现代纺织机械或化纤材料",
+      "禁止出现非汉晋时期的服饰或纹样",
+      "禁止出现与五色丝线不符的颜色",
+      "禁止出现非汉隶书体的文字"
+    ]
+  },
+  "historical_context": {
+    "era_background": "汉晋时期，中原王朝通过丝绸之路对西域进行治理，蜀锦织造达到顶峰。尼雅遗址为古精绝国故地，出土文物反映了中原与西域的文化交流。",
+    "typical_setting": "西域绿洲城邦，丝绸之路贸易与军事活动场景，汉代射箭礼仪或实战环境。",
+    "associated_figures_and_attire": "汉代戍边将士或贵族，身着汉式战袍或锦袍，佩戴护膊；可能涉及精绝国王室成员。",
+    "anachronism_warnings": [
+      "禁止出现唐代或后世服饰",
+      "禁止出现现代火器或冷兵器以外的武器",
+      "禁止出现非汉晋时期的建筑风格"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "护膊用于射箭时保护手臂，是实战或礼仪用具。其上“五星出东方利中国”吉语与《史记·天官书》五星聚会天象占辞相呼应，寓意祥瑞。",
+    "visualizable_action_chain": [
+      "汉代织工在蜀地官营织坊中织造五色锦",
+      "锦护膊作为赏赐或贸易品沿丝绸之路传至西域",
+      "精绝国将士佩戴护膊练习射箭",
+      "考古学家在尼雅遗址发掘出土护膊"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1995年新疆民丰尼雅遗址一号墓地出土",
+        "现藏新疆维吾尔自治区博物馆",
+        "长18.5厘米，宽12.5厘米",
+        "五色丝线织造，有云气、孔雀、仙鹤、辟邪、猛虎纹样及汉隶吉语",
+        "首批禁止出境展览文物"
+      ],
+      "reasonable_dramatization": [
+        "织造场景的具体细节（如织机样式、工匠动作）",
+        "精绝国将士使用护膊的具体情境",
+        "丝绸之路运输过程的具体画面"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "文物特写",
+        "scene_summary": "镜头缓慢平移，展示锦护膊的精细纹样和五色丝线，突出汉隶文字和动物图案。",
+        "key_entities": [
+          "锦护膊",
+          "五色丝线",
+          "汉隶文字",
+          "动物纹样"
+        ],
+        "primary_motion": "缓慢平移和缩放",
+        "evidence_source_ids": [
+          "xjmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景再现",
+        "scene_summary": "汉代织工在织机前织造五色锦，光线柔和，展现蜀锦织造工艺。",
+        "key_entities": [
+          "织工",
+          "织机",
+          "五色丝线",
+          "蜀锦"
+        ],
+        "primary_motion": "织工双手操作织机",
+        "evidence_source_ids": [
+          "xjmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "使用场景",
+        "scene_summary": "精绝国将士佩戴护膊，在沙漠绿洲中拉弓射箭，护膊在阳光下闪耀。",
+        "key_entities": [
+          "将士",
+          "护膊",
+          "弓箭",
+          "沙漠绿洲"
+        ],
+        "primary_motion": "拉弓射箭的动作",
+        "evidence_source_ids": [
+          "xjmuseum_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "xjmuseum_archive",
+      "topic": "overview",
+      "content": "汉晋时期“五星出东方利中国”锦护膊，1995年新疆民丰尼雅遗址（古精绝国）一号墓地出土，现藏新疆维吾尔自治区博物馆，长18.5厘米，宽12.5厘米，四角系绢带用于射箭护臂。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "xjmuseum_archive",
+      "topic": "craft_and_appearance",
+      "content": "为中原蜀地官营织坊以经重平纹五色提花工艺织就，宝蓝、绯红、绛紫、明黄、纯白五色丝线交织出云气、孔雀、仙鹤、辟邪、猛虎与汉隶吉语‘五星出东方利中国’。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "shiji_tianguanshu",
+      "topic": "historical_record",
+      "content": "《史记·天官书》记载五星聚会天象占辞，与锦护膊上的吉语相呼应。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "han_five_stars_rise_east_brocade",
+      "relation": "belongs_to_dynasty",
+      "object": "东汉",
+      "evidence_source_id": "xjmuseum_archive"
+    },
+    {
+      "subject": "han_five_stars_rise_east_brocade",
+      "relation": "excavated_at",
+      "object": "新疆民丰尼雅遗址一号墓地",
+      "evidence_source_id": "xjmuseum_archive"
+    },
+    {
+      "subject": "han_five_stars_rise_east_brocade",
+      "relation": "housed_in",
+      "object": "新疆维吾尔自治区博物馆",
+      "evidence_source_id": "xjmuseum_archive"
+    },
+    {
+      "subject": "han_five_stars_rise_east_brocade",
+      "relation": "crafted_with",
+      "object": "经重平纹五色提花工艺",
+      "evidence_source_id": "xjmuseum_archive"
+    },
+    {
+      "subject": "han_five_stars_rise_east_brocade",
+      "relation": "depicts_motif",
+      "object": "云气、孔雀、仙鹤、辟邪、猛虎",
+      "evidence_source_id": "xjmuseum_archive"
+    },
+    {
+      "subject": "han_five_stars_rise_east_brocade",
+      "relation": "associated_with_event",
+      "object": "五星聚会天象",
+      "evidence_source_id": "shiji_tianguanshu"
+    }
+  ]
+}

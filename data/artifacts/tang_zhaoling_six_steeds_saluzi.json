@@ -1,0 +1,203 @@
+{
+  "artifact_id": "tang_zhaoling_six_steeds_saluzi",
+  "metadata": {
+    "name_zh": "唐昭陵六骏之飒露紫石刻",
+    "name_en": "Stone Relief of Saluzi, One of the Six Steeds of Zhao Mausoleum",
+    "aliases": [
+      "飒露紫",
+      "昭陵六骏·飒露紫"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "唐贞观十年（636年）",
+    "excavation_site": "陕西省礼泉县昭陵北司马门",
+    "excavation_year": "1914年（盗运未遂后入藏）",
+    "collection_museum": "西安碑林博物馆",
+    "collection_grade": "国家一级文物",
+    "category": "石刻",
+    "category_norm": "石刻杂项",
+    "sources": [
+      {
+        "source_id": "beilin_archive",
+        "title": "西安碑林博物馆馆藏档案：唐太宗昭陵六骏石刻",
+        "institution_or_author": "西安碑林博物馆",
+        "type": "museum_official",
+        "url": "https://www.beilin-museum.com/"
+      },
+      {
+        "source_id": "academic_paper_1",
+        "title": "昭陵六骏石刻研究",
+        "institution_or_author": "王世仁",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高约1.73米，宽约2.06米",
+    "material_and_craft": "青石高浮雕，由阎立本画样、阎立德监刻",
+    "shape_structure": "屏风式长方形，浮雕人马同框",
+    "key_motifs": [
+      "战马飒露紫",
+      "丘行恭拔箭",
+      "箭伤",
+      "兜鍪",
+      "铠甲"
+    ],
+    "color_palette": "青灰色石质，局部风化痕迹",
+    "visual_prompt_en": "A high-relief stone carving of a purple warhorse named Saluzi, with a warrior in armor and helmet gently pulling an arrow from its chest. The horse stands with head lowered, enduring pain. The warrior, Qiu Xinggong, leans forward with both hands carefully extracting the arrow. The carving is in a rectangular stone panel, with realistic muscle lines and a sense of heroic tragedy. The stone is bluish-gray with weathered texture, in the style of Tang dynasty stone relief.",
+    "negative_constraints": [
+      "禁止出现现代武器或装备",
+      "禁止马匹颜色为紫色以外的颜色（如白色、黑色）",
+      "禁止人物穿着非唐代服饰",
+      "禁止出现文字或题记"
+    ]
+  },
+  "historical_context": {
+    "era_background": "唐贞观十年（636年），唐太宗李世民为纪念开国征战中的六匹战马，命阎立本画样、阎立德监刻，置于昭陵北司马门。",
+    "typical_setting": "昭陵北司马门内，六骏石刻列置于廊庑中。",
+    "associated_figures_and_attire": "丘行恭，披甲戴兜鍪，身着唐代武将铠甲；李世民（未直接出现，但为战马主人）。",
+    "anachronism_warnings": [
+      "禁止出现后世（如宋、明、清）的服饰或武器",
+      "禁止出现现代拔箭工具（如镊子）",
+      "禁止马匹佩戴后世马具（如马镫）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "李世民平定洛阳王世充时，在邙山激战中，飒露紫胸前中箭，丘行恭让马并为其拔箭。",
+    "visualizable_action_chain": [
+      "战场上，飒露紫中箭，丘行恭下马",
+      "丘行恭让出自己的坐骑给李世民",
+      "丘行恭为飒露紫拔箭，马低头忍痛"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "飒露紫为李世民战马，在洛阳之战中中箭",
+        "丘行恭为飒露紫拔箭",
+        "石刻为阎立本画样、阎立德监刻",
+        "石刻尺寸高约1.73米，宽约2.06米"
+      ],
+      "reasonable_dramatization": [
+        "战场上的具体细节（如天气、周围士兵）",
+        "丘行恭拔箭时的心理活动",
+        "飒露紫的表情细节"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写",
+        "scene_summary": "石刻上丘行恭拔箭的局部特写，突出手部动作和马的忍痛表情",
+        "key_entities": [
+          "丘行恭",
+          "飒露紫",
+          "箭"
+        ],
+        "primary_motion": "丘行恭双手缓慢拔箭",
+        "evidence_source_ids": [
+          "beilin_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "全景",
+        "scene_summary": "石刻整体展示，人马同框，背景为昭陵北司马门环境",
+        "key_entities": [
+          "石刻",
+          "昭陵北司马门"
+        ],
+        "primary_motion": "镜头缓慢平移展示石刻全貌",
+        "evidence_source_ids": [
+          "beilin_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "中景",
+        "scene_summary": "想象场景：战场上丘行恭让马给李世民，飒露紫中箭站立",
+        "key_entities": [
+          "丘行恭",
+          "李世民",
+          "飒露紫",
+          "战场"
+        ],
+        "primary_motion": "丘行恭牵马走向李世民",
+        "evidence_source_ids": [
+          "academic_paper_1"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "beilin_archive",
+      "topic": "overview",
+      "content": "唐贞观十年（636年）由阎立本画样、阎立德监刻的唐太宗李世民昭陵北司马门六骏高浮雕青石屏风之一，高约1.73米，宽约2.06米。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "beilin_archive",
+      "topic": "historical_record",
+      "content": "‘飒露紫’为李世民平定洛阳王世充时所乘紫色骏马，洛阳邙山激战中胸前中箭，武将丘行恭将自己的坐骑让与秦王并亲为飒露紫拔箭。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_paper_1",
+      "topic": "craft_and_appearance",
+      "content": "浮雕唯一有人马同框画面：战马低首忍痛微立，披甲戴兜鍪的丘行恭躬身倾前双手小心拔箭，人物与骏马肌肉线条刚健凝练，浓缩初唐开国铁血情义。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "唐昭陵六骏之飒露紫石刻",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "beilin_archive"
+    },
+    {
+      "subject": "唐昭陵六骏之飒露紫石刻",
+      "relation": "excavated_at",
+      "object": "昭陵北司马门",
+      "evidence_source_id": "beilin_archive"
+    },
+    {
+      "subject": "唐昭陵六骏之飒露紫石刻",
+      "relation": "housed_in",
+      "object": "西安碑林博物馆",
+      "evidence_source_id": "beilin_archive"
+    },
+    {
+      "subject": "唐昭陵六骏之飒露紫石刻",
+      "relation": "crafted_with",
+      "object": "青石高浮雕",
+      "evidence_source_id": "beilin_archive"
+    },
+    {
+      "subject": "唐昭陵六骏之飒露紫石刻",
+      "relation": "depicts_motif",
+      "object": "丘行恭拔箭",
+      "evidence_source_id": "beilin_archive"
+    },
+    {
+      "subject": "唐昭陵六骏之飒露紫石刻",
+      "relation": "associated_with_person",
+      "object": "丘行恭",
+      "evidence_source_id": "beilin_archive"
+    },
+    {
+      "subject": "唐昭陵六骏之飒露紫石刻",
+      "relation": "associated_with_event",
+      "object": "洛阳邙山之战",
+      "evidence_source_id": "beilin_archive"
+    }
+  ]
+}

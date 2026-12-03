@@ -1,0 +1,202 @@
+{
+  "artifact_id": "shang_jinsha_sun_birds_gold_foil",
+  "metadata": {
+    "name_zh": "商周太阳神鸟金饰",
+    "name_en": "Gold Foil with Sun and Divine Birds",
+    "aliases": [
+      "太阳神鸟金箔",
+      "金沙太阳神鸟金饰"
+    ],
+    "dynasty": "商周时期",
+    "dynasty_norm": "商代",
+    "date_range": "约公元前1200–前1000年（商代晚期至西周早期）",
+    "excavation_site": "四川省成都市金沙遗址",
+    "excavation_year": "2001",
+    "collection_museum": "成都金沙遗址博物馆",
+    "collection_grade": "国家一级文物",
+    "category": "金器",
+    "category_norm": "金银器",
+    "sources": [
+      {
+        "source_id": "jinsha_museum_archive",
+        "title": "成都金沙遗址博物馆馆藏档案：太阳神鸟金饰",
+        "institution_or_author": "成都金沙遗址博物馆",
+        "type": "museum_official",
+        "url": "https://www.jinshasitemuseum.com/"
+      },
+      {
+        "source_id": "jinsha_excavation_report",
+        "title": "成都金沙遗址2001年发掘简报",
+        "institution_or_author": "成都市文物考古研究所",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "academic_study_sun_bird",
+        "title": "金沙太阳神鸟金饰的工艺与古蜀太阳崇拜研究",
+        "institution_or_author": "王毅",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "外径12.5厘米，内径5.29厘米，厚0.02厘米，重20克",
+    "material_and_craft": "金箔，含金量94.2%，采用锤揲、剪切、镂空工艺制成",
+    "shape_structure": "圆形金箔，内层镂空十二道弧形太阳光芒，外层四只神鸟首尾相接环绕",
+    "key_motifs": [
+      "十二道旋转太阳光芒",
+      "四只展翅飞翔神鸟",
+      "金乌负日"
+    ],
+    "color_palette": "金黄色，金属光泽",
+    "visual_prompt_en": "A thin circular gold foil artifact from ancient China, 12.5 cm diameter, featuring a central sun with twelve curved rays rotating clockwise, surrounded by four stylized birds flying counterclockwise with wings spread, intricate openwork cutouts, hammered and cut gold, high purity 94.2% gold, gleaming metallic surface, museum lighting, ultra-detailed, macro photography, historical artifact.",
+    "negative_constraints": [
+      "禁止出现现代工具或机械加工痕迹",
+      "禁止添加非镂空工艺的浮雕或镶嵌",
+      "禁止改变神鸟数量或旋转方向",
+      "禁止出现文字或符号"
+    ]
+  },
+  "historical_context": {
+    "era_background": "商周时期，古蜀文明金沙遗址阶段，太阳崇拜盛行。",
+    "typical_setting": "古蜀国祭祀场所或贵族墓葬，用于宗教仪式或装饰。",
+    "associated_figures_and_attire": "古蜀先民，身着麻布或丝质长袍，佩戴玉器、金饰。",
+    "anachronism_warnings": [
+      "禁止出现后世才有的铁器或青铜工具",
+      "禁止出现现代服饰或建筑",
+      "禁止出现纸张或瓷器"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "用于古蜀国太阳祭祀仪式，象征金乌负日，体现太阳崇拜。",
+    "visualizable_action_chain": [
+      "工匠锤揲金箔并镂空雕刻太阳神鸟图案",
+      "祭祀仪式中金饰被高举，阳光透过镂空闪烁",
+      "神鸟环绕太阳旋转的动画表现"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "2001年出土于金沙遗址",
+        "外径12.5厘米，内径5.29厘米，厚0.02厘米，重20克",
+        "含金量94.2%",
+        "采用锤揲、剪切、镂空工艺",
+        "图案为十二道太阳光芒和四只神鸟",
+        "现藏成都金沙遗址博物馆",
+        "被国家文物局确立为中国文化遗产标志"
+      ],
+      "reasonable_dramatization": [
+        "工匠制作金饰的具体场景",
+        "祭祀仪式中金饰的使用方式",
+        "神鸟旋转的动态表现"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写展示",
+        "scene_summary": "金色太阳神鸟金饰在黑色背景中缓缓旋转，光线掠过镂空纹饰",
+        "key_entities": [
+          "太阳神鸟金饰"
+        ],
+        "primary_motion": "缓慢旋转",
+        "evidence_source_ids": [
+          "jinsha_museum_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "工艺再现",
+        "scene_summary": "古代工匠在作坊内锤揲金箔，用錾刀镂空雕刻太阳神鸟图案",
+        "key_entities": [
+          "工匠",
+          "金箔",
+          "工具"
+        ],
+        "primary_motion": "锤击和雕刻动作",
+        "evidence_source_ids": [
+          "academic_study_sun_bird"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "祭祀场景",
+        "scene_summary": "古蜀祭司高举金饰，阳光穿透镂空，众人跪拜",
+        "key_entities": [
+          "祭司",
+          "金饰",
+          "祭祀人群"
+        ],
+        "primary_motion": "高举和跪拜",
+        "evidence_source_ids": [
+          "jinsha_excavation_report"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "jinsha_museum_archive",
+      "topic": "overview",
+      "content": "商周太阳神鸟金饰，2001年出土于四川成都金沙遗址，现藏成都金沙遗址博物馆。外径12.5厘米，内径5.29厘米，厚0.02厘米，重20克，含金量94.2%。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "jinsha_museum_archive",
+      "topic": "craft_and_appearance",
+      "content": "金饰采用锤揲、剪切、镂空工艺制成极薄圆形金箔，内层镂空十二道顺时针旋转的太阳光芒，外层四只首尾相接、逆时针展翅飞翔的神鸟环绕太阳。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_study_sun_bird",
+      "topic": "usage_and_ritual",
+      "content": "太阳神鸟金饰表达古蜀先民‘金乌负日’的太阳崇拜，可能用于祭祀仪式中，象征太阳与神鸟的循环。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "商周太阳神鸟金饰",
+      "relation": "belongs_to_dynasty",
+      "object": "商代",
+      "evidence_source_id": "jinsha_museum_archive"
+    },
+    {
+      "subject": "商周太阳神鸟金饰",
+      "relation": "excavated_at",
+      "object": "金沙遗址",
+      "evidence_source_id": "jinsha_excavation_report"
+    },
+    {
+      "subject": "商周太阳神鸟金饰",
+      "relation": "housed_in",
+      "object": "成都金沙遗址博物馆",
+      "evidence_source_id": "jinsha_museum_archive"
+    },
+    {
+      "subject": "商周太阳神鸟金饰",
+      "relation": "crafted_with",
+      "object": "锤揲、剪切、镂空工艺",
+      "evidence_source_id": "jinsha_museum_archive"
+    },
+    {
+      "subject": "商周太阳神鸟金饰",
+      "relation": "depicts_motif",
+      "object": "十二道太阳光芒和四只神鸟",
+      "evidence_source_id": "jinsha_museum_archive"
+    },
+    {
+      "subject": "商周太阳神鸟金饰",
+      "relation": "associated_with_event",
+      "object": "古蜀太阳崇拜祭祀",
+      "evidence_source_id": "academic_study_sun_bird"
+    }
+  ]
+}

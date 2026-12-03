@@ -1,0 +1,204 @@
+{
+  "artifact_id": "yuan_blue_white_guiguzi_jar",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "元青花鬼谷子下山图罐",
+    "name_en": "Yuan Blue-and-White Jar with Guiguzi Descending the Mountain",
+    "aliases": [
+      "鬼谷子下山罐",
+      "元青花鬼谷子罐"
+    ],
+    "dynasty": "元代",
+    "dynasty_norm": "元代",
+    "date_range": "14世纪（元代中晚期）",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "中国国家博物馆（据传）",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "src_ceramic_society_archive",
+        "title": "景德镇元代青花人物故事瓷研究档案",
+        "institution_or_author": "中国陶瓷学会 / 景德镇御窑博物院学术资料",
+        "type": "academic_paper",
+        "url": "https://www.chnmuseum.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高27.5厘米，口径21厘米，腹径33厘米",
+    "material_and_craft": "景德镇窑烧造，瓷胎，釉下青花，使用进口苏麻离青料，平砂底无釉。",
+    "shape_structure": "直口短颈，丰肩圆腹，下腹内收，平底。",
+    "key_motifs": [
+      "鬼谷子坐车",
+      "虎豹拉车",
+      "苏代护送",
+      "缠枝牡丹",
+      "仰莲瓣纹"
+    ],
+    "color_palette": "青花发色浓艳翠蓝，带铁锈斑晕散，白地青花。",
+    "visual_prompt_en": "A Yuan dynasty blue-and-white porcelain jar, 27.5 cm high, straight mouth with short neck, broad shoulders and rounded belly tapering to a flat unglazed base. The body is painted in vivid cobalt blue with underglaze decoration: the main scene depicts the Warring States strategist Guiguzi seated in a two-wheeled wooden cart pulled by a tiger and a leopard, escorted by the general Su Dai, descending the mountain to rescue Sun Bin. The shoulder is decorated with scrolling peony motifs, and the lower part with upright lotus petal panels. The cobalt blue has deep, brilliant hues with iron-rust spots and slight diffusion, characteristic of imported sumali blue pigment. The porcelain surface is glossy white with fine crackles. The jar is presented in a museum display case with soft, even lighting, highlighting the narrative painting and the rich blue tones.",
+    "negative_constraints": [
+      "禁止出现现代机械或交通工具",
+      "禁止出现非元代服饰的人物",
+      "禁止出现其他朝代风格的瓷器造型",
+      "禁止使用非苏麻离青发色特征的蓝色",
+      "禁止添加未见于描述的纹饰如龙纹、凤纹等"
+    ]
+  },
+  "historical_context": {
+    "era_background": "元代中晚期，景德镇窑在进口钴料苏麻离青的输入下，青花瓷烧造达到高峰，常以历史故事为装饰题材，反映元杂剧和版画艺术的繁荣。",
+    "typical_setting": "元代文人或贵族居室、书房陈设，或用于宴饮、赏玩，也可能作为外销瓷或赏赐品。",
+    "associated_figures_and_attire": "鬼谷子（战国纵横家，身着宽袖长袍，束发，坐于车中）；苏代（武将，身披铠甲，头戴兜鍪，手持兵器）；虎豹（拉车猛兽）。人物服饰为元代版画中常见的战国人物形象，带有戏曲化特征。",
+    "anachronism_warnings": [
+      "禁止出现明清风格的官帽或补服",
+      "禁止出现现代武器或火器",
+      "禁止出现元代以后才有的瓷器器型或纹饰",
+      "禁止将鬼谷子描绘为道教神仙形象（如持拂尘、着道袍）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "罐身描绘战国时期鬼谷子为营救弟子孙膑，在苏代护送下乘坐虎豹拉车下山的故事，典出《史记》及元杂剧。该罐是元代青花人物故事瓷的巅峰代表作，用于陈设或赏玩。",
+    "visualizable_action_chain": [
+      "鬼谷子端坐于二轮木车中，神情自若，虎豹拉车前行",
+      "苏代身披铠甲，骑马持械，护卫在侧",
+      "背景山石树木，队伍行进于山道",
+      "罐身肩部缠枝牡丹与胫部仰莲瓣纹作为装饰边框"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "元代景德镇窑烧造",
+        "高27.5厘米，口径21厘米，腹径33厘米",
+        "使用进口苏麻离青料，发色浓艳带铁锈斑",
+        "腹部绘鬼谷子下山故事，肩部缠枝牡丹，胫部仰莲瓣纹",
+        "平砂底无釉"
+      ],
+      "reasonable_dramatization": [
+        "鬼谷子面部表情和衣纹细节可根据元代版画合理想象",
+        "虎豹的形态和动态可参考元代动物绘画",
+        "场景中的山石树木可依据元代山水画风格补充",
+        "苏代的铠甲样式可参考元代武将形象"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "overview",
+        "scene_summary": "博物馆展柜中，元青花鬼谷子下山图罐静静陈列，灯光柔和，突出青花发色和器型。",
+        "key_entities": [
+          "元青花鬼谷子下山图罐",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢环绕罐体，展示整体造型和纹饰",
+        "evidence_source_ids": [
+          "src_ceramic_society_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "detail",
+        "scene_summary": "特写罐腹部的鬼谷子坐车图案，虎豹拉车，苏代护送，青花发色浓艳带铁锈斑。",
+        "key_entities": [
+          "鬼谷子",
+          "虎豹",
+          "二轮木车",
+          "苏代",
+          "青花"
+        ],
+        "primary_motion": "镜头缓慢推近，聚焦人物和动物细节",
+        "evidence_source_ids": [
+          "src_ceramic_society_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "context",
+        "scene_summary": "元代景德镇窑场，工匠正在用毛笔蘸取苏麻离青料在瓷胎上绘画，旁边摆放着已完成的青花罐。",
+        "key_entities": [
+          "工匠",
+          "瓷胎",
+          "毛笔",
+          "苏麻离青料",
+          "青花罐"
+        ],
+        "primary_motion": "工匠运笔绘画，镜头从手部特写拉远至整个场景",
+        "evidence_source_ids": [
+          "src_ceramic_society_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "src_ceramic_society_archive",
+      "topic": "overview",
+      "content": "元代青花鬼谷子下山图罐，高27.5厘米，口径21厘米，腹径33厘米，景德镇窑烧造。直口短颈，丰肩圆腹，下腹内收，平砂底无釉。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "src_ceramic_society_archive",
+      "topic": "craft_and_appearance",
+      "content": "采用进口苏麻离青料绘釉下青花，发色浓艳翠蓝并带铁锈斑晕散。腹部主体绘战国纵横家鬼谷子坐于一虎一豹所拉二轮木车上，在武将苏代护送下出山营救孙膑的历史故事，肩部饰缠枝牡丹，胫部饰仰莲瓣纹。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "src_ceramic_society_archive",
+      "topic": "historical_record",
+      "content": "为元代青花人物故事叙事瓷器的巅峰代表。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "belongs_to_dynasty",
+      "object": "元代",
+      "evidence_source_id": "src_ceramic_society_archive"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "crafted_with",
+      "object": "苏麻离青料",
+      "evidence_source_id": "src_ceramic_society_archive"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "depicts_motif",
+      "object": "鬼谷子下山",
+      "evidence_source_id": "src_ceramic_society_archive"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "depicts_motif",
+      "object": "缠枝牡丹",
+      "evidence_source_id": "src_ceramic_society_archive"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "depicts_motif",
+      "object": "仰莲瓣纹",
+      "evidence_source_id": "src_ceramic_society_archive"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "associated_with_person",
+      "object": "鬼谷子",
+      "evidence_source_id": "src_ceramic_society_archive"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "associated_with_person",
+      "object": "苏代",
+      "evidence_source_id": "src_ceramic_society_archive"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "artifact_id": "tang_han_huang_five_oxen",
+  "metadata": {
+    "name_zh": "唐韩滉《五牛图》",
+    "name_en": "Five Oxen by Han Huang",
+    "aliases": [
+      "五牛图卷",
+      "韩滉五牛图"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "唐代（8世纪中后期）",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "纸本设色画",
+    "category_norm": "书画法帖",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：韩滉五牛图卷",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "academic_paper_han_huang",
+        "title": "韩滉《五牛图》研究",
+        "institution_or_author": "学术论文",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "纵20.8厘米，横139.8厘米",
+    "material_and_craft": "黄麻纸本，设色（颜料敷彩）",
+    "shape_structure": "手卷，无背景，自右向左绘五头牛",
+    "key_motifs": [
+      "五头牛",
+      "耕牛",
+      "荆棘",
+      "红络头"
+    ],
+    "color_palette": "毛色各异：黄、褐、黑、白等，敷色浑厚写实",
+    "visual_prompt_en": "A horizontal handscroll painting on yellow hemp paper, depicting five oxen in various poses: one lowering its head to eat thorny bushes, one raising its head walking slowly, one facing forward gazing, one turning its head licking its tongue, and one wearing a red halter walking leisurely. The oxen are rendered with bold, steady lines and thick, realistic colors, without any landscape background. The paper has a warm yellow tone, and the brushwork is vigorous and simple, reflecting the Tang dynasty style of painting.",
+    "negative_constraints": [
+      "禁止出现山水背景或任何景物",
+      "禁止出现人物形象",
+      "禁止出现现代绘画材料或风格",
+      "禁止出现与唐代不符的服饰或器物"
+    ]
+  },
+  "historical_context": {
+    "era_background": "唐代中后期，农业为本，韩滉作为宰相重视农耕，以画牛寓意农本民生与大臣任重道远。",
+    "typical_setting": "手卷形式，文人雅士赏玩，宫廷收藏，题跋钤印",
+    "associated_figures_and_attire": "韩滉（唐代宰相，着唐代官服），后世收藏家赵孟頫、乾隆等（着各代服饰）",
+    "anachronism_warnings": [
+      "禁止出现宋代以后的家具或陈设",
+      "禁止出现明清服饰或题跋格式",
+      "禁止出现现代装裱或展示方式"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "韩滉创作《五牛图》以劝农，历经赵孟頫、乾隆等收藏题跋，现藏故宫博物院。",
+    "visualizable_action_chain": [
+      "韩滉观察耕牛，构思画作",
+      "韩滉在纸上勾勒线条，敷色",
+      "后世收藏家展卷欣赏，题跋钤印",
+      "现代博物馆中展示《五牛图》"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "《五牛图》为唐代韩滉所作",
+        "纸本设色，纵20.8厘米，横139.8厘米",
+        "现存最早的中国古代纸本绘画真迹",
+        "画五头牛，无背景",
+        "有赵孟頫、乾隆等题跋",
+        "现藏故宫博物院"
+      ],
+      "reasonable_dramatization": [
+        "韩滉创作时的具体场景与心理活动",
+        "后世收藏家赏玩的具体细节",
+        "画作流传过程中的具体事件"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "开场",
+        "scene_summary": "唐代书房中，韩滉展纸作画，窗外可见耕牛",
+        "key_entities": [
+          "韩滉",
+          "书案",
+          "纸笔",
+          "耕牛"
+        ],
+        "primary_motion": "韩滉挥毫泼墨",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "特写",
+        "scene_summary": "《五牛图》局部特写，展示线条与敷色",
+        "key_entities": [
+          "五牛图",
+          "牛"
+        ],
+        "primary_motion": "镜头缓慢平移展示画中牛",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "academic_paper_han_huang"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "结尾",
+        "scene_summary": "现代博物馆展柜中，《五牛图》陈列，观众欣赏",
+        "key_entities": [
+          "五牛图",
+          "展柜",
+          "观众"
+        ],
+        "primary_motion": "观众驻足观看",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "唐代宰相韩滉《五牛图》，现藏故宫博物院，黄麻纸本设色，纵20.8厘米，横139.8厘米，是现存最早的中国古代纸本绘画真迹。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "全卷无山水背景，仅自右向左绘五头毛色与神态各异的耕牛：低头啃食荆棘、昂首徐行、正面凝视、回首舔舌、戴红络头缓步。线条粗犷沉稳、敷色浑厚写实。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_paper_han_huang",
+      "topic": "historical_record",
+      "content": "以耕牛喻指农本民生与大臣任重道远，历经赵孟頫、乾隆等历代名家题跋收藏。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "唐韩滉《五牛图》",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐韩滉《五牛图》",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐韩滉《五牛图》",
+      "relation": "crafted_with",
+      "object": "黄麻纸本设色",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐韩滉《五牛图》",
+      "relation": "depicts_motif",
+      "object": "五头耕牛",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐韩滉《五牛图》",
+      "relation": "associated_with_person",
+      "object": "韩滉",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐韩滉《五牛图》",
+      "relation": "associated_with_event",
+      "object": "赵孟頫、乾隆等题跋",
+      "evidence_source_id": "academic_paper_han_huang"
+    }
+  ]
+}

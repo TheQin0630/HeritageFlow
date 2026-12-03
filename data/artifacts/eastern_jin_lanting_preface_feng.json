@@ -1,0 +1,206 @@
+{
+  "artifact_id": "eastern_jin_lanting_preface_feng",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "东晋王羲之《兰亭集序》（神龙本）",
+    "name_en": "Lantingji Xu (Preface to the Orchid Pavilion Gathering), Shenlong Version",
+    "aliases": [
+      "神龙本兰亭序",
+      "冯承素摹兰亭序"
+    ],
+    "dynasty": "东晋（原作）；唐代（摹本）",
+    "dynasty_norm": "唐代",
+    "date_range": "原作东晋永和九年（353年）；摹本唐代",
+    "excavation_site": "传世品，无考古出土信息",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "书画法帖",
+    "category_norm": "书画法帖",
+    "sources": [
+      {
+        "source_id": "dpm_lanting",
+        "title": "故宫博物院数字文物库：冯承素摹兰亭序卷",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "academic_lanting",
+        "title": "兰亭序研究文集",
+        "institution_or_author": "故宫博物院研究部",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "纵24.5厘米，横69.9厘米",
+    "material_and_craft": "纸本墨迹，双钩廓填摹本",
+    "shape_structure": "手卷，28行，324字",
+    "key_motifs": [
+      "行书",
+      "之字变化",
+      "曲水流觞"
+    ],
+    "color_palette": "墨色浓淡相宜，纸本呈古旧米黄色",
+    "visual_prompt_en": "A Tang dynasty double-hook tracing copy of Wang Xizhi's Lantingji Xu, ink on paper, handscroll, 28 lines of running script with 324 characters, each 'zhi' character uniquely styled, elegant and fluid brushwork, aged paper with subtle yellowish tone, museum quality, high resolution, detailed calligraphy.",
+    "negative_constraints": [
+      "禁止出现现代印刷字体或电脑排版文字",
+      "禁止出现与行书不符的楷书或草书风格",
+      "禁止出现非纸本的材质如绢帛或竹简"
+    ]
+  },
+  "historical_context": {
+    "era_background": "东晋永和九年（353年）三月初三上巳节，王羲之与谢安等41位名士在会稽山阴兰亭雅集，曲水流觞，饮酒赋诗，王羲之即兴写下序文。",
+    "typical_setting": "绍兴兰亭的溪流边，文人雅士列坐其次，酒杯顺流而下。",
+    "associated_figures_and_attire": "王羲之及友人穿着东晋士人宽袍大袖的服饰，头戴巾帻，风格飘逸。",
+    "anachronism_warnings": [
+      "禁止出现唐代或后世服饰",
+      "禁止出现现代物品如手机、相机",
+      "禁止出现明清家具或建筑风格"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "东晋永和九年上巳节兰亭雅集，王羲之乘兴书写《兰亭集序》，被誉为‘天下第一行书’。唐代冯承素双钩廓填摹本，因钤‘神龙’半印得名‘神龙本’。",
+    "visualizable_action_chain": [
+      "文人雅士沿溪流列坐，酒杯顺流而下",
+      "王羲之提笔挥毫，在纸上书写序文",
+      "众人围观欣赏，赞叹书法之美",
+      "唐代冯承素精心摹写，双钩廓填"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "《兰亭集序》为东晋王羲之所作",
+        "神龙本为唐代冯承素双钩廓填摹本",
+        "卷首钤有唐中宗‘神龙’半印",
+        "现藏故宫博物院",
+        "纵24.5厘米，横69.9厘米，28行324字",
+        "20个‘之’字写法各异"
+      ],
+      "reasonable_dramatization": [
+        "王羲之书写时的具体神态和动作",
+        "雅集现场的具体布置和氛围",
+        "冯承素摹写时的场景"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "场景引入",
+        "scene_summary": "东晋兰亭溪边，文人雅士列坐，曲水流觞，王羲之即兴书写",
+        "key_entities": [
+          "王羲之",
+          "文人雅士",
+          "溪流",
+          "酒杯",
+          "纸笔"
+        ],
+        "primary_motion": "酒杯顺流而下，王羲之挥毫",
+        "evidence_source_ids": [
+          "dpm_lanting",
+          "academic_lanting"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "细节展示",
+        "scene_summary": "特写神龙本《兰亭集序》局部，展示行书笔法和‘之’字变化",
+        "key_entities": [
+          "神龙本兰亭序",
+          "行书",
+          "之字"
+        ],
+        "primary_motion": "镜头缓慢平移，展示不同‘之’字",
+        "evidence_source_ids": [
+          "dpm_lanting"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "历史传承",
+        "scene_summary": "唐代冯承素双钩廓填摹写场景，卷首钤‘神龙’印",
+        "key_entities": [
+          "冯承素",
+          "摹本",
+          "神龙印"
+        ],
+        "primary_motion": "冯承素细心摹写，盖上印章",
+        "evidence_source_ids": [
+          "dpm_lanting",
+          "academic_lanting"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_lanting",
+      "topic": "overview",
+      "content": "《兰亭集序》神龙本为唐代冯承素双钩廓填摹本，因卷首钤唐中宗‘神龙’半印得名，现藏故宫博物院。纸本墨迹，纵24.5厘米，横69.9厘米，28行324字。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_lanting",
+      "topic": "craft_and_appearance",
+      "content": "全篇行书潇洒飘逸，20个‘之’字无一雷同，被誉为‘天下第一行书’。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_lanting",
+      "topic": "historical_record",
+      "content": "东晋永和九年（353年）三月初三上巳节，王羲之与谢安等41位名士雅集绍兴会稽山阴兰亭，曲水流觞、饮酒赋诗，抒发宇宙无穷而人生短暂的哲思。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "东晋王羲之《兰亭集序》（神龙本）",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "dpm_lanting"
+    },
+    {
+      "subject": "东晋王羲之《兰亭集序》（神龙本）",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_lanting"
+    },
+    {
+      "subject": "东晋王羲之《兰亭集序》（神龙本）",
+      "relation": "crafted_with",
+      "object": "双钩廓填",
+      "evidence_source_id": "dpm_lanting"
+    },
+    {
+      "subject": "东晋王羲之《兰亭集序》（神龙本）",
+      "relation": "depicts_motif",
+      "object": "行书",
+      "evidence_source_id": "dpm_lanting"
+    },
+    {
+      "subject": "东晋王羲之《兰亭集序》（神龙本）",
+      "relation": "associated_with_person",
+      "object": "王羲之",
+      "evidence_source_id": "academic_lanting"
+    },
+    {
+      "subject": "东晋王羲之《兰亭集序》（神龙本）",
+      "relation": "associated_with_event",
+      "object": "兰亭雅集",
+      "evidence_source_id": "academic_lanting"
+    },
+    {
+      "subject": "东晋王羲之《兰亭集序》（神龙本）",
+      "relation": "set_in_scene",
+      "object": "绍兴兰亭",
+      "evidence_source_id": "academic_lanting"
+    }
+  ]
+}

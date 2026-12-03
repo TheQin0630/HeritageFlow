@@ -1,0 +1,202 @@
+{
+  "artifact_id": "northern_song_ding_boy_pillow",
+  "metadata": {
+    "name_zh": "定窑白釉孩儿枕",
+    "name_en": "Ding Ware White Glazed Boy Pillow",
+    "aliases": [
+      "白釉孩儿枕",
+      "定窑孩儿枕"
+    ],
+    "dynasty": "北宋",
+    "dynasty_norm": "北宋",
+    "date_range": "北宋（960–1127年）",
+    "excavation_site": "传河北曲阳定窑遗址",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_ding_boy_pillow",
+        "title": "故宫博物院数字文物库：定窑白釉孩儿枕",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "academic_ding_kiln",
+        "title": "定窑白瓷雕塑艺术研究",
+        "institution_or_author": "中国古陶瓷学会",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高18.3厘米，长30厘米，宽11.8厘米",
+    "material_and_craft": "模印与手工雕塑结合，通体施牙白色釉，釉层薄而均匀，榻座底面有通风小孔",
+    "shape_structure": "男童伏卧于榻上，双臂交叠垫于颊下，头微右偏，身着长袍与印花坎肩，下穿长裤，双足交叉上翘，背部平缓微凹作为枕面",
+    "key_motifs": [
+      "男童",
+      "卧榻",
+      "长袍",
+      "印花坎肩",
+      "长裤",
+      "交叉双足"
+    ],
+    "color_palette": "温润牙白色釉，胎体呈浅米色",
+    "visual_prompt_en": "A Northern Song Dynasty Ding ware white glazed boy pillow, 18.3 cm high, 30 cm long, 11.8 cm wide, depicting a reclining boy on a couch, with arms folded under his cheek, head slightly tilted to the right, wearing a long robe and a printed sleeveless jacket, trousers, and crossed feet pointing upward, the back gently concave as a pillow surface, covered with a warm ivory-white glaze, thin and even, with small ventilation holes on the bottom of the couch, fine sculptural details, soft matte sheen, studio lighting, high resolution, museum artifact photography.",
+    "negative_constraints": [
+      "禁止出现现代卡通或动漫风格的儿童形象",
+      "禁止釉面出现开片、破损或污渍",
+      "禁止添加非宋代服饰的纹样或配饰",
+      "禁止改变男童卧姿或枕面结构",
+      "禁止出现其他朝代或现代器物混搭"
+    ]
+  },
+  "historical_context": {
+    "era_background": "北宋时期，定窑位于河北曲阳，以白瓷著称，其雕塑类瓷器在宋代达到艺术高峰。",
+    "typical_setting": "宋代文人或贵族居室，用于寝卧或陈设，体现宋代生活美学。",
+    "associated_figures_and_attire": "男童身着宋代典型长袍、印花坎肩和长裤，双足交叉，反映宋代儿童服饰与发式。",
+    "anachronism_warnings": [
+      "禁止出现清代或现代儿童服饰元素",
+      "禁止出现宋代以后才有的家具样式",
+      "禁止使用现代化学颜料或亮光釉效果"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "作为寝具或陈设品，体现宋代定窑白瓷雕塑技艺与审美，可能用于贵族或文人家庭。",
+    "visualizable_action_chain": [
+      "展示孩儿枕整体造型与釉色",
+      "特写男童面部神态与服饰细节",
+      "镜头环绕展示枕面凹弧与底部通风孔",
+      "对比定窑其他白瓷雕塑作品"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "高18.3厘米，长30厘米，宽11.8厘米",
+        "现藏故宫博物院",
+        "模印与手工雕塑结合制成",
+        "通体施牙白色釉，釉层薄而均匀",
+        "榻座底面有通风小孔",
+        "男童伏卧榻上，双臂交叠垫于颊下，头微右偏，身着长袍与印花坎肩，下穿长裤，双足交叉上翘，背部平缓微凹作为枕面"
+      ],
+      "reasonable_dramatization": [
+        "男童神态天真恬静，可能带有微笑",
+        "枕面微凹的设计符合人体工学，体现宋代工匠的巧思",
+        "定窑白瓷雕塑艺术巅峰之作，可能为宫廷或贵族定制"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "overview",
+        "scene_summary": "全景展示定窑白釉孩儿枕的整体造型与釉色，背景为宋代书房陈设。",
+        "key_entities": [
+          "孩儿枕",
+          "宋代书房",
+          "榻"
+        ],
+        "primary_motion": "缓慢平移镜头，从侧面到正面",
+        "evidence_source_ids": [
+          "dpm_ding_boy_pillow"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "detail",
+        "scene_summary": "特写男童面部神态与服饰细节，突出天真恬静的表情和印花坎肩纹样。",
+        "key_entities": [
+          "男童面部",
+          "印花坎肩",
+          "长袍"
+        ],
+        "primary_motion": "缓慢推近，聚焦面部",
+        "evidence_source_ids": [
+          "dpm_ding_boy_pillow"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "craft",
+        "scene_summary": "展示枕面凹弧与底部通风孔，体现模印与雕塑结合的工艺。",
+        "key_entities": [
+          "枕面",
+          "通风孔",
+          "底部"
+        ],
+        "primary_motion": "镜头环绕枕体，从背部到侧面",
+        "evidence_source_ids": [
+          "dpm_ding_boy_pillow",
+          "academic_ding_kiln"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_ding_boy_pillow",
+      "topic": "overview",
+      "content": "北宋定窑白釉孩儿枕，现藏故宫博物院，高18.3厘米，长30厘米，宽11.8厘米。以模印与手工雕塑结合制成伏卧榻上的男童形象。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_ding_boy_pillow",
+      "topic": "craft_and_appearance",
+      "content": "男童双臂交叠垫于颊下，头微右偏，神态天真恬静，身着长袍与印花坎肩，下穿长裤，双足交叉上翘，背部平缓微凹作为枕面。通体施温润牙白色釉，釉层薄而均匀，榻座底面有通风小孔。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_ding_kiln",
+      "topic": "historical_record",
+      "content": "定窑位于河北曲阳，北宋时期以白瓷闻名，其雕塑类瓷器在宋代达到艺术高峰，孩儿枕为代表性作品。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "定窑白釉孩儿枕",
+      "relation": "belongs_to_dynasty",
+      "object": "北宋",
+      "evidence_source_id": "dpm_ding_boy_pillow"
+    },
+    {
+      "subject": "定窑白釉孩儿枕",
+      "relation": "excavated_at",
+      "object": "河北曲阳定窑遗址",
+      "evidence_source_id": "academic_ding_kiln"
+    },
+    {
+      "subject": "定窑白釉孩儿枕",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_ding_boy_pillow"
+    },
+    {
+      "subject": "定窑白釉孩儿枕",
+      "relation": "crafted_with",
+      "object": "模印与手工雕塑结合",
+      "evidence_source_id": "dpm_ding_boy_pillow"
+    },
+    {
+      "subject": "定窑白釉孩儿枕",
+      "relation": "depicts_motif",
+      "object": "男童伏卧",
+      "evidence_source_id": "dpm_ding_boy_pillow"
+    },
+    {
+      "subject": "定窑白釉孩儿枕",
+      "relation": "set_in_scene",
+      "object": "宋代居室",
+      "evidence_source_id": "academic_ding_kiln"
+    }
+  ]
+}

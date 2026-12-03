@@ -1,0 +1,204 @@
+{
+  "artifact_id": "western_han_liu_sheng_jade_suit",
+  "metadata": {
+    "name_zh": "西汉刘胜金缕玉衣",
+    "name_en": "Jade Burial Suit Sewn with Gold Thread of Liu Sheng, Western Han Dynasty",
+    "aliases": [
+      "刘胜金缕玉衣",
+      "满城汉墓金缕玉衣"
+    ],
+    "dynasty": "西汉",
+    "dynasty_norm": "西汉",
+    "date_range": "西汉中期（约公元前2世纪）",
+    "excavation_site": "河北满城陵山一号汉墓",
+    "excavation_year": "1968",
+    "collection_museum": "河北博物院",
+    "collection_grade": "一级文物",
+    "category": "玉器",
+    "category_norm": "玉器",
+    "sources": [
+      {
+        "source_id": "hebeimuseum_archive",
+        "title": "河北博物院馆藏档案：满城汉墓刘胜金缕玉衣",
+        "institution_or_author": "河北博物院",
+        "type": "museum_official",
+        "url": "https://www.hebeimuseum.org.cn/"
+      },
+      {
+        "source_id": "kaogu_1972_1",
+        "title": "满城汉墓发掘报告",
+        "institution_or_author": "中国社会科学院考古研究所",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "hanshu_yiwenzhi",
+        "title": "汉书·礼仪志",
+        "institution_or_author": "班固",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "全长1.88米，按人体结构分为头罩、上衣、袖筒、手套、裤筒和鞋六大部分。",
+    "material_and_craft": "用2498片青白玉与碧玉片，以约1100克纯金丝编缀而成。玉片经过精细抛光打孔，金丝缕编工艺精湛。",
+    "shape_structure": "仿人体外形，包含头罩、上衣、袖筒、手套、裤筒和鞋，各部分以金丝连接，形成完整的人形敛服。",
+    "key_motifs": [
+      "玉片",
+      "金丝",
+      "人体结构",
+      "丧葬玉衣"
+    ],
+    "color_palette": "青白玉与碧玉的温润青色、白色，金丝的璀璨金色。",
+    "visual_prompt_en": "A complete jade burial suit sewn with gold thread, 1.88 meters long, composed of 2498 polished green and white jade pieces linked by approximately 1100 grams of pure gold wire, divided into head cover, upper garment, sleeves, gloves, trousers, and shoes, reflecting the highest rank of Han dynasty funerary attire, displayed in a museum case with soft lighting, ultra-detailed, photorealistic, 8K, museum artifact photography.",
+    "negative_constraints": [
+      "禁止出现现代衣物或纺织品覆盖玉衣",
+      "禁止玉片排列杂乱无章或缺少金丝连接",
+      "禁止出现非汉代风格的纹饰或图案",
+      "禁止背景中出现现代电子设备或无关人物"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西汉时期，诸侯王盛行以玉衣作为最高规格的敛服，体现了‘以玉敛尸可使肉身不朽’的升仙丧葬观念。",
+    "typical_setting": "汉代诸侯王陵墓的棺椁内，玉衣穿戴于墓主人遗体上，周围随葬大量珍贵器物。",
+    "associated_figures_and_attire": "墓主人刘胜为西汉中山靖王，身着金缕玉衣，头戴玉覆面，脚穿玉鞋，全身被玉片包裹。",
+    "anachronism_warnings": [
+      "禁止出现唐代或后世风格的服饰与器物",
+      "禁止出现现代工具或科技产品",
+      "禁止将玉衣与明清玉器风格混淆"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "刘胜金缕玉衣是西汉中山靖王刘胜的敛服，1968年出土于河北满城陵山一号汉墓，是中国考古首次发现保存完整的西汉诸侯王最高规格敛服。",
+    "visualizable_action_chain": [
+      "考古人员小心翼翼地从墓室中提取玉衣",
+      "博物馆专家对玉衣进行清理与修复",
+      "玉衣在展柜中陈列，灯光下金丝与玉片交相辉映"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1968年出土于河北满城陵山一号汉墓",
+        "全长1.88米，由2498片玉片和约1100克金丝编缀而成",
+        "现藏河北博物院",
+        "墓主人为西汉中山靖王刘胜"
+      ],
+      "reasonable_dramatization": [
+        "刘胜下葬时玉衣的穿戴过程",
+        "汉代工匠制作玉衣的场景",
+        "玉衣在墓室中历经千年的静谧状态"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "出土瞬间",
+        "scene_summary": "1968年考古人员在满城汉墓墓室中发现玉衣，玉片散落但整体结构清晰。",
+        "key_entities": [
+          "考古人员",
+          "玉衣",
+          "墓室"
+        ],
+        "primary_motion": "考古人员用手铲轻轻拨开泥土，露出玉片",
+        "evidence_source_ids": [
+          "hebeimuseum_archive",
+          "kaogu_1972_1"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "修复过程",
+        "scene_summary": "博物馆修复师在工作室中仔细清理玉片，用金丝重新编缀。",
+        "key_entities": [
+          "修复师",
+          "玉片",
+          "金丝",
+          "工具"
+        ],
+        "primary_motion": "修复师手持镊子，将金丝穿过玉片孔洞",
+        "evidence_source_ids": [
+          "hebeimuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "陈列展示",
+        "scene_summary": "河北博物院展厅内，玉衣在恒温恒湿展柜中陈列，灯光柔和。",
+        "key_entities": [
+          "玉衣",
+          "展柜",
+          "参观者"
+        ],
+        "primary_motion": "镜头缓慢推进，展现玉衣细节",
+        "evidence_source_ids": [
+          "hebeimuseum_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "hebeimuseum_archive",
+      "topic": "overview",
+      "content": "西汉中山靖王刘胜金缕玉衣，1968年河北满城陵山一号汉墓出土，现藏河北博物院，全长1.88米。按人体结构分为头罩、上衣、袖筒、手套、裤筒和鞋六大部分，共用2498片经过精细抛光打孔的青白玉与碧玉片，以约1100克纯金丝编缀而成。这是中国考古首次发现保存完整的西汉诸侯王最高规格敛服，体现汉代‘以玉敛尸可使肉身不朽’的升仙丧葬观念。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "kaogu_1972_1",
+      "topic": "excavation_and_value",
+      "content": "满城汉墓一号墓墓主人为西汉中山靖王刘胜，葬于公元前113年。墓中出土金缕玉衣、长信宫灯、错金博山炉等珍贵文物，玉衣的发现为研究汉代丧葬制度提供了重要实物资料。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "hanshu_yiwenzhi",
+      "topic": "historical_record",
+      "content": "《汉书·礼仪志》记载，汉代皇帝和高级贵族死后穿玉衣，按等级分为金缕、银缕、铜缕。金缕玉衣为最高规格，仅皇帝和部分诸侯王可使用。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "western_han_liu_sheng_jade_suit",
+      "relation": "belongs_to_dynasty",
+      "object": "西汉",
+      "evidence_source_id": "hebeimuseum_archive"
+    },
+    {
+      "subject": "western_han_liu_sheng_jade_suit",
+      "relation": "excavated_at",
+      "object": "河北满城陵山一号汉墓",
+      "evidence_source_id": "hebeimuseum_archive"
+    },
+    {
+      "subject": "western_han_liu_sheng_jade_suit",
+      "relation": "housed_in",
+      "object": "河北博物院",
+      "evidence_source_id": "hebeimuseum_archive"
+    },
+    {
+      "subject": "western_han_liu_sheng_jade_suit",
+      "relation": "crafted_with",
+      "object": "青白玉与碧玉片、纯金丝",
+      "evidence_source_id": "hebeimuseum_archive"
+    },
+    {
+      "subject": "western_han_liu_sheng_jade_suit",
+      "relation": "associated_with_person",
+      "object": "刘胜",
+      "evidence_source_id": "kaogu_1972_1"
+    },
+    {
+      "subject": "western_han_liu_sheng_jade_suit",
+      "relation": "associated_with_event",
+      "object": "满城汉墓发掘",
+      "evidence_source_id": "kaogu_1972_1"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "artifact_id": "song_ge_celadon_tubular_ear_vase",
+  "metadata": {
+    "name_zh": "哥窑青釉贯耳瓶",
+    "name_en": "Ge Ware Celadon Vase with Tubular Handles",
+    "aliases": [
+      "哥窑贯耳瓶",
+      "青釉贯耳瓶"
+    ],
+    "dynasty": "宋代",
+    "dynasty_norm": "南宋",
+    "date_range": "南宋（1127–1279）",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_ge_vase",
+        "title": "故宫博物院数字文物库：哥窑青釉贯耳瓶",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "academic_ge_ware",
+        "title": "宋代哥窑研究综述",
+        "institution_or_author": "中国古陶瓷学会",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高约20厘米，口径约8厘米，足径约7厘米（传世品，尺寸略有差异）",
+    "material_and_craft": "瓷质，施米黄偏灰青色失透厚釉，釉面开片，足端露胎呈深黑褐色（铁足）",
+    "shape_structure": "直口，长颈，颈两侧对称圆管状贯耳，扁圆腹，圈足外撇",
+    "key_motifs": [
+      "金丝铁线开片",
+      "贯耳",
+      "铁足"
+    ],
+    "color_palette": "米黄偏灰青釉色，黑褐色铁线，浅黄色金丝，深黑褐色足端",
+    "visual_prompt_en": "A Song dynasty Ge ware celadon vase with tubular handles, straight mouth, long neck flanked by two symmetrical cylindrical tubular ears, flattened globular body, flared ring foot. Covered overall with a thick opaque pale greyish‑yellow celadon glaze, decorated with characteristic 'golden thread and iron wire' crackles: large dark brown crackles and small light yellow crackles. The foot ring is unglazed, revealing a dark brownish‑black body. Museum studio lighting, high detail, realistic ceramic texture.",
+    "negative_constraints": [
+      "禁止出现现代化学颜料或塑料质感",
+      "禁止添加未见于文物的纹饰如龙纹、花卉纹",
+      "禁止改变贯耳形状为其他动物或人物造型",
+      "禁止釉面呈现玻璃质透明感或鲜艳色彩"
+    ]
+  },
+  "historical_context": {
+    "era_background": "宋代五大名窑（汝、官、哥、定、钧）之一，哥窑以自然开片审美著称，产品多为宫廷或文人使用。",
+    "typical_setting": "宋代宫廷书房、茶室或文人雅集场所，用于插花或陈设。",
+    "associated_figures_and_attire": "宋代文人或宫廷贵族，身着素雅长袍，头戴巾帽。",
+    "anachronism_warnings": [
+      "禁止出现明清式样的家具或服饰",
+      "禁止使用现代玻璃器皿或金属餐具作为背景",
+      "禁止出现后世才有的彩绘或粉彩瓷器"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "哥窑贯耳瓶仿古代投壶与青铜贯耳壶形制，用于陈设或插花，体现宋代文人雅趣。",
+    "visualizable_action_chain": [
+      "窑工精心施釉，控制开片形成金丝铁线",
+      "文人于书房中欣赏贯耳瓶，插一枝梅花",
+      "光线掠过釉面，开片纹理清晰可见"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "哥窑为宋代五大名窑之一",
+        "贯耳瓶形制仿青铜壶",
+        "釉面有金丝铁线开片",
+        "足端露胎呈铁足"
+      ],
+      "reasonable_dramatization": [
+        "文人插花场景为合理想象",
+        "窑工制作过程为合理推演"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写展示",
+        "scene_summary": "镜头缓慢环绕哥窑贯耳瓶，突出釉面金丝铁线开片与贯耳造型。",
+        "key_entities": [
+          "哥窑贯耳瓶"
+        ],
+        "primary_motion": "环绕拍摄",
+        "evidence_source_ids": [
+          "dpm_ge_vase"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "场景还原",
+        "scene_summary": "宋代文人在书房中，将一枝梅花插入贯耳瓶，背景为素雅家具。",
+        "key_entities": [
+          "文人",
+          "贯耳瓶",
+          "梅花",
+          "书房"
+        ],
+        "primary_motion": "人物动作",
+        "evidence_source_ids": [
+          "academic_ge_ware"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "工艺解析",
+        "scene_summary": "动画演示釉面开片形成过程，铁线与金丝纹理逐渐显现。",
+        "key_entities": [
+          "釉面",
+          "开片"
+        ],
+        "primary_motion": "动画渐变",
+        "evidence_source_ids": [
+          "dpm_ge_vase",
+          "academic_ge_ware"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_ge_vase",
+      "topic": "overview",
+      "content": "哥窑青釉贯耳瓶，宋代，现藏故宫博物院。直口，长颈，颈两侧对称圆管状贯耳，扁圆腹，圈足外撇。通体施米黄偏灰青色失透厚釉，釉面布满金丝铁线开片，足端露胎呈深黑褐色。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "academic_ge_ware",
+      "topic": "craft_and_appearance",
+      "content": "哥窑瓷器以开片为装饰，大纹呈黑褐色铁线，小纹呈浅黄色金丝，足端无釉处呈铁足，为哥窑典型特征。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "哥窑青釉贯耳瓶",
+      "relation": "belongs_to_dynasty",
+      "object": "南宋",
+      "evidence_source_id": "dpm_ge_vase"
+    },
+    {
+      "subject": "哥窑青釉贯耳瓶",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_ge_vase"
+    },
+    {
+      "subject": "哥窑青釉贯耳瓶",
+      "relation": "crafted_with",
+      "object": "瓷质",
+      "evidence_source_id": "dpm_ge_vase"
+    },
+    {
+      "subject": "哥窑青釉贯耳瓶",
+      "relation": "depicts_motif",
+      "object": "金丝铁线开片",
+      "evidence_source_id": "dpm_ge_vase"
+    },
+    {
+      "subject": "哥窑青釉贯耳瓶",
+      "relation": "set_in_scene",
+      "object": "宋代书房",
+      "evidence_source_id": "academic_ge_ware"
+    }
+  ]
+}

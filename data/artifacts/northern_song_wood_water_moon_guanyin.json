@@ -1,0 +1,200 @@
+{
+  "artifact_id": "northern_song_wood_water_moon_guanyin",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "宋辽彩绘木雕水月观音坐像",
+    "name_en": "Painted Wooden Seated Water-Moon Guanyin of the Song-Liao Period",
+    "aliases": [
+      "水月观音",
+      "自在观音"
+    ],
+    "dynasty": "北宋/辽",
+    "dynasty_norm": "北宋",
+    "date_range": "11—12世纪",
+    "excavation_site": "山西及华北地区（具体出土地点未详）",
+    "collection_museum": "山西博物院（学术资料参考）",
+    "category": "木雕彩绘",
+    "category_norm": "陶俑雕塑",
+    "sources": [
+      {
+        "source_id": "src_1",
+        "title": "宋辽时期华北彩绘木雕观音造像研究档案",
+        "institution_or_author": "中国古代雕塑学会 / 山西博物院学术资料",
+        "type": "academic_paper",
+        "url": "https://www.shanximuseum.com/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高约240厘米",
+    "material_and_craft": "多块柳木/柏木拼接圆雕，表面施彩绘与泥金沥粉",
+    "shape_structure": "观音头戴化佛高宝冠，面容端庄慈悲，颈佩华丽璎珞，披帛绕肩垂落，呈‘游戏坐’（自在坐）姿态坐于嶙峋崖石之上：右膝曲立、右臂轻搭膝头，左掌撑石，左足舒垂踏莲。",
+    "key_motifs": [
+      "化佛宝冠",
+      "璎珞",
+      "披帛",
+      "游戏坐",
+      "崖石",
+      "莲"
+    ],
+    "color_palette": "彩绘与泥金，色彩丰富，以金、红、绿、青等为主",
+    "visual_prompt_en": "A large painted wooden sculpture of Water-Moon Guanyin, 240 cm tall, seated in the posture of royal ease on a rocky outcrop, right knee raised with right arm resting on it, left hand supporting on the rock, left foot hanging down stepping on a lotus. The figure wears an elaborate high crown with a small Buddha image, a dignified and compassionate facial expression, ornate necklaces, and flowing scarves draping over shoulders. The surface is painted with polychrome colors and gilded with mud-gold and raised-line details. The sculpture is carved from multiple pieces of willow or cypress wood joined together. The style reflects the humanized, poetic, and transcendent aesthetic of the Song Dynasty.",
+    "negative_constraints": [
+      "禁止出现唐代以前佛教造像的庄严威仪姿态",
+      "禁止观音坐姿为结跏趺坐或站立",
+      "禁止缺少化佛宝冠或璎珞装饰",
+      "禁止材质表现为石雕或铜铸",
+      "禁止色彩单调无彩绘或贴金"
+    ]
+  },
+  "historical_context": {
+    "era_background": "宋辽时期（11—12世纪），佛教艺术逐渐世俗化、人间化，观音信仰盛行，水月观音造型流行于华北地区。",
+    "typical_setting": "寺院殿堂或石窟龛室，作为供奉礼拜的对象。",
+    "associated_figures_and_attire": "观音菩萨形象，头戴宝冠，身披璎珞，着披帛，姿态闲适自在。",
+    "anachronism_warnings": [
+      "禁止出现唐代以前佛像的威严姿态和服饰",
+      "禁止出现明清时期才有的装饰元素或工艺",
+      "禁止将木雕材质表现为石质或金属"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "作为宋辽时期佛教造像的代表作，用于宗教供奉和礼拜，体现了观音信仰的普及和艺术审美的演变。",
+    "visualizable_action_chain": [
+      "工匠拼接木材雕刻观音坐像",
+      "表面施以彩绘和泥金沥粉",
+      "观音像被安奉于寺院殿堂",
+      "信众在像前跪拜祈福"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "通高约240厘米",
+        "采用柳木/柏木拼接圆雕",
+        "表面施彩绘与泥金沥粉",
+        "头戴化佛高宝冠，颈佩璎珞，披帛绕肩",
+        "呈游戏坐姿态，右膝曲立，右臂搭膝，左掌撑石，左足踏莲",
+        "代表11—12世纪山西及华北木雕巅峰"
+      ],
+      "reasonable_dramatization": [
+        "工匠雕刻时的具体场景与动作",
+        "信众礼拜的具体仪式细节",
+        "观音像在寺院中的具体摆放环境"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "overview",
+        "scene_summary": "全景展示观音坐像，突出其高大与庄严，背景为寺院殿堂。",
+        "key_entities": [
+          "观音坐像",
+          "崖石",
+          "莲"
+        ],
+        "primary_motion": "缓慢平移镜头，从下往上展示造像全貌",
+        "evidence_source_ids": [
+          "src_1"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "detail",
+        "scene_summary": "特写观音面部与宝冠，展现慈悲神态与化佛细节。",
+        "key_entities": [
+          "面部",
+          "化佛宝冠",
+          "璎珞"
+        ],
+        "primary_motion": "镜头缓慢推近，聚焦面部表情",
+        "evidence_source_ids": [
+          "src_1"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "context",
+        "scene_summary": "工匠制作场景，拼接木材、施彩绘贴金。",
+        "key_entities": [
+          "工匠",
+          "木材",
+          "彩绘工具"
+        ],
+        "primary_motion": "工匠手持工具雕刻和描绘",
+        "evidence_source_ids": [
+          "src_1"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "src_1",
+      "topic": "overview",
+      "content": "宋辽时期彩绘贴金木雕水月观音坐像，通高约240厘米，代表11—12世纪山西及华北木雕巅峰。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "src_1",
+      "topic": "craft_and_appearance",
+      "content": "采用多块柳木/柏木拼接圆雕，表面施彩绘与泥金沥粉。观音头戴化佛高宝冠，面容端庄慈悲，颈佩华丽璎珞，披帛绕肩垂落，呈典雅的‘游戏坐’（自在坐）姿态坐于嶙峋崖石之上：右膝曲立、右臂轻搭膝头，左掌撑石，左足舒垂踏莲。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "src_1",
+      "topic": "historical_record",
+      "content": "摆脱唐代庄严威仪，呈现人间化、诗意化与超凡脱俗的宋代审美意境。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "northern_song_wood_water_moon_guanyin",
+      "relation": "belongs_to_dynasty",
+      "object": "北宋",
+      "evidence_source_id": "src_1"
+    },
+    {
+      "subject": "northern_song_wood_water_moon_guanyin",
+      "relation": "excavated_at",
+      "object": "山西及华北地区",
+      "evidence_source_id": "src_1"
+    },
+    {
+      "subject": "northern_song_wood_water_moon_guanyin",
+      "relation": "housed_in",
+      "object": "山西博物院",
+      "evidence_source_id": "src_1"
+    },
+    {
+      "subject": "northern_song_wood_water_moon_guanyin",
+      "relation": "crafted_with",
+      "object": "柳木/柏木拼接圆雕",
+      "evidence_source_id": "src_1"
+    },
+    {
+      "subject": "northern_song_wood_water_moon_guanyin",
+      "relation": "depicts_motif",
+      "object": "化佛宝冠",
+      "evidence_source_id": "src_1"
+    },
+    {
+      "subject": "northern_song_wood_water_moon_guanyin",
+      "relation": "depicts_motif",
+      "object": "游戏坐",
+      "evidence_source_id": "src_1"
+    },
+    {
+      "subject": "northern_song_wood_water_moon_guanyin",
+      "relation": "set_in_scene",
+      "object": "寺院殿堂",
+      "evidence_source_id": "src_1"
+    }
+  ]
+}

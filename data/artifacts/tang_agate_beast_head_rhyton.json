@@ -1,0 +1,194 @@
+{
+  "artifact_id": "tang_agate_beast_head_rhyton",
+  "metadata": {
+    "name_zh": "唐镶金兽首玛瑙杯",
+    "name_en": "Tang Gilt Gold-Studded Agate Beast-Head Rhyton",
+    "aliases": [
+      "兽首玛瑙杯",
+      "镶金兽首玛瑙杯"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "唐代",
+    "excavation_site": "陕西省西安市南郊何家村",
+    "excavation_year": "1970",
+    "collection_museum": "陕西历史博物馆",
+    "collection_grade": "首批禁止出境展览文物",
+    "category": "玛瑙器",
+    "category_norm": "玉器",
+    "sources": [
+      {
+        "source_id": "sxhm_archive",
+        "title": "陕西历史博物馆馆藏档案：镶金兽首玛瑙杯（何家村窖藏）",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      },
+      {
+        "source_id": "hejiacun_report",
+        "title": "西安南郊何家村发现唐代窖藏文物",
+        "institution_or_author": "陕西省博物馆",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高6.5厘米，长15.6厘米，口径5.9厘米",
+    "material_and_craft": "红白缠丝缟玛瑙，俏色圆雕，局部镶金",
+    "shape_structure": "角状来通杯，杯口宽大微斜，底部雕作羚羊角牛首形神兽，双耳高耸，嘴部镶嵌可拆卸纯金兽嘴塞",
+    "key_motifs": [
+      "兽首",
+      "羚羊角",
+      "缠丝玛瑙纹理"
+    ],
+    "color_palette": "红白相间缠丝玛瑙色，金色兽嘴塞",
+    "visual_prompt_en": "A Tang dynasty agate rhyton cup carved from red and white banded agate, shaped like an animal horn with a wide slightly slanted rim, the bottom carved as a mythical beast with antelope horns and a bull-like head, tall ears, and a detachable pure gold beast-mouth stopper, showcasing the natural banding of the stone, exquisite craft, museum lighting, high detail, 8K, photorealistic.",
+    "negative_constraints": [
+      "禁止出现现代玻璃或塑料材质",
+      "禁止兽首造型偏离羚羊角牛首特征",
+      "禁止杯身出现非缠丝玛瑙的均匀单色"
+    ]
+  },
+  "historical_context": {
+    "era_background": "盛唐时期，丝绸之路贸易繁荣，中亚粟特、波斯萨珊文化影响深远。",
+    "typical_setting": "唐代宫廷宴饮或贵族酒宴，来通杯用于仪式性饮酒。",
+    "associated_figures_and_attire": "唐代贵族或宫廷侍者，身着圆领袍、幞头，使用来通杯饮酒。",
+    "anachronism_warnings": [
+      "禁止出现唐代以后才有的器物或服饰",
+      "禁止将兽首杯用于非饮酒场景"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "何家村窖藏出土，可能为唐代宫廷或贵族收藏，用于宴饮或仪式。",
+    "visualizable_action_chain": [
+      "窖藏发现：1970年西安何家村，考古人员发掘出土",
+      "鉴赏：唐代贵族手持兽首杯，欣赏其玛瑙纹理与镶金工艺",
+      "使用：拔下金塞，酒液从兽口流出，注入杯中"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1970年西安南郊何家村唐代窖藏出土",
+        "现藏陕西历史博物馆",
+        "高6.5厘米，长15.6厘米，口径5.9厘米",
+        "红白缠丝缟玛瑙俏色圆雕",
+        "兽首形来通杯，镶金兽嘴塞",
+        "首批禁止出境展览文物"
+      ],
+      "reasonable_dramatization": [
+        "唐代贵族宴饮时使用该杯的场景",
+        "考古发掘现场的具体细节"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "出土发现",
+        "scene_summary": "1970年西安何家村，考古人员从窖藏中取出镶金兽首玛瑙杯，阳光照亮玛瑙纹理。",
+        "key_entities": [
+          "考古人员",
+          "窖藏",
+          "玛瑙杯"
+        ],
+        "primary_motion": "考古人员小心捧起杯子",
+        "evidence_source_ids": [
+          "hejiacun_report"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "工艺特写",
+        "scene_summary": "特写镜头展示兽首杯的缠丝玛瑙纹理和镶金兽嘴塞，光线流转。",
+        "key_entities": [
+          "玛瑙杯",
+          "金塞"
+        ],
+        "primary_motion": "镜头缓慢环绕杯身",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "宴饮使用",
+        "scene_summary": "唐代贵族宴席上，侍者拔下金塞，酒液从兽口流出，注入杯中。",
+        "key_entities": [
+          "唐代贵族",
+          "侍者",
+          "玛瑙杯",
+          "酒液"
+        ],
+        "primary_motion": "酒液流出",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "sxhm_archive",
+      "topic": "overview",
+      "content": "唐代镶金兽首玛瑙杯，1970年西安南郊何家村唐代窖藏出土，现藏陕西历史博物馆，高6.5厘米，长15.6厘米，口径5.9厘米，首批禁止出境展览文物。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "sxhm_archive",
+      "topic": "craft_and_appearance",
+      "content": "选用罕见红白缠丝缟玛瑙俏色圆雕为角状来通杯，杯口宽大微斜，底部雕作羚羊角牛首形神兽，双耳高耸，嘴部镶嵌可拆卸纯金兽嘴塞，拔塞后酒液可从兽口流出。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "hejiacun_report",
+      "topic": "excavation_and_value",
+      "content": "1970年西安南郊何家村发现唐代窖藏，出土大量金银器、玉器、玛瑙器等珍贵文物，镶金兽首玛瑙杯为其中代表性器物。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "唐镶金兽首玛瑙杯",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐镶金兽首玛瑙杯",
+      "relation": "excavated_at",
+      "object": "西安南郊何家村",
+      "evidence_source_id": "hejiacun_report"
+    },
+    {
+      "subject": "唐镶金兽首玛瑙杯",
+      "relation": "housed_in",
+      "object": "陕西历史博物馆",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐镶金兽首玛瑙杯",
+      "relation": "crafted_with",
+      "object": "红白缠丝缟玛瑙",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐镶金兽首玛瑙杯",
+      "relation": "depicts_motif",
+      "object": "兽首",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐镶金兽首玛瑙杯",
+      "relation": "set_in_scene",
+      "object": "唐代宫廷宴饮",
+      "evidence_source_id": "sxhm_archive"
+    }
+  ]
+}

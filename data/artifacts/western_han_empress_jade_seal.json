@@ -1,0 +1,200 @@
+{
+  "artifact_id": "western_han_empress_jade_seal",
+  "metadata": {
+    "name_zh": "西汉皇后之玺玉印",
+    "name_en": "Jade Seal of the Empress of the Western Han",
+    "aliases": [
+      "皇后之玺",
+      "吕后玉玺"
+    ],
+    "dynasty": "西汉",
+    "dynasty_norm": "西汉",
+    "date_range": "西汉（公元前202年—公元8年）",
+    "excavation_site": "陕西省咸阳市韩家湾狼家沟",
+    "excavation_year": "1968年",
+    "collection_museum": "陕西历史博物馆",
+    "collection_grade": "一级文物",
+    "category": "玉器",
+    "category_norm": "玉器",
+    "sources": [
+      {
+        "source_id": "sxhm_archive",
+        "title": "陕西历史博物馆馆藏档案：皇后之玺",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      },
+      {
+        "source_id": "kaogu_report_1968",
+        "title": "咸阳韩家湾西汉皇后之玺出土简报",
+        "institution_or_author": "陕西省考古研究所",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "academic_paper_lvhou",
+        "title": "西汉皇后之玺考",
+        "institution_or_author": "李学勤",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高2厘米，边长2.8厘米，重33克",
+    "material_and_craft": "新疆和田羊脂白玉，阴刻小篆，高浮雕螭虎钮",
+    "shape_structure": "正方形印台，印钮为匍匐回首的螭虎",
+    "key_motifs": [
+      "螭虎",
+      "小篆铭文"
+    ],
+    "color_palette": "乳白色玉质，局部有沁色",
+    "visual_prompt_en": "A square jade seal of the Western Han dynasty, made of mutton-fat white Hetian jade, with a high-relief crouching chilong tiger knob turning its head backward, the seal face engraved with four small seal script characters '皇后之玺', the jade surface smooth and lustrous with subtle calcification, museum lighting highlighting the intricate carving and the translucency of the jade, ultra-detailed, 8K, photorealistic.",
+    "negative_constraints": [
+      "禁止出现现代电动工具或雕刻痕迹",
+      "禁止印钮造型为龙、凤等其他神兽",
+      "禁止玉质呈现玻璃光泽或塑料质感",
+      "禁止印面文字为楷书或隶书"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西汉初期，中央集权制度逐步完善，皇后玺印为身份象征。",
+    "typical_setting": "汉代宫廷或陵墓陪葬环境，玉玺置于漆盒或丝帛中。",
+    "associated_figures_and_attire": "吕后（吕雉）身着深衣，头戴巾帼，佩戴组玉佩；或为汉代女官服饰。",
+    "anachronism_warnings": [
+      "禁止出现唐代以后的高足家具",
+      "禁止出现明清风格的龙纹装饰",
+      "禁止人物穿着清代旗袍或马褂"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "皇后之玺为西汉皇后行使权力的信物，可能用于册封、诏书等场合。",
+    "visualizable_action_chain": [
+      "吕后手持玉玺，凝视印面",
+      "将玉玺盖于绢帛诏书上",
+      "玉玺被郑重放入漆盒，陪葬入陵"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1968年出土于咸阳韩家湾狼家沟",
+        "现藏陕西历史博物馆",
+        "高2厘米，边长2.8厘米，重33克",
+        "和田羊脂白玉，螭虎钮，阴刻小篆"
+      ],
+      "reasonable_dramatization": [
+        "吕后使用玉玺的具体场景",
+        "玉玺陪葬长陵的过程"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写展示",
+        "scene_summary": "玉玺置于黑色丝绒上，灯光缓缓扫过螭虎钮和印面文字",
+        "key_entities": [
+          "玉玺",
+          "丝绒",
+          "灯光"
+        ],
+        "primary_motion": "镜头缓慢推近，聚焦印面",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史重现",
+        "scene_summary": "汉代宫廷中，吕后身着深衣，手持玉玺，准备盖印",
+        "key_entities": [
+          "吕后",
+          "玉玺",
+          "诏书",
+          "漆案"
+        ],
+        "primary_motion": "吕后手腕下压，玉玺接触诏书",
+        "evidence_source_ids": [
+          "academic_paper_lvhou"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "出土场景",
+        "scene_summary": "1968年考古发掘现场，泥土中露出玉玺一角",
+        "key_entities": [
+          "考古人员",
+          "泥土",
+          "玉玺"
+        ],
+        "primary_motion": "考古人员小心刷去泥土",
+        "evidence_source_ids": [
+          "kaogu_report_1968"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "sxhm_archive",
+      "topic": "overview",
+      "content": "西汉皇后之玺玉印，1968年陕西咸阳韩家湾狼家沟出土，现藏陕西历史博物馆，高2厘米，边长2.8厘米，重33克。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "sxhm_archive",
+      "topic": "craft_and_appearance",
+      "content": "选用上等新疆和田羊脂白玉雕琢，印台呈正方形，印钮高浮雕一只匍匐回首、肌肉劲健的螭虎，印面阴刻小篆‘皇后之玺’四字，笔法端庄刚劲。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_paper_lvhou",
+      "topic": "historical_record",
+      "content": "学界多考证为汉高祖皇后吕雉之印，是迄今发现唯一一枚西汉皇后玉玺。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "西汉皇后之玺玉印",
+      "relation": "belongs_to_dynasty",
+      "object": "西汉",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "西汉皇后之玺玉印",
+      "relation": "excavated_at",
+      "object": "陕西省咸阳市韩家湾狼家沟",
+      "evidence_source_id": "kaogu_report_1968"
+    },
+    {
+      "subject": "西汉皇后之玺玉印",
+      "relation": "housed_in",
+      "object": "陕西历史博物馆",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "西汉皇后之玺玉印",
+      "relation": "crafted_with",
+      "object": "和田羊脂白玉",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "西汉皇后之玺玉印",
+      "relation": "depicts_motif",
+      "object": "螭虎",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "西汉皇后之玺玉印",
+      "relation": "associated_with_person",
+      "object": "吕雉",
+      "evidence_source_id": "academic_paper_lvhou"
+    }
+  ]
+}

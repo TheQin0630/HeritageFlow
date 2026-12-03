@@ -1,0 +1,205 @@
+{
+  "artifact_id": "qing_qianlong_gold_cup_eternal_stability",
+  "metadata": {
+    "name_zh": "清乾隆金嵌珍珠宝石金瓯永固杯",
+    "name_en": "Gold Cup of Eternal Stability with Inlaid Pearls and Gemstones, Qianlong Reign, Qing Dynasty",
+    "aliases": [
+      "金瓯永固杯",
+      "乾隆金瓯永固杯"
+    ],
+    "dynasty": "清代乾隆",
+    "dynasty_norm": "清代",
+    "date_range": "乾隆年间（1736-1795）",
+    "excavation_site": "清宫旧藏，非考古发掘品",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "金银器",
+    "category_norm": "金银器",
+    "sources": [
+      {
+        "source_id": "dpm_gold_cup",
+        "title": "故宫博物院数字文物库：金嵌宝金瓯永固杯",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "qing_ritual_record",
+        "title": "清宫造办处活计档（乾隆朝）",
+        "institution_or_author": "清宫造办处",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高12.5厘米，口径8厘米",
+    "material_and_craft": "纯金铸造，錾刻、镶嵌、点翠工艺，清宫造办处奉旨制作",
+    "shape_structure": "直口深腹鼎式杯，两侧夔龙形双耳，下承三象鼻形卷足",
+    "key_motifs": [
+      "夔龙双耳",
+      "象鼻卷足",
+      "宝相花",
+      "篆书‘金瓯永固’",
+      "‘乾隆年制’款"
+    ],
+    "color_palette": "金色为主，点缀翠蓝、红宝石红、蓝宝石蓝、碧玺粉及珍珠白",
+    "visual_prompt_en": "A magnificent pure gold cup of eternal stability, Qianlong reign, Qing Dynasty, 12.5 cm high, 8 cm diameter, deep U-shaped body with straight rim, flanked by two handles shaped as stylized Kui dragons, supported by three curled elephant-trunk feet, the exterior densely decorated with kingfisher-feather blue floral scrolls and inlaid with 36 gemstones including red rubies, blue sapphires, tourmalines, and large eastern pearls, the front rim engraved with seal-script characters '金瓯永固' and the back with '乾隆年制', gleaming under warm imperial court lighting, ultra-detailed, 8K, museum quality.",
+    "negative_constraints": [
+      "禁止出现现代机械加工痕迹或焊接点",
+      "禁止杯身出现非清代风格的纹饰（如龙袍、云纹等）",
+      "禁止使用塑料、玻璃等非宝石材质反光",
+      "禁止出现非夔龙形或象鼻形的耳与足"
+    ]
+  },
+  "historical_context": {
+    "era_background": "清乾隆时期，国力鼎盛，宫廷工艺追求极致奢华，造办处汇集全国能工巧匠，制作了大量御用器物。",
+    "typical_setting": "紫禁城养心殿内，元旦子时‘明窗开笔’仪式，皇帝身着朝服，案上陈设金瓯永固杯、玉烛长调烛台、万年青笔等。",
+    "associated_figures_and_attire": "乾隆皇帝身着明黄色龙袍，头戴朝冠，颈挂朝珠，神情庄重；侍从太监穿戴宫廷服饰。",
+    "anachronism_warnings": [
+      "禁止出现现代电器或照明设备",
+      "禁止人物佩戴非清代服饰或发型",
+      "禁止出现后世才有的玻璃窗或水泥地面"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "每年正月初一子时，乾隆皇帝在养心殿举行‘明窗开笔’仪式，用金瓯永固杯饮屠苏酒，祈求江山永固、风调雨顺。",
+    "visualizable_action_chain": [
+      "造办处工匠奉旨打造金杯，錾刻镶嵌",
+      "元旦子时，养心殿内烛光摇曳，皇帝步入",
+      "皇帝亲手斟酒于金瓯永固杯",
+      "举杯祈愿，窗外曙光初现"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "金瓯永固杯为清宫造办处制作，乾隆皇帝亲审图样",
+        "杯高12.5厘米，口径8厘米，纯金铸造，镶嵌36颗宝石",
+        "杯身錾刻‘金瓯永固’和‘乾隆年制’",
+        "用于元旦子时‘明窗开笔’仪式"
+      ],
+      "reasonable_dramatization": [
+        "皇帝举杯时面部表情的细节刻画",
+        "养心殿内烛光与晨光交织的氛围渲染",
+        "工匠制作时专注的神态与动作"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写",
+        "scene_summary": "金瓯永固杯在烛光下熠熠生辉，镜头缓缓环绕，展现杯身宝石与点翠细节。",
+        "key_entities": [
+          "金瓯永固杯",
+          "烛台",
+          "案桌"
+        ],
+        "primary_motion": "缓慢环绕",
+        "evidence_source_ids": [
+          "dpm_gold_cup"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "中景",
+        "scene_summary": "乾隆皇帝身着龙袍，立于养心殿明窗前，手持金瓯永固杯，举杯向天祈愿。",
+        "key_entities": [
+          "乾隆皇帝",
+          "金瓯永固杯",
+          "养心殿明窗"
+        ],
+        "primary_motion": "举杯动作",
+        "evidence_source_ids": [
+          "dpm_gold_cup",
+          "qing_ritual_record"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "全景",
+        "scene_summary": "养心殿内，皇帝与侍从举行开笔仪式，窗外天色渐亮，象征新年伊始。",
+        "key_entities": [
+          "乾隆皇帝",
+          "侍从",
+          "金瓯永固杯",
+          "养心殿"
+        ],
+        "primary_motion": "镜头从窗外推入室内",
+        "evidence_source_ids": [
+          "qing_ritual_record"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_gold_cup",
+      "topic": "overview",
+      "content": "清乾隆金嵌珍珠宝石‘金瓯永固’杯，现藏故宫博物院，高12.5厘米，口径8厘米，纯金铸造，清宫造办处奉乾隆皇帝亲审图样制成。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_gold_cup",
+      "topic": "craft_and_appearance",
+      "content": "直口深腹鼎式杯，两侧置夔龙形双耳，下承三只象鼻形卷足，象征‘太平有象’。杯口沿正面錾刻篆书‘金瓯永固’，背面刻‘乾隆年制’。外壁满饰点翠宝相花，镶嵌红宝石、蓝宝石、碧玺及大颗东珠共计36颗。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "qing_ritual_record",
+      "topic": "usage_and_ritual",
+      "content": "为清代皇帝每年正月初一子时在养心殿举行‘明窗开笔’仪式专用御酒杯，祈愿江山永固、风调雨顺。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "清乾隆金瓯永固杯",
+      "relation": "belongs_to_dynasty",
+      "object": "清代",
+      "evidence_source_id": "dpm_gold_cup"
+    },
+    {
+      "subject": "清乾隆金瓯永固杯",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_gold_cup"
+    },
+    {
+      "subject": "清乾隆金瓯永固杯",
+      "relation": "crafted_with",
+      "object": "纯金、红宝石、蓝宝石、碧玺、东珠",
+      "evidence_source_id": "dpm_gold_cup"
+    },
+    {
+      "subject": "清乾隆金瓯永固杯",
+      "relation": "depicts_motif",
+      "object": "夔龙双耳、象鼻卷足、宝相花",
+      "evidence_source_id": "dpm_gold_cup"
+    },
+    {
+      "subject": "清乾隆金瓯永固杯",
+      "relation": "associated_with_person",
+      "object": "乾隆皇帝",
+      "evidence_source_id": "dpm_gold_cup"
+    },
+    {
+      "subject": "清乾隆金瓯永固杯",
+      "relation": "associated_with_event",
+      "object": "明窗开笔仪式",
+      "evidence_source_id": "qing_ritual_record"
+    },
+    {
+      "subject": "清乾隆金瓯永固杯",
+      "relation": "set_in_scene",
+      "object": "养心殿",
+      "evidence_source_id": "qing_ritual_record"
+    }
+  ]
+}

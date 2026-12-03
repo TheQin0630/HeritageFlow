@@ -1,0 +1,189 @@
+{
+  "artifact_id": "ming_chenghua_doucai_chicken_cup",
+  "metadata": {
+    "name_zh": "明成化斗彩鸡缸杯",
+    "name_en": "Ming Chenghua Doucai Chicken Cup",
+    "aliases": [
+      "成化斗彩鸡缸杯",
+      "鸡缸杯"
+    ],
+    "dynasty": "明代",
+    "dynasty_norm": "明代",
+    "date_range": "成化年间（1465-1487）",
+    "excavation_site": "景德镇御窑遗址（传世品，非出土）",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_doucai_chicken_cup",
+        "title": "故宫博物院数字文物库：成化斗彩鸡缸杯",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高4厘米，口径8.3厘米",
+    "material_and_craft": "瓷质，斗彩工艺：先以釉下青花勾勒轮廓，高温烧成后，再在釉上填施红、黄、绿、赭等彩，低温二次烧成。",
+    "shape_structure": "撇口，浅腹，卧足，形似小缸。",
+    "key_motifs": [
+      "公鸡",
+      "母鸡",
+      "雏鸡",
+      "湖石",
+      "牡丹",
+      "兰草"
+    ],
+    "color_palette": "釉下青花蓝色，釉上红、黄、绿、赭等色，色彩争奇斗艳。",
+    "visual_prompt_en": "A Ming dynasty Chenghua doucai chicken cup, 4 cm high, 8.3 cm diameter, shallow bowl with flared rim and recessed base, porcelain body. Decorated in doucai technique: underglaze blue outlines filled with overglaze red, yellow, green, and ochre enamels. Exterior painted with two groups of roosters, hens, and chicks foraging among garden rocks, peonies, and orchids. Base bears six-character Chenghua mark in underglaze blue within double square. Realistic museum photography, soft lighting, high detail.",
+    "negative_constraints": [
+      "禁止出现现代餐具或茶具的造型",
+      "禁止出现清代或民国时期的瓷器特征",
+      "禁止出现釉下彩与釉上彩混淆的工艺错误",
+      "禁止出现鸡的品种与明代不符（如现代肉鸡）",
+      "禁止出现款识错误或位置不当"
+    ]
+  },
+  "historical_context": {
+    "era_background": "明成化时期（1465-1487），景德镇御窑厂在成化皇帝的直接关注下，烧造了大量精巧细致的瓷器，斗彩工艺达到高峰。",
+    "typical_setting": "宫廷御用，可能用于饮酒或品茶，置于文房或宴饮场合。",
+    "associated_figures_and_attire": "成化皇帝及宫廷贵族，身着明代宫廷服饰。",
+    "anachronism_warnings": [
+      "禁止出现清代或现代服饰",
+      "禁止出现现代家具或陈设",
+      "禁止出现与明代不符的饮酒器具"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "成化斗彩鸡缸杯是明代成化御窑的代表作，相传成化皇帝为宠妃万贵妃烧制，寓意家庭和睦。",
+    "visualizable_action_chain": [
+      "景德镇御窑厂内，工匠精心绘制青花轮廓",
+      "入窑高温烧制，出窑后填彩",
+      "二次低温烧成，斗彩鸡缸杯诞生",
+      "宫廷宴饮中，成化皇帝与万贵妃欣赏此杯"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "明成化景德镇御窑烧造",
+        "斗彩工艺：釉下青花与釉上彩结合",
+        "外壁绘鸡群与湖石花卉图案",
+        "底书青花双方框‘大明成化年制’六字楷书款",
+        "现藏故宫博物院"
+      ],
+      "reasonable_dramatization": [
+        "成化皇帝与万贵妃的爱情故事与鸡缸杯的关联",
+        "宫廷宴饮场景的具体细节",
+        "工匠绘制时的专注神态"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写",
+        "scene_summary": "鸡缸杯在柔和光线下旋转，展示外壁的鸡群图案和斗彩色彩。",
+        "key_entities": [
+          "鸡缸杯",
+          "鸡群",
+          "湖石",
+          "牡丹"
+        ],
+        "primary_motion": "缓慢旋转",
+        "evidence_source_ids": [
+          "dpm_doucai_chicken_cup"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "中景",
+        "scene_summary": "明代宫廷宴饮场景，成化皇帝与万贵妃坐在桌旁，桌上摆放着鸡缸杯。",
+        "key_entities": [
+          "成化皇帝",
+          "万贵妃",
+          "鸡缸杯",
+          "宫廷宴席"
+        ],
+        "primary_motion": "人物交谈，举杯",
+        "evidence_source_ids": [
+          "dpm_doucai_chicken_cup"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "特写",
+        "scene_summary": "杯底款识特写，青花双方框内‘大明成化年制’六字楷书。",
+        "key_entities": [
+          "款识",
+          "青花",
+          "双方框"
+        ],
+        "primary_motion": "镜头推进",
+        "evidence_source_ids": [
+          "dpm_doucai_chicken_cup"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_doucai_chicken_cup",
+      "topic": "overview",
+      "content": "明成化景德镇御窑斗彩鸡缸杯，现藏故宫博物院，高4厘米，口径8.3厘米，形似浅腹小缸，撇口卧足。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_doucai_chicken_cup",
+      "topic": "craft_and_appearance",
+      "content": "先以釉下青花淡描轮廓线入窑高温烧制，再填施红、黄、绿、赭等釉上彩低温复烧，形成‘釉下青花与釉上五彩争奇斗艳’的斗彩工艺。外壁绘两组庭院湖石、牡丹、兰草与公鸡、母鸡带领雏鸡觅食的天伦之乐画面，底书青花双方框‘大明成化年制’六字楷书款。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "明成化斗彩鸡缸杯",
+      "relation": "belongs_to_dynasty",
+      "object": "明代",
+      "evidence_source_id": "dpm_doucai_chicken_cup"
+    },
+    {
+      "subject": "明成化斗彩鸡缸杯",
+      "relation": "excavated_at",
+      "object": "景德镇御窑遗址",
+      "evidence_source_id": "dpm_doucai_chicken_cup"
+    },
+    {
+      "subject": "明成化斗彩鸡缸杯",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_doucai_chicken_cup"
+    },
+    {
+      "subject": "明成化斗彩鸡缸杯",
+      "relation": "crafted_with",
+      "object": "斗彩工艺",
+      "evidence_source_id": "dpm_doucai_chicken_cup"
+    },
+    {
+      "subject": "明成化斗彩鸡缸杯",
+      "relation": "depicts_motif",
+      "object": "鸡群与湖石花卉",
+      "evidence_source_id": "dpm_doucai_chicken_cup"
+    },
+    {
+      "subject": "明成化斗彩鸡缸杯",
+      "relation": "associated_with_person",
+      "object": "成化皇帝",
+      "evidence_source_id": "dpm_doucai_chicken_cup"
+    }
+  ]
+}

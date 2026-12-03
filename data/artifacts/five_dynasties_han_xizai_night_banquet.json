@@ -1,0 +1,227 @@
+{
+  "artifact_id": "five_dynasties_han_xizai_night_banquet",
+  "metadata": {
+    "name_zh": "五代顾闳中《韩熙载夜宴图》",
+    "name_en": "The Night Revels of Han Xizai by Gu Hongzhong",
+    "aliases": [
+      "韩熙载夜宴图",
+      "夜宴图"
+    ],
+    "dynasty": "五代十国",
+    "dynasty_norm": "五代十国",
+    "date_range": "五代南唐（10世纪中叶）",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "书画法帖",
+    "category_norm": "书画法帖",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：顾闳中韩熙载夜宴图卷（宋摹）",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "xuanhe_huapu",
+        "title": "宣和画谱",
+        "institution_or_author": "佚名（宋）",
+        "type": "historical_text"
+      },
+      {
+        "source_id": "academic_study",
+        "title": "《韩熙载夜宴图》研究",
+        "institution_or_author": "余辉",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "纵28.7厘米，横335.5厘米",
+    "material_and_craft": "绢本设色，工笔重彩",
+    "shape_structure": "长卷，以屏风、床榻等分隔为五个连续场景",
+    "key_motifs": [
+      "听乐",
+      "观舞",
+      "暂歇",
+      "清吹",
+      "散宴",
+      "屏风",
+      "床榻",
+      "琵琶",
+      "羯鼓",
+      "六幺舞",
+      "横笛",
+      "箫管"
+    ],
+    "color_palette": "以朱砂、石青、石绿等矿物颜料为主，色调沉稳古雅",
+    "visual_prompt_en": "A highly detailed Chinese handscroll painting in the style of Five Dynasties period, ink and color on silk, depicting a nocturnal banquet scene with multiple figures in a traditional Chinese mansion, divided by screens and couches into five sequential episodes: listening to pipa music, watching a dancer perform the Liuyao dance accompanied by a man playing a drum, a brief rest with handwashing, a female ensemble playing flutes and pipes, and the farewell of guests. The central figure, Han Xizai, appears in each scene with a solemn and melancholic expression despite the festive atmosphere. The painting features fine brushwork, rich mineral colors, and intricate details of furniture, clothing, and musical instruments, capturing the elegance and tension of the Southern Tang dynasty court.",
+    "negative_constraints": [
+      "禁止出现现代乐器或电子设备",
+      "禁止人物穿着清代或现代服饰",
+      "禁止出现西方家具或装饰风格",
+      "禁止画面出现文字或水印"
+    ]
+  },
+  "historical_context": {
+    "era_background": "五代十国时期，南唐（937-975）建都金陵，文化繁荣但政治动荡。后主李煜猜忌北方来的名臣韩熙载，遂派画院待诏顾闳中夜入韩府窥探。",
+    "typical_setting": "南唐贵族宅邸的夜宴场景，室内以屏风、床榻、帷幔分隔空间，陈设典雅，烛光摇曳。",
+    "associated_figures_and_attire": "韩熙载（主角，戴高冠，穿宽袖长袍，神情落寞）；王屋山（舞女，跳六幺舞）；教坊副使妹妹（弹琵琶）；顾闳中（画家，画院待诏）；李煜（南唐后主，未直接出现在画中）。人物服饰为五代南唐士大夫与乐伎装束。",
+    "anachronism_warnings": [
+      "禁止出现明清风格的家具（如太师椅）",
+      "禁止人物佩戴清代朝珠或顶戴",
+      "禁止使用现代照明设备（如电灯）",
+      "禁止出现宋代以后才有的器物（如青花瓷）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "南唐后主李煜为监视韩熙载，派顾闳中夜入韩府，目识心记，绘成此卷。画作以五个场景连续叙事，展现了韩熙载纵情声色的夜宴生活，实则暗含政治猜忌与个人苦闷。",
+    "visualizable_action_chain": [
+      "顾闳中奉旨夜探韩府",
+      "韩熙载与宾客听琵琶演奏",
+      "韩熙载亲自击羯鼓为王屋山伴舞",
+      "宴会间歇，韩熙载洗手小憩",
+      "五乐伎合奏清吹",
+      "宴会结束，宾客散去，韩熙载伫立送别"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "画作为五代南唐顾闳中创作（宋摹本）",
+        "现藏故宫博物院",
+        "绢本设色，纵28.7厘米，横335.5厘米",
+        "画面分为五个场景：听乐、观舞、暂歇、清吹、散宴",
+        "韩熙载在画中神情落寞"
+      ],
+      "reasonable_dramatization": [
+        "顾闳中夜探韩府的具体过程",
+        "韩熙载与宾客的对话与心理活动",
+        "夜宴中的音乐舞蹈细节",
+        "李煜观看画作时的反应"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "开场：夜探韩府",
+        "scene_summary": "夜色中，顾闳中身着便服，悄悄潜入韩府，透过窗棂窥见室内灯火通明，韩熙载与宾客宴饮。",
+        "key_entities": [
+          "顾闳中",
+          "韩府",
+          "夜色",
+          "窗棂"
+        ],
+        "primary_motion": "顾闳中俯身窥探，镜头推进至室内",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "academic_study"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "听乐场景",
+        "scene_summary": "韩熙载坐于榻上，宾客围坐，教坊副使妹妹弹奏琵琶，众人聆听。韩熙载眉头微锁。",
+        "key_entities": [
+          "韩熙载",
+          "宾客",
+          "琵琶女",
+          "床榻",
+          "屏风"
+        ],
+        "primary_motion": "琵琶女拨弦，宾客侧耳倾听，韩熙载目光低垂",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "观舞场景",
+        "scene_summary": "韩熙载亲自击羯鼓，王屋山跳六幺舞，众人围观，气氛热烈但韩熙载神情依旧沉郁。",
+        "key_entities": [
+          "韩熙载",
+          "王屋山",
+          "羯鼓",
+          "舞姿"
+        ],
+        "primary_motion": "王屋山旋转起舞，韩熙载击鼓，鼓点与舞步相和",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "xuanhe_huapu"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "五代南唐顾闳中《韩熙载夜宴图》（宋摹本），现藏故宫博物院，绢本设色长卷，纵28.7厘米，横335.5厘米。全画以屏风、床榻巧妙分隔为五个连续时空场景：听乐、观舞、暂歇、清吹、散宴送别。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "xuanhe_huapu",
+      "topic": "historical_record",
+      "content": "《宣和画谱》记载：顾闳中，江南人也，事伪主李氏为待诏。善画，独见于人物。是时中书舍人韩熙载，以贵游世胄多好声伎，专为夜饮，虽宾客揉杂，欢呼狂逸，不复拘制。李氏惜其才，置而不问。声传中外，颇闻其荒纵，然欲见樽俎灯烛间觥筹交错之态度不可得，乃命闳中夜至其第，窃窥之，目识心记，图绘以上之。",
+      "fact_level": "primary_historical_text"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_study",
+      "topic": "craft_and_appearance",
+      "content": "该画以工笔重彩绘制，线条细劲流畅，设色古雅，人物神态刻画入微。韩熙载在五个场景中均出现，虽身处声色之娱，却始终眉头深锁、神情落寞，暗示其内心的苦闷与政治压力。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "韩熙载夜宴图",
+      "relation": "belongs_to_dynasty",
+      "object": "五代十国",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "韩熙载夜宴图",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "韩熙载夜宴图",
+      "relation": "crafted_with",
+      "object": "绢本设色",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "韩熙载夜宴图",
+      "relation": "depicts_motif",
+      "object": "夜宴场景",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "韩熙载夜宴图",
+      "relation": "associated_with_person",
+      "object": "顾闳中",
+      "evidence_source_id": "xuanhe_huapu"
+    },
+    {
+      "subject": "韩熙载夜宴图",
+      "relation": "associated_with_person",
+      "object": "韩熙载",
+      "evidence_source_id": "xuanhe_huapu"
+    },
+    {
+      "subject": "韩熙载夜宴图",
+      "relation": "associated_with_event",
+      "object": "李煜派顾闳中夜探韩府",
+      "evidence_source_id": "xuanhe_huapu"
+    }
+  ]
+}

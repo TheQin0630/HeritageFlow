@@ -1,0 +1,219 @@
+{
+  "artifact_id": "western_zhou_he_zun",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "西周何尊",
+    "name_en": "He Zun (Western Zhou Ritual Wine Vessel)",
+    "aliases": [
+      "何尊",
+      "西周早期何尊"
+    ],
+    "dynasty": "西周早期（成王时期）",
+    "dynasty_norm": "西周",
+    "date_range": "约公元前11世纪（周成王时期）",
+    "excavation_site": "陕西省宝鸡市贾村",
+    "excavation_year": "1963年",
+    "collection_museum": "宝鸡青铜器博物院",
+    "collection_grade": "首批禁止出境展览文物",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "bjqtbwy_he_zun",
+        "title": "宝鸡青铜器博物院馆藏档案：何尊（首批禁止出境展览文物）",
+        "institution_or_author": "宝鸡青铜器博物院",
+        "type": "museum_official",
+        "url": "https://www.bjqtbwy.com/"
+      },
+      {
+        "source_id": "kaogu_he_zun_report",
+        "title": "陕西宝鸡贾村出土西周青铜器",
+        "institution_or_author": "陕西省考古研究所",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "shiji_zhou_benji",
+        "title": "史记·周本纪",
+        "institution_or_author": "司马迁",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高38.8厘米，口径28.8厘米，重14.6公斤",
+    "material_and_craft": "青铜铸造，采用陶范法分铸焊接，纹饰高浮雕与镂空扉棱结合，铭文铸于内底",
+    "shape_structure": "圆口方腹，高圈足，通体四道高耸镂空扉棱，颈部饰蕉叶纹与蛇纹，腹部饰大型饕餮兽面纹",
+    "key_motifs": [
+      "饕餮兽面纹",
+      "蕉叶纹",
+      "蛇纹",
+      "镂空扉棱",
+      "内底铭文"
+    ],
+    "color_palette": "深绿锈色与黑褐色皮壳，局部泛铜光",
+    "visual_prompt_en": "A magnificent Western Zhou bronze ritual wine vessel, the He Zun, with a round mouth and square belly, tall ring foot, four towering openwork flanges running vertically, neck decorated with banana leaf and snake motifs, belly featuring a large high-relief taotie mask with curled horns, deep green and brown patina, intricate casting details, studio lighting, museum artifact photography, ultra-detailed, 8K resolution.",
+    "negative_constraints": [
+      "禁止出现现代工具或修复痕迹",
+      "禁止添加未见于器物的纹饰或文字",
+      "禁止改变器物的圆口方腹造型和扉棱数量",
+      "禁止使用非青铜材质（如铁、瓷）表现"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西周早期，周成王营建东都成周洛邑，追述武王克商并宣告‘宅兹中国’，是‘中国’一词最早实物见证。",
+    "typical_setting": "西周宗庙祭祀或宫廷典礼场合，青铜礼器陈列于宗庙，贵族举行祭祀或宴飨。",
+    "associated_figures_and_attire": "周成王、贵族何（器主），身着西周贵族礼服，宽袖长袍，佩玉组，头戴冠。",
+    "anachronism_warnings": [
+      "禁止出现后世（如汉唐）的服饰、家具或建筑风格",
+      "禁止将铭文内容误写为现代简体字或非西周金文字体",
+      "禁止出现铁器、纸张、瓷器等西周未普及的物品"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "何尊是西周早期贵族何所铸礼器，用于祭祀或纪念，铭文记载成王营建洛邑及武王克商后‘宅兹中国’的宣言。",
+    "visualizable_action_chain": [
+      "西周宗庙内，青铜何尊置于祭坛，香烟缭绕",
+      "贵族何跪拜，颂读铭文，回忆成王营建洛邑",
+      "镜头推近内底铭文，‘中国’二字特写",
+      "何尊在博物馆展柜中，灯光照亮纹饰"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1963年出土于陕西宝鸡贾村",
+        "现藏宝鸡青铜器博物院",
+        "高38.8厘米，口径28.8厘米，重14.6公斤",
+        "内底铸122字铭文，含‘宅兹中国’",
+        "首批禁止出境展览文物"
+      ],
+      "reasonable_dramatization": [
+        "贵族何铸造此尊的具体场景",
+        "祭祀时香烟缭绕的细节",
+        "铭文铸造过程的想象"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "开场展示",
+        "scene_summary": "博物馆展柜中，何尊在灯光下旋转展示，突出扉棱与饕餮纹",
+        "key_entities": [
+          "何尊",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢旋转",
+        "evidence_source_ids": [
+          "bjqtbwy_he_zun"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景",
+        "scene_summary": "西周宗庙内，贵族何跪拜，何尊置于祭坛，烟雾缭绕",
+        "key_entities": [
+          "何尊",
+          "贵族何",
+          "祭坛",
+          "宗庙"
+        ],
+        "primary_motion": "跪拜动作",
+        "evidence_source_ids": [
+          "bjqtbwy_he_zun",
+          "shiji_zhou_benji"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "铭文特写",
+        "scene_summary": "镜头推近何尊内底，金文‘宅兹中国’清晰可见",
+        "key_entities": [
+          "何尊",
+          "铭文"
+        ],
+        "primary_motion": "镜头推进",
+        "evidence_source_ids": [
+          "bjqtbwy_he_zun"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "bjqtbwy_he_zun",
+      "topic": "overview",
+      "content": "何尊为西周早期成王时期青铜礼器，1963年陕西宝鸡贾村出土，现藏宝鸡青铜器博物院，高38.8厘米，口径28.8厘米，重14.6公斤。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "bjqtbwy_he_zun",
+      "topic": "craft_and_appearance",
+      "content": "何尊圆口方腹，高圈足，通体四道高耸镂空扉棱，腹部饰高浮雕双角卷曲饕餮兽面纹，颈部饰蕉叶纹与蛇纹，内底铸12行122字铭文。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "bjqtbwy_he_zun",
+      "topic": "historical_record",
+      "content": "铭文记载周成王营建东都成周洛邑，追述武王克商后宣告‘余其宅兹中国，自之乂民’，为‘中国’一词最早实物见证。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "shiji_zhou_benji",
+      "topic": "historical_record",
+      "content": "《史记·周本纪》载成王在丰，使召公复营洛邑，如武王之意。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "western_zhou_he_zun",
+      "relation": "belongs_to_dynasty",
+      "object": "西周",
+      "evidence_source_id": "bjqtbwy_he_zun"
+    },
+    {
+      "subject": "western_zhou_he_zun",
+      "relation": "excavated_at",
+      "object": "陕西宝鸡贾村",
+      "evidence_source_id": "bjqtbwy_he_zun"
+    },
+    {
+      "subject": "western_zhou_he_zun",
+      "relation": "housed_in",
+      "object": "宝鸡青铜器博物院",
+      "evidence_source_id": "bjqtbwy_he_zun"
+    },
+    {
+      "subject": "western_zhou_he_zun",
+      "relation": "crafted_with",
+      "object": "青铜",
+      "evidence_source_id": "bjqtbwy_he_zun"
+    },
+    {
+      "subject": "western_zhou_he_zun",
+      "relation": "depicts_motif",
+      "object": "饕餮兽面纹",
+      "evidence_source_id": "bjqtbwy_he_zun"
+    },
+    {
+      "subject": "western_zhou_he_zun",
+      "relation": "associated_with_person",
+      "object": "周成王",
+      "evidence_source_id": "bjqtbwy_he_zun"
+    },
+    {
+      "subject": "western_zhou_he_zun",
+      "relation": "associated_with_event",
+      "object": "营建东都成周洛邑",
+      "evidence_source_id": "bjqtbwy_he_zun"
+    }
+  ]
+}

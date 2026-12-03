@@ -1,0 +1,199 @@
+{
+  "artifact_id": "western_zhou_li_gui",
+  "metadata": {
+    "name_zh": "西周利簋",
+    "name_en": "Li Gui of Western Zhou",
+    "aliases": [
+      "武王征商簋",
+      "利簋"
+    ],
+    "dynasty": "西周",
+    "dynasty_norm": "西周",
+    "date_range": "西周早期（武王时期，约公元前11世纪）",
+    "excavation_site": "陕西省临潼县零口公社",
+    "excavation_year": "1976",
+    "collection_museum": "中国国家博物馆",
+    "collection_grade": "首批禁止出境展览文物",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "chnmuseum_li_gui",
+        "title": "中国国家博物馆馆藏档案：利簋（武王征商簋）",
+        "institution_or_author": "中国国家博物馆",
+        "type": "museum_official",
+        "url": "https://www.chnmuseum.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高28厘米，口径22厘米，重7.95公斤",
+    "material_and_craft": "青铜铸造，采用商周时期典型的范铸法，器身与方座浑铸而成，纹饰繁缛精美。",
+    "shape_structure": "侈口鼓腹，双兽首耳垂珥，圈足下接方座，为方座簋早期标准器。",
+    "key_motifs": [
+      "云雷纹地",
+      "饕餮兽面纹",
+      "兽首耳"
+    ],
+    "color_palette": "青铜锈色，青绿间有深褐，纹饰凹处颜色较深。",
+    "visual_prompt_en": "A bronze ritual food vessel (gui) from the Western Zhou dynasty, 28 cm high, with a flared mouth, bulging body, two animal-head handles with pendants, and a square base. The body and base are densely decorated with a background of cloud-and-thunder patterns and taotie mask motifs. The surface shows a green and brown patina typical of ancient bronze. The vessel is displayed in a museum setting with soft lighting highlighting the intricate cast decoration.",
+    "negative_constraints": [
+      "禁止出现现代文字或符号",
+      "禁止出现非商周时期的器物造型或纹饰",
+      "禁止出现铁器或瓷器等非青铜材质"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西周早期，武王伐纣，建立周朝，青铜器铸造技术高度发达，礼器制度逐渐完善。",
+    "typical_setting": "宗庙祭祀或贵族宴飨场合，青铜簋作为重要的礼器，用于盛放黍稷等食物。",
+    "associated_figures_and_attire": "周武王、贵族利（器主），身着西周时期贵族服饰，宽袍大袖，佩玉组。",
+    "anachronism_warnings": [
+      "禁止出现秦汉以后的服饰或器物",
+      "禁止出现现代武器或科技产品",
+      "禁止出现后世才有的纹饰或文字"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "利簋是西周早期青铜礼器，器内底铸有33字铭文，记载了武王征商、甲子日清晨岁星当空、克商等史实，与《尚书·牧誓》记载相印证。",
+    "visualizable_action_chain": [
+      "周武王在牧野之战前誓师，甲子日清晨，岁星当空，周军士气高昂。",
+      "战后，贵族利因功受赏，铸造利簋以纪念。",
+      "利簋被用于祭祀或宴飨，盛放食物。",
+      "利簋埋入地下，历经千年后于1976年出土。"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "利簋于1976年出土于陕西临潼零口",
+        "现藏中国国家博物馆",
+        "高28厘米，口径22厘米，重7.95公斤",
+        "器内底铸有4行33字铭文，记载武王征商",
+        "铭文内容与《尚书·牧誓》记载的牧野之战相符",
+        "首批禁止出境展览文物"
+      ],
+      "reasonable_dramatization": [
+        "贵族利在铸造利簋时的场景与心理活动",
+        "利簋在祭祀仪式中的具体使用方式",
+        "武王伐纣时岁星当空的天象细节"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "开场",
+        "scene_summary": "博物馆展厅内，利簋静静陈列在展柜中，灯光聚焦于器身的饕餮纹和铭文。",
+        "key_entities": [
+          "利簋",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢推近镜头，展现利簋的纹饰细节。",
+        "evidence_source_ids": [
+          "chnmuseum_li_gui"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史重现",
+        "scene_summary": "牧野之战前夜，周武王军营，甲子日清晨，岁星（木星）明亮地悬挂在天际，周军整装待发。",
+        "key_entities": [
+          "周武王",
+          "周军",
+          "岁星",
+          "军营"
+        ],
+        "primary_motion": "镜头从星空摇至军营，士兵们肃穆站立。",
+        "evidence_source_ids": [
+          "chnmuseum_li_gui"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "铸造场景",
+        "scene_summary": "西周工匠在作坊中铸造利簋，陶范合拢，铜液浇注，纹饰逐渐成形。",
+        "key_entities": [
+          "工匠",
+          "陶范",
+          "铜液",
+          "利簋"
+        ],
+        "primary_motion": "特写铜液流入范腔，冷却后打开范，露出利簋的雏形。",
+        "evidence_source_ids": [
+          "chnmuseum_li_gui"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "chnmuseum_li_gui",
+      "topic": "overview",
+      "content": "西周武王时期利簋，1976年陕西临潼零口出土，现藏中国国家博物馆，高28厘米，口径22厘米，重7.95公斤，首批禁止出境展览文物。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "chnmuseum_li_gui",
+      "topic": "craft_and_appearance",
+      "content": "侈口鼓腹，双兽首耳垂珥，圈足下接方座（方座簋早期标准器），腹与方座满饰云雷纹地饕餮兽面纹。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "chnmuseum_li_gui",
+      "topic": "historical_record",
+      "content": "器内底铸4行33字金文：‘武王征商，唯甲子朝，岁鼎，克昏夙有商……’，确凿印证《尚书·牧誓》记载的公元前1046年牧野之战甲子日清晨岁星当空克商的史实。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "western_zhou_li_gui",
+      "relation": "belongs_to_dynasty",
+      "object": "西周",
+      "evidence_source_id": "chnmuseum_li_gui"
+    },
+    {
+      "subject": "western_zhou_li_gui",
+      "relation": "excavated_at",
+      "object": "陕西省临潼县零口公社",
+      "evidence_source_id": "chnmuseum_li_gui"
+    },
+    {
+      "subject": "western_zhou_li_gui",
+      "relation": "housed_in",
+      "object": "中国国家博物馆",
+      "evidence_source_id": "chnmuseum_li_gui"
+    },
+    {
+      "subject": "western_zhou_li_gui",
+      "relation": "crafted_with",
+      "object": "青铜",
+      "evidence_source_id": "chnmuseum_li_gui"
+    },
+    {
+      "subject": "western_zhou_li_gui",
+      "relation": "depicts_motif",
+      "object": "饕餮兽面纹",
+      "evidence_source_id": "chnmuseum_li_gui"
+    },
+    {
+      "subject": "western_zhou_li_gui",
+      "relation": "associated_with_event",
+      "object": "牧野之战",
+      "evidence_source_id": "chnmuseum_li_gui"
+    },
+    {
+      "subject": "western_zhou_li_gui",
+      "relation": "associated_with_person",
+      "object": "周武王",
+      "evidence_source_id": "chnmuseum_li_gui"
+    }
+  ]
+}

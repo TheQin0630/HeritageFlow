@@ -1,0 +1,215 @@
+{
+  "artifact_id": "neolithic_yangshao_stork_fish_axe_jar",
+  "metadata": {
+    "name_zh": "仰韶文化彩陶鹳鱼石斧图缸",
+    "name_en": "Yangshao Culture Painted Pottery Jar with Stork, Fish, and Stone Axe",
+    "aliases": [
+      "鹳鱼石斧图彩陶缸",
+      "阎村鹳鱼石斧图缸"
+    ],
+    "dynasty": "新石器时代仰韶文化",
+    "dynasty_norm": "新石器时代",
+    "date_range": "约公元前5000—前3000年",
+    "excavation_site": "河南省临汝县（今汝州市）阎村",
+    "excavation_year": "1978",
+    "collection_museum": "中国国家博物馆",
+    "collection_grade": "首批禁止出境展览文物",
+    "category": "彩陶器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "chnmuseum_archive",
+        "title": "中国国家博物馆馆藏档案：彩陶鹳鱼石斧图缸（首批禁止出境展览文物）",
+        "institution_or_author": "中国国家博物馆",
+        "type": "museum_official",
+        "url": "https://www.chnmuseum.cn/"
+      },
+      {
+        "source_id": "linru_excavation_report",
+        "title": "河南临汝阎村新石器时代遗址调查",
+        "institution_or_author": "临汝县文化馆",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "academic_study_stork_fish_axe",
+        "title": "鹳鱼石斧图考",
+        "institution_or_author": "严文明",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高47厘米，口径32.7厘米",
+    "material_and_craft": "夹砂红陶，手制，外壁施白色陶衣，以黑、白彩绘烧制",
+    "shape_structure": "深腹直口，平底，口沿微侈，器身呈筒状",
+    "key_motifs": [
+      "鹳鸟衔鱼",
+      "带柄穿孔石斧",
+      "绳索捆扎痕迹"
+    ],
+    "color_palette": "红陶底色，白色陶衣，黑彩与白彩对比鲜明",
+    "visual_prompt_en": "A Neolithic Yangshao culture painted pottery jar, 47 cm tall, deep cylindrical body with straight mouth and flat base, made of reddish sandy clay with a white slip. On the exterior, a large black and white painting depicts a long-beaked white stork holding a large fish in its beak on the left, and a perforated stone axe with a wooden handle bound with rope on the right. The painting covers about 37 cm in height. The jar has a slightly weathered surface with visible traces of handcrafting. The scene is lit by soft natural light, emphasizing the contrast between the white slip and black pigment. The background is a neutral archaeological context, with subtle textures of earth and stone.",
+    "negative_constraints": [
+      "禁止出现现代文字或符号",
+      "禁止出现铁器或金属工具",
+      "禁止出现后世瓷器釉面光泽",
+      "禁止出现与仰韶文化不符的纹饰（如龙纹、云纹）",
+      "禁止将鹳鸟画成其他鸟类（如鹤、鹭）",
+      "禁止石斧带有金属光泽"
+    ]
+  },
+  "historical_context": {
+    "era_background": "新石器时代仰韶文化中期，中原地区氏族部落社会繁荣，农业与渔猎并重，彩陶艺术达到高峰。",
+    "typical_setting": "作为成人瓮棺葬具使用，置于氏族公共墓地中，可能用于二次葬或特殊身份者的埋葬。",
+    "associated_figures_and_attire": "氏族成员身着麻布衣物，佩戴骨饰、石饰，使用磨制石器和骨器。",
+    "anachronism_warnings": [
+      "禁止出现青铜器或铁器",
+      "禁止出现文字或甲骨文",
+      "禁止出现后世服饰（如汉服、胡服）",
+      "禁止出现佛教或道教元素",
+      "禁止出现现代建筑或家具"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "该缸出土于阎村遗址，为成人瓮棺葬具，外壁彩绘鹳鸟衔鱼与带柄石斧，可能象征部落联盟、战争胜利或渔猎丰产，是史前社会复杂化的实物见证。",
+    "visualizable_action_chain": [
+      "陶缸被放置于墓葬中，周围有随葬品",
+      "氏族成员围绕墓葬进行祭祀仪式",
+      "鹳鸟衔鱼与石斧的图案在火光中显现"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1978年出土于河南临汝阎村",
+        "现藏中国国家博物馆",
+        "高47厘米，口径32.7厘米",
+        "夹砂红陶，外壁彩绘鹳鸟衔鱼与带柄石斧",
+        "为成人瓮棺葬具"
+      ],
+      "reasonable_dramatization": [
+        "鹳鸟衔鱼可能象征渔猎丰收或部落图腾",
+        "石斧可能代表权力或战争",
+        "彩绘图案可能用于葬礼仪式"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "文物特写",
+        "scene_summary": "陶缸外壁彩绘鹳鸟衔鱼与石斧图案的缓慢平移镜头，突出黑白彩绘的对比与细节。",
+        "key_entities": [
+          "彩陶缸",
+          "鹳鸟",
+          "鱼",
+          "石斧"
+        ],
+        "primary_motion": "镜头从左侧鹳鸟缓慢向右移动至石斧",
+        "evidence_source_ids": [
+          "chnmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "考古场景",
+        "scene_summary": "1978年阎村遗址发掘现场，考古人员小心清理陶缸周围的泥土。",
+        "key_entities": [
+          "考古人员",
+          "陶缸",
+          "泥土",
+          "发掘工具"
+        ],
+        "primary_motion": "考古人员用刷子轻轻刷去陶缸上的浮土",
+        "evidence_source_ids": [
+          "linru_excavation_report"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "仪式想象",
+        "scene_summary": "夜晚，氏族成员围绕墓葬举行仪式，火光映照陶缸上的图案。",
+        "key_entities": [
+          "氏族成员",
+          "陶缸",
+          "火把",
+          "墓葬"
+        ],
+        "primary_motion": "火焰跳动，光影在陶缸图案上流动",
+        "evidence_source_ids": [
+          "academic_study_stork_fish_axe"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "chnmuseum_archive",
+      "topic": "overview",
+      "content": "新石器时代仰韶文化彩陶鹳鱼石斧图缸，1978年河南临汝阎村出土，现藏中国国家博物馆，高47厘米，口径32.7厘米，原为成人瓮棺葬具。夹砂红陶质，深腹直口，外壁以黑白彩绘一幅高约37厘米的巨型图画：左侧一只白色长喙水鸟（鹳）衔着一条大鲢鱼，右侧竖立一把带木柄、绳索捆扎痕迹清晰的穿孔石斧。是中国目前发现面积最大、最具史前部落联盟与战争记忆寓意的彩陶绘画珍品。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "linru_excavation_report",
+      "topic": "excavation_and_value",
+      "content": "1978年，临汝县文化馆在阎村遗址发现一件彩陶缸，出土时已残，经修复完整。缸内有人骨，应为二次葬。该缸是仰韶文化中罕见的彩陶葬具，为研究史前葬俗和绘画艺术提供了珍贵资料。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_study_stork_fish_axe",
+      "topic": "usage_and_ritual",
+      "content": "鹳鱼石斧图可能具有图腾或战争纪念意义。鹳鸟衔鱼可能象征渔猎丰收或氏族图腾，石斧则代表权力或战争。该图是史前社会复杂化和精神信仰的重要物证。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "仰韶文化彩陶鹳鱼石斧图缸",
+      "relation": "belongs_to_dynasty",
+      "object": "新石器时代",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "仰韶文化彩陶鹳鱼石斧图缸",
+      "relation": "excavated_at",
+      "object": "河南临汝阎村",
+      "evidence_source_id": "linru_excavation_report"
+    },
+    {
+      "subject": "仰韶文化彩陶鹳鱼石斧图缸",
+      "relation": "housed_in",
+      "object": "中国国家博物馆",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "仰韶文化彩陶鹳鱼石斧图缸",
+      "relation": "crafted_with",
+      "object": "夹砂红陶",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "仰韶文化彩陶鹳鱼石斧图缸",
+      "relation": "depicts_motif",
+      "object": "鹳鸟衔鱼",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "仰韶文化彩陶鹳鱼石斧图缸",
+      "relation": "depicts_motif",
+      "object": "带柄穿孔石斧",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "仰韶文化彩陶鹳鱼石斧图缸",
+      "relation": "set_in_scene",
+      "object": "瓮棺葬",
+      "evidence_source_id": "linru_excavation_report"
+    }
+  ]
+}

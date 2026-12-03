@@ -1,0 +1,207 @@
+{
+  "artifact_id": "northern_wei_yungang_cave20_buddha",
+  "metadata": {
+    "name_zh": "北魏云冈石窟第20窟露天大佛",
+    "name_en": "Northern Wei Open-Air Buddha of Cave 20, Yungang Grottoes",
+    "aliases": [
+      "昙曜五窟第20窟主尊",
+      "云冈露天大佛"
+    ],
+    "dynasty": "北魏",
+    "dynasty_norm": "魏晋南北朝",
+    "date_range": "约460—470年（北魏和平年间）",
+    "excavation_site": "山西大同武周山云冈石窟第20窟",
+    "excavation_year": "无需发掘，为石窟造像",
+    "collection_museum": "云冈研究院（云冈石窟）",
+    "collection_grade": "全国重点文物保护单位，世界文化遗产",
+    "category": "石窟造像",
+    "category_norm": "石刻杂项",
+    "sources": [
+      {
+        "source_id": "yungang_official",
+        "title": "云冈研究院官方档案：昙曜五窟第20窟释迦坐像",
+        "institution_or_author": "云冈研究院",
+        "type": "museum_official",
+        "url": "https://www.yungang.org/"
+      },
+      {
+        "source_id": "unesco_yungang",
+        "title": "UNESCO World Heritage List: Yungang Grottoes",
+        "institution_or_author": "UNESCO World Heritage Centre",
+        "type": "national_database",
+        "url": "https://whc.unesco.org/en/list/1039/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高13.7米",
+    "material_and_craft": "砂岩整山雕凿，高浮雕与圆雕结合，衣纹采用阶梯式刻法，背光浮雕火焰纹与坐佛。",
+    "shape_structure": "释迦牟尼禅定坐像，结跏趺坐，双手置于腹前作禅定印。",
+    "key_motifs": [
+      "火焰纹背光",
+      "坐佛浮雕",
+      "袒右肩袈裟",
+      "八字胡须",
+      "阶梯式衣纹"
+    ],
+    "color_palette": "砂岩灰褐色，局部残留彩绘痕迹（现多风化）。",
+    "visual_prompt_en": "A colossal 13.7-meter-tall seated Buddha carved from sandstone in Cave 20 of the Yungang Grottoes, Northern Wei dynasty, open to the sky due to the collapse of the front wall. The Buddha has a full round face, high nose, deep-set eyes, elongated earlobes, and a moustache. He wears a thick, close-fitting robe draped over the right shoulder, with deep, stepped drapery folds. The halo behind him is decorated with flame patterns and small seated Buddha reliefs. The style blends Gandharan and Northern Wei imperial aesthetics. The sculpture is weathered, with a grey-brown stone texture, set against a backdrop of blue sky and rugged cliffs.",
+    "negative_constraints": [
+      "禁止出现现代修复的鲜艳彩绘",
+      "禁止出现完整的前壁或窟檐结构",
+      "禁止出现与北魏风格不符的佛像特征（如过于纤细的衣纹或女性化面容）",
+      "禁止出现现代游客或防护设施"
+    ]
+  },
+  "historical_context": {
+    "era_background": "北魏和平年间（460—470年），文成帝拓跋濬下令由沙门统昙曜主持开凿云冈石窟，第20窟为昙曜五窟之一，象征北魏皇帝。",
+    "typical_setting": "大同武周山南麓，砂岩崖壁，石窟群依山开凿，第20窟因前壁崩塌而露天。",
+    "associated_figures_and_attire": "北魏皇室成员、僧侣、工匠；人物着鲜卑传统服饰或佛教僧衣。",
+    "anachronism_warnings": [
+      "禁止出现唐代或后世风格的佛像装饰",
+      "禁止出现明清时期的彩绘或贴金",
+      "禁止出现现代建筑材料或修复痕迹"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "北魏文成帝时期，昙曜主持开凿五大窟，第20窟主尊为释迦牟尼佛，用于皇家祈福与佛教传播。",
+    "visualizable_action_chain": [
+      "北魏工匠在崖壁上开凿石窟",
+      "雕凿大佛的面部与衣纹",
+      "前壁崩塌，大佛显露于天际",
+      "今日游客仰望大佛"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "开凿于北魏和平年间（约460—470年）",
+        "位于云冈石窟第20窟",
+        "高13.7米",
+        "砂岩材质",
+        "前壁早年崩塌，造像露天",
+        "具有犍陀罗风格与北魏特征"
+      ],
+      "reasonable_dramatization": [
+        "工匠雕凿的具体场景",
+        "皇室成员参与仪式",
+        "前壁崩塌的具体时间与过程"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "establishing",
+        "scene_summary": "云冈石窟第20窟外景，露天大佛全景，背景为武周山崖壁与蓝天。",
+        "key_entities": [
+          "露天大佛",
+          "石窟崖壁",
+          "天空"
+        ],
+        "primary_motion": "缓慢推近，从全景到佛像上半身",
+        "evidence_source_ids": [
+          "yungang_official"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "detail",
+        "scene_summary": "大佛面部特写，展示丰圆面庞、高鼻深目、八字胡须与双耳垂肩。",
+        "key_entities": [
+          "佛像面部",
+          "胡须",
+          "耳垂"
+        ],
+        "primary_motion": "镜头缓慢横移，展现面部细节",
+        "evidence_source_ids": [
+          "yungang_official"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "context",
+        "scene_summary": "北魏工匠在脚手架上雕凿佛像的场景（合理想象）。",
+        "key_entities": [
+          "工匠",
+          "凿子",
+          "砂岩"
+        ],
+        "primary_motion": "工匠挥锤凿石，石屑飞溅",
+        "evidence_source_ids": [
+          "yungang_official"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "yungang_official",
+      "topic": "overview",
+      "content": "北魏和平年间（约460—470年）开凿的云冈石窟第20窟露天大佛，位于山西大同武周山，高13.7米，因前壁早年崩塌而敞露于天际，为‘昙曜五窟’最具标志性造像。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "yungang_official",
+      "topic": "craft_and_appearance",
+      "content": "砂岩整山雕凿释迦牟尼禅定坐像：面相丰圆雄健，高鼻深目，双耳垂肩，唇上留八字胡须，身着袒右肩厚重贴体袈裟，衣纹深峻如阶梯，背光饰精美火焰与坐佛浮雕。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "yungang_official",
+      "topic": "historical_record",
+      "content": "融合古印度犍陀罗石雕风格与北魏鲜卑拓跋皇室雄浑气象，是佛教艺术中国化的里程碑。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "北魏云冈石窟第20窟露天大佛",
+      "relation": "belongs_to_dynasty",
+      "object": "北魏",
+      "evidence_source_id": "yungang_official"
+    },
+    {
+      "subject": "北魏云冈石窟第20窟露天大佛",
+      "relation": "excavated_at",
+      "object": "山西大同武周山云冈石窟第20窟",
+      "evidence_source_id": "yungang_official"
+    },
+    {
+      "subject": "北魏云冈石窟第20窟露天大佛",
+      "relation": "housed_in",
+      "object": "云冈研究院",
+      "evidence_source_id": "yungang_official"
+    },
+    {
+      "subject": "北魏云冈石窟第20窟露天大佛",
+      "relation": "crafted_with",
+      "object": "砂岩整山雕凿",
+      "evidence_source_id": "yungang_official"
+    },
+    {
+      "subject": "北魏云冈石窟第20窟露天大佛",
+      "relation": "depicts_motif",
+      "object": "火焰纹背光",
+      "evidence_source_id": "yungang_official"
+    },
+    {
+      "subject": "北魏云冈石窟第20窟露天大佛",
+      "relation": "associated_with_person",
+      "object": "昙曜",
+      "evidence_source_id": "yungang_official"
+    },
+    {
+      "subject": "北魏云冈石窟第20窟露天大佛",
+      "relation": "set_in_scene",
+      "object": "云冈石窟第20窟",
+      "evidence_source_id": "yungang_official"
+    }
+  ]
+}

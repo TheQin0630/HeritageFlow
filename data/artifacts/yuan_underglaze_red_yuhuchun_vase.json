@@ -1,0 +1,198 @@
+{
+  "artifact_id": "yuan_underglaze_red_yuhuchun_vase",
+  "metadata": {
+    "name_zh": "元釉里红缠枝牡丹纹玉壶春瓶",
+    "name_en": "Yuan Underglaze-Red Yuhuchun Vase with Peony Scrolls",
+    "aliases": [
+      "釉里红缠枝牡丹纹玉壶春瓶",
+      "元釉里红玉壶春瓶"
+    ],
+    "dynasty": "元代",
+    "dynasty_norm": "元代",
+    "date_range": "元代（1271–1368）",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：釉里红缠枝牡丹纹玉壶春瓶",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "academic_yuan_underglaze_red",
+        "title": "元代景德镇釉里红瓷器研究",
+        "institution_or_author": "中国古陶瓷学会",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高约30厘米，口径约8厘米，足径约9厘米（具体尺寸以故宫博物院官方公布为准）",
+    "material_and_craft": "景德镇窑瓷器，以氧化铜为着色剂在瓷胎上绘画，罩透明釉后高温还原焰一次烧成，属高温釉下红彩。",
+    "shape_structure": "撇口，细颈，溜肩，垂鼓腹，圈足。器形挺拔秀美，为典型玉壶春瓶式样。",
+    "key_motifs": [
+      "蕉叶纹",
+      "回纹",
+      "缠枝牡丹花叶"
+    ],
+    "color_palette": "白地红花，红彩沉着柔和，微有晕散。",
+    "visual_prompt_en": "A Yuan dynasty porcelain yuhuchun vase, flared mouth, slender neck, sloping shoulders, bulging lower body, ring foot, white porcelain ground painted in underglaze copper red with banana leaf and key-fret bands on the neck and a continuous scrolling peony design on the body, the red pigment soft and slightly diffused, high-temperature reduction fired, Jingdezhen ware, museum studio lighting, ultra-detailed, 8K, photorealistic.",
+    "negative_constraints": [
+      "禁止出现青花蓝色纹饰",
+      "禁止出现釉上彩或粉彩效果",
+      "禁止器形变形或比例失调",
+      "禁止添加现代款识或标签"
+    ]
+  },
+  "historical_context": {
+    "era_background": "元代景德镇窑创烧釉里红，以铜红呈色，烧成温度区间极窄，成品率极低，传世品稀少。",
+    "typical_setting": "元代宫廷或文人书房陈设，用于插花或观赏。",
+    "associated_figures_and_attire": "元代贵族或文人，身着交领右衽长袍，头戴笠帽或幞头。",
+    "anachronism_warnings": [
+      "禁止出现明代或清代服饰",
+      "禁止出现青花瓷或五彩瓷",
+      "禁止出现现代陈设环境"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "元代景德镇窑工掌握铜红呈色技术，烧造出釉里红瓷器，为宫廷及上层社会所珍视。",
+    "visualizable_action_chain": [
+      "窑工在瓷胎上以铜红料绘画缠枝牡丹纹",
+      "施透明釉后装入匣钵入窑",
+      "高温还原焰烧成，出窑后红彩呈现",
+      "成品被陈列于书房案头"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "元代景德镇窑创烧釉里红",
+        "以氧化铜为着色剂，高温还原烧成",
+        "故宫博物院藏有此瓶",
+        "纹饰为缠枝牡丹、蕉叶纹、回纹"
+      ],
+      "reasonable_dramatization": [
+        "窑工绘画时的专注神态",
+        "开窑时发现红彩成功的喜悦",
+        "文人赏瓶时的场景"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写",
+        "scene_summary": "窑工用毛笔蘸铜红料在瓷胎上绘制缠枝牡丹纹",
+        "key_entities": [
+          "窑工",
+          "瓷胎",
+          "毛笔",
+          "铜红料"
+        ],
+        "primary_motion": "笔尖缓慢移动，勾勒花纹",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "academic_yuan_underglaze_red"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "中景",
+        "scene_summary": "窑炉内火焰熊熊，匣钵中瓷器正在高温烧制",
+        "key_entities": [
+          "窑炉",
+          "火焰",
+          "匣钵"
+        ],
+        "primary_motion": "火焰跳动，热浪翻滚",
+        "evidence_source_ids": [
+          "academic_yuan_underglaze_red"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "全景",
+        "scene_summary": "书房案头，玉壶春瓶插一枝梅花，文人驻足欣赏",
+        "key_entities": [
+          "玉壶春瓶",
+          "梅花",
+          "文人",
+          "书房"
+        ],
+        "primary_motion": "文人缓缓走近，目光落在瓶上",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "元代釉里红缠枝牡丹纹玉壶春瓶，现藏故宫博物院，撇口，细颈，溜肩，垂鼓腹，圈足。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "景德镇窑以氧化铜为着色剂在瓷胎上绘画后罩透明釉高温还原烧成，通体白地红花，绝非蓝白青花。颈部绘蕉叶纹与回纹，腹部主体绘缠枝牡丹花叶，红彩沉着柔和微有晕散。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_yuan_underglaze_red",
+      "topic": "excavation_and_value",
+      "content": "釉里红烧成温度区间极窄，成品率极低，是元代景德镇独创的高温釉下红彩名品。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "元釉里红缠枝牡丹纹玉壶春瓶",
+      "relation": "belongs_to_dynasty",
+      "object": "元代",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "元釉里红缠枝牡丹纹玉壶春瓶",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "元釉里红缠枝牡丹纹玉壶春瓶",
+      "relation": "crafted_with",
+      "object": "釉里红工艺",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "元釉里红缠枝牡丹纹玉壶春瓶",
+      "relation": "depicts_motif",
+      "object": "缠枝牡丹纹",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "元釉里红缠枝牡丹纹玉壶春瓶",
+      "relation": "depicts_motif",
+      "object": "蕉叶纹",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "元釉里红缠枝牡丹纹玉壶春瓶",
+      "relation": "set_in_scene",
+      "object": "元代书房陈设",
+      "evidence_source_id": "academic_yuan_underglaze_red"
+    }
+  ]
+}

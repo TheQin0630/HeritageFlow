@@ -1,0 +1,210 @@
+{
+  "artifact_id": "shang_yachang_ox_zun",
+  "metadata": {
+    "name_zh": "商亚长牛尊",
+    "name_en": "Ox-shaped Zun of Ya Chang",
+    "aliases": [
+      "亚长牛尊",
+      "殷墟牛尊"
+    ],
+    "dynasty": "商代晚期",
+    "dynasty_norm": "商代",
+    "date_range": "约公元前1300—前1046年",
+    "excavation_site": "河南安阳殷墟花园庄东地M54墓",
+    "excavation_year": "2000",
+    "collection_museum": "殷墟博物馆",
+    "collection_grade": "一级文物",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "src_ayyx_museum",
+        "title": "殷墟博物馆藏亚长牛尊",
+        "institution_or_author": "殷墟博物馆",
+        "type": "museum_official",
+        "url": "https://www.ayyx.com/"
+      },
+      {
+        "source_id": "src_kaogu_m54",
+        "title": "安阳殷墟花园庄东地54号墓发掘简报",
+        "institution_or_author": "中国社会科学院考古研究所安阳工作队",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高22.5厘米，长40厘米，重7.1公斤",
+    "material_and_craft": "青铜铸造，采用陶范分铸法，器身与盖分铸后合范，纹饰精细，铸有族徽铭文。",
+    "shape_structure": "整体作站立状圣水牛形，体态肥硕，双角向后弯曲，四蹄稳健，背开椭圆形活盖，盖钮作立牛形。",
+    "key_motifs": [
+      "虎纹",
+      "龙纹",
+      "鸟纹",
+      "鱼纹",
+      "夔纹",
+      "圣水牛形",
+      "立牛形盖钮"
+    ],
+    "color_palette": "青铜锈色，深绿与灰绿交织，局部泛铜色光泽。",
+    "visual_prompt_en": "A highly realistic bronze ox-shaped ritual wine vessel (zun) from the late Shang Dynasty, standing on four sturdy legs with a plump body, backward-curving horns, and an oval removable lid on its back topped with a small standing ox figurine. The surface is densely cast with over twenty animal motifs including tigers, dragons, birds, fish, and kui-dragons, in a dark green and grey-green patina with subtle metallic sheen. The vessel is displayed in a museum setting with soft lighting highlighting the intricate relief decoration and the inscription 'Ya Chang' inside the lid and belly.",
+    "negative_constraints": [
+      "禁止出现现代文字或非商代族徽的铭文",
+      "禁止添加未见于商代青铜器的动物纹饰如狮子、骆驼等",
+      "禁止改变牛尊的站立姿态或盖钮的立牛造型",
+      "禁止使用鲜艳的现代颜料色彩，保持青铜锈色"
+    ]
+  },
+  "historical_context": {
+    "era_background": "商代晚期，武丁时期，青铜铸造技术高度发达，动物形酒尊盛行于贵族祭祀与宴飨活动。",
+    "typical_setting": "商代宗庙或贵族府邸的祭祀场所，常与觚、爵等酒器共出，置于木质礼器架上。",
+    "associated_figures_and_attire": "墓主'亚长'为商王武丁时期武将，身着商代贵族服饰，头戴冠，腰佩玉饰，参与祭祀仪式。",
+    "anachronism_warnings": [
+      "禁止出现商代以后的服饰、器物或建筑元素",
+      "禁止将牛尊用于非商代礼仪场景如现代餐桌",
+      "禁止添加后世才有的动物如狮子、骆驼等纹饰"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "亚长牛尊为商代晚期贵族'亚长'所有，用于祭祀或宴饮，是武丁时期青铜动物形酒尊的代表作，与妇好鸮尊齐名。",
+    "visualizable_action_chain": [
+      "商代工匠在作坊中铸造牛尊，精细雕刻动物纹饰",
+      "亚长在宗庙祭祀中手持牛尊，将酒液倒入其中",
+      "牛尊被放置在墓中，伴随墓主长眠",
+      "现代考古学家在殷墟花园庄东地M54墓中发现牛尊，清理泥土"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "商代晚期亚长牛尊，2000年河南安阳殷墟花园庄东地M54墓出土",
+        "现藏殷墟博物馆，高22.5厘米，长40厘米，重7.1公斤",
+        "殷墟唯一发现的写实水牛形青铜酒尊",
+        "周身铸有虎、龙、鸟、鱼、夔纹等二十余种动物纹饰",
+        "腹内及盖内铸有'亚长'族徽铭文",
+        "墓主'亚长'为商王武丁时期武将"
+      ],
+      "reasonable_dramatization": [
+        "亚长在祭祀仪式中使用牛尊的具体场景",
+        "工匠铸造牛尊的工艺过程细节",
+        "牛尊在墓中放置时的原始状态"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "文物展示",
+        "scene_summary": "博物馆展柜中，亚长牛尊在灯光下呈现青铜光泽，镜头环绕拍摄其整体造型与纹饰细节。",
+        "key_entities": [
+          "亚长牛尊",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢环绕镜头",
+        "evidence_source_ids": [
+          "src_ayyx_museum"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景",
+        "scene_summary": "商代宗庙内，亚长身着礼服，将酒倒入牛尊，周围有青铜礼器与烟雾缭绕。",
+        "key_entities": [
+          "亚长",
+          "牛尊",
+          "宗庙",
+          "青铜礼器"
+        ],
+        "primary_motion": "亚长倾倒酒液的动作",
+        "evidence_source_ids": [
+          "src_kaogu_m54"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "考古发现",
+        "scene_summary": "考古队员在M54墓坑中小心清理牛尊上的泥土，牛尊逐渐显露。",
+        "key_entities": [
+          "考古队员",
+          "牛尊",
+          "墓坑",
+          "工具"
+        ],
+        "primary_motion": "刷子轻轻扫过牛尊表面",
+        "evidence_source_ids": [
+          "src_kaogu_m54"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "src_ayyx_museum",
+      "topic": "overview",
+      "content": "商代晚期亚长牛尊，2000年河南安阳殷墟花园庄东地M54墓出土，现藏殷墟博物馆，高22.5厘米，长40厘米，重7.1公斤，系殷墟唯一发现的写实水牛形青铜酒尊。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "src_kaogu_m54",
+      "topic": "craft_and_appearance",
+      "content": "整体作体态肥硕的圣水牛站立状，双角向后弯曲，四蹄稳健，背开椭圆形活盖，盖钮亦作立牛形。周身精铸虎、龙、鸟、鱼、夔纹等二十余种动物纹饰，腹内及盖内铸‘亚长’族徽铭文。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "src_kaogu_m54",
+      "topic": "historical_record",
+      "content": "墓主‘亚长’为商王武丁时期身经百战的武将，与同为武丁时期女将的妇好鸮尊互为商代动物形酒尊双璧。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "商亚长牛尊",
+      "relation": "belongs_to_dynasty",
+      "object": "商代",
+      "evidence_source_id": "src_ayyx_museum"
+    },
+    {
+      "subject": "商亚长牛尊",
+      "relation": "excavated_at",
+      "object": "河南安阳殷墟花园庄东地M54墓",
+      "evidence_source_id": "src_kaogu_m54"
+    },
+    {
+      "subject": "商亚长牛尊",
+      "relation": "housed_in",
+      "object": "殷墟博物馆",
+      "evidence_source_id": "src_ayyx_museum"
+    },
+    {
+      "subject": "商亚长牛尊",
+      "relation": "crafted_with",
+      "object": "青铜",
+      "evidence_source_id": "src_ayyx_museum"
+    },
+    {
+      "subject": "商亚长牛尊",
+      "relation": "depicts_motif",
+      "object": "虎纹",
+      "evidence_source_id": "src_kaogu_m54"
+    },
+    {
+      "subject": "商亚长牛尊",
+      "relation": "associated_with_person",
+      "object": "亚长",
+      "evidence_source_id": "src_kaogu_m54"
+    },
+    {
+      "subject": "商亚长牛尊",
+      "relation": "similar_to",
+      "object": "妇好鸮尊",
+      "evidence_source_id": "src_kaogu_m54"
+    }
+  ]
+}

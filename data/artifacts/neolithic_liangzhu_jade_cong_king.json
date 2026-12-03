@@ -1,0 +1,206 @@
+{
+  "artifact_id": "neolithic_liangzhu_jade_cong_king",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "良渚文化神人兽面纹玉琮王",
+    "name_en": "Liangzhu Culture Jade Cong King with Deity and Beast Mask Motif",
+    "aliases": [
+      "玉琮王",
+      "反山12号墓玉琮"
+    ],
+    "dynasty": "新石器时代良渚文化",
+    "dynasty_norm": "新石器时代",
+    "date_range": "约公元前3300–前2300年",
+    "excavation_site": "浙江省杭州市余杭区反山12号墓",
+    "excavation_year": "1986",
+    "collection_museum": "浙江省博物馆",
+    "collection_grade": "一级文物",
+    "category": "玉器",
+    "category_norm": "玉器",
+    "sources": [
+      {
+        "source_id": "zjmuseum_archive",
+        "title": "浙江省博物馆馆藏档案：反山12号墓玉琮王",
+        "institution_or_author": "浙江省博物馆",
+        "type": "museum_official",
+        "url": "https://www.zhejiangmuseum.com/"
+      },
+      {
+        "source_id": "fanshan_report",
+        "title": "浙江余杭反山良渚文化墓地发掘报告",
+        "institution_or_author": "浙江省文物考古研究所",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "academic_liangzhu_jade",
+        "title": "良渚文化玉琮研究",
+        "institution_or_author": "方向明等学者",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高8.8厘米，射径17.1–17.6厘米，重约6.5公斤",
+    "material_and_craft": "透闪石软玉，采用线切割、管钻、阴刻等工艺，阴刻线细如发丝，1毫米内可刻数条",
+    "shape_structure": "外方内圆，上下有射，四面直槽，四角微雕神人兽面纹及神鸟纹",
+    "key_motifs": [
+      "神人兽面纹",
+      "神人头戴羽冠",
+      "重圈大眼兽面",
+      "神鸟纹"
+    ],
+    "color_palette": "玉质呈黄绿色，局部有褐斑，光泽温润",
+    "visual_prompt_en": "A massive Liangzhu culture jade cong, square outer form with a circular inner hole, yellowish-green nephrite with brown mottled patina, four vertical channels and corners carved with intricate deity and beast mask motifs, the deity wearing a feathered crown and the beast with large round eyes, tiny fine incised lines, bird motifs, museum lighting, high detail, photorealistic, 8K",
+    "negative_constraints": [
+      "禁止出现现代电动工具痕迹",
+      "禁止出现金属镶嵌或后代修补痕迹",
+      "禁止出现非良渚文化风格的纹饰",
+      "禁止出现文字铭文"
+    ]
+  },
+  "historical_context": {
+    "era_background": "良渚文化处于新石器时代晚期，约公元前3300–前2300年，位于长江下游环太湖地区，已出现复杂社会分层和早期国家形态。",
+    "typical_setting": "良渚古城遗址，包括莫角山宫殿区、反山贵族墓地、水利系统等。",
+    "associated_figures_and_attire": "良渚贵族阶层，身着麻葛织物，佩戴玉饰，头戴羽冠，主持祭祀仪式。",
+    "anachronism_warnings": [
+      "禁止出现青铜器或铁器",
+      "禁止出现现代服饰或建筑",
+      "禁止出现文字或纸张",
+      "禁止出现后世玉器造型如汉八刀"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "玉琮王是良渚文化最高等级的礼器，用于祭祀天地和沟通神灵，象征神权与王权。",
+    "visualizable_action_chain": [
+      "考古人员在反山12号墓中发现玉琮王",
+      "玉琮王被放置在墓主人身旁",
+      "祭司手持玉琮进行祭祀仪式",
+      "玉琮王在博物馆展柜中陈列"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1986年出土于反山12号墓",
+        "现藏浙江省博物馆",
+        "高8.8厘米，射径17.1–17.6厘米，重约6.5公斤",
+        "外方内圆，刻有神人兽面纹和神鸟纹",
+        "阴刻线极细，1毫米内可刻数条"
+      ],
+      "reasonable_dramatization": [
+        "祭司在祭坛上手持玉琮进行祭祀的场景",
+        "玉琮王在墓中被发现时的摆放状态",
+        "良渚先民制作玉琮的工艺流程"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "发现",
+        "scene_summary": "考古人员小心清理反山12号墓中的玉琮王，泥土逐渐褪去，露出精美的神人兽面纹。",
+        "key_entities": [
+          "玉琮王",
+          "考古人员",
+          "泥土"
+        ],
+        "primary_motion": "刷子轻轻扫过玉琮表面",
+        "evidence_source_ids": [
+          "zjmuseum_archive",
+          "fanshan_report"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "祭祀",
+        "scene_summary": "良渚祭司头戴羽冠，身着麻衣，双手高举玉琮王，面向祭坛，周围烟雾缭绕。",
+        "key_entities": [
+          "祭司",
+          "玉琮王",
+          "祭坛"
+        ],
+        "primary_motion": "祭司缓缓举起玉琮",
+        "evidence_source_ids": [
+          "academic_liangzhu_jade"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "展示",
+        "scene_summary": "浙江省博物馆展厅内，玉琮王在玻璃展柜中旋转展示，灯光凸显其细密纹饰。",
+        "key_entities": [
+          "玉琮王",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "展柜缓慢旋转",
+        "evidence_source_ids": [
+          "zjmuseum_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "zjmuseum_archive",
+      "topic": "overview",
+      "content": "新石器时代良渚文化玉琮王，1986年浙江余杭反山12号墓出土，现藏浙江省博物馆，高8.8厘米，射径17.1-17.6厘米，重约6.5公斤，为已知良渚玉琮中体量最重者。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "zjmuseum_archive",
+      "topic": "craft_and_appearance",
+      "content": "器型外方内圆，象征古人‘天圆地方’宇宙观。四面直槽与四角微雕完整的良渚‘神人兽面纹’（头戴羽冠的神人与重圈大眼兽面结合）及神鸟纹，阴刻线细如发丝，1毫米内可刻数条。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_liangzhu_jade",
+      "topic": "usage_and_ritual",
+      "content": "玉琮是良渚文化中最高等级的礼器，用于祭祀天地和沟通神灵，象征神权与王权。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "良渚文化神人兽面纹玉琮王",
+      "relation": "belongs_to_dynasty",
+      "object": "新石器时代",
+      "evidence_source_id": "zjmuseum_archive"
+    },
+    {
+      "subject": "良渚文化神人兽面纹玉琮王",
+      "relation": "excavated_at",
+      "object": "反山12号墓",
+      "evidence_source_id": "fanshan_report"
+    },
+    {
+      "subject": "良渚文化神人兽面纹玉琮王",
+      "relation": "housed_in",
+      "object": "浙江省博物馆",
+      "evidence_source_id": "zjmuseum_archive"
+    },
+    {
+      "subject": "良渚文化神人兽面纹玉琮王",
+      "relation": "crafted_with",
+      "object": "透闪石软玉",
+      "evidence_source_id": "academic_liangzhu_jade"
+    },
+    {
+      "subject": "良渚文化神人兽面纹玉琮王",
+      "relation": "depicts_motif",
+      "object": "神人兽面纹",
+      "evidence_source_id": "zjmuseum_archive"
+    },
+    {
+      "subject": "良渚文化神人兽面纹玉琮王",
+      "relation": "set_in_scene",
+      "object": "祭祀仪式",
+      "evidence_source_id": "academic_liangzhu_jade"
+    }
+  ]
+}

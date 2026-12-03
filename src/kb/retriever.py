@@ -329,7 +329,11 @@ class ArtifactHybridRetriever:
         max_bm25 = max((h["bm25_score"] for h in primary_hits), default=0.0)
         direct_hit = self._is_direct_entity_mention(query, rec)
 
-        if not direct_hit and (max_vec < min_vector_score or max_bm25 < min_bm25_score):
+        # Scale-adaptive BM25 threshold: compensates for O(log N) IDF growth as the KB scales beyond the 12-artifact baseline (61 chunks)
+        idf_scale = max(1.0, math.log(self.n_docs + 1) / math.log(62.0))
+        effective_min_bm25 = min_bm25_score * idf_scale
+
+        if not direct_hit and (max_vec < min_vector_score or max_bm25 < effective_min_bm25):
             cand_name = rec["metadata"]["name_zh"]
             return {
                 "query": query,
@@ -338,6 +342,7 @@ class ArtifactHybridRetriever:
                     "direct_entity_mention": False,
                     "max_vector_score": round(max_vec, 4),
                     "max_bm25_score": round(max_bm25, 2),
+                    "effective_min_bm25": round(effective_min_bm25, 2),
                     "closest_candidate": primary_id,
                 },
                 "unmatched_reason": (

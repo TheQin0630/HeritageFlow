@@ -1,0 +1,200 @@
+{
+  "artifact_id": "tang_gilt_silver_parrot_jar",
+  "metadata": {
+    "name_zh": "唐鎏金鹦鹉纹提梁银罐",
+    "name_en": "Tang Gilt Silver Jar with Parrot Motif and Handle",
+    "aliases": [
+      "鎏金鹦鹉纹提梁银罐",
+      "鹦鹉纹银罐"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "唐代",
+    "excavation_site": "陕西省西安市何家村",
+    "excavation_year": "1970",
+    "collection_museum": "陕西历史博物馆",
+    "collection_grade": "一级文物",
+    "category": "金银器",
+    "category_norm": "金银器",
+    "sources": [
+      {
+        "source_id": "sxhm_archive",
+        "title": "陕西历史博物馆馆藏档案：鎏金鹦鹉纹提梁银罐（何家村窖藏）",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      },
+      {
+        "source_id": "hejiacun_report",
+        "title": "西安南郊何家村发现唐代窖藏文物",
+        "institution_or_author": "陕西省博物馆",
+        "type": "archaeological_report",
+        "url": ""
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高24.2厘米，口径12.4厘米，重1789克",
+    "material_and_craft": "纯银胎体，局部鎏金，錾刻工艺",
+    "shape_structure": "宽沿直口，丰肩圆鼓腹，平底圈足，肩部双耳连弓形提梁，覆盆式盒盖",
+    "key_motifs": [
+      "鹦鹉",
+      "折枝团花",
+      "鱼子纹"
+    ],
+    "color_palette": "银白色为主，局部鎏金呈现金黄色",
+    "visual_prompt_en": "A Tang dynasty silver jar with gilt decoration, 24.2 cm high, wide flared rim, straight neck, plump shoulder and round belly, flat base with ring foot, two handles on shoulder connected by an arched handle, domed cover. Pure silver body with partial gilding. On each side of the belly, a gilded parrot with spread wings and turned head is engraved, surrounded by dense scrolling floral sprays and fish-roe pattern. The parrot and flowers are gilded, contrasting with the silver background. The surface is slightly tarnished with age, showing fine engraved details. Museum lighting highlights the gilded areas.",
+    "negative_constraints": [
+      "禁止出现现代机械加工的痕迹",
+      "禁止出现非唐代风格的纹饰（如龙纹、凤纹等）",
+      "禁止罐体形状变形或比例失调",
+      "禁止出现其他材质的部件（如陶瓷、木头）",
+      "禁止背景中出现现代物品或文字"
+    ]
+  },
+  "historical_context": {
+    "era_background": "唐代（公元618-907年）是中国金银器制作的鼎盛时期，何家村窖藏出土了大量唐代金银器，反映了唐代贵族的生活方式和审美趣味。",
+    "typical_setting": "唐代贵族宴饮或储藏场景，可能用于盛放酒、水或药材。",
+    "associated_figures_and_attire": "唐代贵族，身着圆领袍、幞头，或仕女着襦裙、披帛。",
+    "anachronism_warnings": [
+      "禁止出现唐代以后的服饰（如宋明官服、清代旗袍）",
+      "禁止出现现代家具或电器",
+      "禁止使用非唐代的器物组合（如青花瓷）",
+      "禁止出现鹦鹉作为宠物在唐代场景中（唐代鹦鹉多为珍禽，但不应出现现代鸟笼）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "何家村窖藏的主人可能是唐代权贵，窖藏埋藏于安史之乱前后，银罐可能用于盛放贵重物品或药材。",
+    "visualizable_action_chain": [
+      "唐代工匠在银罐上錾刻鹦鹉纹饰",
+      "贵族在宴饮中使用银罐斟酒",
+      "窖藏埋藏过程：将银罐与其他珍宝放入陶瓮中埋入地下"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1970年西安何家村窖藏出土",
+        "现藏陕西历史博物馆",
+        "通高24.2厘米，口径12.4厘米，重1789克",
+        "纯银胎体，局部鎏金，錾刻鹦鹉纹和折枝团花"
+      ],
+      "reasonable_dramatization": [
+        "银罐的具体用途（盛酒或药材）为推测",
+        "窖藏主人身份和埋藏原因尚无定论",
+        "工匠制作场景为合理想象"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写展示",
+        "scene_summary": "银罐在博物馆展柜中缓慢旋转，灯光聚焦于鎏金鹦鹉纹饰，展现錾刻细节。",
+        "key_entities": [
+          "银罐",
+          "鹦鹉纹",
+          "鎏金"
+        ],
+        "primary_motion": "缓慢旋转",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史重现",
+        "scene_summary": "唐代工匠在作坊中錾刻银罐，手持锤子和錾子，专注地敲击银板。",
+        "key_entities": [
+          "工匠",
+          "银罐",
+          "錾刻工具"
+        ],
+        "primary_motion": "敲击錾刻",
+        "evidence_source_ids": [
+          "sxhm_archive",
+          "hejiacun_report"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "场景使用",
+        "scene_summary": "唐代贵族宴饮场景，银罐置于案上，侍女用银勺从罐中舀酒。",
+        "key_entities": [
+          "银罐",
+          "贵族",
+          "侍女",
+          "酒案"
+        ],
+        "primary_motion": "舀酒动作",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "sxhm_archive",
+      "topic": "overview",
+      "content": "唐代鎏金鹦鹉纹提梁银罐，1970年西安何家村窖藏出土，现藏陕西历史博物馆，通高24.2厘米，口径12.4厘米，重1789克，为目前出土体量最大的唐代银罐。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "sxhm_archive",
+      "topic": "craft_and_appearance",
+      "content": "宽沿直口，丰肩圆鼓腹，平底圈足，肩部双耳连弓形提梁，覆盆式盒盖。纯银胎体，局部鎏金，罐腹两侧正中各錾刻一只展翅回首的鎏金鹦鹉，周身环绕繁密折枝团花与鱼子纹。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "hejiacun_report",
+      "topic": "excavation_and_value",
+      "content": "1970年10月，陕西省西安市南郊何家村发现唐代窖藏，出土金银器、玉器、钱币等文物千余件，其中鎏金鹦鹉纹提梁银罐是重要发现之一。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "唐鎏金鹦鹉纹提梁银罐",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鎏金鹦鹉纹提梁银罐",
+      "relation": "excavated_at",
+      "object": "何家村窖藏",
+      "evidence_source_id": "hejiacun_report"
+    },
+    {
+      "subject": "唐鎏金鹦鹉纹提梁银罐",
+      "relation": "housed_in",
+      "object": "陕西历史博物馆",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鎏金鹦鹉纹提梁银罐",
+      "relation": "crafted_with",
+      "object": "纯银胎体局部鎏金",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鎏金鹦鹉纹提梁银罐",
+      "relation": "depicts_motif",
+      "object": "鹦鹉纹",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鎏金鹦鹉纹提梁银罐",
+      "relation": "similar_to",
+      "object": "舞马衔杯纹银壶",
+      "evidence_source_id": "sxhm_archive"
+    }
+  ]
+}

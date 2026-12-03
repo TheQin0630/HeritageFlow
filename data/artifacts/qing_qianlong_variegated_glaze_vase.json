@@ -1,0 +1,186 @@
+{
+  "artifact_id": "qing_qianlong_variegated_glaze_vase",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "清乾隆各种釉彩大瓶",
+    "name_en": "Qing Dynasty Qianlong Variegated Glaze Vase",
+    "aliases": [
+      "瓷母",
+      "各种釉彩大瓶"
+    ],
+    "dynasty": "清代乾隆",
+    "dynasty_norm": "清代",
+    "date_range": "乾隆年间（1736-1795）",
+    "excavation_site": "未知（传世品）",
+    "collection_museum": "故宫博物院",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：乾隆各种釉彩大瓶（瓷母）",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高86.4厘米，口径27.4厘米，足径33厘米",
+    "material_and_craft": "瓷器，集17种釉彩工艺于一身，包括仿汝釉、仿官釉、仿哥釉、仿钧釉、青花、斗彩、粉彩、珐琅彩、窑变釉、酱釉描金等",
+    "shape_structure": "洗口、长颈、圆腹、圈足，颈部对称置鎏金镂空夔凤耳",
+    "key_motifs": [
+      "吉庆有余",
+      "三阳开泰",
+      "夔凤耳",
+      "各种釉彩分层装饰"
+    ],
+    "color_palette": "多彩釉色，包括青花蓝、粉彩红、珐琅彩黄、窑变紫红、酱釉金等",
+    "visual_prompt_en": "A massive Chinese porcelain vase from the Qianlong period, 86.4 cm tall, with a flared mouth, long neck, round belly, and circular foot. Symmetrical gilt-bronze openwork handles in the shape of kui-dragons flank the neck. The surface is divided into horizontal bands, each showcasing a different glaze or enamel technique: imitations of Ru, Guan, Ge, and Jun wares, blue-and-white, doucai, fencai, falangcai, flambé, and brown-gold painted glaze. Central medallions on the belly depict auspicious scenes such as 'abundance through the year' and 'three yang bringing peace'. Rich, vibrant colors and intricate patterns cover the entire vessel, reflecting the pinnacle of Qing dynasty ceramic craftsmanship.",
+    "negative_constraints": [
+      "禁止出现现代工业制品或塑料质感",
+      "禁止釉色过于单一或缺少层次",
+      "禁止器型比例失调或耳部缺失",
+      "禁止出现非清代风格的纹饰或文字"
+    ]
+  },
+  "historical_context": {
+    "era_background": "清乾隆时期，国力强盛，景德镇御窑厂在督陶官唐英的统筹下，制瓷工艺达到历史高峰，各种釉彩大瓶是这一时期的集大成之作。",
+    "typical_setting": "宫廷陈设或皇家殿堂，用于彰显皇家威仪与工艺成就。",
+    "associated_figures_and_attire": "乾隆皇帝、督陶官唐英；人物着装为清代宫廷服饰。",
+    "anachronism_warnings": [
+      "禁止出现现代人物或服饰",
+      "禁止出现民国或现代瓷器风格",
+      "禁止出现非清代宫廷场景"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "乾隆时期景德镇御窑厂在唐英督造下，集历代名釉与彩绘工艺之大成，烧造出各种釉彩大瓶，作为宫廷陈设重器。",
+    "visualizable_action_chain": [
+      "景德镇御窑厂内，工匠们精心绘制釉彩",
+      "唐英监督烧造过程",
+      "大瓶入窑烧制",
+      "成品陈设于宫廷殿堂"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "高86.4厘米，口径27.4厘米，足径33厘米",
+        "集17种釉彩工艺",
+        "颈部有鎏金镂空夔凤耳",
+        "腹部开光绘吉庆有余、三阳开泰等祥瑞画面",
+        "现藏故宫博物院"
+      ],
+      "reasonable_dramatization": [
+        "唐英在窑厂指导工匠的场景",
+        "乾隆皇帝观赏大瓶的想象场景"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "overview",
+        "scene_summary": "大瓶全貌展示，突出其高大器型和丰富釉彩",
+        "key_entities": [
+          "各种釉彩大瓶"
+        ],
+        "primary_motion": "缓慢旋转展示",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "detail",
+        "scene_summary": "特写颈部鎏金镂空夔凤耳和腹部开光祥瑞图案",
+        "key_entities": [
+          "夔凤耳",
+          "吉庆有余图案",
+          "三阳开泰图案"
+        ],
+        "primary_motion": "镜头推进",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "context",
+        "scene_summary": "清代宫廷殿堂中，大瓶陈设于案几上，周围有宫廷陈设",
+        "key_entities": [
+          "各种釉彩大瓶",
+          "宫廷殿堂"
+        ],
+        "primary_motion": "静态展示",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "清乾隆各种釉彩大瓶，俗称‘瓷母’，现藏故宫博物院，高86.4厘米，口径27.4厘米，足径33厘米。洗口长颈，颈部置对称鎏金镂空夔凤耳，圆腹圈足。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "自上而下分层集萃宋至清历代名釉与彩绘工艺达17种，涵盖仿汝、官、哥、钧、青花、斗彩、粉彩、珐琅彩、窑变釉、酱釉描金等。腹部主体开光绘吉庆有余、三阳开泰等祥瑞画面。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "dpm_digicol",
+      "topic": "historical_record",
+      "content": "体现清代乾隆盛世景德镇督陶官唐英统筹下的制瓷工艺集大成。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "清乾隆各种釉彩大瓶",
+      "relation": "belongs_to_dynasty",
+      "object": "清代",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清乾隆各种釉彩大瓶",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清乾隆各种釉彩大瓶",
+      "relation": "crafted_with",
+      "object": "17种釉彩工艺",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清乾隆各种釉彩大瓶",
+      "relation": "depicts_motif",
+      "object": "吉庆有余",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清乾隆各种釉彩大瓶",
+      "relation": "depicts_motif",
+      "object": "三阳开泰",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清乾隆各种釉彩大瓶",
+      "relation": "associated_with_person",
+      "object": "唐英",
+      "evidence_source_id": "dpm_digicol"
+    }
+  ]
+}

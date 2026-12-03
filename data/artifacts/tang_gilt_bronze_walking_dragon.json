@@ -1,0 +1,213 @@
+{
+  "artifact_id": "tang_gilt_bronze_walking_dragon",
+  "metadata": {
+    "name_zh": "唐鎏金铁芯铜龙",
+    "name_en": "Tang Gilt Bronze Walking Dragon with Iron Core",
+    "aliases": [
+      "鎏金铁芯铜龙",
+      "唐代走龙"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "唐代（公元618–907年）",
+    "excavation_site": "陕西省西安市南郊草场坡",
+    "excavation_year": "1975",
+    "collection_museum": "陕西历史博物馆",
+    "collection_grade": "一级文物",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "sxhm_archive_dragon",
+        "title": "陕西历史博物馆馆藏档案：鎏金铁芯铜龙",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      },
+      {
+        "source_id": "tang_ritual_text",
+        "title": "唐代道教投龙简仪轨相关文献记载",
+        "institution_or_author": "历史文献（道教典籍）",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高34厘米，重2.8公斤",
+    "material_and_craft": "内部铸铁芯，外包铜铸，通体鎏金。铸造与鎏金工艺结合，体现唐代金属工艺的高超水平。",
+    "shape_structure": "龙体呈S形昂首疾走姿态，张口吐舌，双角后伸，细颈长尾，背生火焰状锯齿背脊，三趾长爪蹬地蓄势腾飞。",
+    "key_motifs": [
+      "S形走龙",
+      "火焰状锯齿背脊",
+      "三趾长爪",
+      "昂首吐舌",
+      "双角后伸"
+    ],
+    "color_palette": "通体鎏金，金黄色泽，局部因氧化呈暗金或铜绿色。",
+    "visual_prompt_en": "A Tang dynasty gilt bronze walking dragon with an iron core, 34 cm tall, S-shaped body in a dynamic striding pose, head raised, mouth open with tongue out, two horns swept back, slender neck and long tail, flame-like serrated dorsal ridge, three-toed long claws gripping the ground as if about to soar, overall gilded surface with golden sheen, exquisite metalwork, powerful and vigorous style of High Tang, studio lighting, museum artifact photography, ultra-detailed.",
+    "negative_constraints": [
+      "禁止出现宋明清时期盘绕富态的龙形特征",
+      "禁止龙体呈僵直或静态盘坐姿态",
+      "禁止添加非唐代风格的装饰纹样（如云纹、海水江崖纹等后世纹饰）",
+      "禁止出现现代工具或修复痕迹",
+      "禁止龙爪为五趾或四趾（唐代走龙为三趾）"
+    ]
+  },
+  "historical_context": {
+    "era_background": "唐代（公元618–907年）是中国封建社会的鼎盛时期，国力强盛，文化繁荣，道教被奉为国教，投龙简祈福仪轨盛行。",
+    "typical_setting": "唐代宫廷、道观或名山大川的祭祀场所，常用于投龙简仪式，将金龙、玉简等投入山水之中以祈福禳灾。",
+    "associated_figures_and_attire": "唐代皇室成员、道士、官员等，身着唐代典型服饰（圆领袍、幞头、道袍等）。",
+    "anachronism_warnings": [
+      "禁止出现宋明清时期的龙纹服饰或建筑元素",
+      "禁止出现现代或非唐代的祭祀器具",
+      "禁止将龙形与后世常见的盘龙、团龙混淆"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "唐代道教投龙简仪式中，金龙作为重要法器，与玉简、金钮等一同投入洞天福地，以沟通天地、祈福消灾。此龙或为投龙简中的金龙，体现盛唐道教信仰与金属工艺的完美结合。",
+    "visualizable_action_chain": [
+      "唐代工匠铸造铁芯、包铜、鎏金，精心制作走龙",
+      "道士在名山投龙简仪式中，手持金龙与玉简，口诵经文",
+      "金龙被投入山谷溪流，瞬间金光闪耀，仿佛腾空而起"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1975年西安南郊草场坡出土",
+        "现藏陕西历史博物馆",
+        "高34厘米，重2.8公斤",
+        "内部铸铁芯，外包铜铸并通体鎏金",
+        "龙体呈S形昂首疾走姿态，张口吐舌，双角后伸，细颈长尾，背生火焰状锯齿背脊，三趾长爪",
+        "唐代走龙瘦劲有力，与宋明清盘绕富态龙形截然不同",
+        "常用于道教投龙简祈福仪轨"
+      ],
+      "reasonable_dramatization": [
+        "工匠铸造时的场景细节（如熔炉、锤揲等）",
+        "投龙简仪式的具体流程与参与人物",
+        "金龙被投入山水时的光影效果"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "文物特写",
+        "scene_summary": "博物馆展柜内，鎏金铁芯铜龙在灯光下熠熠生辉，镜头缓慢环绕，展现其S形动态与鎏金细节。",
+        "key_entities": [
+          "鎏金铁芯铜龙",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "镜头缓慢平移与旋转",
+        "evidence_source_ids": [
+          "sxhm_archive_dragon"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景再现",
+        "scene_summary": "唐代道士在山巅举行投龙简仪式，手持金龙与玉简，周围云雾缭绕，气氛庄重。",
+        "key_entities": [
+          "道士",
+          "金龙",
+          "玉简",
+          "山巅",
+          "祭坛"
+        ],
+        "primary_motion": "道士挥袖投掷金龙，金龙在空中划出金色弧线",
+        "evidence_source_ids": [
+          "tang_ritual_text",
+          "sxhm_archive_dragon"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "工艺展示",
+        "scene_summary": "唐代工匠作坊内，工匠正在为铜龙进行鎏金处理，铁芯与铜壳结合处细节可见。",
+        "key_entities": [
+          "工匠",
+          "铜龙",
+          "铁芯",
+          "鎏金工具",
+          "炉火"
+        ],
+        "primary_motion": "工匠手持工具细致打磨，金汞齐涂抹后烘烤，金光渐显",
+        "evidence_source_ids": [
+          "sxhm_archive_dragon"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "sxhm_archive_dragon",
+      "topic": "overview",
+      "content": "唐代鎏金铁芯铜龙，1975年西安南郊草场坡出土，现藏陕西历史博物馆，高34厘米，重2.8公斤。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "sxhm_archive_dragon",
+      "topic": "craft_and_appearance",
+      "content": "内部铸铁芯，外包铜铸并通体鎏金。龙体呈S形昂首疾走姿态，张口吐舌，双角后伸，细颈长尾，背生火焰状锯齿背脊，三趾长爪蹬地蓄势腾飞，充满盛唐雄浑矫健气象。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "sxhm_archive_dragon",
+      "topic": "historical_record",
+      "content": "与宋明清盘绕富态龙形截然不同，唐代走龙瘦劲有力，常用于道教投龙简祈福仪轨。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "tang_ritual_text",
+      "topic": "usage_and_ritual",
+      "content": "道教投龙简仪式中，金龙与玉简、金钮等一同投入名山大川，以祈福禳灾。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "唐鎏金铁芯铜龙",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "sxhm_archive_dragon"
+    },
+    {
+      "subject": "唐鎏金铁芯铜龙",
+      "relation": "excavated_at",
+      "object": "西安南郊草场坡",
+      "evidence_source_id": "sxhm_archive_dragon"
+    },
+    {
+      "subject": "唐鎏金铁芯铜龙",
+      "relation": "housed_in",
+      "object": "陕西历史博物馆",
+      "evidence_source_id": "sxhm_archive_dragon"
+    },
+    {
+      "subject": "唐鎏金铁芯铜龙",
+      "relation": "crafted_with",
+      "object": "铁芯铜铸鎏金",
+      "evidence_source_id": "sxhm_archive_dragon"
+    },
+    {
+      "subject": "唐鎏金铁芯铜龙",
+      "relation": "depicts_motif",
+      "object": "S形走龙",
+      "evidence_source_id": "sxhm_archive_dragon"
+    },
+    {
+      "subject": "唐鎏金铁芯铜龙",
+      "relation": "associated_with_event",
+      "object": "道教投龙简仪式",
+      "evidence_source_id": "tang_ritual_text"
+    }
+  ]
+}

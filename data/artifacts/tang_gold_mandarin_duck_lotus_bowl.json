@@ -1,0 +1,197 @@
+{
+  "artifact_id": "tang_gold_mandarin_duck_lotus_bowl",
+  "metadata": {
+    "name_zh": "唐鸳鸯莲瓣纹金碗",
+    "name_en": "Tang Gold Bowl with Mandarin Duck and Lotus Petal Motifs",
+    "aliases": [
+      "鸳鸯莲瓣纹金碗",
+      "何家村金碗"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "唐代",
+    "excavation_site": "西安何家村窖藏",
+    "excavation_year": "1970",
+    "collection_museum": "陕西历史博物馆",
+    "category": "金银器",
+    "category_norm": "金银器",
+    "sources": [
+      {
+        "source_id": "sxhm_archive",
+        "title": "陕西历史博物馆馆藏档案：鸳鸯莲瓣纹金碗（何家村窖藏）",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高5.5厘米，口径13.7厘米，重392克",
+    "material_and_craft": "纯金锤揲成型，外壁锤出莲瓣，錾刻纹饰，内壁鱼子纹地",
+    "shape_structure": "敞口，深弧腹，喇叭形圈足",
+    "key_motifs": [
+      "鸳鸯",
+      "鸿雁",
+      "狐狸",
+      "立鹿",
+      "忍冬云草纹",
+      "宝相花",
+      "鱼子纹"
+    ],
+    "color_palette": "金色",
+    "visual_prompt_en": "A pure gold bowl from the Tang Dynasty, with a flared mouth, deep curved belly, and trumpet-shaped foot. The exterior is hammered with two rows of twenty full lotus petals, the upper row engraved with mandarin ducks, wild geese, foxes, and standing deer, the lower row with honeysuckle and cloud scrolls. The interior features a fish-roe ground with a baoxiang flower motif. The bowl is radiant gold, showcasing exquisite Tang goldsmithing techniques.",
+    "negative_constraints": [
+      "禁止出现银色或鎏金效果",
+      "禁止出现舞马衔杯纹饰",
+      "禁止出现现代工具痕迹",
+      "禁止出现非唐代风格的纹饰"
+    ]
+  },
+  "historical_context": {
+    "era_background": "唐代，金银器制作繁荣，何家村窖藏是唐代金银器的重要发现。",
+    "typical_setting": "唐代贵族宴饮或供奉场景，可能用于盛放食物或作为陈设。",
+    "associated_figures_and_attire": "唐代贵族，身着圆领袍、幞头，或宫廷侍女着高腰襦裙。",
+    "anachronism_warnings": [
+      "禁止出现明清风格的服饰或器物",
+      "禁止出现现代餐具或装饰",
+      "禁止出现非唐代的纹饰如龙纹、凤纹（唐代尚未流行）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "何家村窖藏出土，可能因安史之乱等战乱而埋藏，金碗为唐代宫廷或贵族用器。",
+    "visualizable_action_chain": [
+      "唐代工匠锤揲金碗，錾刻纹饰",
+      "贵族宴饮时使用金碗",
+      "窖藏埋藏过程"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1970年西安何家村窖藏出土",
+        "现藏陕西历史博物馆",
+        "高5.5厘米，口径13.7厘米，重392克",
+        "纯金锤揲成型，外壁锤出上下两层共二十枚仰莲瓣",
+        "上层莲瓣内錾刻鸳鸯、鸿雁、狐狸、立鹿等珍禽异兽",
+        "下层饰忍冬云草纹",
+        "内壁鱼子纹地衬托宝相花",
+        "底内刻‘九两半’墨书重量"
+      ],
+      "reasonable_dramatization": [
+        "工匠制作金碗的具体场景",
+        "贵族使用金碗的宴饮场面",
+        "窖藏埋藏的原因和过程"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "制作工艺",
+        "scene_summary": "唐代工匠在作坊中锤揲金碗，錾刻莲瓣和动物纹饰",
+        "key_entities": [
+          "工匠",
+          "金碗",
+          "锤子",
+          "錾刀"
+        ],
+        "primary_motion": "工匠锤打金片，逐渐成型",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "使用场景",
+        "scene_summary": "唐代贵族宴饮，桌上摆放金碗，宾客举杯",
+        "key_entities": [
+          "贵族",
+          "金碗",
+          "宴席"
+        ],
+        "primary_motion": "宾客举杯饮酒，金碗反光",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "窖藏发现",
+        "scene_summary": "1970年考古发掘何家村窖藏，金碗出土",
+        "key_entities": [
+          "考古人员",
+          "金碗",
+          "窖藏坑"
+        ],
+        "primary_motion": "考古人员小心取出金碗",
+        "evidence_source_ids": [
+          "sxhm_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "sxhm_archive",
+      "topic": "overview",
+      "content": "唐代鸳鸯莲瓣纹金碗，1970年西安何家村窖藏出土（共两件），现藏陕西历史博物馆，高5.5厘米，口径13.7厘米，重392克。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "sxhm_archive",
+      "topic": "craft_and_appearance",
+      "content": "纯金锤揲成型，敞口，深弧腹，喇叭形圈足。外壁锤出上下两层共二十枚饱满仰莲瓣，上层莲瓣内錾刻珍禽异兽（鸳鸯、鸿雁、狐狸、立鹿等），下层饰忍冬云草纹，内壁鱼子纹地衬托宝相花，底内刻‘九两半’墨书重量。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "sxhm_archive",
+      "topic": "excavation_and_value",
+      "content": "与同窖藏纯银局部鎏金的舞马衔杯纹银壶不同，此碗通体纯金锻造、富丽堂皇。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "唐鸳鸯莲瓣纹金碗",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鸳鸯莲瓣纹金碗",
+      "relation": "excavated_at",
+      "object": "西安何家村窖藏",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鸳鸯莲瓣纹金碗",
+      "relation": "housed_in",
+      "object": "陕西历史博物馆",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鸳鸯莲瓣纹金碗",
+      "relation": "crafted_with",
+      "object": "纯金锤揲",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鸳鸯莲瓣纹金碗",
+      "relation": "depicts_motif",
+      "object": "鸳鸯莲瓣纹",
+      "evidence_source_id": "sxhm_archive"
+    },
+    {
+      "subject": "唐鸳鸯莲瓣纹金碗",
+      "relation": "similar_to",
+      "object": "舞马衔杯纹银壶",
+      "evidence_source_id": "sxhm_archive"
+    }
+  ]
+}

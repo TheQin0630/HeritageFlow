@@ -1,0 +1,835 @@
+#!/usr/bin/env python3
+"""Zero-dependency thin HTTP API & static file server wrapping HeritageFlow `src/` directly.
+
+Design contract:
+- NEVER duplicates retrieval, planning, validation, ingestion, or evaluation logic.
+- Every endpoint delegates directly to `src.kb.*`, `src.planner.*`, `src.evaluation.*`, or `run_demo.py`.
+- Supports HTTP Range requests for smooth multi-video synchronized playback.
+- Serves built frontend assets from `web/dist/` automatically when present.
+
+Usage:
+  python3 -m src.api.server --host 127.0.0.1 --port 8000
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import mimetypes
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+import uuid
+from collections import Counter
+from datetime import datetime
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.evaluation.evaluator import (
+    audit_plan_comparisons,
+    evaluate_out_of_kb_rejection,
+    evaluate_retrieval,
+)
+from src.kb.batch_ingest import DEFAULT_MANIFEST_PATH, ingest_single_item, load_manifest
+from src.kb.build_index import KB_OVERVIEW_PATH, build_index
+from src.kb.retriever import ArtifactHybridRetriever
+from src.kb.taxonomy import (
+    CANONICAL_CATEGORIES,
+    CANONICAL_DYNASTIES,
+    check_ook_collision,
+    extract_kg_triples,
+    infer_kb_tier,
+    load_ook_holdout_terms,
+    normalize_category,
+    normalize_dynasty,
+)
+from src.paths import (
+    ARTIFACTS_DIR,
+    CHUNKS_PATH,
+    PLAN_COMPARISONS_DIR,
+    REFERENCE_IMAGES_DIR,
+    ROOT,
+    SCHEMA_PATH,
+    default_video_output_base,
+)
+from src.planner.planner import (
+    export_causvid_bundle,
+    generate_plan,
+    has_valid_llm_key,
+    load_dotenv,
+)
+
+WEB_DIST_DIR = ROOT / "web" / "dist"
+
+
+class TaskManager:
+    """In-memory subprocess runner for long-running CLI tasks (batch_ingest / run_demo)."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._tasks: dict[str, dict[str, Any]] = {}
+
+    def start_subprocess(self, kind: str, title: str, cmd: list[str], on_success=None) -> dict[str, Any]:
+        task_id = uuid.uuid4().hex[:10]
+        task = {
+            "task_id": task_id,
+            "kind": kind,
+            "title": title,
+            "cmd": " ".join(cmd),
+            "status": "running",
+            "created_at": datetime.now().isoformat(timespec="seconds"),
+            "finished_at": None,
+            "return_code": None,
+            "logs": [],
+        }
+        with self._lock:
+            self._tasks[task_id] = task
+
+        def _worker() -> None:
+            try:
+                proc = subprocess.Popen(
+                    cmd,
+                    cwd=str(ROOT),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    text=True,
+                    bufsize=1,
+                )
+                assert proc.stdout is not None
+                for line in proc.stdout:
+                    clean = line.rstrip("\r\n")
+                    with self._lock:
+                        task["logs"].append(clean)
+                        if len(task["logs"]) > 400:
+                            task["logs"] = task["logs"][-400:]
+                rc = proc.wait()
+                with self._lock:
+                    task["return_code"] = rc
+                    task["status"] = "succeeded" if rc == 0 else "failed"
+                    task["finished_at"] = datetime.now().isoformat(timespec="seconds")
+                if rc == 0 and on_success:
+                    try:
+                        on_success()
+                    except Exception as exc:
+                        with self._lock:
+                            task["logs"].append(f"[POST-HOOK WARN] {exc}")
+            except Exception as exc:
+                with self._lock:
+                    task["logs"].append(f"[ERROR] {exc}")
+                    task["return_code"] = -1
+                    task["status"] = "failed"
+                    task["finished_at"] = datetime.now().isoformat(timespec="seconds")
+
+        threading.Thread(target=_worker, daemon=True).start()
+        return self.get_task(task_id)  # type: ignore[return-value]
+
+    def get_task(self, task_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            t = self._tasks.get(task_id)
+            return dict(t, logs=list(t["logs"])) if t else None
+
+    def list_tasks(self) -> list[dict[str, Any]]:
+        with self._lock:
+            items = sorted(self._tasks.values(), key=lambda x: x["created_at"], reverse=True)
+            return [dict(t, logs=t["logs"][-30:]) for t in items[:20]]
+
+
+class WorkbenchState:
+    """Thread-safe holder around the live ArtifactHybridRetriever & cached eval stats."""
+
+    def __init__(self) -> None:
+        self._lock = threading.RLock()
+        load_dotenv()
+        if not CHUNKS_PATH.exists():
+            build_index()
+        self.retriever = ArtifactHybridRetriever()
+        self.tasks = TaskManager()
+        self._eval_cache: dict[str, Any] | None = None
+
+    def reload_kb(self, rebuild: bool = False) -> dict[str, Any]:
+        with self._lock:
+            stats = build_index() if rebuild else None
+            self.retriever = ArtifactHybridRetriever()
+            self._eval_cache = None
+            return {
+                "reloaded": True,
+                "num_artifacts": len(self.retriever.artifacts),
+                "num_chunks": len(self.retriever.chunks),
+                "build_stats": stats,
+            }
+
+    def get_artifact_summary(self, rec: dict[str, Any]) -> dict[str, Any]:
+        m = rec["metadata"]
+        aid = rec["artifact_id"]
+        dyn_norm = m.get("dynasty_norm") or normalize_dynasty(m.get("dynasty", ""))
+        cat_norm = m.get("category_norm") or normalize_category(m.get("category", ""))
+        tier = infer_kb_tier(rec)
+        ref_urls = self._resolve_ref_image_urls(aid, rec)
+        triples = extract_kg_triples(rec)
+        return {
+            "artifact_id": aid,
+            "name_zh": m["name_zh"],
+            "name_en": m["name_en"],
+            "aliases": m.get("aliases", []),
+            "dynasty": m["dynasty"],
+            "dynasty_norm": dyn_norm,
+            "date_range": m.get("date_range", ""),
+            "collection_museum": m["collection_museum"],
+            "collection_grade": m.get("collection_grade", ""),
+            "category": m["category"],
+            "category_norm": cat_norm,
+            "kb_tier": tier,
+            "passages_count": len(rec.get("source_passages", [])),
+            "shots_count": len(rec.get("narrative_cues", {}).get("suggested_shots", [])),
+            "negative_constraints_count": len(rec.get("visual_spec", {}).get("negative_constraints", [])),
+            "kg_triples_count": len(triples),
+            "reference_image_urls": ref_urls,
+            "has_local_reference": len(ref_urls) > 0,
+        }
+
+    def _resolve_ref_image_urls(self, artifact_id: str, rec: dict[str, Any]) -> list[str]:
+        urls: list[str] = []
+        seen: set[str] = set()
+        for rel in rec.get("media_assets", {}).get("reference_images", []) or []:
+            p = (ROOT / rel).resolve()
+            if p.exists() and p.is_file():
+                try:
+                    sub = p.relative_to(REFERENCE_IMAGES_DIR.resolve())
+                    u = f"/media/refs/{urllib.parse.quote(sub.as_posix())}"
+                    if u not in seen:
+                        seen.add(u)
+                        urls.append(u)
+                except ValueError:
+                    pass
+        ref_dir = REFERENCE_IMAGES_DIR / artifact_id
+        if ref_dir.exists():
+            for fp in sorted(ref_dir.iterdir()):
+                if fp.is_file() and fp.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+                    u = f"/media/refs/{urllib.parse.quote(f'{artifact_id}/{fp.name}')}"
+                    if u not in seen:
+                        seen.add(u)
+                        urls.append(u)
+        return urls
+
+    def get_artifact_detail(self, artifact_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            rec = self.retriever.artifacts.get(artifact_id)
+            if not rec:
+                return None
+            summary = self.get_artifact_summary(rec)
+            return {
+                **summary,
+                "record": rec,
+                "kg_triples": extract_kg_triples(rec),
+            }
+
+    def list_artifacts(
+        self,
+        q: str = "",
+        dynasty: str = "",
+        category: str = "",
+        tier: str = "",
+    ) -> list[dict[str, Any]]:
+        with self._lock:
+            items = [self.get_artifact_summary(rec) for rec in self.retriever.artifacts.values()]
+        q_low = q.strip().lower()
+        filtered: list[dict[str, Any]] = []
+        for it in items:
+            if dynasty and it["dynasty_norm"] != dynasty and dynasty not in it["dynasty"]:
+                continue
+            if category and it["category_norm"] != category and category not in it["category"]:
+                continue
+            if tier and it["kb_tier"] != tier:
+                continue
+            if q_low:
+                hay = " ".join(
+                    [
+                        it["artifact_id"],
+                        it["name_zh"],
+                        it["name_en"],
+                        *it["aliases"],
+                        it["dynasty"],
+                        it["collection_museum"],
+                        it["category"],
+                    ]
+                ).lower()
+                if q_low not in hay:
+                    continue
+            filtered.append(it)
+        filtered.sort(key=lambda x: (0 if x["kb_tier"] == "gold" else 1, x["dynasty_norm"], x["artifact_id"]))
+        return filtered
+
+    def get_overview(self) -> dict[str, Any]:
+        with self._lock:
+            artifacts = [self.get_artifact_summary(r) for r in self.retriever.artifacts.values()]
+            num_chunks = len(self.retriever.chunks)
+
+        dyn_dist = dict(Counter(a["dynasty_norm"] for a in artifacts))
+        cat_dist = dict(Counter(a["category_norm"] for a in artifacts))
+        tier_dist = dict(Counter(a["kb_tier"] for a in artifacts))
+        total_triples = sum(a["kg_triples_count"] for a in artifacts)
+        ref_count = sum(1 for a in artifacts if a["has_local_reference"])
+
+        staging_total = 0
+        staging_pending = 0
+        if DEFAULT_MANIFEST_PATH.exists():
+            try:
+                manifest_items = load_manifest(DEFAULT_MANIFEST_PATH)
+                staging_total = len(manifest_items)
+                existing_ids = {a["artifact_id"] for a in artifacts}
+                staging_pending = sum(1 for it in manifest_items if it.get("artifact_id") not in existing_ids)
+            except Exception:
+                pass
+
+        return {
+            "num_artifacts": len(artifacts),
+            "num_chunks": num_chunks,
+            "num_kg_triples": total_triples,
+            "local_ref_images_count": ref_count,
+            "tiers": tier_dist,
+            "dynasties": dyn_dist,
+            "categories": cat_dist,
+            "canonical_dynasties": CANONICAL_DYNASTIES,
+            "canonical_categories": CANONICAL_CATEGORIES,
+            "llm_ready": has_valid_llm_key(),
+            "llm_model": os.environ.get("LLM_MODEL", "deepseek-chat"),
+            "ook_holdout_count": len(load_ook_holdout_terms()),
+            "staging_manifest": {
+                "path": str(DEFAULT_MANIFEST_PATH.relative_to(ROOT)),
+                "total": staging_total,
+                "pending": staging_pending,
+            },
+            "video_experiments_count": len(self.list_video_experiments()),
+        }
+
+    def list_staging_manifest(self) -> list[dict[str, Any]]:
+        if not DEFAULT_MANIFEST_PATH.exists():
+            return []
+        items = load_manifest(DEFAULT_MANIFEST_PATH)
+        with self._lock:
+            existing_ids = set(self.retriever.artifacts.keys())
+        out = []
+        for it in items:
+            aid = it.get("artifact_id", "")
+            out.append(
+                {
+                    "artifact_id": aid,
+                    "name_zh": it.get("name_zh", ""),
+                    "dynasty": it.get("dynasty", ""),
+                    "category": it.get("category", ""),
+                    "collection_museum": it.get("collection_museum", ""),
+                    "source_url": it.get("source_url", ""),
+                    "ingested": aid in existing_ids,
+                }
+            )
+        return out
+
+    def get_eval_summary(self, refresh: bool = False) -> dict[str, Any]:
+        with self._lock:
+            if self._eval_cache is not None and not refresh:
+                return self._eval_cache
+
+        retrieval = evaluate_retrieval(backend="tfidf", top_k=5)
+        ook = evaluate_out_of_kb_rejection(backend="tfidf")
+        plan_audits = audit_plan_comparisons()
+
+        comparisons_detail: list[dict[str, Any]] = []
+        if PLAN_COMPARISONS_DIR.exists():
+            for fp in sorted(PLAN_COMPARISONS_DIR.glob("*_plan_comparison.json")):
+                try:
+                    comparisons_detail.append(json.loads(fp.read_text(encoding="utf-8")))
+                except Exception:
+                    pass
+
+        payload = {
+            "retrieval": retrieval,
+            "out_of_kb": ook,
+            "plan_audits": plan_audits,
+            "plan_comparisons": comparisons_detail,
+            "evaluated_at": datetime.now().isoformat(timespec="seconds"),
+        }
+        with self._lock:
+            self._eval_cache = payload
+        return payload
+
+    def list_video_experiments(self) -> list[dict[str, Any]]:
+        base = default_video_output_base()
+        if not base.exists():
+            return []
+        experiments: list[dict[str, Any]] = []
+        for report_fp in sorted(base.glob("**/comparison_report.json")):
+            exp_dir = report_fp.parent
+            if exp_dir.name.startswith("_archive"):
+                continue
+            try:
+                report = json.loads(report_fp.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            rel_dir = exp_dir.relative_to(base).as_posix()
+            runs_out: list[dict[str, Any]] = []
+            for run_key, run_meta in report.get("runs", {}).items():
+                mp4_name = Path(run_meta.get("video_path", f"{run_key}.mp4")).name
+                mp4_fp = exp_dir / mp4_name
+                sheet_fp = exp_dir / f"{run_key}_sheet.jpg"
+                runs_out.append(
+                    {
+                        "run_id": run_key,
+                        "prompts_type": run_meta.get("prompts", ""),
+                        "routing_mode": run_meta.get("routing_mode", ""),
+                        "use_reference": bool(run_meta.get("use_reference", False)),
+                        "total_frames": run_meta.get("total_frames", 0),
+                        "duration_sec": run_meta.get("duration_sec", 0.0),
+                        "shots": run_meta.get("shots", []),
+                        "video_url": (
+                            f"/media/videos/{urllib.parse.quote(f'{rel_dir}/{mp4_name}')}"
+                            if mp4_fp.exists()
+                            else None
+                        ),
+                        "sheet_url": (
+                            f"/media/videos/{urllib.parse.quote(f'{rel_dir}/{sheet_fp.name}')}"
+                            if sheet_fp.exists()
+                            else None
+                        ),
+                    }
+                )
+            experiments.append(
+                {
+                    "experiment_id": rel_dir,
+                    "title": exp_dir.name,
+                    "engine_version": report.get("engine_version", "v3"),
+                    "seed": report.get("seed"),
+                    "max_carry_chain": report.get("max_carry_chain"),
+                    "prompts": report.get("prompts", {}),
+                    "runs": runs_out,
+                }
+            )
+        return experiments
+
+
+STATE = WorkbenchState()
+
+
+class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, format: str, *args: Any) -> None:  # noqa: A003
+        # Concise structured access log
+        sys.stderr.write(f"[{datetime.now().strftime('%H:%M:%S')}] {self.command} {self.path} -> {args[1] if len(args) > 1 else ''}\n")
+
+    def _send_cors_headers(self) -> None:
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
+    def _send_json(self, data: Any, status: int = 200) -> None:
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self._send_cors_headers()
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json_body(self) -> dict[str, Any]:
+        length = int(self.headers.get("Content-Length", "0") or "0")
+        if length <= 0:
+            return {}
+        raw = self.rfile.read(length)
+        return json.loads(raw.decode("utf-8"))
+
+    def _serve_file_with_range(self, file_path: Path) -> None:
+        if not file_path.exists() or not file_path.is_file():
+            self._send_json({"error": "File not found"}, status=404)
+            return
+
+        file_size = file_path.stat().st_size
+        ctype, _ = mimetypes.guess_type(str(file_path))
+        ctype = ctype or "application/octet-stream"
+        range_header = self.headers.get("Range")
+
+        if range_header:
+            m = re.match(r"bytes=(\d*)-(\d*)", range_header.strip())
+            if m:
+                start_s, end_s = m.groups()
+                start = int(start_s) if start_s else 0
+                end = int(end_s) if end_s else file_size - 1
+                end = min(end, file_size - 1)
+                if start > end or start >= file_size:
+                    self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+                    self.send_header("Content-Range", f"bytes */{file_size}")
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                chunk_len = end - start + 1
+                self.send_response(HTTPStatus.PARTIAL_CONTENT)
+                self._send_cors_headers()
+                self.send_header("Content-Type", ctype)
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
+                self.send_header("Content-Length", str(chunk_len))
+                self.end_headers()
+                with file_path.open("rb") as f:
+                    f.seek(start)
+                    remaining = chunk_len
+                    while remaining > 0:
+                        buf = f.read(min(65536, remaining))
+                        if not buf:
+                            break
+                        self.wfile.write(buf)
+                        remaining -= len(buf)
+                return
+
+        self.send_response(HTTPStatus.OK)
+        self._send_cors_headers()
+        self.send_header("Content-Type", ctype)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(file_size))
+        self.end_headers()
+        with file_path.open("rb") as f:
+            while True:
+                buf = f.read(65536)
+                if not buf:
+                    break
+                self.wfile.write(buf)
+
+    def _safe_subpath(self, base_dir: Path, rel_path: str) -> Path | None:
+        decoded = urllib.parse.unquote(rel_path).lstrip("/")
+        candidate = (base_dir / decoded).resolve()
+        try:
+            candidate.relative_to(base_dir.resolve())
+        except ValueError:
+            return None
+        return candidate
+
+    def do_OPTIONS(self) -> None:  # noqa: N802
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self._send_cors_headers()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def do_GET(self) -> None:  # noqa: N802
+        parsed = urllib.parse.urlsplit(self.path)
+        path = parsed.path
+        qs = urllib.parse.parse_qs(parsed.query)
+
+        try:
+            if path == "/api/health":
+                self._send_json({"ok": True, "service": "HeritageFlow Thin API"})
+                return
+
+            if path == "/api/overview":
+                self._send_json(STATE.get_overview())
+                return
+
+            if path == "/api/artifacts":
+                items = STATE.list_artifacts(
+                    q=qs.get("q", [""])[0],
+                    dynasty=qs.get("dynasty", [""])[0],
+                    category=qs.get("category", [""])[0],
+                    tier=qs.get("tier", [""])[0],
+                )
+                self._send_json({"items": items, "total": len(items)})
+                return
+
+            if path.startswith("/api/artifacts/"):
+                aid = urllib.parse.unquote(path[len("/api/artifacts/") :]).strip("/")
+                detail = STATE.get_artifact_detail(aid)
+                if not detail:
+                    self._send_json({"error": f"Artifact not found: {aid}"}, status=404)
+                    return
+                self._send_json(detail)
+                return
+
+            if path == "/api/kb/staging":
+                items = STATE.list_staging_manifest()
+                self._send_json({"items": items, "total": len(items)})
+                return
+
+            if path == "/api/eval/summary":
+                refresh = qs.get("refresh", ["0"])[0] in {"1", "true", "yes"}
+                self._send_json(STATE.get_eval_summary(refresh=refresh))
+                return
+
+            if path == "/api/videos/experiments":
+                self._send_json({"experiments": STATE.list_video_experiments()})
+                return
+
+            if path == "/api/tasks":
+                self._send_json({"tasks": STATE.tasks.list_tasks()})
+                return
+
+            if path.startswith("/api/tasks/"):
+                tid = path[len("/api/tasks/") :].strip("/")
+                t = STATE.tasks.get_task(tid)
+                if not t:
+                    self._send_json({"error": f"Task not found: {tid}"}, status=404)
+                    return
+                self._send_json(t)
+                return
+
+            if path.startswith("/media/videos/"):
+                target = self._safe_subpath(default_video_output_base(), path[len("/media/videos/") :])
+                if not target:
+                    self._send_json({"error": "Invalid media path"}, status=400)
+                    return
+                self._serve_file_with_range(target)
+                return
+
+            if path.startswith("/media/refs/"):
+                target = self._safe_subpath(REFERENCE_IMAGES_DIR, path[len("/media/refs/") :])
+                if not target:
+                    self._send_json({"error": "Invalid reference path"}, status=400)
+                    return
+                self._serve_file_with_range(target)
+                return
+
+            # Static SPA fallback when web/dist is built
+            if WEB_DIST_DIR.exists():
+                rel = "index.html" if path in {"", "/"} else path.lstrip("/")
+                target = self._safe_subpath(WEB_DIST_DIR, rel)
+                if target and target.exists() and target.is_file():
+                    self._serve_file_with_range(target)
+                    return
+                index_fp = WEB_DIST_DIR / "index.html"
+                if index_fp.exists():
+                    self._serve_file_with_range(index_fp)
+                    return
+
+            self._send_json(
+                {
+                    "error": "Not found",
+                    "hint": "API routes live under /api/*. Build frontend with `cd web && npm run build` or run Vite dev server.",
+                },
+                status=404,
+            )
+        except Exception as exc:
+            self._send_json({"error": str(exc)}, status=500)
+
+    def do_POST(self) -> None:  # noqa: N802
+        parsed = urllib.parse.urlsplit(self.path)
+        path = parsed.path
+
+        try:
+            body = self._read_json_body()
+
+            if path == "/api/search":
+                query = (body.get("query") or "").strip()
+                if not query:
+                    self._send_json({"error": "query 不能为空"}, status=400)
+                    return
+                mode = body.get("mode", "hybrid")
+                top_k = int(body.get("top_k", 5))
+                dynasty = body.get("dynasty") or None
+                museum = body.get("museum") or None
+
+                t0 = time.perf_counter()
+                with STATE._lock:
+                    pack = STATE.retriever.get_knowledge_pack(
+                        query=query, top_k=top_k, mode=mode, dynasty=dynasty, museum=museum
+                    )
+                    hits = STATE.retriever.search(
+                        query=query, top_k=top_k, mode=mode, dynasty=dynasty, museum=museum
+                    )
+                elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+                self._send_json({"elapsed_ms": elapsed_ms, "knowledge_pack": pack, "raw_hits": hits})
+                return
+
+            if path == "/api/plan":
+                query = (body.get("query") or "").strip()
+                if not query:
+                    self._send_json({"error": "query 不能为空"}, status=400)
+                    return
+                retrieval_mode = body.get("retrieval_mode", "hybrid")
+                planner_mode = body.get("planner_mode", "offline")
+                if planner_mode not in {"offline", "llm", "auto"}:
+                    planner_mode = "offline"
+                top_k = int(body.get("top_k", 5))
+                export_bundle = bool(body.get("export_bundle", True))
+
+                t0 = time.perf_counter()
+                with STATE._lock:
+                    pack = STATE.retriever.get_knowledge_pack(query=query, top_k=top_k, mode=retrieval_mode)
+                if not pack.get("matched"):
+                    self._send_json(
+                        {
+                            "matched": False,
+                            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+                            "knowledge_pack": pack,
+                            "plan": None,
+                        }
+                    )
+                    return
+
+                plan = generate_plan(
+                    user_request=query,
+                    knowledge_pack=pack,
+                    planner_mode=planner_mode,
+                    prefer_dynamic=(planner_mode == "llm"),
+                )
+                exported_paths: dict[str, str] = {}
+                if export_bundle:
+                    bundle = export_causvid_bundle(plan)
+                    exported_paths = {k: str(v.relative_to(ROOT)) for k, v in bundle.items()}
+
+                aid = plan["target_artifact"]["artifact_id"]
+                rec = STATE.retriever.artifacts.get(aid)
+                ref_urls = STATE._resolve_ref_image_urls(aid, rec) if rec else []
+
+                cli_cmd = (
+                    f'python3 run_demo.py --query "{query}" --planner-mode {planner_mode} '
+                    f"--mode remote"
+                )
+                self._send_json(
+                    {
+                        "matched": True,
+                        "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+                        "knowledge_pack": pack,
+                        "plan": plan,
+                        "exported": exported_paths,
+                        "reference_image_urls": ref_urls,
+                        "cli_command": cli_cmd,
+                    }
+                )
+                return
+
+            if path == "/api/kb/ingest":
+                name_zh = (body.get("name_zh") or "").strip()
+                source_text = (body.get("source_text") or "").strip()
+                if not name_zh or not source_text:
+                    self._send_json({"error": "请填写文物名称与权威介绍文本"}, status=400)
+                    return
+                if not has_valid_llm_key():
+                    self._send_json({"error": "未配置有效的 LLM API Key（请检查 .env）"}, status=400)
+                    return
+
+                dry_run = bool(body.get("dry_run", False))
+                overwrite = bool(body.get("overwrite", False))
+                allow_ook = bool(body.get("allow_ook", False))
+                schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+                item = {
+                    "artifact_id": (body.get("artifact_id") or "").strip() or None,
+                    "name_zh": name_zh,
+                    "dynasty": (body.get("dynasty") or "").strip(),
+                    "category": (body.get("category") or "").strip(),
+                    "collection_museum": (body.get("collection_museum") or "").strip(),
+                    "source_title": (body.get("source_title") or "").strip() or None,
+                    "source_institution": (body.get("source_institution") or body.get("collection_museum") or "").strip() or None,
+                    "source_url": (body.get("source_url") or "").strip() or None,
+                    "source_text": source_text,
+                    "kb_tier": body.get("kb_tier") or "silver",
+                }
+                result = ingest_single_item(
+                    item=item,
+                    schema=schema,
+                    model=os.environ.get("LLM_MODEL", "deepseek-chat"),
+                    overwrite=overwrite,
+                    dry_run=dry_run,
+                    allow_ook=allow_ook,
+                )
+                if result["status"] == "ingested":
+                    STATE.reload_kb(rebuild=True)
+                status_code = 200 if result["status"] in {"ingested", "dry_run_ok", "skipped_existing"} else 400
+                self._send_json(result, status=status_code)
+                return
+
+            if path == "/api/kb/batch-ingest":
+                limit = int(body.get("limit", 5))
+                workers = max(1, min(int(body.get("workers", 3)), 6))
+                dry_run = bool(body.get("dry_run", False))
+                only_ids = body.get("only_ids") or []
+                cmd = [
+                    sys.executable,
+                    "-m",
+                    "src.kb.batch_ingest",
+                    "--manifest",
+                    str(DEFAULT_MANIFEST_PATH),
+                    "--workers",
+                    str(workers),
+                ]
+                if limit > 0 and not only_ids:
+                    cmd.extend(["--limit", str(limit)])
+                if only_ids:
+                    cmd.append("--only-ids")
+                    cmd.extend(str(x) for x in only_ids)
+                if dry_run:
+                    cmd.append("--dry-run")
+
+                title = f"批量入库 Tier-2 ({'Dry-Run ' if dry_run else ''}{len(only_ids) if only_ids else f'limit={limit}'})"
+                task = STATE.tasks.start_subprocess(
+                    kind="batch_ingest",
+                    title=title,
+                    cmd=cmd,
+                    on_success=(lambda: STATE.reload_kb(rebuild=False)) if not dry_run else None,
+                )
+                self._send_json(task, status=202)
+                return
+
+            if path == "/api/kb/rebuild-index":
+                res = STATE.reload_kb(rebuild=True)
+                self._send_json(res)
+                return
+
+            if path == "/api/run-demo":
+                query = (body.get("query") or "").strip()
+                if not query:
+                    self._send_json({"error": "query 不能为空"}, status=400)
+                    return
+                mode = body.get("mode", "remote")
+                planner_mode = body.get("planner_mode", "offline")
+                dry_run = bool(body.get("dry_run", True))
+                routing_mode = body.get("routing_mode", "routed")
+                cmd = [
+                    sys.executable,
+                    str(ROOT / "run_demo.py"),
+                    "--query",
+                    query,
+                    "--mode",
+                    mode,
+                    "--planner-mode",
+                    planner_mode,
+                    "--routing-mode",
+                    routing_mode,
+                ]
+                if dry_run:
+                    cmd.append("--dry-run")
+                task = STATE.tasks.start_subprocess(
+                    kind="run_demo",
+                    title=f"run_demo ({mode}{', dry-run' if dry_run else ''}): {query[:24]}",
+                    cmd=cmd,
+                )
+                self._send_json(task, status=202)
+                return
+
+            self._send_json({"error": f"Unknown endpoint: {path}"}, status=404)
+        except Exception as exc:
+            self._send_json({"error": str(exc)}, status=500)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run HeritageFlow Thin HTTP API + Web Workbench Server")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8000)
+    args = parser.parse_args()
+
+    server = ThreadingHTTPServer((args.host, args.port), HeritageFlowRequestHandler)
+    print(f"=== HeritageFlow Workbench API running on http://{args.host}:{args.port} ===", flush=True)
+    print(f"    Core KB: {len(STATE.retriever.artifacts)} artifacts, {len(STATE.retriever.chunks)} chunks", flush=True)
+    print(f"    Static Web UI: {'ENABLED (' + str(WEB_DIST_DIR) + ')' if WEB_DIST_DIR.exists() else 'DEV MODE (start Vite in web/)'}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nShutting down server...")
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

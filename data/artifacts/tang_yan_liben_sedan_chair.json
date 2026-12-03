@@ -1,0 +1,220 @@
+{
+  "artifact_id": "tang_yan_liben_sedan_chair",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "唐阎立本《步辇图》",
+    "name_en": "Emperor Taizong Receiving the Tibetan Envoy (Sedan Chair Scroll) by Yan Liben",
+    "aliases": [
+      "步辇图",
+      "步辇图卷"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "贞观十五年（641年）题材，宋摹本",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "书画法帖",
+    "category_norm": "书画法帖",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：阎立本步辇图卷",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "tang_huiyao",
+        "title": "唐会要·卷九十七·吐蕃",
+        "institution_or_author": "王溥",
+        "type": "historical_text"
+      },
+      {
+        "source_id": "academic_yanliben",
+        "title": "阎立本《步辇图》研究",
+        "institution_or_author": "故宫博物院研究论文",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "纵38.5厘米，横129.6厘米",
+    "material_and_craft": "绢本设色，工笔重彩",
+    "shape_structure": "手卷，横向展开，画面分左右两组人物",
+    "key_motifs": [
+      "步辇",
+      "宫女",
+      "唐太宗",
+      "禄东赞",
+      "联珠纹团锦袍",
+      "华盖",
+      "扇"
+    ],
+    "color_palette": "以朱红、石绿、赭石、墨色为主，绢底呈古铜色",
+    "visual_prompt_en": "A classical Chinese silk scroll painting in the style of Yan Liben, depicting Emperor Taizong of Tang seated on a sedan chair carried by nine court ladies with high buns and ruqun dresses, holding fans and a canopy; on the left, a red-robed official introduces the Tibetan envoy Lu Dongzan wearing a narrow-sleeved robe with linked-pearl roundel patterns, accompanied by a translator; fine brushwork, mineral pigments, historical scene of 641 CE, detailed figures, Tang dynasty court attire, horizontal composition.",
+    "negative_constraints": [
+      "禁止出现明清服饰特征如马蹄袖、顶戴花翎",
+      "禁止出现后世家具如高足桌椅",
+      "禁止将步辇画成清代轿子样式",
+      "禁止出现现代物品或文字"
+    ]
+  },
+  "historical_context": {
+    "era_background": "唐贞观年间，国力强盛，吐蕃赞普松赞干布统一青藏高原，遣使赴唐求婚，唐蕃关系进入新阶段。",
+    "typical_setting": "长安皇宫内廷，唐太宗接见吐蕃使臣的礼仪场合。",
+    "associated_figures_and_attire": "唐太宗着便服（幞头、圆领袍），宫女挽高髻、着窄袖襦裙，禄东赞着联珠纹团锦窄袖袍，礼官着红色官服。",
+    "anachronism_warnings": [
+      "禁止出现明清官服补子、顶戴",
+      "禁止出现宋代以后的高型家具",
+      "禁止将禄东赞画成清代藏族服饰"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "贞观十五年（641年），吐蕃大相禄东赞赴长安求婚，唐太宗接见，随后文成公主入藏。",
+    "visualizable_action_chain": [
+      "唐太宗端坐步辇，九名宫女抬辇执扇",
+      "鸿胪寺礼官引见禄东赞",
+      "禄东赞恭敬行礼，通译在侧",
+      "唐太宗亲切询问，气氛融洽"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "《步辇图》为宋摹本，藏故宫博物院",
+        "描绘贞观十五年唐太宗接见禄东赞",
+        "禄东赞为吐蕃赞普松赞干布派往唐朝求婚的使臣"
+      ],
+      "reasonable_dramatization": [
+        "唐太宗与禄东赞的具体对话内容",
+        "宫女抬辇的详细动作与表情",
+        "场景中的光线与氛围"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "全景展示",
+        "scene_summary": "横向展开画卷，展现唐太宗坐步辇被宫女抬行的场景",
+        "key_entities": [
+          "唐太宗",
+          "步辇",
+          "宫女",
+          "华盖"
+        ],
+        "primary_motion": "镜头从左至右缓慢平移",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "细节特写",
+        "scene_summary": "聚焦禄东赞的联珠纹团锦窄袖袍与恭敬姿态",
+        "key_entities": [
+          "禄东赞",
+          "联珠纹袍",
+          "通译"
+        ],
+        "primary_motion": "镜头推近，缓慢旋转",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "academic_yanliben"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "情景再现",
+        "scene_summary": "唐太宗与禄东赞对视交流，礼官在旁引见",
+        "key_entities": [
+          "唐太宗",
+          "禄东赞",
+          "礼官"
+        ],
+        "primary_motion": "人物微动，眼神交流",
+        "evidence_source_ids": [
+          "tang_huiyao",
+          "academic_yanliben"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "唐代阎立本《步辇图》（宋摹本），现藏故宫博物院，绢本设色，纵38.5厘米，横129.6厘米。描绘贞观十五年（641年）吐蕃赞普松赞干布派大相禄东赞赴长安求婚、唐太宗李世民端坐宫女所抬步辇亲切接见的历史瞬间。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "右侧唐太宗身着便服神态威严安详，周围九名唐代宫女挽高髻、着襦裙抬辇执扇华盖；左侧鸿胪寺礼官（红袍）引见身着联珠花纹团锦窄袖袍的吐蕃使臣禄东赞与通译。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "tang_huiyao",
+      "topic": "historical_record",
+      "content": "贞观十五年，吐蕃赞普弄赞（松赞干布）遣其相禄东赞献金五千两、宝玩数百事，请婚。太宗许以文成公主。",
+      "fact_level": "primary_historical_text"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "academic_yanliben",
+      "topic": "excavation_and_value",
+      "content": "《步辇图》是汉藏民族友好交往与文成公主入藏史实的珍贵图像实证，现存为宋摹本，保留唐代原貌。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "唐阎立本《步辇图》",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐阎立本《步辇图》",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐阎立本《步辇图》",
+      "relation": "depicts_motif",
+      "object": "步辇",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐阎立本《步辇图》",
+      "relation": "associated_with_person",
+      "object": "唐太宗",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐阎立本《步辇图》",
+      "relation": "associated_with_person",
+      "object": "禄东赞",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "唐阎立本《步辇图》",
+      "relation": "associated_with_event",
+      "object": "贞观十五年唐太宗接见吐蕃使臣",
+      "evidence_source_id": "tang_huiyao"
+    },
+    {
+      "subject": "唐阎立本《步辇图》",
+      "relation": "crafted_with",
+      "object": "绢本设色",
+      "evidence_source_id": "dpm_digicol"
+    }
+  ]
+}

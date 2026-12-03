@@ -1,0 +1,197 @@
+{
+  "artifact_id": "northern_song_ru_celadon_zun",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "汝窑天青釉弦纹樽",
+    "name_en": "Ru Kiln Celadon Zun with String Patterns",
+    "aliases": [
+      "汝窑弦纹樽",
+      "天青釉弦纹樽"
+    ],
+    "dynasty": "北宋",
+    "dynasty_norm": "北宋",
+    "date_range": "北宋晚期（约1086–1106年）",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_official",
+        "title": "故宫博物院数字文物库：汝窑天青釉弦纹樽",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "academic_ru_yao",
+        "title": "汝窑研究综述",
+        "institution_or_author": "中国古陶瓷学会",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高12.9厘米，口径18厘米，底径17.8厘米",
+    "material_and_craft": "瓷质，通体施淡天青色釉，釉面温润如玉，布满细密开片，外底有五个细小芝麻状支钉痕，露香灰色胎。",
+    "shape_structure": "仿汉代青铜樽形制，直口，直壁深腹，平底，下承三云头形矮足。外壁口沿、腹部及近足处共饰七道凸起弦纹。",
+    "key_motifs": [
+      "弦纹",
+      "云头形足",
+      "开片",
+      "支钉痕"
+    ],
+    "color_palette": "淡天青色釉，香灰色胎",
+    "visual_prompt_en": "A Northern Song Ru kiln celadon zun vessel, straight mouth, deep cylindrical body, flat base supported by three cloud-shaped short feet, seven raised string bands around the exterior at the rim, belly, and near the foot, covered overall with a pale sky-blue glaze, smooth and jade-like, with fine crackles, five tiny sesame-seed spur marks on the base revealing a fragrant-grey body, museum lighting, high detail, photorealistic.",
+    "negative_constraints": [
+      "禁止添加汉代青铜樽的饕餮纹或云雷纹装饰",
+      "禁止釉色过于鲜艳或偏绿，应为淡天青色",
+      "禁止器型比例失调，如腹部过浅或足部过高",
+      "禁止出现支钉痕以外的底足痕迹"
+    ]
+  },
+  "historical_context": {
+    "era_background": "北宋晚期，汝窑为宫廷烧造御用瓷器，烧造时间极短，约在宋哲宗至宋徽宗时期（1086–1106年），传世品不足百件。",
+    "typical_setting": "宫廷内苑、文人书房或祭祀场合，用于陈设或实用。",
+    "associated_figures_and_attire": "北宋宫廷贵族、文人雅士，身着宋代典型服饰，如圆领袍、幞头。",
+    "anachronism_warnings": [
+      "禁止出现明清风格的龙纹或彩绘",
+      "禁止出现现代瓷器烧制工具或场景",
+      "禁止人物穿着非宋代服饰"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "汝窑瓷器为北宋宫廷御用，弦纹樽仿汉代青铜樽造型，用于宫廷陈设或祭祀，象征礼制与雅趣。",
+    "visualizable_action_chain": [
+      "窑工精心修坯，施釉入窑烧制",
+      "宫廷内侍将汝窑樽陈设于案几",
+      "文人雅士赏玩瓷器，品评釉色开片"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "北宋汝窑天青釉弦纹樽现藏故宫博物院",
+        "高12.9厘米，口径18厘米，底径17.8厘米",
+        "仿汉代青铜樽形制，三云头形足，七道弦纹",
+        "淡天青色釉，细密开片，底部有五支钉痕"
+      ],
+      "reasonable_dramatization": [
+        "窑工烧制场景的具体细节",
+        "宫廷陈设的具体环境与人物互动",
+        "文人赏玩时的对话与神态"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "器物特写",
+        "scene_summary": "汝窑弦纹樽置于深色木案上，镜头缓慢环绕，展现其天青釉色与弦纹细节。",
+        "key_entities": [
+          "汝窑弦纹樽",
+          "木案",
+          "柔和灯光"
+        ],
+        "primary_motion": "镜头环绕",
+        "evidence_source_ids": [
+          "dpm_official"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景",
+        "scene_summary": "北宋宫廷内，内侍将弦纹樽陈设于案几，背景有屏风与香炉。",
+        "key_entities": [
+          "内侍",
+          "弦纹樽",
+          "案几",
+          "屏风"
+        ],
+        "primary_motion": "内侍放置器物",
+        "evidence_source_ids": [
+          "dpm_official",
+          "academic_ru_yao"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "工艺展示",
+        "scene_summary": "窑工在窑炉前观察火候，手中捧着刚出窑的汝窑瓷器。",
+        "key_entities": [
+          "窑工",
+          "窑炉",
+          "汝窑瓷器"
+        ],
+        "primary_motion": "窑工查看瓷器",
+        "evidence_source_ids": [
+          "academic_ru_yao"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_official",
+      "topic": "overview",
+      "content": "北宋汝窑天青釉弦纹樽，现藏故宫博物院，高12.9厘米，口径18厘米，底径17.8厘米。仿汉代青铜樽形制，直口，直壁深腹，平底，下承三云头形矮足。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_official",
+      "topic": "craft_and_appearance",
+      "content": "外壁口沿、腹部及近足处共饰七道凸起弦纹。通体施淡天青色釉，釉面温润如玉，布满细密开片，外底有五个细小芝麻状支钉痕，露香灰色胎。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_ru_yao",
+      "topic": "historical_record",
+      "content": "汝窑位列宋代五大名窑之首，烧造时间极短，传世品不足百件，传世弦纹樽仅见故宫博物院与大维德基金会所藏。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "汝窑天青釉弦纹樽",
+      "relation": "belongs_to_dynasty",
+      "object": "北宋",
+      "evidence_source_id": "dpm_official"
+    },
+    {
+      "subject": "汝窑天青釉弦纹樽",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_official"
+    },
+    {
+      "subject": "汝窑天青釉弦纹樽",
+      "relation": "crafted_with",
+      "object": "瓷质",
+      "evidence_source_id": "dpm_official"
+    },
+    {
+      "subject": "汝窑天青釉弦纹樽",
+      "relation": "depicts_motif",
+      "object": "弦纹",
+      "evidence_source_id": "dpm_official"
+    },
+    {
+      "subject": "汝窑天青釉弦纹樽",
+      "relation": "depicts_motif",
+      "object": "云头形足",
+      "evidence_source_id": "dpm_official"
+    },
+    {
+      "subject": "汝窑天青釉弦纹樽",
+      "relation": "similar_to",
+      "object": "大维德基金会藏汝窑弦纹樽",
+      "evidence_source_id": "academic_ru_yao"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "artifact_id": "eastern_jin_nymph_of_luo_river",
+  "metadata": {
+    "name_zh": "东晋顾恺之《洛神赋图》（宋摹本）",
+    "name_en": "Nymph of the Luo River (Song Dynasty Copy after Gu Kaizhi)",
+    "aliases": [
+      "洛神赋图",
+      "顾恺之洛神赋图卷"
+    ],
+    "dynasty": "东晋（原作）；宋代（摹本）",
+    "dynasty_norm": "魏晋南北朝",
+    "date_range": "原作约公元4世纪；摹本约12世纪",
+    "excavation_site": "传世品，无考古出土信息",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "绢本设色长卷",
+    "category_norm": "书画法帖",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：顾恺之洛神赋图卷（宋摹）",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "luoshenfu_text",
+        "title": "洛神赋",
+        "institution_or_author": "曹植",
+        "type": "historical_text"
+      },
+      {
+        "source_id": "academic_consensus_narrative",
+        "title": "中国叙事长卷绘画的开山之作——洛神赋图研究",
+        "institution_or_author": "学术共识",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "纵27.1厘米，横572.8厘米",
+    "material_and_craft": "绢本设色，线描如春蚕吐丝（高古游丝描），设色典雅",
+    "shape_structure": "长卷，连续异时同图叙事构图",
+    "key_motifs": [
+      "洛神宓妃",
+      "曹植及随从",
+      "洛水",
+      "六龙云车",
+      "文鱼",
+      "玉鸾",
+      "玉佩"
+    ],
+    "color_palette": "以矿物颜料为主，石青、石绿、朱砂、蛤白，色调古雅",
+    "visual_prompt_en": "A long horizontal silk handscroll painting in ancient Chinese style, depicting a continuous narrative scene along the Luo River. On the left, the poet Cao Zhi and his entourage stand by the riverbank, gazing at the ethereal goddess of the Luo River, who floats above the water with flowing ribbons and graceful posture. In the center, the goddess is surrounded by mythical creatures: winged fish, jade phoenixes, and a chariot drawn by six dragons. On the right, Cao Zhi sits in a boat, looking back with longing. The painting features fine, even line work like spring silkworm silk, with mineral colors of azurite, malachite, cinnabar, and shell white. The landscape elements are archaic, with figures larger than mountains and water that does not ripple. The overall composition is continuous and episodic, typical of early Chinese narrative scrolls.",
+    "negative_constraints": [
+      "禁止出现现代服饰或物品",
+      "禁止出现西方绘画透视或光影效果",
+      "禁止出现不符合六朝风格的山水比例（如人小于山）",
+      "禁止出现文字或印章遮挡主要画面"
+    ]
+  },
+  "historical_context": {
+    "era_background": "东晋时期，顾恺之根据三国曹植《洛神赋》创作，宋代摹本保留六朝绘画风貌。",
+    "typical_setting": "洛水之滨，山水树木，人物车马，神话境界。",
+    "associated_figures_and_attire": "曹植身着魏晋士人宽衣博带，随从戴笼冠；洛神穿飘逸云髻高耸的仙衣，众神形象奇异。",
+    "anachronism_warnings": [
+      "禁止出现唐代以后的服饰或家具",
+      "禁止出现宋代以后的山水画皴法",
+      "禁止出现西方神话元素"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "曹植于黄初三年（222年）作《洛神赋》，顾恺之（约344-406年）为之配图，创作中国第一幅叙事长卷。",
+    "visualizable_action_chain": [
+      "曹植率随从驻马洛水之滨，凝望洛神",
+      "洛神翩若惊鸿，婉若游龙，与曹植互赠玉佩",
+      "众神灵簇拥洛神升腾而去，六龙云车驾云",
+      "曹植乘舟追寻，怅然回首"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "顾恺之创作《洛神赋图》",
+        "宋摹本藏于故宫博物院",
+        "绢本设色，纵27.1厘米，横572.8厘米",
+        "连续异时同图叙事构图",
+        "人物线描如春蚕吐丝",
+        "山石树木保留人大于山、水不容泛的六朝风貌"
+      ],
+      "reasonable_dramatization": [
+        "曹植与洛神眼神交流的细节",
+        "洛神升腾时衣带飘动的动态",
+        "曹植乘舟时惆怅表情的刻画"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "开场：初遇",
+        "scene_summary": "曹植与随从驻马洛水之滨，遥望洛神宓妃翩若惊鸿的身影。",
+        "key_entities": [
+          "曹植",
+          "随从",
+          "洛神",
+          "洛水"
+        ],
+        "primary_motion": "曹植抬手示意，洛神衣带飘动",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "luoshenfu_text"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "发展：赠佩寄情",
+        "scene_summary": "洛神与曹植互赠玉佩，众神灵（文鱼、玉鸾）环绕。",
+        "key_entities": [
+          "洛神",
+          "曹植",
+          "玉佩",
+          "文鱼",
+          "玉鸾"
+        ],
+        "primary_motion": "玉佩传递，神灵游动",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "luoshenfu_text"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "高潮：升腾而去",
+        "scene_summary": "洛神乘六龙云车，在众神簇拥下升腾离去，曹植怅然目送。",
+        "key_entities": [
+          "洛神",
+          "六龙云车",
+          "众神",
+          "曹植"
+        ],
+        "primary_motion": "云车上升，曹植伸手挽留",
+        "evidence_source_ids": [
+          "dpm_digicol",
+          "academic_consensus_narrative"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "东晋顾恺之《洛神赋图》宋代摹本，现藏故宫博物院，绢本设色长卷，纵27.1厘米，横572.8厘米。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "人物线描如春蚕吐丝，山石树木保留‘人大于山、水不容泛’的六朝古拙风貌。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "luoshenfu_text",
+      "topic": "historical_record",
+      "content": "曹植《洛神赋》名句：‘翩若惊鸿，婉若游龙’，描述洛神宓妃的轻盈姿态。",
+      "fact_level": "primary_historical_text"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "academic_consensus_narrative",
+      "topic": "usage_and_ritual",
+      "content": "该图采用连续异时同图叙事构图，是中国叙事长卷绘画的开山之作。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "洛神赋图",
+      "relation": "belongs_to_dynasty",
+      "object": "魏晋南北朝",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "洛神赋图",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "洛神赋图",
+      "relation": "crafted_with",
+      "object": "绢本设色",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "洛神赋图",
+      "relation": "depicts_motif",
+      "object": "洛神宓妃",
+      "evidence_source_id": "luoshenfu_text"
+    },
+    {
+      "subject": "洛神赋图",
+      "relation": "associated_with_person",
+      "object": "顾恺之",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "洛神赋图",
+      "relation": "associated_with_person",
+      "object": "曹植",
+      "evidence_source_id": "luoshenfu_text"
+    },
+    {
+      "subject": "洛神赋图",
+      "relation": "set_in_scene",
+      "object": "洛水之滨",
+      "evidence_source_id": "luoshenfu_text"
+    }
+  ]
+}

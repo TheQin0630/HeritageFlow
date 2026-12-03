@@ -1,0 +1,185 @@
+{
+  "artifact_id": "song_jun_rose_purple_flowerpot",
+  "metadata": {
+    "name_zh": "钧窑玫瑰紫釉菱花式花盆",
+    "name_en": "Jun Ware Rose-Purple Glazed Lobed Flowerpot",
+    "aliases": [
+      "钧窑菱花式花盆",
+      "玫瑰紫釉花盆"
+    ],
+    "dynasty": "北宋",
+    "dynasty_norm": "北宋",
+    "date_range": "北宋（960–1127）",
+    "excavation_site": "未知（传世品）",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：钧窑玫瑰紫釉菱花式花盆",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "尺寸未提供，但同类钧窑花盆通常高约15-25厘米，口径约20-30厘米。",
+    "material_and_craft": "瓷质，高温还原焰烧制，铜红窑变釉工艺。",
+    "shape_structure": "六瓣菱花形花口，折沿，深腹下敛，下承三如意云头足，底有五个渗水圆孔并刻‘七’字编号款。",
+    "key_motifs": [
+      "菱花形口沿",
+      "如意云头足",
+      "窑变玫瑰紫与海棠红釉",
+      "蚯蚓走泥纹"
+    ],
+    "color_palette": "外壁玫瑰紫与海棠红交织，内壁天青与月白。",
+    "visual_prompt_en": "A Northern Song Jun ware flowerpot with a six-lobed mallow-shaped rim, flared lip, deep tapering body, and three ruyi-cloud-shaped feet. The exterior is covered in a vibrant copper-red transmutation glaze of rose-purple and begonia-red, while the interior shows sky-blue and moon-white tones. The glaze surface features flowing 'earthworm trail' streaks. The base has five drainage holes and an incised numeral 'seven'. The piece is displayed in a museum setting with soft lighting highlighting the glaze variations.",
+    "negative_constraints": [
+      "禁止出现非钧窑特征的青花或粉彩装饰",
+      "禁止出现与宋代不符的器型或纹饰",
+      "禁止添加现代文字或标识（除底部编号外）",
+      "禁止釉色呈现为均匀单色或过于艳丽"
+    ]
+  },
+  "historical_context": {
+    "era_background": "北宋时期，钧窑为宫廷烧造陈设用瓷，以窑变釉著称，底部刻有一至十的编号，代表尺寸递减。",
+    "typical_setting": "北宋皇家园林、宫殿案头陈设，用于种植花卉或观赏。",
+    "associated_figures_and_attire": "宫廷贵族、文人雅士；服饰为宋代典型交领右衽长袍，色彩淡雅。",
+    "anachronism_warnings": [
+      "禁止出现明清风格的家具或装饰",
+      "禁止出现现代园艺工具或塑料花盆",
+      "禁止人物穿着清代或现代服饰"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "作为北宋宫廷陈设瓷，用于皇家园林和宫殿案头，体现宋代审美与窑变工艺巅峰。",
+    "visualizable_action_chain": [
+      "窑工在窑炉前观察火候，铜红釉在还原气氛中逐渐呈现玫瑰紫色。",
+      "宫廷侍从将花盆置于案头，盆内栽种时令花卉。",
+      "文人雅士围坐欣赏花盆的釉色变化与蚯蚓走泥纹。"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "北宋钧窑产品，现藏故宫博物院。",
+        "器型为六瓣菱花式，折沿，深腹，三如意云头足。",
+        "外壁玫瑰紫与海棠红窑变釉，内壁天青与月白。",
+        "底部有五个渗水孔并刻‘七’字编号。",
+        "钧窑宫廷陈设瓷编号一至十代表尺寸递减。"
+      ],
+      "reasonable_dramatization": [
+        "窑工烧制时的场景与情绪。",
+        "宫廷中使用花盆的具体仪式或日常场景。",
+        "文人赏玩时的对话与互动。"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写",
+        "scene_summary": "花盆外壁玫瑰紫与海棠红釉色特写，镜头缓慢平移展现窑变流动纹路。",
+        "key_entities": [
+          "钧窑花盆",
+          "窑变釉",
+          "蚯蚓走泥纹"
+        ],
+        "primary_motion": "镜头缓慢平移",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "中景",
+        "scene_summary": "宋代宫廷书房内，花盆置于案头，内植兰花，阳光透过窗棂洒在釉面上。",
+        "key_entities": [
+          "花盆",
+          "案头",
+          "兰花",
+          "窗棂"
+        ],
+        "primary_motion": "光线变化",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "全景",
+        "scene_summary": "窑炉旁，窑工打开窑门，热浪中隐约可见花盆的轮廓，釉色在火光中闪烁。",
+        "key_entities": [
+          "窑炉",
+          "窑工",
+          "花盆"
+        ],
+        "primary_motion": "窑门打开，热气升腾",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "北宋钧窑玫瑰紫釉菱花式花盆，现藏故宫博物院，花口呈六瓣菱花形，折沿，深腹下敛，下承三如意云头足，底有五个渗水圆孔并刻‘七’字编号款。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "外壁施绚丽窑变玫瑰紫与海棠红釉，内壁呈天青与月白色，釉面可见如蚯蚓走泥般的流动纹路，体现铜红高温还原窑变工艺。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "dpm_digicol",
+      "topic": "historical_record",
+      "content": "宫廷陈设钧瓷编号由一至十代表尺寸递减，专为北宋皇家园林与宫殿案头陈设烧造。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "钧窑玫瑰紫釉菱花式花盆",
+      "relation": "belongs_to_dynasty",
+      "object": "北宋",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "钧窑玫瑰紫釉菱花式花盆",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "钧窑玫瑰紫釉菱花式花盆",
+      "relation": "crafted_with",
+      "object": "铜红窑变釉工艺",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "钧窑玫瑰紫釉菱花式花盆",
+      "relation": "depicts_motif",
+      "object": "蚯蚓走泥纹",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "钧窑玫瑰紫釉菱花式花盆",
+      "relation": "set_in_scene",
+      "object": "北宋皇家园林与宫殿案头陈设",
+      "evidence_source_id": "dpm_digicol"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "schema_version": "causvid_multishot_v2",
   "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
   "planner_mode": "rag_offline_spec_plan",
-  "user_request": "请为唐代（盛唐）鎏金舞马衔杯纹银壶设计多镜头历史叙事视频规划",
+  "user_request": "唐代鎏金舞马衔杯纹银壶",
   "artifact_id": "tang_gilt_silver_ewer",
   "artifact_name_zh": "鎏金舞马衔杯纹银壶",
   "artifact_name_en": "Gilt Silver Ewer with Dancing Horse Holding a Cup",

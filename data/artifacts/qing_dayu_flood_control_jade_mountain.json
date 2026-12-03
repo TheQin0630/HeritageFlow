@@ -1,0 +1,202 @@
+{
+  "artifact_id": "qing_dayu_flood_control_jade_mountain",
+  "metadata": {
+    "name_zh": "清大禹治水图玉山",
+    "name_en": "Qing Dynasty Jade Mountain Depicting Yu Controlling the Flood",
+    "aliases": [
+      "青玉大禹治水图山子",
+      "大禹治水图玉山"
+    ],
+    "dynasty": "清乾隆",
+    "dynasty_norm": "清代",
+    "date_range": "清乾隆年间（1736-1795）",
+    "excavation_site": "原石产自新疆和田密勒塔山，非考古发掘品",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "玉器",
+    "category_norm": "玉器",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：青玉大禹治水图山子",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高224厘米，宽96厘米，重5350公斤",
+    "material_and_craft": "青玉质，整玉雕琢，采用随形雕、浮雕、阴刻等技法，由扬州玉工耗时六年精雕而成",
+    "shape_structure": "山子形，依玉料天然形状雕琢成崇山峻岭，正面展现开山治水场景，背面刻乾隆御题诗及印文",
+    "key_motifs": [
+      "崇山峻岭",
+      "瀑布飞泉",
+      "苍松古木",
+      "开山凿石工匠",
+      "疏导洪水",
+      "大禹指挥",
+      "乾隆御题诗",
+      "五福五代堂古稀天子宝印文"
+    ],
+    "color_palette": "青绿色玉质，局部带天然玉皮和沁色，整体呈青灰至青绿色调",
+    "visual_prompt_en": "A massive Qing Dynasty jade mountain sculpture carved from a single block of greenish jade, 224 cm tall and 5350 kg heavy, depicting the legendary scene of Yu the Great controlling the flood. The jade surface is intricately carved with towering mountains, cascading waterfalls, ancient pine trees, and dozens of laborers quarrying rocks and channeling water, with Yu the Great directing the work. The reverse side bears an imperial poem by Emperor Qianlong and seal inscriptions. The jade has a natural greenish hue with some brownish skin, and the carving is in high relief and openwork, showing fine details of the figures and landscape. The overall shape follows the original irregular shape of the jade boulder, creating a dynamic and monumental composition.",
+    "negative_constraints": [
+      "禁止出现现代电动工具或机械雕刻痕迹",
+      "禁止出现非清代服饰的人物形象",
+      "禁止出现与玉山无关的现代建筑或元素",
+      "禁止改变玉山的整体尺寸比例和山子形态",
+      "禁止添加未见于记载的铭文或图案"
+    ]
+  },
+  "historical_context": {
+    "era_background": "清乾隆时期，国力强盛，玉器工艺达到高峰，宫廷盛行制作大型玉山子，以彰显皇权与文治武功。乾隆帝自比大禹，重视治水与疆域统一。",
+    "typical_setting": "宫廷苑囿或殿堂内陈设，作为皇家珍宝供观赏，体现皇帝对古代圣王的追慕和对治水功绩的颂扬。",
+    "associated_figures_and_attire": "大禹及工匠身着古代服饰（先秦时期风格），乾隆帝形象未直接出现，但御题诗代表其在场；清代官员可能参与制作与观赏。",
+    "anachronism_warnings": [
+      "禁止出现清代以后才有的服饰或工具",
+      "禁止将大禹描绘成清代帝王形象",
+      "禁止出现现代治水设备或机械",
+      "禁止在玉山上添加非乾隆时期的题刻"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "乾隆帝下令制作，以宋代《大禹治水图》为蓝本，由宫廷画师设计，扬州玉工耗时六年雕成，陈设于宫廷，体现乾隆对大禹治水功绩的推崇和自身治水理念。",
+    "visualizable_action_chain": [
+      "新疆和田密勒塔山开采巨大青玉原石",
+      "耗时三年将玉料运至北京",
+      "宫廷画师按宋代画样在玉料上绘制图样",
+      "玉料发往扬州，玉工耗时六年精雕细琢",
+      "雕刻完成后的玉山陈设于宫廷，乾隆帝题诗刻于背面"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "玉山高224厘米，宽96厘米，重5350公斤",
+        "原石产自新疆和田密勒塔山",
+        "运输耗时三年，雕刻耗时六年",
+        "由扬州玉工雕琢",
+        "背面刻有乾隆御题诗和‘五福五代堂古稀天子宝’印文",
+        "现藏故宫博物院"
+      ],
+      "reasonable_dramatization": [
+        "运输过程中使用大型车队和人力拖拽",
+        "扬州玉工日夜赶工的场景",
+        "乾隆帝亲自审阅图样并题诗",
+        "玉山陈设时宫廷仪仗和观赏场景"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "开采与运输",
+        "scene_summary": "新疆和田密勒塔山采玉场，工匠们用简单工具开采巨大青玉原石，随后在崎岖道路上用滚木和人力拖运，历时数年运往北京。",
+        "key_entities": [
+          "青玉原石",
+          "采玉工匠",
+          "运输车队",
+          "山路"
+        ],
+        "primary_motion": "缓慢拖运，尘土飞扬",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "设计与雕刻",
+        "scene_summary": "扬州玉作坊内，玉工们根据宫廷画师的图样，用传统砣具精心雕琢玉山，展现崇山峻岭、瀑布和人物，历时六年。",
+        "key_entities": [
+          "玉工",
+          "砣具",
+          "玉山半成品",
+          "画样"
+        ],
+        "primary_motion": "精细雕刻，玉屑飞溅",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "陈设与题诗",
+        "scene_summary": "故宫殿堂内，巨大的玉山陈设于基座上，乾隆帝在玉山前驻足欣赏，并命人将御题诗刻于背面。",
+        "key_entities": [
+          "乾隆帝",
+          "玉山",
+          "宫廷环境",
+          "印章"
+        ],
+        "primary_motion": "皇帝缓步观赏，提笔题诗",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "清乾隆青玉大禹治水图玉山，现藏故宫博物院，高224厘米，宽96厘米，重达5350公斤，是中国古代体量最大的整玉山子雕刻。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "dpm_digicol",
+      "topic": "craft_and_appearance",
+      "content": "原石产自新疆和田密勒塔山，历时三年运抵北京，由清宫画师按宋代《大禹治水图》画样定稿，再发往扬州玉工耗时六年精雕而成。山体随形雕琢崇山峻岭、瀑布飞泉、苍松古木及数十位开山凿石、疏导洪水的工匠与指挥治水的大禹，背面刻乾隆御题诗与‘五福五代堂古稀天子宝’印文。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "清大禹治水图玉山",
+      "relation": "belongs_to_dynasty",
+      "object": "清代",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清大禹治水图玉山",
+      "relation": "excavated_at",
+      "object": "新疆和田密勒塔山",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清大禹治水图玉山",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清大禹治水图玉山",
+      "relation": "crafted_with",
+      "object": "青玉",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清大禹治水图玉山",
+      "relation": "depicts_motif",
+      "object": "大禹治水",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清大禹治水图玉山",
+      "relation": "associated_with_person",
+      "object": "乾隆帝",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "清大禹治水图玉山",
+      "relation": "set_in_scene",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    }
+  ]
+}

@@ -7,3 +7,5 @@ outputs/index/*.sqlite
 outputs/kb_reports/batch_ingest_report.json
 outputs/videos/*
 !outputs/videos/.gitkeep
+web/node_modules/
+web/dist/

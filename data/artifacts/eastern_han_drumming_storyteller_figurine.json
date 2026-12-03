@@ -1,0 +1,188 @@
+{
+  "artifact_id": "eastern_han_drumming_storyteller_figurine",
+  "metadata": {
+    "name_zh": "东汉击鼓说唱陶俑",
+    "name_en": "Eastern Han Pottery Figurine of a Drumming Storyteller",
+    "aliases": [
+      "击鼓说唱俑",
+      "说唱俑"
+    ],
+    "dynasty": "东汉",
+    "dynasty_norm": "东汉",
+    "date_range": "东汉（25–220年）",
+    "excavation_site": "四川成都天回山汉墓",
+    "excavation_year": "1957",
+    "collection_museum": "中国国家博物馆",
+    "collection_grade": "一级文物（首批禁止出境展览文物）",
+    "category": "陶俑",
+    "category_norm": "陶俑雕塑",
+    "sources": [
+      {
+        "source_id": "chnmuseum_archive",
+        "title": "中国国家博物馆馆藏档案：击鼓说唱陶俑（首批禁止出境展览文物）",
+        "institution_or_author": "中国国家博物馆",
+        "type": "museum_official",
+        "url": "https://www.chnmuseum.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高56厘米",
+    "material_and_craft": "灰陶塑成，原施彩绘，今残留少量朱白彩",
+    "shape_structure": "俳优艺人席地而坐，左臂夹扁圆形大鼓，右手高举鼓槌，左腿屈蹲，右脚高高扬起，眉飞色舞，张口大笑",
+    "key_motifs": [
+      "说唱表演",
+      "击鼓",
+      "俳优",
+      "宴饮百戏"
+    ],
+    "color_palette": "灰色陶胎，残留朱红与白色彩绘",
+    "visual_prompt_en": "A lively Eastern Han gray pottery figurine of a storyteller, 56 cm tall, seated on the ground with a flat oval drum tucked under his left arm, right hand raised high holding a drumstick, left leg crouched and right foot kicked up, face expressive with wide smile and open mouth, traces of red and white pigment on the surface, realistic sculptural details of a bare-chested performer with a cloth cap and long trousers, barefoot, capturing the dynamic moment of a drumming performance.",
+    "negative_constraints": [
+      "禁止添加未见于记载的乐器或道具",
+      "禁止将陶俑表现为站立姿态",
+      "禁止添加不符合东汉服饰的衣冠",
+      "禁止使用鲜艳的现代颜料色彩"
+    ]
+  },
+  "historical_context": {
+    "era_background": "东汉时期，巴蜀地区经济繁荣，市井百戏与贵族宴饮说唱艺术盛行。",
+    "typical_setting": "汉代宴饮场合或市井表演场所，常有俳优说唱助兴。",
+    "associated_figures_and_attire": "俳优艺人，赤膊，额戴帻，下着长裤，赤足。",
+    "anachronism_warnings": [
+      "禁止出现后世才有的乐器如琵琶、胡琴等",
+      "禁止出现明清风格的服饰或家具",
+      "禁止将陶俑置于现代舞台或灯光下"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "东汉巴蜀地区市井百戏与贵族宴饮中的说唱表演，俳优艺人击鼓说唱，娱乐宾客。",
+    "visualizable_action_chain": [
+      "俳优席地而坐，左臂夹鼓，右手举槌",
+      "击鼓说唱至高潮，眉飞色舞，张口大笑",
+      "左腿屈蹲，右脚扬起，手舞足蹈"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1957年四川成都天回山汉墓出土",
+        "现藏中国国家博物馆",
+        "高56厘米，灰陶塑成，残留朱白彩",
+        "塑造俳优艺人击鼓说唱形象"
+      ],
+      "reasonable_dramatization": [
+        "想象俳优在宴饮中表演的具体场景与观众反应",
+        "推测说唱内容为民间故事或笑话"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "全景展示",
+        "scene_summary": "陶俑整体造型，席地而坐，击鼓说唱姿态",
+        "key_entities": [
+          "陶俑",
+          "鼓",
+          "鼓槌"
+        ],
+        "primary_motion": "静态展示，缓慢环绕",
+        "evidence_source_ids": [
+          "chnmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "面部特写",
+        "scene_summary": "陶俑眉飞色舞、张口大笑的表情细节",
+        "key_entities": [
+          "陶俑面部",
+          "帻"
+        ],
+        "primary_motion": "镜头推进，聚焦面部",
+        "evidence_source_ids": [
+          "chnmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "动作细节",
+        "scene_summary": "右手高举鼓槌，左臂夹鼓，右脚扬起的动态瞬间",
+        "key_entities": [
+          "鼓槌",
+          "鼓",
+          "右脚"
+        ],
+        "primary_motion": "慢动作模拟击鼓动作",
+        "evidence_source_ids": [
+          "chnmuseum_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "chnmuseum_archive",
+      "topic": "overview",
+      "content": "东汉击鼓说唱陶俑，1957年四川成都天回山汉墓出土，现藏中国国家博物馆，高56厘米，灰陶塑成，原施彩绘今残留少量朱白彩。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "chnmuseum_archive",
+      "topic": "craft_and_appearance",
+      "content": "塑一赤膊大腹、额头戴帻、下着长裤赤足的俳优艺人形象：席地而坐，左臂夹扁圆形大鼓，右手高举鼓槌，左腿屈蹲、右脚高高扬起，眉飞色舞、张口大笑，将说唱至高潮时手舞足蹈的瞬间定格得栩栩如生。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "chnmuseum_archive",
+      "topic": "usage_and_ritual",
+      "content": "生动呈现东汉巴蜀地区市井百戏与贵族宴饮说唱艺术。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "东汉击鼓说唱陶俑",
+      "relation": "belongs_to_dynasty",
+      "object": "东汉",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "东汉击鼓说唱陶俑",
+      "relation": "excavated_at",
+      "object": "四川成都天回山汉墓",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "东汉击鼓说唱陶俑",
+      "relation": "housed_in",
+      "object": "中国国家博物馆",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "东汉击鼓说唱陶俑",
+      "relation": "crafted_with",
+      "object": "灰陶",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "东汉击鼓说唱陶俑",
+      "relation": "depicts_motif",
+      "object": "说唱表演",
+      "evidence_source_id": "chnmuseum_archive"
+    },
+    {
+      "subject": "东汉击鼓说唱陶俑",
+      "relation": "set_in_scene",
+      "object": "宴饮百戏",
+      "evidence_source_id": "chnmuseum_archive"
+    }
+  ]
+}

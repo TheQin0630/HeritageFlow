@@ -1,0 +1,204 @@
+{
+  "artifact_id": "ming_jingtai_cloisonne_lotus_incense_burner",
+  "metadata": {
+    "name_zh": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+    "name_en": "Ming Dynasty Jingtai Cloisonné Incense Burner with Lotus Scrolls and Elephant-head Handles",
+    "aliases": [
+      "景泰蓝缠枝莲纹象耳炉",
+      "掐丝珐琅鼎式炉"
+    ],
+    "dynasty": "明代",
+    "dynasty_norm": "明代",
+    "date_range": "景泰年间（1450–1457）",
+    "excavation_site": "故宫博物院旧藏（非考古发掘品）",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "珐琅器",
+    "category_norm": "金银器",
+    "sources": [
+      {
+        "source_id": "dpm_cloisonne_incense_burner",
+        "title": "故宫博物院数字文物库：掐丝珐琅缠枝莲纹鼎式炉",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "ming_huidian_gongbu",
+        "title": "《明会典》卷一百九十四·工部·器用",
+        "institution_or_author": "明代官修",
+        "type": "historical_text"
+      },
+      {
+        "source_id": "cloisonne_technique_study",
+        "title": "明代掐丝珐琅工艺研究",
+        "institution_or_author": "李久芳",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高约28厘米，口径约22厘米（依据故宫博物院公布数据）",
+    "material_and_craft": "红铜胎，以极细铜丝掐出缠枝莲纹与回纹骨架，填入宝石蓝、孔雀绿、宝石红、明黄、砗磲白等天然矿物珐琅釉料，经多次入窑烧结、打磨抛光，口沿、象首双耳及足部施厚重鎏金。",
+    "shape_structure": "鼎式炉，圆形鼓腹，双象首耳，三足（或四足），带盖（盖顶有鎏金钮）。",
+    "key_motifs": [
+      "缠枝莲纹",
+      "宝相花",
+      "回纹",
+      "象首耳"
+    ],
+    "color_palette": "以沉稳天蓝色（景泰蓝）为地，配以宝石红、孔雀绿、明黄、砗磲白等珐琅色，口沿及耳足鎏金。",
+    "visual_prompt_en": "A Ming Dynasty cloisonné enamel incense burner in ding shape, copper body with fine copper wire cloisonné, decorated with scrolling lotus and precious flower motifs on a deep sky-blue ground, elephant-head handles and legs with thick gilding, glossy enamel surface, intricate wirework, studio lighting, high detail, museum artifact photography.",
+    "negative_constraints": [
+      "禁止出现现代工业制造的均匀珐琅釉面或塑料质感",
+      "禁止出现清代以后才流行的粉彩、珐琅彩瓷器特征",
+      "禁止出现与明代宫廷无关的纹饰如龙纹、凤纹（除非有明确依据）",
+      "禁止出现非手工掐丝痕迹的印刷或贴花图案"
+    ]
+  },
+  "historical_context": {
+    "era_background": "明景泰年间（1450-1457），宫廷御用监负责监制掐丝珐琅器，工艺融合波斯阿拉伯金属胎珐琅技术，形成具有中国宫廷审美的景泰蓝风格。",
+    "typical_setting": "明代宫廷内廷陈设、祭祀或书房焚香用具，常置于殿堂、暖阁或文房案头。",
+    "associated_figures_and_attire": "宫廷内侍、文人雅士；身着明代袍服，头戴乌纱帽或巾帽。",
+    "anachronism_warnings": [
+      "禁止出现清代才有的玻璃胎画珐琅或广珐琅工艺特征",
+      "禁止出现现代电镀金或化学颜料痕迹",
+      "禁止出现明代以前未有的高足杯、多穆壶等器型混搭"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "作为宫廷御用监制作的掐丝珐琅器，用于内廷焚香或陈设，体现明代宫廷工艺的奢华与中外文化交流。",
+    "visualizable_action_chain": [
+      "工匠在红铜胎上掐丝",
+      "填入各色珐琅釉料",
+      "入窑烧结",
+      "打磨鎏金",
+      "宫廷内陈设使用"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "明代景泰年间宫廷御用监制",
+        "红铜胎掐丝珐琅工艺",
+        "缠枝莲纹与象耳装饰",
+        "现藏故宫博物院"
+      ],
+      "reasonable_dramatization": [
+        "宫廷内焚香场景的想象",
+        "工匠制作过程的细节演绎",
+        "光线与氛围的艺术化处理"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写展示",
+        "scene_summary": "炉身特写，镜头缓慢环绕，突出掐丝莲纹与天蓝釉色，鎏金象耳闪烁。",
+        "key_entities": [
+          "象耳炉",
+          "缠枝莲纹",
+          "鎏金"
+        ],
+        "primary_motion": "缓慢环绕",
+        "evidence_source_ids": [
+          "dpm_cloisonne_incense_burner"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "工艺再现",
+        "scene_summary": "工匠在铜胎上掐丝、填釉，入窑烧结，打磨鎏金，展现制作流程。",
+        "key_entities": [
+          "工匠",
+          "铜胎",
+          "珐琅釉料",
+          "窑炉"
+        ],
+        "primary_motion": "手部动作特写",
+        "evidence_source_ids": [
+          "cloisonne_technique_study"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "场景使用",
+        "scene_summary": "明代宫廷内，炉中香烟袅袅，文士或内侍在旁阅读或静坐。",
+        "key_entities": [
+          "宫廷内景",
+          "香炉",
+          "文士"
+        ],
+        "primary_motion": "香烟飘散",
+        "evidence_source_ids": [
+          "ming_huidian_gongbu"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_cloisonne_incense_burner",
+      "topic": "overview",
+      "content": "明代景泰年间宫廷御用监制掐丝珐琅缠枝莲纹象耳炉，现藏故宫博物院。红铜作胎，表面以极细铜丝掐出缠枝宝相莲花与回纹骨架，填入宝石蓝、孔雀绿、宝石红、明黄、砗磲白等天然矿物珐琅釉料，经多次入窑烧结、打磨抛光并在露铜口沿、象首双耳及足部施厚重鎏金。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "cloisonne_technique_study",
+      "topic": "craft_and_appearance",
+      "content": "明代掐丝珐琅工艺以红铜为胎，用细铜丝掐出纹样轮廓，填入珐琅釉料后反复烧结打磨，最后鎏金。景泰时期釉色以天蓝、宝石蓝为主，色泽沉稳，纹饰繁密，具有鲜明的宫廷风格。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "ming_huidian_gongbu",
+      "topic": "historical_record",
+      "content": "《明会典》记载，宫廷御用监负责制造皇家御用器物，包括珐琅器。景泰年间，掐丝珐琅工艺达到高峰，制品多用于内廷陈设与祭祀。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+      "relation": "belongs_to_dynasty",
+      "object": "明代",
+      "evidence_source_id": "dpm_cloisonne_incense_burner"
+    },
+    {
+      "subject": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_cloisonne_incense_burner"
+    },
+    {
+      "subject": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+      "relation": "crafted_with",
+      "object": "掐丝珐琅工艺",
+      "evidence_source_id": "cloisonne_technique_study"
+    },
+    {
+      "subject": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+      "relation": "depicts_motif",
+      "object": "缠枝莲纹",
+      "evidence_source_id": "dpm_cloisonne_incense_burner"
+    },
+    {
+      "subject": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+      "relation": "associated_with_event",
+      "object": "明代宫廷御用监制造",
+      "evidence_source_id": "ming_huidian_gongbu"
+    },
+    {
+      "subject": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+      "relation": "set_in_scene",
+      "object": "宫廷内陈设焚香",
+      "evidence_source_id": "ming_huidian_gongbu"
+    }
+  ]
+}

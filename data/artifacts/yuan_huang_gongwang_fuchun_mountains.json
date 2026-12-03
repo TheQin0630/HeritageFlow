@@ -1,0 +1,207 @@
+{
+  "artifact_id": "yuan_huang_gongwang_fuchun_mountains",
+  "metadata": {
+    "name_zh": "元黄公望《富春山居图》（无用师卷）",
+    "name_en": "Dwelling in the Fuchun Mountains (Wuyong Master Scroll) by Huang Gongwang, Yuan Dynasty",
+    "aliases": [
+      "富春山居图",
+      "无用师卷",
+      "画中之兰亭"
+    ],
+    "dynasty": "元代",
+    "dynasty_norm": "元代",
+    "date_range": "约1347-1350年",
+    "excavation_site": "传世品，非考古发掘",
+    "collection_museum": "台北故宫博物院",
+    "collection_grade": "国宝",
+    "category": "书画",
+    "category_norm": "书画法帖",
+    "sources": [
+      {
+        "source_id": "zhejiang_museum",
+        "title": "浙江省博物馆官网",
+        "institution_or_author": "浙江省博物馆",
+        "type": "museum_official",
+        "url": "https://www.zhejiangmuseum.com/"
+      },
+      {
+        "source_id": "taipei_palace",
+        "title": "台北故宫博物院学术资料",
+        "institution_or_author": "台北故宫博物院",
+        "type": "museum_official"
+      },
+      {
+        "source_id": "academic_paper_1",
+        "title": "黄公望《富春山居图》艺术研究",
+        "institution_or_author": "学术论文",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "纵33厘米，横636.9厘米",
+    "material_and_craft": "纸本水墨，以披麻皴为主，干湿浓淡变化丰富，纯水墨写意，无设色。",
+    "shape_structure": "长卷，横向展开，描绘富春江两岸初秋景色，山峦起伏，江水蜿蜒，点缀渔舟、村舍、松林、竹桥。",
+    "key_motifs": [
+      "披麻皴",
+      "平沙远岫",
+      "渔舟村舍",
+      "松林竹桥",
+      "水墨山水"
+    ],
+    "color_palette": "黑白灰水墨，无彩色",
+    "visual_prompt_en": "A traditional Chinese ink painting long scroll, monochrome black and white, depicting the Fuchun River landscape in early autumn, with rolling mountains, calm river, fishing boats, thatched villages, pine forests, and bamboo bridges, using hemp-fiber texture strokes (pima cun), dry and wet ink variations, pure ink wash, no color, masterpiece of Yuan Dynasty literati painting, serene and expansive composition.",
+    "negative_constraints": [
+      "禁止出现鲜艳的青绿设色或彩色",
+      "禁止出现现代建筑或人物",
+      "禁止出现西方绘画风格"
+    ]
+  },
+  "historical_context": {
+    "era_background": "元代，文人画兴盛，黄公望为元四家之一，晚年隐居富春江畔创作此画。",
+    "typical_setting": "富春江两岸初秋景色，平沙远岫，渔舟村舍，松林竹桥。",
+    "associated_figures_and_attire": "黄公望（画家），无用师（题赠对象），吴洪裕（明代藏家），着装为元代文人服饰。",
+    "anachronism_warnings": [
+      "禁止出现清代或现代服饰",
+      "禁止出现现代交通工具或建筑",
+      "禁止出现彩色渲染"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "黄公望晚年耗时三年创作，明代吴洪裕临终火殉，画作断为两段，前段《剩山图》藏浙江省博物馆，后段《无用师卷》藏台北故宫博物院，2011年合璧展出。",
+    "visualizable_action_chain": [
+      "黄公望在富春江畔观察山水，构思画作",
+      "黄公望在书斋中挥毫泼墨，绘制长卷",
+      "画作流传至明代，吴洪裕收藏并临终火殉",
+      "画作被抢救断为两段，分别收藏",
+      "2011年两段在台北故宫博物院合璧展出"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "黄公望创作《富春山居图》",
+        "画作为纸本水墨，长卷",
+        "明末吴洪裕火殉导致画作断为两段",
+        "前段《剩山图》藏浙江省博物馆，后段《无用师卷》藏台北故宫博物院",
+        "2011年两段合璧展出"
+      ],
+      "reasonable_dramatization": [
+        "黄公望创作时的具体场景和动作",
+        "吴洪裕火殉时的心理活动",
+        "合璧展出时的观众反应"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "开场",
+        "scene_summary": "富春江畔初秋景色，黄公望漫步观察山水，构思画作。",
+        "key_entities": [
+          "黄公望",
+          "富春江",
+          "山水"
+        ],
+        "primary_motion": "黄公望缓步行走，目光凝视远方",
+        "evidence_source_ids": [
+          "zhejiang_museum",
+          "academic_paper_1"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "创作",
+        "scene_summary": "黄公望在书斋中挥毫绘制长卷，笔墨变化丰富。",
+        "key_entities": [
+          "黄公望",
+          "毛笔",
+          "纸卷",
+          "墨"
+        ],
+        "primary_motion": "毛笔在纸上勾勒皴擦",
+        "evidence_source_ids": [
+          "academic_paper_1"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "流传",
+        "scene_summary": "明代吴洪裕临终火殉，画作被抢救断为两段。",
+        "key_entities": [
+          "吴洪裕",
+          "火盆",
+          "画作"
+        ],
+        "primary_motion": "画作被从火中抢出",
+        "evidence_source_ids": [
+          "taipei_palace"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "zhejiang_museum",
+      "topic": "overview",
+      "content": "《富春山居图》为元代黄公望晚年所作水墨山水长卷，纸本纯水墨，描绘富春江两岸初秋景色。明末遭火殉断为两段，前段《剩山图》藏浙江省博物馆，后段《无用师卷》藏台北故宫博物院。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "taipei_palace",
+      "topic": "craft_and_appearance",
+      "content": "《无用师卷》纵33厘米，横636.9厘米，以披麻皴与干湿浓淡纯水墨写意，无设色，被誉为‘画中之兰亭’。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_paper_1",
+      "topic": "historical_record",
+      "content": "黄公望79岁起耗时约三年创作此画，题赠无用师。清代乾隆帝曾误判子明卷为真迹，后经考证无用师卷为真本。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "元黄公望《富春山居图》（无用师卷）",
+      "relation": "belongs_to_dynasty",
+      "object": "元代",
+      "evidence_source_id": "zhejiang_museum"
+    },
+    {
+      "subject": "元黄公望《富春山居图》（无用师卷）",
+      "relation": "housed_in",
+      "object": "台北故宫博物院",
+      "evidence_source_id": "taipei_palace"
+    },
+    {
+      "subject": "元黄公望《富春山居图》（无用师卷）",
+      "relation": "crafted_with",
+      "object": "纸本水墨",
+      "evidence_source_id": "taipei_palace"
+    },
+    {
+      "subject": "元黄公望《富春山居图》（无用师卷）",
+      "relation": "depicts_motif",
+      "object": "披麻皴",
+      "evidence_source_id": "academic_paper_1"
+    },
+    {
+      "subject": "元黄公望《富春山居图》（无用师卷）",
+      "relation": "associated_with_person",
+      "object": "黄公望",
+      "evidence_source_id": "zhejiang_museum"
+    },
+    {
+      "subject": "元黄公望《富春山居图》（无用师卷）",
+      "relation": "associated_with_event",
+      "object": "2011年合璧展出",
+      "evidence_source_id": "taipei_palace"
+    }
+  ]
+}

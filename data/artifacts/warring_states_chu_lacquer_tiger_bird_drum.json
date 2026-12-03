@@ -1,0 +1,211 @@
+{
+  "artifact_id": "warring_states_chu_lacquer_tiger_bird_drum",
+  "metadata": {
+    "name_zh": "战国楚彩绘漆木虎座鸟架鼓",
+    "name_en": "Warring States Chu Painted Lacquer Wood Tiger-Base Bird-Frame Drum",
+    "aliases": [
+      "虎座鸟架鼓",
+      "虎座凤架鼓"
+    ],
+    "dynasty": "战国中晚期楚国",
+    "dynasty_norm": "战国",
+    "date_range": "约公元前4世纪至公元前3世纪",
+    "excavation_site": "湖北荆州天星观、枣阳九连墩等楚国贵族墓葬",
+    "excavation_year": "天星观楚墓于1978年发掘；九连墩楚墓于2002年发掘",
+    "collection_museum": "湖北省博物馆",
+    "collection_grade": "一级文物",
+    "category": "漆木器",
+    "category_norm": "漆木纺织",
+    "sources": [
+      {
+        "source_id": "hubei_museum_archive",
+        "title": "湖北省博物馆馆藏档案：战国彩绘虎座鸟架鼓",
+        "institution_or_author": "湖北省博物馆",
+        "type": "museum_official",
+        "url": "https://www.hbww.org.cn/"
+      },
+      {
+        "source_id": "tianxingguan_report",
+        "title": "江陵天星观1号楚墓发掘报告",
+        "institution_or_author": "湖北省荆州地区博物馆",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "jiuliandun_report",
+        "title": "枣阳九连墩楚墓发掘报告",
+        "institution_or_author": "湖北省文物考古研究所",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高约135厘米",
+    "material_and_craft": "木质胎体，髹黑漆为地，以朱红、亮黄、银灰等矿物颜料彩绘纹饰，集雕刻、漆绘于一体。",
+    "shape_structure": "由双虎底座、双凤鸟架和悬鼓三部分组成。两虎背向伏卧，昂首卷尾；虎背各立一凤鸟，引颈高歌，长羽舒展；双凤之间悬一面建鼓。",
+    "key_motifs": [
+      "卷云纹",
+      "虎斑纹",
+      "凤羽纹",
+      "凤鸟",
+      "猛虎"
+    ],
+    "color_palette": "以黑漆为地，朱红、亮黄、银灰等色交织，对比强烈。",
+    "visual_prompt_en": "A large painted lacquer wood drum stand from the Warring States period, Chu culture, featuring two crouching tigers as the base, facing opposite directions with heads raised and tails curled, each tiger supporting a standing phoenix bird with outstretched neck and long feathers, the two phoenixes facing away from each other, a large drum suspended between them, overall black lacquer ground with painted decorations in vermilion red, bright yellow, and silver-grey, depicting scrolling cloud patterns, tiger stripes, and feather motifs, intricate carving and painting, museum artifact photography, high detail, dramatic lighting.",
+    "negative_constraints": [
+      "禁止出现现代乐器如架子鼓、吉他等",
+      "禁止出现非楚文化风格的纹饰如希腊回纹、伊斯兰几何纹",
+      "禁止出现龙、麒麟等非虎非凤的动物形象",
+      "禁止出现金属支架或现代合成材料"
+    ]
+  },
+  "historical_context": {
+    "era_background": "战国中晚期，楚国国力强盛，巫风盛行，漆器工艺达到高峰。虎座鸟架鼓是楚国贵族祭祀、宴飨时使用的重要礼乐器。",
+    "typical_setting": "楚国贵族墓葬的椁室或祭祀场所，常与其它漆木器、青铜礼器同出。",
+    "associated_figures_and_attire": "楚国贵族、巫师，身着楚式深衣，佩戴玉组佩，举行祭祀仪式。",
+    "anachronism_warnings": [
+      "禁止出现秦汉以后的服饰如圆领袍、马褂",
+      "禁止出现现代乐器或电子设备",
+      "禁止出现非楚地的建筑风格如哥特式教堂"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "用于楚国贵族祭祀、宴飨等礼仪活动，鼓声用于通神、节舞。",
+    "visualizable_action_chain": [
+      "楚国工匠雕刻虎、凤木胎，髹漆彩绘",
+      "将虎座、凤架、建鼓组装成型",
+      "在祭祀仪式中，巫师击鼓，凤鸟仿佛随鼓声起舞",
+      "墓葬中随葬，历经千年出土"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "出土于湖北荆州天星观、枣阳九连墩等楚墓",
+        "现藏湖北省博物馆",
+        "通高约135厘米",
+        "以黑漆为地，朱红、亮黄、银灰彩绘",
+        "双虎双凤悬鼓结构"
+      ],
+      "reasonable_dramatization": [
+        "工匠制作时的场景细节",
+        "祭祀仪式中鼓声与凤鸟舞动的动态联想",
+        "楚人巫风氛围的渲染"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "全景展示",
+        "scene_summary": "博物馆展厅内，虎座鸟架鼓静静矗立，灯光勾勒出虎与凤的轮廓。",
+        "key_entities": [
+          "虎座鸟架鼓",
+          "博物馆展柜"
+        ],
+        "primary_motion": "缓慢环绕镜头",
+        "evidence_source_ids": [
+          "hubei_museum_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "细节特写",
+        "scene_summary": "特写凤鸟头部与虎斑纹饰，展现漆绘的精细。",
+        "key_entities": [
+          "凤鸟",
+          "虎斑纹",
+          "卷云纹"
+        ],
+        "primary_motion": "镜头推进",
+        "evidence_source_ids": [
+          "hubei_museum_archive",
+          "tianxingguan_report"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "历史场景再现",
+        "scene_summary": "楚国祭祀场景，巫师击鼓，凤鸟在烟雾中若隐若现。",
+        "key_entities": [
+          "巫师",
+          "虎座鸟架鼓",
+          "祭祀烟雾"
+        ],
+        "primary_motion": "鼓槌落下，鼓面震动",
+        "evidence_source_ids": [
+          "jiuliandun_report"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "hubei_museum_archive",
+      "topic": "overview",
+      "content": "战国中晚期楚国彩绘漆木虎座鸟架鼓，湖北荆州天星观及枣阳九连墩等多座楚国贵族墓葬出土，现藏湖北省博物馆，通高约135厘米。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "hubei_museum_archive",
+      "topic": "craft_and_appearance",
+      "content": "以两只昂首卷尾、背向卧伏的彩绘漆木猛虎为底座，虎背各挺立一只引颈高歌、长羽舒展的彩绘凤鸟，双凤背向而立，中悬一面漆木大建鼓。通体黑漆为地，以朱红、亮黄、银灰等彩绘卷云纹、虎斑与凤羽。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "tianxingguan_report",
+      "topic": "excavation_and_value",
+      "content": "天星观1号楚墓出土的虎座鸟架鼓，是研究楚国漆器工艺和礼乐制度的重要实物资料。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "战国楚彩绘漆木虎座鸟架鼓",
+      "relation": "belongs_to_dynasty",
+      "object": "战国",
+      "evidence_source_id": "hubei_museum_archive"
+    },
+    {
+      "subject": "战国楚彩绘漆木虎座鸟架鼓",
+      "relation": "excavated_at",
+      "object": "湖北荆州天星观楚墓",
+      "evidence_source_id": "tianxingguan_report"
+    },
+    {
+      "subject": "战国楚彩绘漆木虎座鸟架鼓",
+      "relation": "housed_in",
+      "object": "湖北省博物馆",
+      "evidence_source_id": "hubei_museum_archive"
+    },
+    {
+      "subject": "战国楚彩绘漆木虎座鸟架鼓",
+      "relation": "crafted_with",
+      "object": "木胎髹漆彩绘",
+      "evidence_source_id": "hubei_museum_archive"
+    },
+    {
+      "subject": "战国楚彩绘漆木虎座鸟架鼓",
+      "relation": "depicts_motif",
+      "object": "凤鸟",
+      "evidence_source_id": "hubei_museum_archive"
+    },
+    {
+      "subject": "战国楚彩绘漆木虎座鸟架鼓",
+      "relation": "depicts_motif",
+      "object": "猛虎",
+      "evidence_source_id": "hubei_museum_archive"
+    },
+    {
+      "subject": "战国楚彩绘漆木虎座鸟架鼓",
+      "relation": "set_in_scene",
+      "object": "楚国贵族祭祀仪式",
+      "evidence_source_id": "jiuliandun_report"
+    }
+  ]
+}

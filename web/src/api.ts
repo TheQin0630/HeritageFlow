@@ -1,0 +1,99 @@
+import type {
+  ArtifactDetail,
+  ArtifactSummary,
+  BackgroundTask,
+  EvalSummary,
+  OverviewData,
+  PlanResponse,
+  StagingItem,
+  VideoExperiment,
+} from "./types";
+
+async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
+    ...init,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || data.reason || `请求失败 (${res.status})`);
+  }
+  return data as T;
+}
+
+export const api = {
+  getOverview: () => requestJson<OverviewData>("/api/overview"),
+
+  listArtifacts: (params?: { q?: string; dynasty?: string; category?: string; tier?: string }) => {
+    const sp = new URLSearchParams();
+    if (params?.q) sp.set("q", params.q);
+    if (params?.dynasty) sp.set("dynasty", params.dynasty);
+    if (params?.category) sp.set("category", params.category);
+    if (params?.tier) sp.set("tier", params.tier);
+    const qs = sp.toString();
+    return requestJson<{ items: ArtifactSummary[]; total: number }>(`/api/artifacts${qs ? `?${qs}` : ""}`);
+  },
+
+  getArtifact: (id: string) => requestJson<ArtifactDetail>(`/api/artifacts/${encodeURIComponent(id)}`),
+
+  generatePlan: (payload: {
+    query: string;
+    retrieval_mode: "hybrid" | "bm25" | "dense";
+    planner_mode: "offline" | "llm";
+    top_k?: number;
+  }) =>
+    requestJson<PlanResponse>("/api/plan", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  ingestSingle: (payload: {
+    name_zh: string;
+    artifact_id?: string;
+    dynasty?: string;
+    category?: string;
+    collection_museum?: string;
+    source_title?: string;
+    source_url?: string;
+    source_text: string;
+    dry_run?: boolean;
+    overwrite?: boolean;
+  }) =>
+    requestJson<Record<string, unknown>>("/api/kb/ingest", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  listStaging: () => requestJson<{ items: StagingItem[]; total: number }>("/api/kb/staging"),
+
+  startBatchIngest: (payload: { limit?: number; workers?: number; dry_run?: boolean; only_ids?: string[] }) =>
+    requestJson<BackgroundTask>("/api/kb/batch-ingest", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  rebuildIndex: () =>
+    requestJson<{ reloaded: boolean; num_artifacts: number; num_chunks: number }>("/api/kb/rebuild-index", {
+      method: "POST",
+      body: JSON.stringify({}),
+    }),
+
+  startRunDemo: (payload: {
+    query: string;
+    mode: "remote" | "local";
+    planner_mode: "offline" | "llm";
+    routing_mode: "routed" | "independent" | "naive_continuous";
+    dry_run: boolean;
+  }) =>
+    requestJson<BackgroundTask>("/api/run-demo", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
+  getTask: (taskId: string) => requestJson<BackgroundTask>(`/api/tasks/${encodeURIComponent(taskId)}`),
+
+  getEvalSummary: (refresh = false) =>
+    requestJson<EvalSummary>(`/api/eval/summary${refresh ? "?refresh=1" : ""}`),
+
+  getVideoExperiments: () => requestJson<{ experiments: VideoExperiment[] }>("/api/videos/experiments"),
+};

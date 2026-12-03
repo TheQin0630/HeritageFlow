@@ -1,0 +1,222 @@
+{
+  "artifact_id": "neolithic_banpo_human_face_fish_basin",
+  "metadata": {
+    "name_zh": "仰韶文化半坡人面鱼纹彩陶盆",
+    "name_en": "Yangshao Culture Banpo Human-Face-and-Fish Painted Pottery Basin",
+    "aliases": [
+      "人面鱼纹彩陶盆",
+      "半坡人面鱼纹盆"
+    ],
+    "dynasty": "新石器时代仰韶文化半坡类型",
+    "dynasty_norm": "新石器时代",
+    "date_range": "距今约6000年",
+    "excavation_site": "陕西西安半坡遗址",
+    "excavation_year": "1955",
+    "collection_museum": "中国国家博物馆",
+    "collection_grade": "一级文物",
+    "category": "彩陶器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "chnmuseum_banpo_basin",
+        "title": "中国国家博物馆馆藏档案：人面鱼纹彩陶盆",
+        "institution_or_author": "中国国家博物馆",
+        "type": "museum_official",
+        "url": "https://www.chnmuseum.cn/"
+      },
+      {
+        "source_id": "banpo_report_1963",
+        "title": "西安半坡——原始氏族公社聚落遗址",
+        "institution_or_author": "中国科学院考古研究所",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "yangshao_study_2000",
+        "title": "仰韶文化彩陶纹饰研究",
+        "institution_or_author": "张朋川",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高16.5厘米，口径39.8厘米",
+    "material_and_craft": "细泥红陶，手制，器表打磨光滑，内壁以黑彩绘制纹饰",
+    "shape_structure": "卷唇、平底、浅腹盆",
+    "key_motifs": [
+      "人面鱼纹",
+      "游鱼纹",
+      "对称构图"
+    ],
+    "color_palette": "红陶底色，黑彩纹饰",
+    "visual_prompt_en": "A shallow red pottery basin with everted rim and flat base, fine clay texture, interior decorated with black pigment: two symmetrical human-face motifs with pointed topknot and fish-fin-like ornaments, squinting eyes, each mouth holding two small fish, flanked by two swimming fish on each side, symmetrical composition, Neolithic Yangshao culture style, museum artifact photography, soft lighting, high detail.",
+    "negative_constraints": [
+      "禁止出现现代工具或机械痕迹",
+      "禁止出现非仰韶文化风格的纹饰（如青铜器纹样、青花瓷纹饰）",
+      "禁止出现文字或铭文",
+      "禁止改变器物形状（如增加三足、把手等）",
+      "禁止出现彩陶盆以外的材质（如瓷、青铜）"
+    ]
+  },
+  "historical_context": {
+    "era_background": "新石器时代仰韶文化半坡类型，距今约6000年前，渭河流域母系氏族社会繁荣时期，原始农业和渔猎经济并存。",
+    "typical_setting": "半坡聚落遗址，圆形或方形半地穴式房屋，公共窑场，氏族公共墓地。",
+    "associated_figures_and_attire": "半坡先民，身着麻布或兽皮衣物，佩戴骨珠、陶环等装饰品，发式多样，有束发插笄者。",
+    "anachronism_warnings": [
+      "禁止出现青铜器、铁器等金属制品",
+      "禁止出现现代服饰、建筑或交通工具",
+      "禁止出现后世才有的农作物（如小麦、玉米）或家畜（如马、羊）",
+      "禁止出现文字或符号系统（如甲骨文、金文）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "该盆原为儿童瓮棺葬具的盖，用于埋葬夭折儿童，蕴含先民祈愿生殖繁衍与灵魂沟通鱼图腾的巫术信仰。",
+    "visualizable_action_chain": [
+      "半坡先民在窑场烧制彩陶盆",
+      "巫师或氏族成员在盆内绘制人面鱼纹",
+      "将彩陶盆盖在装有儿童骨骸的陶瓮上",
+      "埋葬于氏族公共墓地，举行祭祀仪式"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1955年陕西西安半坡遗址出土",
+        "现藏中国国家博物馆",
+        "高16.5厘米，口径39.8厘米",
+        "细泥红陶，内壁黑彩绘制人面鱼纹和游鱼纹",
+        "原为儿童瓮棺葬具盖"
+      ],
+      "reasonable_dramatization": [
+        "绘制纹饰的场景与人物动作",
+        "祭祀仪式的具体流程与参与者",
+        "先民对鱼图腾的崇拜心理活动"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "文物展示",
+        "scene_summary": "博物馆展柜中，柔光照射下的彩陶盆，内壁人面鱼纹清晰可见，镜头缓慢旋转展示全貌。",
+        "key_entities": [
+          "彩陶盆",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢旋转",
+        "evidence_source_ids": [
+          "chnmuseum_banpo_basin"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景再现",
+        "scene_summary": "半坡先民在陶窑旁，用黑色颜料在陶盆内壁绘制人面鱼纹，神情专注。",
+        "key_entities": [
+          "半坡先民",
+          "陶盆",
+          "颜料",
+          "画笔"
+        ],
+        "primary_motion": "绘制动作",
+        "evidence_source_ids": [
+          "banpo_report_1963",
+          "yangshao_study_2000"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "葬仪场景",
+        "scene_summary": "氏族成员将彩陶盆盖在装有儿童骨骸的陶瓮上，放置于墓坑中，周围摆放随葬品，巫师祈祷。",
+        "key_entities": [
+          "陶瓮",
+          "彩陶盆",
+          "墓坑",
+          "氏族成员",
+          "巫师"
+        ],
+        "primary_motion": "放置盆盖",
+        "evidence_source_ids": [
+          "banpo_report_1963"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "chnmuseum_banpo_basin",
+      "topic": "overview",
+      "content": "新石器时代仰韶文化半坡类型人面鱼纹彩陶盆，1955年陕西西安半坡遗址出土，现藏中国国家博物馆，高16.5厘米，口径39.8厘米。细泥红陶卷唇平底盆，内壁以黑彩对称绘制两组人面鱼纹与两组游鱼纹。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "chnmuseum_banpo_basin",
+      "topic": "craft_and_appearance",
+      "content": "人面呈圆形，头顶梳尖顶发髻插鱼鳍状饰物，双眼细眯，口衔两条小鱼，双耳两侧各附一游鱼。纹饰以黑彩绘制，构图对称，线条流畅。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "banpo_report_1963",
+      "topic": "excavation_and_value",
+      "content": "该盆出土于半坡遗址，原系儿童瓮棺葬具盖，是研究仰韶文化半坡类型葬俗和原始宗教的重要实物资料。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "yangshao_study_2000",
+      "topic": "usage_and_ritual",
+      "content": "人面鱼纹彩陶盆蕴含距今约六千年前渭河流域先民祈愿生殖繁衍与灵魂沟通鱼图腾的巫术信仰，鱼纹可能象征生殖崇拜或图腾崇拜。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "仰韶文化半坡人面鱼纹彩陶盆",
+      "relation": "belongs_to_dynasty",
+      "object": "新石器时代",
+      "evidence_source_id": "chnmuseum_banpo_basin"
+    },
+    {
+      "subject": "仰韶文化半坡人面鱼纹彩陶盆",
+      "relation": "excavated_at",
+      "object": "陕西西安半坡遗址",
+      "evidence_source_id": "chnmuseum_banpo_basin"
+    },
+    {
+      "subject": "仰韶文化半坡人面鱼纹彩陶盆",
+      "relation": "housed_in",
+      "object": "中国国家博物馆",
+      "evidence_source_id": "chnmuseum_banpo_basin"
+    },
+    {
+      "subject": "仰韶文化半坡人面鱼纹彩陶盆",
+      "relation": "crafted_with",
+      "object": "细泥红陶",
+      "evidence_source_id": "chnmuseum_banpo_basin"
+    },
+    {
+      "subject": "仰韶文化半坡人面鱼纹彩陶盆",
+      "relation": "depicts_motif",
+      "object": "人面鱼纹",
+      "evidence_source_id": "chnmuseum_banpo_basin"
+    },
+    {
+      "subject": "仰韶文化半坡人面鱼纹彩陶盆",
+      "relation": "associated_with_event",
+      "object": "儿童瓮棺葬",
+      "evidence_source_id": "banpo_report_1963"
+    },
+    {
+      "subject": "仰韶文化半坡人面鱼纹彩陶盆",
+      "relation": "set_in_scene",
+      "object": "半坡聚落遗址",
+      "evidence_source_id": "banpo_report_1963"
+    }
+  ]
+}

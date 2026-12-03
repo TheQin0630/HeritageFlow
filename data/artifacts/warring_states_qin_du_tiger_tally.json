@@ -1,0 +1,214 @@
+{
+  "artifact_id": "warring_states_qin_du_tiger_tally",
+  "metadata": {
+    "name_zh": "战国秦杜虎符",
+    "name_en": "Tiger Tally of Du, Qin State, Warring States Period",
+    "aliases": [
+      "杜虎符",
+      "秦杜虎符"
+    ],
+    "dynasty": "战国",
+    "dynasty_norm": "战国",
+    "date_range": "战国晚期（秦惠文王时期，约公元前337—前311年）",
+    "excavation_site": "陕西省西安市南郊北沈家桥村",
+    "excavation_year": "1973年",
+    "collection_museum": "陕西历史博物馆",
+    "collection_grade": "一级文物",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "sxhm_du_tiger_tally",
+        "title": "陕西历史博物馆馆藏档案：战国杜虎符",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      },
+      {
+        "source_id": "archaeology_1973_xian",
+        "title": "西安南郊北沈家桥村战国秦墓清理简报",
+        "institution_or_author": "陕西省考古研究所",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "academic_study_du_tally",
+        "title": "秦杜虎符铭文与战国兵制研究",
+        "institution_or_author": "李学勤等",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "长9.5厘米，高4.4厘米，厚0.7厘米",
+    "material_and_craft": "青铜铸造，虎身错金铭文，背面有槽与榫卯用于勘合",
+    "shape_structure": "猛虎昂首疾走形，虎尾卷曲，背面中空有槽与榫卯",
+    "key_motifs": [
+      "猛虎",
+      "错金小篆铭文",
+      "榫卯结构"
+    ],
+    "color_palette": "青铜锈色（青绿、深褐），错金铭文呈金黄色",
+    "visual_prompt_en": "A bronze tiger tally from the Warring States period, shaped as a fierce tiger in a dynamic walking pose with head raised and tail curled, inlaid with gold small seal script inscriptions on its body, the back hollowed with a mortise and tenon joint for matching, green and brown patina, gold inlays gleaming, museum artifact photography, high detail, realistic texture, soft studio lighting, neutral background.",
+    "negative_constraints": [
+      "禁止出现完整虎符（本件仅存左半符）",
+      "禁止添加未见于史料的纹饰或文字",
+      "禁止将虎形表现为温顺或静态",
+      "禁止使用现代工具或材料痕迹"
+    ]
+  },
+  "historical_context": {
+    "era_background": "战国晚期，秦国实行严密的兵权调遣制度，虎符作为君主授予将领调兵权的凭证，需与君符勘合方可发兵。",
+    "typical_setting": "秦国宫廷或军事驻地，虎符由君主与将领分别保管，调兵时需合符验证。",
+    "associated_figures_and_attire": "秦惠文王及秦国将领，身着战国时期深衣或甲胄，头戴冠冕。",
+    "anachronism_warnings": [
+      "禁止出现后世朝代（如汉、唐）的服饰或器物",
+      "禁止出现纸张、火药等后世发明",
+      "禁止将虎符与后世兵符（如鱼符、龟符）混淆"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "杜虎符是战国时期秦国调兵遣将的凭证，铭文规定了用兵五十人以上需合君符，但烽火应急时可例外。",
+    "visualizable_action_chain": [
+      "秦国将领手持左半虎符，与君主使者所持右半符勘合",
+      "虎符榫卯严丝合缝，铭文在光线下闪耀",
+      "烽火台上狼烟升起，士兵紧急集合",
+      "将领持符调兵，军队列阵出发"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1973年出土于西安南郊北沈家桥村",
+        "现藏陕西历史博物馆",
+        "长9.5厘米，高4.4厘米，厚0.7厘米",
+        "青铜铸造，错金小篆铭文9行40字",
+        "铭文内容涉及兵甲之符、右在君、左在杜等",
+        "现存左半符"
+      ],
+      "reasonable_dramatization": [
+        "将领与使者合符的具体场景",
+        "烽火应急时士兵的紧急行动",
+        "虎符在光线下的视觉效果"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "特写展示",
+        "scene_summary": "博物馆展柜内，杜虎符左半符静静陈列，灯光聚焦于错金铭文，虎形栩栩如生。",
+        "key_entities": [
+          "杜虎符",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢平移镜头，展现虎符全貌",
+        "evidence_source_ids": [
+          "sxhm_du_tiger_tally"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史重现",
+        "scene_summary": "战国秦国军营，将领与君主使者各持半符，合符验证，气氛庄重。",
+        "key_entities": [
+          "将领",
+          "使者",
+          "虎符",
+          "军营"
+        ],
+        "primary_motion": "两人将虎符靠近，榫卯契合",
+        "evidence_source_ids": [
+          "academic_study_du_tally"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "制度说明",
+        "scene_summary": "烽火台燃起狼烟，士兵迅速集结，将领持虎符调兵，展现应急军制。",
+        "key_entities": [
+          "烽火台",
+          "狼烟",
+          "士兵",
+          "虎符"
+        ],
+        "primary_motion": "狼烟升腾，士兵奔跑集合",
+        "evidence_source_ids": [
+          "sxhm_du_tiger_tally",
+          "academic_study_du_tally"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "sxhm_du_tiger_tally",
+      "topic": "overview",
+      "content": "战国秦杜虎符，1973年西安南郊北沈家桥村出土，现藏陕西历史博物馆，长9.5厘米，高4.4厘米，厚0.7厘米，现存左半符。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "sxhm_du_tiger_tally",
+      "topic": "craft_and_appearance",
+      "content": "青铜铸造作昂首疾走猛虎形，虎尾卷曲，背面中空有槽与榫卯可与右半符严丝合缝勘合。虎身错金小篆铭文9行40字。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "sxhm_du_tiger_tally",
+      "topic": "historical_record",
+      "content": "铭文：‘兵甲之符，右在君，左在杜。凡兴士被甲，用兵五十人以上，必会君符，乃敢行之。燔燧之事，虽毋会符，行殹。’完整展现战国秦国严密的兵权调遣与烽火应急军制。",
+      "fact_level": "primary_historical_text"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "academic_study_du_tally",
+      "topic": "usage_and_ritual",
+      "content": "虎符作为君主授予将领调兵权的凭证，需与君符勘合方可发兵，但烽火应急时可例外。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "战国秦杜虎符",
+      "relation": "belongs_to_dynasty",
+      "object": "战国",
+      "evidence_source_id": "sxhm_du_tiger_tally"
+    },
+    {
+      "subject": "战国秦杜虎符",
+      "relation": "excavated_at",
+      "object": "西安南郊北沈家桥村",
+      "evidence_source_id": "sxhm_du_tiger_tally"
+    },
+    {
+      "subject": "战国秦杜虎符",
+      "relation": "housed_in",
+      "object": "陕西历史博物馆",
+      "evidence_source_id": "sxhm_du_tiger_tally"
+    },
+    {
+      "subject": "战国秦杜虎符",
+      "relation": "crafted_with",
+      "object": "青铜铸造错金",
+      "evidence_source_id": "sxhm_du_tiger_tally"
+    },
+    {
+      "subject": "战国秦杜虎符",
+      "relation": "depicts_motif",
+      "object": "猛虎",
+      "evidence_source_id": "sxhm_du_tiger_tally"
+    },
+    {
+      "subject": "战国秦杜虎符",
+      "relation": "associated_with_event",
+      "object": "调兵遣将",
+      "evidence_source_id": "academic_study_du_tally"
+    }
+  ]
+}

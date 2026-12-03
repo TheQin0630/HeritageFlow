@@ -1,0 +1,208 @@
+{
+  "artifact_id": "western_zhou_dayu_ding",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "西周大盂鼎",
+    "name_en": "Da Yu Ding (Great Yu Cauldron) of the Western Zhou",
+    "aliases": [
+      "大盂鼎",
+      "廿三祀盂鼎"
+    ],
+    "dynasty": "西周",
+    "dynasty_norm": "西周",
+    "date_range": "西周康王时期（约公元前11世纪）",
+    "excavation_site": "陕西省岐山县礼村",
+    "excavation_year": "清道光年间",
+    "collection_museum": "中国国家博物馆",
+    "collection_grade": "一级文物",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "chnmuseum_dayu_ding",
+        "title": "中国国家博物馆馆藏档案：大盂鼎",
+        "institution_or_author": "中国国家博物馆",
+        "type": "museum_official",
+        "url": "https://www.chnmuseum.cn/"
+      },
+      {
+        "source_id": "academic_dayu_ding_inscription",
+        "title": "大盂鼎铭文与西周康王时期政治思想研究",
+        "institution_or_author": "郭沫若等学者",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高101.9厘米，口径77.8厘米，重153.5公斤",
+    "material_and_craft": "青铜铸造，采用商周时期成熟的范铸法，器身与铭文一次铸成，纹饰层次分明，浮雕与线刻结合。",
+    "shape_structure": "圆鼎，立耳，折沿，深鼓腹，三柱足上粗下细，整体造型庄重威严。",
+    "key_motifs": [
+      "饕餮纹（兽面纹）",
+      "雷纹衬底",
+      "浮雕兽面纹"
+    ],
+    "color_palette": "深绿褐色青铜锈色，局部泛银灰色金属光泽，纹饰凹处颜色较深。",
+    "visual_prompt_en": "A massive Western Zhou bronze round cauldron (ding) with two upright loop handles, a flared rim, a deep bulging belly, and three columnar legs thicker at the top and tapering downward. The neck is decorated with taotie masks on a leiwen thunder pattern ground, and the upper legs feature relief animal faces. The surface shows a dark green-brown patina with traces of silver-grey bronze. The interior wall bears a long inscription of 19 lines and 291 characters in ancient Chinese bronze script. The cauldron stands majestically in a museum display, lit to reveal the intricate cast decoration and the solemn weight of the vessel.",
+    "negative_constraints": [
+      "禁止出现方形鼎或四足鼎的造型",
+      "禁止出现铭文以外的现代文字或图案",
+      "禁止出现铁器、瓷器等非青铜材质",
+      "禁止出现与西周时期不符的纹饰（如龙纹、凤纹等晚期风格）",
+      "禁止将鼎足表现为上细下粗或弯曲的兽足"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西周康王时期（约公元前11世纪），周王朝处于巩固政权、完善礼乐制度的关键阶段。康王继承文王、武王之业，推行分封制，强调敬德保民。大盂鼎铭文正是这一政治思想的实物见证。",
+    "typical_setting": "西周贵族宗庙或宫殿内，鼎作为礼器置于祭祀或宴飨场合，周围有青铜簋、爵等配套礼器，地面铺席，光线来自火把或天窗。",
+    "associated_figures_and_attire": "周康王（身穿冕服，头戴冕冠，腰系大带，佩玉），贵族盂（受赏者，着玄端服，束发戴冠），史官（着素色长袍，持简策记录）。",
+    "anachronism_warnings": [
+      "禁止出现秦汉以后的服饰、家具、建筑样式",
+      "禁止出现纸张、印刷品等后世物品",
+      "禁止出现铁质工具或兵器",
+      "禁止出现现代照明设备或玻璃展柜（除非表现博物馆场景）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "周康王二十三年，康王在宗庙策命贵族盂，追述文王、武王受天命建周，总结商朝因酗酒而亡、周朝因敬德而兴的教训，赐予盂车马、邦司与人口，盂铸鼎记录此事以彰显荣耀。",
+    "visualizable_action_chain": [
+      "清道光年间，陕西岐山礼村农民在田间取土时意外发现青铜鼎，鼎身覆满泥土。",
+      "鼎被清理后露出深绿锈色与精美纹饰，铭文清晰可见。",
+      "现代博物馆展厅中，大盂鼎置于展台上，灯光照亮铭文，观众驻足观看。",
+      "特写镜头缓缓扫过铭文，文字仿佛活起来，幻化出西周康王策命盂的场景。"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "大盂鼎为西周康王时期青铜器，清道光年间出土于陕西岐山礼村。",
+        "现藏中国国家博物馆，高101.9厘米，口径77.8厘米，重153.5公斤。",
+        "腹内壁铸有19行291字铭文，记载康王策命盂并总结商亡周兴的教训。",
+        "铭文内容涉及赏赐车马、邦司与人鬲，是研究西周分封制与礼乐思想的核心史料。"
+      ],
+      "reasonable_dramatization": [
+        "发现场景中农民的具体动作与对话为合理想象。",
+        "博物馆展厅中观众的反应与灯光效果为艺术加工。",
+        "铭文内容幻化为动态场景属于视觉表现手法，非史实记录。"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "发现",
+        "scene_summary": "清道光年间，陕西岐山礼村的田野中，几位农民正在挖土，锄头碰到硬物，发出金属声响，泥土中露出青铜鼎的一角。",
+        "key_entities": [
+          "农民",
+          "锄头",
+          "青铜鼎",
+          "田野"
+        ],
+        "primary_motion": "农民弯腰挖掘，锄头落下，泥土飞溅，鼎身逐渐显露。",
+        "evidence_source_ids": [
+          "chnmuseum_dayu_ding"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "展示",
+        "scene_summary": "现代博物馆展厅内，大盂鼎置于展台上，灯光从上方照亮鼎身，铭文清晰可见，观众在展柜前驻足观看。",
+        "key_entities": [
+          "大盂鼎",
+          "展台",
+          "灯光",
+          "观众"
+        ],
+        "primary_motion": "镜头从鼎足缓缓上摇至鼎腹，再特写铭文，观众身影在玻璃上反射。",
+        "evidence_source_ids": [
+          "chnmuseum_dayu_ding"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "历史再现",
+        "scene_summary": "西周宗庙内，周康王端坐上位，贵族盂跪受策命，史官在旁记录，鼎置于庭中，香烟缭绕。",
+        "key_entities": [
+          "周康王",
+          "贵族盂",
+          "史官",
+          "青铜鼎",
+          "宗庙"
+        ],
+        "primary_motion": "康王举手示意，盂叩首，史官挥笔书写，鼎身纹饰在火光中闪烁。",
+        "evidence_source_ids": [
+          "academic_dayu_ding_inscription"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "chnmuseum_dayu_ding",
+      "topic": "overview",
+      "content": "西周康王时期大盂鼎，清道光年间陕西岐山礼村出土，现藏中国国家博物馆，高101.9厘米，口径77.8厘米，重153.5公斤，为西周青铜圆鼎巨制。立耳，折沿，深鼓腹，三柱足上粗下细。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "chnmuseum_dayu_ding",
+      "topic": "craft_and_appearance",
+      "content": "颈部饰雷纹衬底的饕餮纹，足上部饰浮雕兽面纹，造型庄重威严。腹内壁铸19行291字长篇金文。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "academic_dayu_ding_inscription",
+      "topic": "historical_record",
+      "content": "铭文记载周康王二十三年策命贵族盂、总结商亡于酗酒而周兴于敬德的训诫，并赐予车马、邦司与人鬲，是研究西周分封制与礼乐思想的核心史料。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "西周大盂鼎",
+      "relation": "belongs_to_dynasty",
+      "object": "西周",
+      "evidence_source_id": "chnmuseum_dayu_ding"
+    },
+    {
+      "subject": "西周大盂鼎",
+      "relation": "excavated_at",
+      "object": "陕西省岐山县礼村",
+      "evidence_source_id": "chnmuseum_dayu_ding"
+    },
+    {
+      "subject": "西周大盂鼎",
+      "relation": "housed_in",
+      "object": "中国国家博物馆",
+      "evidence_source_id": "chnmuseum_dayu_ding"
+    },
+    {
+      "subject": "西周大盂鼎",
+      "relation": "crafted_with",
+      "object": "青铜范铸法",
+      "evidence_source_id": "chnmuseum_dayu_ding"
+    },
+    {
+      "subject": "西周大盂鼎",
+      "relation": "depicts_motif",
+      "object": "饕餮纹",
+      "evidence_source_id": "chnmuseum_dayu_ding"
+    },
+    {
+      "subject": "西周大盂鼎",
+      "relation": "associated_with_person",
+      "object": "周康王",
+      "evidence_source_id": "academic_dayu_ding_inscription"
+    },
+    {
+      "subject": "西周大盂鼎",
+      "relation": "associated_with_event",
+      "object": "康王策命盂",
+      "evidence_source_id": "academic_dayu_ding_inscription"
+    }
+  ]
+}

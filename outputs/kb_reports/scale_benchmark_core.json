@@ -1,27 +1,27 @@
 {
   "corpus": "core",
-  "num_artifacts": 12,
-  "num_chunks": 61,
+  "num_artifacts": 60,
+  "num_chunks": 351,
   "num_queries": 15,
-  "index_build_ms": 12.19,
+  "index_build_ms": 67.04,
   "metrics": {
     "bm25": {
       "Recall@1": 1.0,
       "MRR@5": 1.0,
       "Aspect-Hit@3": 0.8667,
-      "AvgLatencyMs": 0.135
+      "AvgLatencyMs": 0.561
     },
     "dense": {
       "Recall@1": 1.0,
       "MRR@5": 1.0,
       "Aspect-Hit@3": 0.8667,
-      "AvgLatencyMs": 0.105
+      "AvgLatencyMs": 0.476
     },
     "hybrid": {
       "Recall@1": 1.0,
       "MRR@5": 1.0,
       "Aspect-Hit@3": 0.9333,
-      "AvgLatencyMs": 0.119
+      "AvgLatencyMs": 0.627
     }
   }
 }

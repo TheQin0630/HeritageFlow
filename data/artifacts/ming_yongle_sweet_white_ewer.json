@@ -1,0 +1,211 @@
+{
+  "artifact_id": "ming_yongle_sweet_white_ewer",
+  "metadata": {
+    "name_zh": "明永乐甜白釉僧帽壶",
+    "name_en": "Sweet White Glazed Monk's Cap Ewer of the Yongle Reign, Ming Dynasty",
+    "aliases": [
+      "永乐甜白僧帽壶",
+      "甜白釉僧帽壶"
+    ],
+    "dynasty": "明代永乐",
+    "dynasty_norm": "明代",
+    "date_range": "1403–1424",
+    "excavation_site": "景德镇御窑遗址（传世品，非考古发掘）",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "dpm_digicol",
+        "title": "故宫博物院数字文物库：永乐甜白釉僧帽壶",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "academic_ceramics",
+        "title": "明代景德镇御窑甜白釉瓷器研究",
+        "institution_or_author": "中国古陶瓷学会",
+        "type": "academic_paper"
+      },
+      {
+        "source_id": "ming_shilu",
+        "title": "明太宗实录",
+        "institution_or_author": "明代官修",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高19.2厘米",
+    "material_and_craft": "景德镇御窑白瓷胎，胎体洁白轻薄，通体施永乐朝独创甜白釉，釉层温润如凝脂；迎光可隐见胎内暗刻藏文吉祥经句与莲瓣纹。",
+    "shape_structure": "壶口边缘呈三阶渐高状，形似藏传佛教僧帽；长鸭嘴形直流，扁带状曲柄，丰肩鼓腹，下承圈足；附覆莲形宝珠钮盖。",
+    "key_motifs": [
+      "僧帽形口",
+      "暗刻藏文吉祥经句",
+      "莲瓣纹",
+      "覆莲形宝珠钮"
+    ],
+    "color_palette": "甜白釉色，白中泛温润肉红，如凝脂白糖，光泽柔和。",
+    "visual_prompt_en": "A Ming dynasty Yongle sweet white glazed monk's cap ewer, 19.2 cm tall, porcelain with thin white body and creamy sweet white glaze, the mouth rim rising in three stepped tiers like a Tibetan Buddhist monk's cap, long duck-bill spout, flat strap handle, broad shoulder and bulging belly, ring foot, fitted cover with lotus-petal jewel knob, faintly incised Tibetan auspicious inscriptions and lotus petal motifs visible through the glaze when backlit, soft luster, museum studio lighting, ultra-detailed, 8K, photorealistic.",
+    "negative_constraints": [
+      "禁止出现青花或彩绘装饰",
+      "禁止出现非僧帽形的壶口",
+      "禁止添加金属镶口或外来装饰",
+      "禁止将釉色表现为纯白或青白"
+    ]
+  },
+  "historical_context": {
+    "era_background": "明永乐时期，景德镇御窑厂烧造技术成熟，创烧甜白釉瓷器，因釉色温润如糖而得名。永乐皇帝重视与西藏宗教势力的联系，常以御窑瓷器赏赐藏传佛教高僧。",
+    "typical_setting": "宫廷佛事活动或赏赐礼仪场合，陈设于殿堂或用于斟茶。",
+    "associated_figures_and_attire": "永乐皇帝及藏传佛教高僧；皇帝着龙袍，高僧着僧袍戴僧帽。",
+    "anachronism_warnings": [
+      "禁止出现清代或近现代服饰",
+      "禁止出现现代茶具或玻璃器皿",
+      "禁止将僧帽壶与伊斯兰或欧洲器物混搭"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "永乐皇帝为加强与西藏宗教领袖的联系，特命景德镇御窑烧造甜白釉僧帽壶，作为宫廷赏赐品赠予藏传佛教高僧，体现汉藏文化交流。",
+    "visualizable_action_chain": [
+      "御窑工匠精心修坯施釉",
+      "窑火中甜白釉逐渐凝润",
+      "宫廷使者将僧帽壶赐予西藏高僧",
+      "高僧以壶斟茶举行仪式"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "该壶为明永乐景德镇御窑甜白釉瓷器，现藏故宫博物院，高19.2厘米。",
+        "壶口呈三阶僧帽形，有长鸭嘴流、扁带状柄、覆莲宝珠钮盖。",
+        "胎体轻薄，迎光可见暗刻藏文吉祥经句与莲瓣纹。",
+        "甜白釉为永乐朝独创，釉色温润。"
+      ],
+      "reasonable_dramatization": [
+        "永乐皇帝亲自审定僧帽壶图样并下令烧造。",
+        "僧帽壶作为赏赐品由使者长途跋涉送至西藏。",
+        "高僧使用僧帽壶进行茶供仪式。"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "器物特写",
+        "scene_summary": "博物馆展柜内，甜白釉僧帽壶在柔和灯光下呈现温润釉色，镜头缓慢环绕。",
+        "key_entities": [
+          "甜白釉僧帽壶",
+          "展柜",
+          "灯光"
+        ],
+        "primary_motion": "缓慢环绕",
+        "evidence_source_ids": [
+          "dpm_digicol"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "历史场景",
+        "scene_summary": "明代宫廷殿堂，永乐皇帝将僧帽壶赐予藏传佛教高僧，高僧合十接受。",
+        "key_entities": [
+          "永乐皇帝",
+          "藏传佛教高僧",
+          "僧帽壶",
+          "宫廷殿堂"
+        ],
+        "primary_motion": "皇帝递壶，高僧躬身接取",
+        "evidence_source_ids": [
+          "ming_shilu",
+          "academic_ceramics"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "工艺展示",
+        "scene_summary": "景德镇御窑作坊内，工匠在坯体上暗刻藏文经句，施釉后入窑烧制。",
+        "key_entities": [
+          "御窑工匠",
+          "坯体",
+          "刻刀",
+          "釉料"
+        ],
+        "primary_motion": "工匠专注刻划",
+        "evidence_source_ids": [
+          "academic_ceramics"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "dpm_digicol",
+      "topic": "overview",
+      "content": "明永乐甜白釉僧帽壶，现藏故宫博物院，高19.2厘米。壶口边缘呈三阶渐高状形似藏传佛教僧帽，长鸭嘴形直流，扁带状曲柄，丰肩鼓腹，圈足，附覆莲形宝珠钮盖。通体施永乐朝独创的甜白釉，胎体洁白轻薄，迎光可隐见胎内暗刻藏文吉祥经句与莲瓣纹，釉色如凝脂白糖温润洁净。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "academic_ceramics",
+      "topic": "craft_and_appearance",
+      "content": "永乐甜白釉是景德镇御窑在永乐时期创烧的一种高温白釉，釉色白中泛肉红，温润如玉，因釉层凝厚如糖而得名。甜白釉瓷器胎体极薄，迎光透影，常暗刻龙纹、莲瓣纹或藏文经咒。",
+      "fact_level": "academic_consensus"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "ming_shilu",
+      "topic": "historical_record",
+      "content": "永乐年间，朝廷多次遣使西藏，赏赐瓷器、丝绸等物，以加强与藏传佛教各派联系。僧帽壶形制仿藏传佛教僧帽，专为赏赐西藏高僧而制。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "明永乐甜白釉僧帽壶",
+      "relation": "belongs_to_dynasty",
+      "object": "明代",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "明永乐甜白釉僧帽壶",
+      "relation": "housed_in",
+      "object": "故宫博物院",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "明永乐甜白釉僧帽壶",
+      "relation": "crafted_with",
+      "object": "甜白釉",
+      "evidence_source_id": "academic_ceramics"
+    },
+    {
+      "subject": "明永乐甜白釉僧帽壶",
+      "relation": "depicts_motif",
+      "object": "藏文吉祥经句",
+      "evidence_source_id": "dpm_digicol"
+    },
+    {
+      "subject": "明永乐甜白釉僧帽壶",
+      "relation": "associated_with_person",
+      "object": "永乐皇帝",
+      "evidence_source_id": "ming_shilu"
+    },
+    {
+      "subject": "明永乐甜白釉僧帽壶",
+      "relation": "associated_with_event",
+      "object": "宫廷赏赐藏传佛教高僧",
+      "evidence_source_id": "ming_shilu"
+    },
+    {
+      "subject": "明永乐甜白釉僧帽壶",
+      "relation": "set_in_scene",
+      "object": "宫廷佛事活动",
+      "evidence_source_id": "academic_ceramics"
+    }
+  ]
+}

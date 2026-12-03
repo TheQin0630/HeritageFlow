@@ -1,0 +1,199 @@
+{
+  "artifact_id": "tang_zhou_fang_court_ladies_flowers",
+  "metadata": {
+    "name_zh": "唐周昉《簪花仕女图》",
+    "name_en": "Court Ladies Adorning Their Hair with Flowers, attributed to Zhou Fang, Tang Dynasty",
+    "aliases": [
+      "簪花仕女图",
+      "周昉簪花仕女图"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "盛中唐时期（约8世纪中后期）",
+    "excavation_site": "传世品，无考古出土信息",
+    "collection_museum": "辽宁省博物馆",
+    "collection_grade": "一级文物",
+    "category": "书画法帖",
+    "category_norm": "书画法帖",
+    "sources": [
+      {
+        "source_id": "lnmuseum_archive",
+        "title": "辽宁省博物馆馆藏档案：唐周昉簪花仕女图卷",
+        "institution_or_author": "辽宁省博物馆",
+        "type": "museum_official",
+        "url": "https://www.lnmuseum.com.cn/"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "纵46厘米，横180厘米",
+    "material_and_craft": "绢本设色，工笔重彩，线条细劲流畅，色彩浓丽典雅",
+    "shape_structure": "长卷形制，无背景留白，横向展开，人物与景物穿插布置",
+    "key_motifs": [
+      "五位贵族仕女",
+      "执扇侍女",
+      "白鹤",
+      "太湖石",
+      "辛夷花",
+      "犬",
+      "蝴蝶",
+      "牡丹",
+      "荷花",
+      "海棠"
+    ],
+    "color_palette": "以朱砂、石绿、石青、蛤白、藤黄等矿物颜料为主，色调温润富丽，衣裙色彩丰富，薄纱透明感强",
+    "visual_prompt_en": "A horizontal silk handscroll painting in traditional Chinese gongbi style, depicting five plump aristocratic Tang dynasty ladies and one attendant holding a large fan in a garden setting, with white cranes, Taihu rocks, and magnolia flowers, the ladies have high chignon hairstyles adorned with large peony, lotus, and crabapple blossoms, wearing translucent thin gauze outer robes over low-cut colorful long skirts with elaborate patterns, leisurely strolling, playing with a small dog, admiring flowers, and chasing butterflies, no background painted, leaving blank silk, rich mineral colors of vermilion, malachite, azurite, and white, fine and fluent brushwork, elegant and luxurious atmosphere, masterpiece of Tang dynasty figure painting",
+    "negative_constraints": [
+      "禁止出现明清家具或建筑元素",
+      "禁止仕女穿着清代旗袍或宋明褙子",
+      "禁止出现现代物品或文字",
+      "禁止将薄纱画成不透明布料",
+      "禁止人物面容呈现明清仕女画的瓜子脸特征"
+    ]
+  },
+  "historical_context": {
+    "era_background": "盛中唐时期，社会风气开放，贵族女性服饰华丽，妆容独特，以丰腴为美。周昉是唐代著名人物画家，擅长仕女画，被誉为“画仕女，为古今冠绝”。",
+    "typical_setting": "唐代贵族庭院，春夏之交，庭院中点缀太湖石、辛夷花，白鹤漫步，仕女们闲适游乐。",
+    "associated_figures_and_attire": "仕女们梳高髻，簪插硕大花朵（牡丹、荷花、海棠），面施白妆、画峨眉，身穿透明薄纱大袖衫，内着低胸曳地长裙，裙色鲜艳，有团花或几何纹样。侍女执长柄团扇，衣着略简。",
+    "anachronism_warnings": [
+      "禁止出现明清时期的家具如太师椅、八仙桌",
+      "禁止仕女穿着清代旗装或明代比甲",
+      "禁止出现宋代以后的缠足现象",
+      "禁止使用现代颜料如化学合成色",
+      "禁止出现唐代以后才传入的植物如玉米、辣椒等"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "此画传为唐代周昉所作，描绘唐代贵族女性闲适生活，是研究唐代服饰、妆容、社会风俗的重要图像资料。现藏辽宁省博物馆，为一级文物。",
+    "visualizable_action_chain": [
+      "仕女在庭院中漫步，其中一位回首逗弄小狗",
+      "仕女手持花朵，举袖掩面，似在赏花或扑蝶",
+      "侍女执长柄团扇侍立一旁，白鹤在太湖石边踱步",
+      "仕女们或拈花微笑，或整理发髻，姿态优雅"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "画作现藏辽宁省博物馆",
+        "绢本设色，纵46厘米，横180厘米",
+        "描绘五位贵族仕女与一名执扇侍女",
+        "仕女簪花、穿薄纱大袖衫",
+        "画面有白鹤、太湖石、辛夷花等元素"
+      ],
+      "reasonable_dramatization": [
+        "仕女们扑蝶的具体动作细节",
+        "庭院中花香鸟语的氛围渲染",
+        "仕女们交谈或嬉笑的声音想象",
+        "小狗摇尾奔跑的动态"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "全景展示",
+        "scene_summary": "长卷缓缓展开，展现庭院中五位仕女与侍女游乐的场景，白鹤、太湖石、辛夷花点缀其间。",
+        "key_entities": [
+          "五位仕女",
+          "侍女",
+          "白鹤",
+          "太湖石",
+          "辛夷花"
+        ],
+        "primary_motion": "画卷横向平移展开",
+        "evidence_source_ids": [
+          "lnmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "特写细节",
+        "scene_summary": "聚焦一位仕女的头部，高髻上簪插硕大牡丹花，面施白妆，峨眉细长，薄纱大袖衫透明可见肌肤。",
+        "key_entities": [
+          "仕女",
+          "牡丹花",
+          "高髻",
+          "薄纱大袖衫"
+        ],
+        "primary_motion": "镜头缓慢推近，仕女微微转头",
+        "evidence_source_ids": [
+          "lnmuseum_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "动态场景",
+        "scene_summary": "仕女手持团扇扑蝶，衣袖飘动，小狗在脚边欢跳，白鹤在一旁展翅。",
+        "key_entities": [
+          "仕女",
+          "团扇",
+          "蝴蝶",
+          "小狗",
+          "白鹤"
+        ],
+        "primary_motion": "仕女挥扇扑蝶，小狗跳跃，白鹤展翅",
+        "evidence_source_ids": [
+          "lnmuseum_archive"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "lnmuseum_archive",
+      "topic": "overview",
+      "content": "传唐代周昉《簪花仕女图》，现藏辽宁省博物馆，绢本设色，纵46厘米，横180厘米。以无背景留白长卷描绘盛中唐时期五位贵族仕女与一名执扇侍女在春夏庭院中漫步、戏犬、赏花、扑蝶的闲适场景，间置白鹤与太湖石辛夷花。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "lnmuseum_archive",
+      "topic": "craft_and_appearance",
+      "content": "仕女皆丰腴圆润、峨眉高髻、簪插硕大牡丹/荷花/海棠花朵，身披透明薄纱大袖衫与低胸曳地彩绘长裙，完美呈现唐代贵族女性服饰与妆容风尚。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "tang_zhou_fang_court_ladies_flowers",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "lnmuseum_archive"
+    },
+    {
+      "subject": "tang_zhou_fang_court_ladies_flowers",
+      "relation": "housed_in",
+      "object": "辽宁省博物馆",
+      "evidence_source_id": "lnmuseum_archive"
+    },
+    {
+      "subject": "tang_zhou_fang_court_ladies_flowers",
+      "relation": "crafted_with",
+      "object": "绢本设色",
+      "evidence_source_id": "lnmuseum_archive"
+    },
+    {
+      "subject": "tang_zhou_fang_court_ladies_flowers",
+      "relation": "depicts_motif",
+      "object": "簪花仕女",
+      "evidence_source_id": "lnmuseum_archive"
+    },
+    {
+      "subject": "tang_zhou_fang_court_ladies_flowers",
+      "relation": "associated_with_person",
+      "object": "周昉",
+      "evidence_source_id": "lnmuseum_archive"
+    },
+    {
+      "subject": "tang_zhou_fang_court_ladies_flowers",
+      "relation": "set_in_scene",
+      "object": "春夏庭院",
+      "evidence_source_id": "lnmuseum_archive"
+    }
+  ]
+}

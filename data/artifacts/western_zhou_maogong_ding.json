@@ -1,0 +1,207 @@
+{
+  "artifact_id": "western_zhou_maogong_ding",
+  "kb_tier": "silver",
+  "metadata": {
+    "name_zh": "西周毛公鼎",
+    "name_en": "Mao Gong Ding (Cauldron of Duke Mao)",
+    "aliases": [
+      "毛公鼎",
+      "毛公音鼎"
+    ],
+    "dynasty": "西周晚期（宣王时期）",
+    "dynasty_norm": "西周",
+    "date_range": "约公元前827—前782年（周宣王时期）",
+    "excavation_site": "陕西岐山",
+    "excavation_year": "清道光年间",
+    "collection_museum": "台北故宫博物院",
+    "collection_grade": "国宝",
+    "category": "青铜器",
+    "category_norm": "青铜器",
+    "sources": [
+      {
+        "source_id": "npm_maogong_ding",
+        "title": "西周晚期毛公鼎铭文与器型研究档案",
+        "institution_or_author": "台北故宫博物院",
+        "type": "museum_official",
+        "url": "https://www.npm.gov.tw/"
+      },
+      {
+        "source_id": "cass_maogong_ding",
+        "title": "毛公鼎铭文考释与西周晚期青铜器研究",
+        "institution_or_author": "中国社科院考古所学术资料",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高53.8厘米，口径47.9厘米，重34.7公斤",
+    "material_and_craft": "青铜铸造，器身与足部浑铸，内壁铸有长篇铭文",
+    "shape_structure": "半球形深腹，宽厚立耳，三蹄形足，口沿下饰一道重环纹与弦纹",
+    "key_motifs": [
+      "重环纹",
+      "弦纹"
+    ],
+    "color_palette": "深绿褐色青铜锈色，局部泛银灰光泽",
+    "visual_prompt_en": "A large Western Zhou bronze ding cauldron, hemispherical deep belly, thick upright handles, three hoof-shaped legs, a single band of simple repeated-ring pattern and bowstring lines below the rim, dark greenish-brown patina with silvery grey highlights, interior wall densely cast with 32 lines of ancient Chinese bronze inscriptions, museum lighting, high detail, photorealistic, 8K resolution",
+    "negative_constraints": [
+      "禁止添加繁复的饕餮纹或兽面纹装饰",
+      "禁止出现后代才有的龙纹、凤鸟纹或几何印纹",
+      "禁止将鼎足塑造成柱状或扁足形态",
+      "禁止在器表出现铭文以外的刻划符号或图案",
+      "禁止使用现代抛光金属质感"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西周晚期，周宣王力图中兴周室，册命毛公音辅佐王室，社会礼制仍盛但青铜器风格趋向简朴典雅。",
+    "typical_setting": "西周宗庙或宫殿内，鼎置于夯土台基上，用于祭祀或册命典礼。",
+    "associated_figures_and_attire": "周宣王身着冕服，毛公音着玄端礼服，贵族与史官随侍，服饰以麻、丝为主，佩玉组。",
+    "anachronism_warnings": [
+      "禁止出现秦汉以后的服饰、家具或建筑样式",
+      "禁止出现铁器、瓷器或纸张等后世物品",
+      "禁止将鼎置于后世风格的厅堂或园林中",
+      "禁止出现佛教或道教元素"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "周宣王册命毛公音，铸鼎记录政令与赏赐，鼎用于祭祀宴飨，象征权力与荣耀。",
+    "visualizable_action_chain": [
+      "清道光年间陕西岐山农民耕地时发现青铜鼎",
+      "鼎被取出后展示内壁长篇铭文",
+      "学者在灯下拓印并考释铭文",
+      "鼎被置于宗庙祭祀场景中，周王与毛公音行礼"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "通高53.8厘米，口径47.9厘米，重34.7公斤",
+        "半球形深腹，宽厚立耳，三蹄形足",
+        "口沿下饰重环纹与弦纹",
+        "内壁铸32行497字（一说499字）铭文",
+        "清道光年间陕西岐山出土",
+        "铭文记录周宣王册命毛公音辅佐王室"
+      ],
+      "reasonable_dramatization": [
+        "发现时农民惊讶的表情与动作",
+        "学者拓印铭文时的专注神态",
+        "宗庙祭祀中香烟缭绕的氛围",
+        "周宣王与毛公音对话的具体场景"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "发现",
+        "scene_summary": "清道光年间陕西岐山农田中，农民锄地时碰到硬物，拨开泥土露出青铜鼎的局部。",
+        "key_entities": [
+          "农民",
+          "青铜鼎",
+          "农田"
+        ],
+        "primary_motion": "锄头落下，泥土飞溅，鼎身逐渐显露",
+        "evidence_source_ids": [
+          "npm_maogong_ding"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "铭文展示",
+        "scene_summary": "特写鼎内壁，32行铭文清晰可见，光线沿字口移动，展现铸造的精湛。",
+        "key_entities": [
+          "毛公鼎",
+          "铭文"
+        ],
+        "primary_motion": "镜头缓慢平移，光线扫过铭文",
+        "evidence_source_ids": [
+          "npm_maogong_ding",
+          "cass_maogong_ding"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "历史场景",
+        "scene_summary": "西周宗庙内，周宣王将册命文书授予毛公音，鼎置于中央，香烟缭绕。",
+        "key_entities": [
+          "周宣王",
+          "毛公音",
+          "毛公鼎",
+          "宗庙"
+        ],
+        "primary_motion": "周宣王递出简册，毛公音跪接",
+        "evidence_source_ids": [
+          "cass_maogong_ding"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "npm_maogong_ding",
+      "topic": "overview",
+      "content": "毛公鼎为西周晚期宣王时期青铜器，清道光年间陕西岐山出土，通高53.8厘米，口径47.9厘米，重34.7公斤。半球形深腹，宽厚立耳，三蹄形足，口沿下饰重环纹与弦纹，现藏台北故宫博物院。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "npm_maogong_ding",
+      "topic": "craft_and_appearance",
+      "content": "鼎内壁铸有32行497字（一说499字）金文，为现存青铜器中铭文最长者。铭文完整记录周宣王册命叔父毛公音辅佐中兴王朝的政令与赏赐，被誉为‘抵得上一篇《尚书》’。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "cass_maogong_ding",
+      "topic": "historical_record",
+      "content": "铭文内容涉及西周晚期册命制度、官制与赏赐礼仪，是研究西周政治史的第一手资料。其书法风格浑厚凝重，为西周金文典范。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kg_triples": [
+    {
+      "subject": "西周毛公鼎",
+      "relation": "belongs_to_dynasty",
+      "object": "西周",
+      "evidence_source_id": "npm_maogong_ding"
+    },
+    {
+      "subject": "西周毛公鼎",
+      "relation": "excavated_at",
+      "object": "陕西岐山",
+      "evidence_source_id": "npm_maogong_ding"
+    },
+    {
+      "subject": "西周毛公鼎",
+      "relation": "housed_in",
+      "object": "台北故宫博物院",
+      "evidence_source_id": "npm_maogong_ding"
+    },
+    {
+      "subject": "西周毛公鼎",
+      "relation": "crafted_with",
+      "object": "青铜",
+      "evidence_source_id": "npm_maogong_ding"
+    },
+    {
+      "subject": "西周毛公鼎",
+      "relation": "depicts_motif",
+      "object": "重环纹",
+      "evidence_source_id": "npm_maogong_ding"
+    },
+    {
+      "subject": "西周毛公鼎",
+      "relation": "associated_with_person",
+      "object": "周宣王",
+      "evidence_source_id": "cass_maogong_ding"
+    },
+    {
+      "subject": "西周毛公鼎",
+      "relation": "associated_with_event",
+      "object": "周宣王册命毛公音",
+      "evidence_source_id": "cass_maogong_ding"
+    }
+  ]
+}

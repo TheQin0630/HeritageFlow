@@ -1,0 +1,204 @@
+{
+  "artifact_id": "tang_mise_octagonal_bottle",
+  "metadata": {
+    "name_zh": "唐越窑秘色瓷八棱净水瓶",
+    "name_en": "Tang Yue Ware Mise Octagonal Bottle",
+    "aliases": [
+      "秘色瓷八棱瓶",
+      "法门寺秘色瓷瓶"
+    ],
+    "dynasty": "唐代",
+    "dynasty_norm": "唐代",
+    "date_range": "唐代（公元9世纪）",
+    "excavation_site": "陕西扶风法门寺唐代地宫",
+    "excavation_year": "1987",
+    "collection_museum": "法门寺博物馆",
+    "collection_grade": "一级文物",
+    "category": "陶瓷器",
+    "category_norm": "陶瓷器",
+    "sources": [
+      {
+        "source_id": "famensi_archive",
+        "title": "法门寺唐代地宫出土秘色瓷档案",
+        "institution_or_author": "法门寺博物馆",
+        "type": "museum_official",
+        "url": "https://www.famensi.com/"
+      },
+      {
+        "source_id": "excavation_report_1987",
+        "title": "法门寺唐代地宫考古发掘报告",
+        "institution_or_author": "陕西省考古研究院",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "historical_text_yiwu",
+        "title": "法门寺地宫《衣物账》碑文",
+        "institution_or_author": "唐代宫廷",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高21.5厘米",
+    "material_and_craft": "越窑青瓷，通体施秘色釉，釉质晶莹滋润，如冰似玉",
+    "shape_structure": "直口，细长颈呈八棱柱形，圆肩，深腹，圈足",
+    "key_motifs": [
+      "八棱形颈",
+      "青绿釉色",
+      "无纹饰光素"
+    ],
+    "color_palette": "青绿色釉，釉面光洁如水",
+    "visual_prompt_en": "A Tang dynasty Yue ware mise octagonal bottle, 21.5 cm tall, straight mouth, slender octagonal prismatic neck, rounded shoulder, deep belly, circular foot, covered overall with a crystalline green mise glaze, smooth and jade-like, no decoration but glossy as water, studio lighting, high detail, museum artifact photography.",
+    "negative_constraints": [
+      "禁止添加任何刻花、印花或彩绘纹饰",
+      "禁止出现非八棱形的颈部结构",
+      "禁止釉色偏黄或偏灰，应为青绿色"
+    ]
+  },
+  "historical_context": {
+    "era_background": "唐代晚期，越窑青瓷中的秘色瓷为皇室专用，代表当时青瓷烧造的最高水平。",
+    "typical_setting": "法门寺唐代地宫，用于供奉佛指舍利，为皇家供养器。",
+    "associated_figures_and_attire": "唐代皇室成员及僧侣，身着唐代宫廷服饰或袈裟。",
+    "anachronism_warnings": [
+      "禁止出现唐代以后才有的器物造型或纹饰",
+      "禁止将秘色瓷与明清青花瓷混淆",
+      "禁止出现现代玻璃或塑料材质感"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "1987年法门寺地宫出土，同时出土《衣物账》碑文，首次实证秘色瓷，为唐皇室供奉佛指舍利的最高等级越窑青瓷。",
+    "visualizable_action_chain": [
+      "地宫开启，文物出土",
+      "考古人员清理秘色瓷瓶",
+      "瓶身特写，展示八棱颈与青绿釉",
+      "与《衣物账》碑文对照展示"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1987年出土于法门寺唐代地宫",
+        "高21.5厘米",
+        "直口，八棱柱形颈，圆肩，深腹，圈足",
+        "通体施青绿色秘色釉",
+        "同时出土《衣物账》碑文，确认为秘色瓷"
+      ],
+      "reasonable_dramatization": [
+        "唐代皇室供奉佛指舍利的仪式场景",
+        "越窑工匠烧制秘色瓷的过程"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "出土瞬间",
+        "scene_summary": "法门寺地宫考古发掘现场，秘色瓷瓶被小心取出",
+        "key_entities": [
+          "秘色瓷瓶",
+          "考古人员",
+          "地宫环境"
+        ],
+        "primary_motion": "缓慢取出，光线渐亮",
+        "evidence_source_ids": [
+          "excavation_report_1987"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "器物特写",
+        "scene_summary": "秘色瓷瓶旋转展示，突出八棱颈和青绿釉",
+        "key_entities": [
+          "秘色瓷瓶"
+        ],
+        "primary_motion": "匀速旋转，光影流动",
+        "evidence_source_ids": [
+          "famensi_archive"
+        ]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "文献对照",
+        "scene_summary": "《衣物账》碑文与秘色瓷瓶并置，字幕显示‘秘色瓷’字样",
+        "key_entities": [
+          "碑文拓片",
+          "秘色瓷瓶"
+        ],
+        "primary_motion": "镜头从碑文平移至瓷瓶",
+        "evidence_source_ids": [
+          "historical_text_yiwu"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "p1",
+      "source_id": "famensi_archive",
+      "topic": "overview",
+      "content": "唐代越窑秘色瓷八棱净水瓶，1987年陕西扶风法门寺唐代地宫出土，现藏法门寺博物馆，高21.5厘米。直口，细长颈呈八棱柱形，圆肩，深腹，圈足。通体施青绿色秘色釉，釉质晶莹滋润，如冰似玉，无明显纹饰却光洁如水。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p2",
+      "source_id": "historical_text_yiwu",
+      "topic": "historical_record",
+      "content": "法门寺地宫同时出土《衣物账》碑文，首次以实证确认唐代文献中‘秘色瓷’真容，系皇室供奉佛指舍利的最高等级越窑青瓷。",
+      "fact_level": "primary_historical_text"
+    },
+    {
+      "passage_id": "p3",
+      "source_id": "excavation_report_1987",
+      "topic": "excavation_and_value",
+      "content": "1987年法门寺地宫考古发掘，出土秘色瓷八棱净水瓶等一批唐代皇室供奉器物，为研究唐代陶瓷史和佛教供养制度提供了珍贵实物资料。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  },
+  "kb_tier": "silver",
+  "kg_triples": [
+    {
+      "subject": "唐越窑秘色瓷八棱净水瓶",
+      "relation": "belongs_to_dynasty",
+      "object": "唐代",
+      "evidence_source_id": "famensi_archive"
+    },
+    {
+      "subject": "唐越窑秘色瓷八棱净水瓶",
+      "relation": "excavated_at",
+      "object": "法门寺唐代地宫",
+      "evidence_source_id": "excavation_report_1987"
+    },
+    {
+      "subject": "唐越窑秘色瓷八棱净水瓶",
+      "relation": "housed_in",
+      "object": "法门寺博物馆",
+      "evidence_source_id": "famensi_archive"
+    },
+    {
+      "subject": "唐越窑秘色瓷八棱净水瓶",
+      "relation": "crafted_with",
+      "object": "越窑青瓷秘色釉",
+      "evidence_source_id": "famensi_archive"
+    },
+    {
+      "subject": "唐越窑秘色瓷八棱净水瓶",
+      "relation": "depicts_motif",
+      "object": "八棱形颈",
+      "evidence_source_id": "famensi_archive"
+    },
+    {
+      "subject": "唐越窑秘色瓷八棱净水瓶",
+      "relation": "associated_with_event",
+      "object": "法门寺地宫考古发掘",
+      "evidence_source_id": "excavation_report_1987"
+    },
+    {
+      "subject": "唐越窑秘色瓷八棱净水瓶",
+      "relation": "set_in_scene",
+      "object": "唐代皇室供奉佛指舍利",
+      "evidence_source_id": "historical_text_yiwu"
+    }
+  ]
+}
