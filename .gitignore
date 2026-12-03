@@ -6,7 +6,7 @@ outputs/plans/
 outputs/index/*.sqlite
 outputs/index/extended_chunks.jsonl
 outputs/kb_reports/batch_ingest_report.json
-data/staging/raw_public/
+data/ingest/raw_public/
 outputs/videos/*
 !outputs/videos/.gitkeep
 web/node_modules/

@@ -1,0 +1,81 @@
+{
+  "_comment": "Declarative authoritative source overrides for deterministic, reproducible authentic photo & provenance fetching.",
+  "tang_gilt_silver_ewer": {
+    "sxhm_query": "鎏金舞马",
+    "sxhm_detail_ids": ["10117", "469"],
+    "zh_wiki_titles": ["鎏金舞马衔杯纹银壶", "何家村唐代窖藏"],
+    "commons_queries": ["Gilt silver ewer dancing horse", "Dancing Horse silver ewer Shaanxi"]
+  },
+  "qin_kneeling_archer": {
+    "commons_queries": ["2011 Qin Terracotta Kneeling Archer", "Qin Terracotta Kneeling Archer"]
+  },
+  "tang_sancai_camel_musicians": {
+    "sxhm_query": "载乐骆驼",
+    "sxhm_detail_ids": ["509"],
+    "commons_queries": ["Sancai camel musicians Shaanxi", "Tang Sancai camel orchestra"]
+  },
+  "han_galloping_horse": {
+    "zh_wiki_titles": ["马踏飞燕", "铜奔马"],
+    "commons_queries": ["Gansu Flying Horse", "Bronze Galloping Horse Gansu"]
+  },
+  "spring_autumn_goujian_sword": {
+    "zh_wiki_titles": ["越王勾践剑"],
+    "commons_queries": ["Sword of Goujian", "Bronze sword used by King Goujian"]
+  },
+  "warring_states_zenghouyi_bells": {
+    "zh_wiki_titles": ["曾侯乙编钟"],
+    "commons_queries": ["Chime-bells of Marquis Yi of Zeng", "Bianzhong of Marquis Yi of Zeng"]
+  },
+  "shang_fuhao_owl_zun": {
+    "zh_wiki_titles": ["妇好鸮尊"],
+    "commons_queries": ["Bronze Owl-Shaped Zun Fu Hao", "Fu Hao owl zun"]
+  },
+  "shang_sanxingdui_standing_figure": {
+    "zh_wiki_titles": ["青铜立人像", "三星堆青铜大立人像"],
+    "commons_queries": ["Sanxingdui bronze standing figure", "三星堆出土青铜大立人像"]
+  },
+  "spring_autumn_lotus_crane_fanghu": {
+    "zh_wiki_titles": ["莲鹤方壶"],
+    "commons_queries": ["Lotus and Crane Fanghu", "Rectangular Pot with Lotus Petal Cover and Crane"]
+  },
+  "western_han_changxin_palace_lamp": {
+    "zh_wiki_titles": ["长信宫灯"],
+    "commons_queries": ["Changxin Palace Lamp", "长信宫灯"]
+  },
+  "western_han_plain_gauze_gown": {
+    "commons_queries": ["Plain Unlined Silk Gauze Gown, Hunan Museum"]
+  },
+  "northern_song_thousand_li_rivers": {
+    "dpm_detail_url": "https://www.dpm.org.cn/collection/paint/228354.html",
+    "zh_wiki_titles": ["千里江山图"],
+    "commons_queries": ["A Thousand Li of Rivers and Mountains", "Wang Ximeng Thousand Li"]
+  },
+  "tang_agate_beast_head_rhyton": {
+    "sxhm_query": "兽首玛瑙杯",
+    "zh_wiki_titles": ["镶金兽首玛瑙杯"]
+  },
+  "tang_gold_mandarin_duck_lotus_bowl": {
+    "sxhm_query": "鸳鸯莲瓣纹金碗",
+    "zh_wiki_titles": ["鸳鸯莲瓣纹金碗"]
+  },
+  "tang_gilt_silver_parrot_jar": {
+    "sxhm_query": "鹦鹉纹提梁银罐",
+    "zh_wiki_titles": ["鎏金鹦鹉纹提梁银罐"]
+  },
+  "tang_silver_grape_sachet": {
+    "sxhm_query": "葡萄花鸟纹银香囊",
+    "zh_wiki_titles": ["葡萄花鸟纹银香囊"]
+  },
+  "tang_gilt_bronze_walking_dragon": {
+    "sxhm_query": "鎏金铁芯铜龙",
+    "zh_wiki_titles": ["鎏金铁芯铜龙"]
+  },
+  "western_han_empress_jade_seal": {
+    "sxhm_query": "皇后之玺",
+    "zh_wiki_titles": ["皇后之玺"]
+  },
+  "warring_states_qin_du_tiger_tally": {
+    "sxhm_query": "杜虎符",
+    "zh_wiki_titles": ["杜虎符"]
+  }
+}

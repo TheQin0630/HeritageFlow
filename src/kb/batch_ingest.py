@@ -13,13 +13,13 @@ Examples:
   python3 -m src.kb.batch_ingest --init-manifest
 
   # 2) Dry-run 2 artifacts to verify LLM extraction + schema compliance without writing files
-  python3 -m src.kb.batch_ingest --manifest data/staging/tier2_candidates_48.jsonl --limit 2 --dry-run
+  python3 -m src.kb.batch_ingest --manifest data/ingest/manifests/tier2_candidates_48.jsonl --limit 2 --dry-run
 
   # 3) Batch ingest the first 10 artifacts with 3 concurrent workers and rebuild index
-  python3 -m src.kb.batch_ingest --manifest data/staging/tier2_candidates_48.jsonl --limit 10 --workers 3
+  python3 -m src.kb.batch_ingest --manifest data/ingest/manifests/tier2_candidates_48.jsonl --limit 10 --workers 3
 
   # 4) Resume and finish all remaining artifacts in the manifest
-  python3 -m src.kb.batch_ingest --manifest data/staging/tier2_candidates_48.jsonl --workers 4
+  python3 -m src.kb.batch_ingest --manifest data/ingest/manifests/tier2_candidates_48.jsonl --workers 4
 """
 
 from __future__ import annotations
@@ -54,8 +54,8 @@ from src.kb.validate_kb import basic_validate
 from src.paths import ARTIFACTS_DIR, DATA_DIR, OUTPUTS_DIR, REFERENCE_IMAGES_DIR, SCHEMA_PATH
 from src.planner.planner import call_llm_json, load_dotenv
 
-STAGING_DIR = DATA_DIR / "staging"
-DEFAULT_MANIFEST_PATH = STAGING_DIR / "tier2_candidates_48.jsonl"
+INGEST_DIR = DATA_DIR / "ingest"
+DEFAULT_MANIFEST_PATH = INGEST_DIR / "manifests" / "tier2_candidates_48.jsonl"
 KB_REPORTS_DIR = OUTPUTS_DIR / "kb_reports"
 
 
