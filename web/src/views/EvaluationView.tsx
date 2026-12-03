@@ -113,8 +113,20 @@ export function EvaluationView() {
     );
   }
 
-  const hybridMetrics = evalData?.retrieval.results.hybrid;
+  const hybridMetrics = evalData?.retrieval?.results?.hybrid;
   const ook = evalData?.out_of_kb;
+  const numRetrievalQueries =
+    evalData?.retrieval?.num_queries ?? hybridMetrics?.queries ?? 0;
+  const ookTotal = ook?.num_queries ?? ook?.queries ?? 0;
+  const pickMetric = (
+    m: NonNullable<typeof hybridMetrics> | undefined,
+    snake: "recall_at_1" | "recall_at_3" | "aspect_hit_at_3" | "mrr_at_5",
+    legacy: "Recall@1" | "Recall@3" | "Aspect-Hit@3" | "MRR@5"
+  ): number => {
+    if (!m) return 0;
+    const v = m[snake] ?? m[legacy];
+    return typeof v === "number" && Number.isFinite(v) ? v : 0;
+  };
 
   return (
     <div className="space-y-6">
@@ -122,26 +134,26 @@ export function EvaluationView() {
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
         <MetricTile
           label="Hybrid Recall@1"
-          value={hybridMetrics ? `${(hybridMetrics["Recall@1"] * 100).toFixed(1)}%` : "-"}
-          hint={`N=${evalData?.retrieval.num_queries ?? 0} 中英检索评测`}
+          value={hybridMetrics ? `${(pickMetric(hybridMetrics, "recall_at_1", "Recall@1") * 100).toFixed(1)}%` : "-"}
+          hint={`N=${numRetrievalQueries} 中英检索评测`}
           tone="blue"
         />
         <MetricTile
           label="Aspect-Hit@3"
-          value={hybridMetrics ? `${(hybridMetrics["Aspect-Hit@3"] * 100).toFixed(2)}%` : "-"}
-          hint={`MRR@5 = ${hybridMetrics ? hybridMetrics["MRR@5"].toFixed(4) : "-"}`}
+          value={hybridMetrics ? `${(pickMetric(hybridMetrics, "aspect_hit_at_3", "Aspect-Hit@3") * 100).toFixed(2)}%` : "-"}
+          hint={`MRR@5 = ${hybridMetrics ? pickMetric(hybridMetrics, "mrr_at_5", "MRR@5").toFixed(4) : "-"}`}
           tone="green"
         />
         <MetricTile
           label="Out-of-KB 拒识率"
-          value={ook ? `${(ook.rejection_rate * 100).toFixed(1)}%` : "-"}
-          hint={ook ? `True Negative ${ook.rejected}/${ook.num_queries}` : ""}
+          value={ook ? `${((ook.rejection_rate ?? 0) * 100).toFixed(1)}%` : "-"}
+          hint={ook ? `True Negative ${ook.rejected ?? 0}/${ookTotal}` : ""}
           tone="green"
         />
         <MetricTile
           label="规划层溯源引用提升"
           value="0% → 100%"
-          hint={`基于 ${evalData?.plan_audits.length ?? 0} 件文物 DeepSeek 同场对比`}
+          hint={`基于 ${evalData?.plan_audits?.length ?? 0} 件文物 DeepSeek 同场对比`}
           tone="blue"
         />
       </div>
@@ -330,37 +342,46 @@ export function EvaluationView() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFEFF4] bg-white tabular-nums">
-                {evalData?.plan_audits.map((row) => (
-                  <tr
-                    key={row.artifact_id}
-                    onClick={() => setSelectedCompId(row.artifact_id)}
-                    className={`cursor-pointer transition-colors ${
-                      selectedCompId === row.artifact_id ? "bg-[#EBF4FF]/70" : "hover:bg-[#FBFBFD]"
-                    }`}
-                  >
-                    <td className="px-4 py-3 font-mono text-[12.5px] font-medium text-[#005BB5]">
-                      {row.artifact_id}
-                    </td>
-                    <td className="px-4 py-3">{row.num_shots_rag}</td>
-                    <td className="px-4 py-3 text-[#B42318]">
-                      {(row.norag_citation_rate * 100).toFixed(0)}%
-                    </td>
-                    <td className="px-4 py-3 font-semibold text-[#146C3B]">
-                      {(row.rag_citation_rate * 100).toFixed(0)}%
-                    </td>
-                    <td className="px-4 py-3 text-[#48484A]">
-                      {row.norag_avg_prompt_words} / {row.rag_avg_prompt_words}
-                    </td>
-                    <td className="px-4 py-3">
-                      <Badge tone="green">{(row.positive_only_rate * 100).toFixed(0)}%</Badge>
-                    </td>
-                    <td className="px-4 py-3">
-                      <Badge tone={row.has_fact_vs_inference ? "green" : "red"}>
-                        {row.has_fact_vs_inference ? "已分离" : "缺失"}
-                      </Badge>
-                    </td>
-                  </tr>
-                ))}
+                {(evalData?.plan_audits ?? []).map((row) => {
+                  const numShots = row.num_shots ?? row.num_shots_rag ?? 0;
+                  const nrCite = row.no_rag_verified_cite ?? row.norag_citation_rate ?? 0;
+                  const rgCite = row.rag_verified_cite ?? row.rag_citation_rate ?? 0;
+                  const nrWords = row.no_rag_avg_words ?? row.norag_avg_prompt_words ?? 0;
+                  const rgWords = row.rag_avg_words ?? row.rag_avg_prompt_words ?? 0;
+                  const posOnly = row.rag_positive_only ?? row.positive_only_rate ?? 0;
+                  const factSplit = row.fact_split ?? row.has_fact_vs_inference ?? false;
+                  return (
+                    <tr
+                      key={row.artifact_id}
+                      onClick={() => setSelectedCompId(row.artifact_id)}
+                      className={`cursor-pointer transition-colors ${
+                        selectedCompId === row.artifact_id ? "bg-[#EBF4FF]/70" : "hover:bg-[#FBFBFD]"
+                      }`}
+                    >
+                      <td className="px-4 py-3 font-mono text-[12.5px] font-medium text-[#005BB5]">
+                        {row.artifact_id}
+                      </td>
+                      <td className="px-4 py-3">{numShots}</td>
+                      <td className="px-4 py-3 text-[#B42318]">
+                        {(nrCite * 100).toFixed(0)}%
+                      </td>
+                      <td className="px-4 py-3 font-semibold text-[#146C3B]">
+                        {(rgCite * 100).toFixed(0)}%
+                      </td>
+                      <td className="px-4 py-3 text-[#48484A]">
+                        {nrWords} / {rgWords}
+                      </td>
+                      <td className="px-4 py-3">
+                        <Badge tone="green">{(posOnly * 100).toFixed(0)}%</Badge>
+                      </td>
+                      <td className="px-4 py-3">
+                        <Badge tone={factSplit ? "green" : "red"}>
+                          {factSplit ? "已分离" : "缺失"}
+                        </Badge>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -430,7 +451,7 @@ export function EvaluationView() {
                           </span>
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Badge tone="blue">{s.kv_cache_policy}</Badge>
-                            {s.verified_source_ids.map((id) => (
+                            {(s.verified_source_ids ?? s.evidence_source_ids ?? []).map((id) => (
                               <code
                                 key={id}
                                 className="rounded bg-[#EAF7EF] px-2 py-0.5 text-[11.5px] font-medium text-[#146C3B]"
@@ -459,7 +480,7 @@ export function EvaluationView() {
         <Panel className="xl:col-span-5">
           <PanelHeader
             title="混合检索消融基准"
-            subtitle={`直连 src/evaluation/evaluator.py · N=${evalData?.retrieval.num_queries ?? 0}`}
+            subtitle={`直连 src/evaluation/evaluator.py · N=${numRetrievalQueries}`}
             action={
               <button
                 type="button"
@@ -484,15 +505,15 @@ export function EvaluationView() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFEFF4]">
-                {Object.entries(evalData?.retrieval.results || {}).map(([mode, m]) => (
+                {Object.entries(evalData?.retrieval?.results || {}).map(([mode, m]) => (
                   <tr key={mode} className={mode === "hybrid" ? "bg-[#EBF4FF]/55 font-medium" : ""}>
                     <td className="py-3 font-mono text-[13px]">{mode}</td>
-                    <td className="py-3 text-right">{(m["Recall@1"] * 100).toFixed(2)}%</td>
-                    <td className="py-3 text-right">{(m["Recall@3"] * 100).toFixed(2)}%</td>
+                    <td className="py-3 text-right">{(pickMetric(m, "recall_at_1", "Recall@1") * 100).toFixed(2)}%</td>
+                    <td className="py-3 text-right">{(pickMetric(m, "recall_at_3", "Recall@3") * 100).toFixed(2)}%</td>
                     <td className="py-3 text-right text-[#005BB5]">
-                      {(m["Aspect-Hit@3"] * 100).toFixed(2)}%
+                      {(pickMetric(m, "aspect_hit_at_3", "Aspect-Hit@3") * 100).toFixed(2)}%
                     </td>
-                    <td className="py-3 text-right">{m["MRR@5"].toFixed(4)}</td>
+                    <td className="py-3 text-right">{pickMetric(m, "mrr_at_5", "MRR@5").toFixed(4)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -507,7 +528,7 @@ export function EvaluationView() {
             action={
               ook && (
                 <Badge tone={ook.rejection_rate === 1 ? "green" : "amber"}>
-                  True Negative {ook.rejected}/{ook.num_queries} ({(ook.rejection_rate * 100).toFixed(0)}%)
+                  True Negative {ook.rejected ?? 0}/{ookTotal} ({((ook.rejection_rate ?? 0) * 100).toFixed(0)}%)
                 </Badge>
               )
             }
@@ -524,7 +545,7 @@ export function EvaluationView() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EFEFF4] bg-white tabular-nums">
-                {ook?.details.map((row) => (
+                {(ook?.details ?? []).map((row) => (
                   <tr key={row.qid} className="transition-colors hover:bg-[#FBFBFD]">
                     <td className="px-4 py-2.5 font-mono text-[12.5px] text-[#6E6E73]">{row.qid}</td>
                     <td className="px-4 py-2.5 text-[#1D1D1F]">{row.query}</td>
@@ -532,7 +553,7 @@ export function EvaluationView() {
                       <Badge tone="neutral">{row.category}</Badge>
                     </td>
                     <td className="px-4 py-2.5 text-right text-[12.5px] text-[#6E6E73]">
-                      {row.max_vector_score.toFixed(3)} / {row.max_bm25_score.toFixed(1)}
+                      {(row.max_vector_score ?? 0).toFixed(3)} / {(row.max_bm25_score ?? 0).toFixed(1)}
                     </td>
                     <td className="px-4 py-2.5 text-right">
                       {row.rejected ? (

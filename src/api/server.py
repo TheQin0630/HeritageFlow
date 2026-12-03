@@ -706,6 +706,31 @@ class WorkbenchState:
 
         retrieval = evaluate_retrieval(backend="tfidf", top_k=5)
         ook = evaluate_out_of_kb_rejection(backend="tfidf")
+        # Enrich out_of_kb with per-query details for the frontend audit table
+        if ook is not None and "details" not in ook:
+            ook_details: list[dict[str, Any]] = []
+            for entry in load_ook_holdout_terms():
+                with self._lock:
+                    pack = self.retriever.get_knowledge_pack(entry["query"], top_k=5, mode="hybrid")
+                conf = pack.get("confidence") or {}
+                matched = bool(pack.get("matched"))
+                ook_details.append(
+                    {
+                        "qid": entry.get("qid", ""),
+                        "query": entry.get("query", ""),
+                        "category": entry.get("category", ""),
+                        "rejected": not matched,
+                        "matched_artifact_id": (pack.get("primary_artifact") or {}).get("artifact_id") if matched else None,
+                        "closest_candidate": conf.get("closest_candidate"),
+                        "max_vector_score": float(conf.get("max_vector_score") or 0.0),
+                        "max_bm25_score": float(conf.get("max_bm25_score") or 0.0),
+                    }
+                )
+            ook = {
+                **ook,
+                "num_queries": ook.get("queries", len(ook_details)),
+                "details": ook_details,
+            }
         plan_audits = audit_plan_comparisons()
 
         comparisons_detail: list[dict[str, Any]] = []
@@ -977,6 +1002,11 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     self._send_json({"error": "Invalid reference path"}, status=400)
                     return
                 self._serve_file_with_range(target)
+                return
+
+            # Never serve SPA index.html for unknown /api/* routes
+            if path.startswith("/api/"):
+                self._send_json({"error": f"Unknown API endpoint: {path}"}, status=404)
                 return
 
             # Static SPA fallback when web/dist is built

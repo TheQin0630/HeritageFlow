@@ -301,22 +301,28 @@ export interface EvalSummary {
   evaluated_at: string;
   retrieval: {
     backend: string;
-    num_queries: number;
+    num_queries?: number;
     results: Record<
       string,
       {
-        "Recall@1": number;
-        "Recall@3": number;
-        "Aspect-Hit@3": number;
-        "MRR@5": number;
+        queries?: number;
+        recall_at_1?: number;
+        recall_at_3?: number;
+        aspect_hit_at_3?: number;
+        mrr_at_5?: number;
+        "Recall@1"?: number;
+        "Recall@3"?: number;
+        "Aspect-Hit@3"?: number;
+        "MRR@5"?: number;
       }
     >;
   };
   out_of_kb: {
-    num_queries: number;
+    queries?: number;
+    num_queries?: number;
     rejected: number;
     rejection_rate: number;
-    details: Array<{
+    details?: Array<{
       qid: string;
       query: string;
       category: string;
@@ -329,15 +335,23 @@ export interface EvalSummary {
   } | null;
   plan_audits: Array<{
     artifact_id: string;
-    model: string;
-    num_shots_rag: number;
-    norag_citation_rate: number;
-    rag_citation_rate: number;
-    norag_avg_prompt_words: number;
-    rag_avg_prompt_words: number;
-    positive_only_rate: number;
-    has_fact_vs_inference: boolean;
-    neg_tag_format_ok: boolean;
+    model?: string;
+    num_shots?: number;
+    num_shots_rag?: number;
+    no_rag_verified_cite?: number;
+    norag_citation_rate?: number;
+    rag_verified_cite?: number;
+    rag_citation_rate?: number;
+    no_rag_avg_words?: number;
+    norag_avg_prompt_words?: number;
+    rag_avg_words?: number;
+    rag_avg_prompt_words?: number;
+    rag_positive_only?: number;
+    positive_only_rate?: number;
+    fact_split?: boolean;
+    has_fact_vs_inference?: boolean;
+    neg_tag_ok?: boolean;
+    neg_tag_format_ok?: boolean;
   }>;
   plan_comparisons: Array<{
     artifact_id: string;
@@ -355,7 +369,8 @@ export interface EvalSummary {
         shot_prompt_en: string;
         transition_type: string;
         kv_cache_policy: string;
-        verified_source_ids: string[];
+        verified_source_ids?: string[];
+        evidence_source_ids?: string[];
       }>;
     };
     rag: {
@@ -372,7 +387,8 @@ export interface EvalSummary {
         shot_prompt_en: string;
         transition_type: string;
         kv_cache_policy: string;
-        verified_source_ids: string[];
+        verified_source_ids?: string[];
+        evidence_source_ids?: string[];
       }>;
     };
   }>;

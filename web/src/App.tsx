@@ -9,6 +9,45 @@ import { StudioView } from "./views/StudioView";
 
 type NavKey = "studio" | "kb" | "eval";
 
+class ViewErrorBoundary extends React.Component<
+  { children: React.ReactNode; resetKey: string },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode; resetKey: string }) {
+    super(props);
+    this.state = { error: null };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="rounded-[12px] border border-[#F9C6C6] bg-[#FDECEC] p-6 text-[#B42318] space-y-2">
+          <div className="text-[15px] font-semibold">页面渲染异常（已拦截，避免白屏）</div>
+          <div className="font-mono text-[12.5px]">{this.state.error.message}</div>
+          <button
+            type="button"
+            onClick={() => this.setState({ error: null })}
+            className="mt-2 rounded-[8px] bg-[#B42318] px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+          >
+            重试渲染
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const NAV_ITEMS: Array<{
   key: NavKey;
   label: string;
@@ -204,18 +243,20 @@ export default function App() {
           )}
 
           <div key={activeNav} className="animate-view-enter">
-            {activeNav === "studio" && (
-              <StudioView overview={overview} onNavigateIngest={handleNavigateIngest} />
-            )}
-            {activeNav === "kb" && (
-              <KnowledgeBaseView
-                overview={overview}
-                prefillIngestName={prefillIngestName}
-                onClearPrefill={() => setPrefillIngestName("")}
-                onKbMutated={fetchOverview}
-              />
-            )}
-            {activeNav === "eval" && <EvaluationView />}
+            <ViewErrorBoundary resetKey={activeNav}>
+              {activeNav === "studio" && (
+                <StudioView overview={overview} onNavigateIngest={handleNavigateIngest} />
+              )}
+              {activeNav === "kb" && (
+                <KnowledgeBaseView
+                  overview={overview}
+                  prefillIngestName={prefillIngestName}
+                  onClearPrefill={() => setPrefillIngestName("")}
+                  onKbMutated={fetchOverview}
+                />
+              )}
+              {activeNav === "eval" && <EvaluationView />}
+            </ViewErrorBoundary>
           </div>
         </main>
       </div>

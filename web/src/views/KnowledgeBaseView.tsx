@@ -76,6 +76,7 @@ export function KnowledgeBaseView({
   // Tier-3 reference corpus state
   const [t3Data, setT3Data] = useState<Tier3ListResponse | null>(null);
   const [t3Loading, setT3Loading] = useState(false);
+  const [t3Error, setT3Error] = useState<string | null>(null);
   const [t3Query, setT3Query] = useState("");
   const [t3Source, setT3Source] = useState("");
   const [t3Dynasty, setT3Dynasty] = useState("");
@@ -165,6 +166,7 @@ export function KnowledgeBaseView({
 
   const loadTier3 = useCallback(async () => {
     setT3Loading(true);
+    setT3Error(null);
     try {
       const res = await api.listTier3({
         q: t3Query,
@@ -174,12 +176,18 @@ export function KnowledgeBaseView({
         page: t3Page,
         page_size: 20,
       });
+      if (!res || !Array.isArray(res.items)) {
+        throw new Error("后端未返回有效的 Tier-3 列表（请确认已重启最新版本的 python3 -m src.api.server）");
+      }
       setT3Data(res);
       if (res.items.length > 0 && (!selectedT3Id || !res.items.some((x) => x.artifact_id === selectedT3Id))) {
         setSelectedT3Id(res.items[0].artifact_id);
       } else if (res.items.length === 0) {
         setSelectedT3Id(null);
       }
+    } catch (err) {
+      setT3Error(err instanceof Error ? err.message : String(err));
+      setT3Data(null);
     } finally {
       setT3Loading(false);
     }
@@ -842,10 +850,15 @@ export function KnowledgeBaseView({
                     加载 Tier-3 资料库...
                   </div>
                 )}
-                {!t3Loading && (t3Data?.items.length ?? 0) === 0 && (
+                {!t3Loading && t3Error && (
+                  <div className="p-4 text-[13px] text-[#B42318] bg-[#FDECEC] m-3 rounded-[8px] border border-[#F9C6C6]">
+                    {t3Error}
+                  </div>
+                )}
+                {!t3Loading && !t3Error && (t3Data?.items?.length ?? 0) === 0 && (
                   <div className="py-12 text-center text-[13.5px] text-[#6E6E73]">无匹配资料记录</div>
                 )}
-                {(t3Data?.items || []).map((item) => {
+                {(t3Data?.items ?? []).map((item) => {
                   const selected = item.artifact_id === selectedT3Id;
                   return (
                     <button
