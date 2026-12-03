@@ -9,14 +9,14 @@ import os
 import re
 import sys
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Optional
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from src.kb.build_index import tokenize_multilingual
+from src.kb.build_index import EXTENDED_CHUNKS_PATH, EXTENDED_CORPUS_DIR, tokenize_multilingual
 from src.paths import ARTIFACTS_DIR, CHUNKS_PATH, INDEX_DIR as CHUNKS_DIR
 
 
@@ -84,8 +84,10 @@ class ArtifactHybridRetriever:
         artifacts_dir: Path = ARTIFACTS_DIR,
         embedding_backend: str = "tfidf",
         embedding_model: Optional[str] = None,
+        include_extended: bool = False,
     ) -> None:
-        self.chunks_path = chunks_path
+        self.include_extended = include_extended
+        self.chunks_path = EXTENDED_CHUNKS_PATH if (include_extended and chunks_path == CHUNKS_PATH) else chunks_path
         self.artifacts_dir = artifacts_dir
         self.embedding_backend = embedding_backend
         self.embedding_provider = DenseEmbeddingProvider(embedding_backend, embedding_model)
@@ -100,8 +102,9 @@ class ArtifactHybridRetriever:
 
     def _load_data(self) -> None:
         if not self.chunks_path.exists():
+            hint = " --include-extended" if self.include_extended else ""
             raise FileNotFoundError(
-                f"Chunks file not found: {self.chunks_path}. Run build_index.py first."
+                f"Chunks file not found: {self.chunks_path}. Run `python3 -m src.kb.build_index{hint}` first."
             )
         with self.chunks_path.open("r", encoding="utf-8") as f:
             for line in f:
@@ -110,33 +113,48 @@ class ArtifactHybridRetriever:
         for fp in sorted(self.artifacts_dir.glob("*.json")):
             rec = json.loads(fp.read_text(encoding="utf-8"))
             self.artifacts[rec["artifact_id"]] = rec
+        if self.include_extended and EXTENDED_CORPUS_DIR.exists():
+            for jf in sorted(EXTENDED_CORPUS_DIR.glob("*.jsonl")):
+                with jf.open("r", encoding="utf-8") as f:
+                    for line in f:
+                        if line.strip():
+                            rec = json.loads(line)
+                            aid = rec.get("artifact_id", "")
+                            if aid and aid not in self.artifacts:
+                                self.artifacts[aid] = rec
 
     def _build_lexical_and_vector_stats(self) -> None:
         self.doc_tokens: list[list[str]] = []
         self.doc_tfs: list[Counter] = []
         self.df: Counter = Counter()
+        self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
 
-        for ch in self.chunks:
+        for idx, ch in enumerate(self.chunks):
             toks = tokenize_multilingual(ch["text"])
             self.doc_tokens.append(toks)
             tf = Counter(toks)
             self.doc_tfs.append(tf)
-            for t in tf:
+            for t, cnt in tf.items():
                 self.df[t] += 1
+                self.postings[t].append((idx, cnt))
 
         self.n_docs = len(self.chunks)
         self.avg_dl = sum(len(t) for t in self.doc_tokens) / max(self.n_docs, 1)
 
-        # Precompute L2-normalized TF-IDF vectors (zero-dependency dense fallback)
+        # Precompute L2-normalized TF-IDF vectors + postings for fast scalable cosine retrieval
         self.idf: dict[str, float] = {
             t: math.log((self.n_docs + 1) / (freq + 1)) + 1.0
             for t, freq in self.df.items()
         }
         self.doc_vecs: list[dict[str, float]] = []
-        for tf in self.doc_tfs:
+        self.tfidf_postings: dict[str, list[tuple[int, float]]] = defaultdict(list)
+        for idx, tf in enumerate(self.doc_tfs):
             vec = {t: (1.0 + math.log(cnt)) * self.idf[t] for t, cnt in tf.items()}
             norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
-            self.doc_vecs.append({t: v / norm for t, v in vec.items()})
+            norm_vec = {t: v / norm for t, v in vec.items()}
+            self.doc_vecs.append(norm_vec)
+            for t, w in norm_vec.items():
+                self.tfidf_postings[t].append((idx, w))
 
     def _load_or_build_neural_embeddings(self) -> None:
         corpus_hash = hashlib.sha256(
@@ -208,42 +226,80 @@ class ArtifactHybridRetriever:
         chunk_type: Optional[str] = None,
         rrf_k: int = 60,
     ) -> list[dict]:
-        """Search KB using mode in {'bm25', 'dense', 'hybrid'}."""
+        """Search KB using mode in {'bm25', 'dense', 'hybrid'} with inverted-index acceleration."""
         q_tokens = tokenize_multilingual(query)
-        candidates = [
-            i
-            for i, ch in enumerate(self.chunks)
-            if self._match_filters(ch, dynasty, museum, artifact_id, chunk_type)
-        ]
+        has_filter = any((dynasty, museum, artifact_id, chunk_type))
+        allowed_set: Optional[set[int]] = None
+        if has_filter:
+            allowed_set = {
+                i
+                for i, ch in enumerate(self.chunks)
+                if self._match_filters(ch, dynasty, museum, artifact_id, chunk_type)
+            }
+            if not allowed_set:
+                return []
+
+        q_tf = Counter(q_tokens)
+        bm25_scores: dict[int, float] = defaultdict(float)
+        k1, b = 1.5, 0.75
+        for t, q_cnt in q_tf.items():
+            plist = self.postings.get(t)
+            if not plist:
+                continue
+            df = self.df[t]
+            idf = math.log((self.n_docs - df + 0.5) / (df + 0.5) + 1.0)
+            for doc_idx, freq in plist:
+                if allowed_set is not None and doc_idx not in allowed_set:
+                    continue
+                dl = len(self.doc_tokens[doc_idx])
+                denom = freq + k1 * (1.0 - b + b * dl / max(self.avg_dl, 1.0))
+                bm25_scores[doc_idx] += q_cnt * idf * (freq * (k1 + 1.0) / denom)
+
+        vec_scores: dict[int, float] = defaultdict(float)
+        if self.dense_doc_vecs is not None:
+            q_dense = self.embedding_provider.encode_texts([query])[0]
+            scan_ids = allowed_set if allowed_set is not None else range(self.n_docs)
+            for i in scan_ids:
+                vec_scores[i] = _cosine_dense(q_dense, self.dense_doc_vecs[i])
+        else:
+            q_vec = {
+                t: (1.0 + math.log(cnt)) * self.idf[t]
+                for t, cnt in q_tf.items()
+                if t in self.idf
+            }
+            if q_vec:
+                q_norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
+                for t, qw in q_vec.items():
+                    qn = qw / q_norm
+                    for doc_idx, dw in self.tfidf_postings.get(t, ()):
+                        if allowed_set is not None and doc_idx not in allowed_set:
+                            continue
+                        vec_scores[doc_idx] += qn * dw
+
+        candidates = list(set(bm25_scores.keys()) | set(vec_scores.keys()))
         if not candidates:
             return []
 
-        bm25_scores = {i: self._bm25_score(q_tokens, i) for i in candidates}
-
-        if self.dense_doc_vecs is not None:
-            q_dense = self.embedding_provider.encode_texts([query])[0]
-            vec_scores = {i: _cosine_dense(q_dense, self.dense_doc_vecs[i]) for i in candidates}
-        else:
-            vec_scores = {i: self._tfidf_cosine_score(q_tokens, i) for i in candidates}
-
-        bm25_ranked = sorted(candidates, key=lambda i: bm25_scores[i], reverse=True)
-        vec_ranked = sorted(candidates, key=lambda i: vec_scores[i], reverse=True)
+        bm25_ranked = sorted(candidates, key=lambda i: bm25_scores.get(i, 0.0), reverse=True)
+        vec_ranked = sorted(candidates, key=lambda i: vec_scores.get(i, 0.0), reverse=True)
 
         bm25_rank_map = {idx: r + 1 for r, idx in enumerate(bm25_ranked)}
         vec_rank_map = {idx: r + 1 for r, idx in enumerate(vec_ranked)}
 
         results = []
         for idx in candidates:
+            b_sc = bm25_scores.get(idx, 0.0)
+            v_sc = vec_scores.get(idx, 0.0)
             if mode == "bm25":
-                if bm25_scores[idx] <= 0:
+                if b_sc <= 0:
                     continue
-                final_score = bm25_scores[idx]
+                final_score = b_sc
             elif mode == "dense":
-                if vec_scores[idx] <= 0:
+                if v_sc <= 0:
                     continue
-                final_score = vec_scores[idx]
+                final_score = v_sc
             else:
-                if bm25_scores[idx] <= 0 and vec_scores[idx] <= 0:
+                if b_sc <= 0 and v_sc <= 0:
                     continue
                 final_score = 1.0 / (rrf_k + bm25_rank_map[idx]) + 1.0 / (rrf_k + vec_rank_map[idx])
 
@@ -260,8 +316,8 @@ class ArtifactHybridRetriever:
                     "rrf_score": round(
                         1.0 / (rrf_k + bm25_rank_map[idx]) + 1.0 / (rrf_k + vec_rank_map[idx]), 6
                     ),
-                    "bm25_score": round(bm25_scores[idx], 4),
-                    "vector_score": round(vec_scores[idx], 4),
+                    "bm25_score": round(b_sc, 4),
+                    "vector_score": round(v_sc, 4),
                     "text": ch["text"],
                 }
             )
@@ -389,10 +445,11 @@ def main() -> None:
     parser.add_argument("--backend", type=str, default="tfidf", choices=["tfidf", "bge-m3", "openai"])
     parser.add_argument("--dynasty", type=str, default=None)
     parser.add_argument("--museum", type=str, default=None)
+    parser.add_argument("--include-extended", action="store_true", help="Include Tier-3 extended corpus in retrieval")
     parser.add_argument("--pack", action="store_true", help="Output full video-ready knowledge pack JSON")
     args = parser.parse_args()
 
-    retriever = ArtifactHybridRetriever(embedding_backend=args.backend)
+    retriever = ArtifactHybridRetriever(embedding_backend=args.backend, include_extended=args.include_extended)
     if args.pack:
         result = retriever.get_knowledge_pack(
             args.query, top_k=args.top_k, mode=args.mode, dynasty=args.dynasty, museum=args.museum

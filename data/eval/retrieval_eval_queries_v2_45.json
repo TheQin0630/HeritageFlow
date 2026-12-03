@@ -1,0 +1,317 @@
+[
+  {
+    "qid": "q01",
+    "bucket": "baseline_12",
+    "query": "唐代何家村出土的纯银皮囊壶，如何防止生成时全金化，千秋节舞马衔杯典故是什么",
+    "expected_artifact_id": "tang_gilt_silver_ewer",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q02",
+    "bucket": "baseline_12",
+    "query": "秦始皇陵二号坑弓弩兵阵心单膝跪地武士俑的铠甲和彩绘特征",
+    "expected_artifact_id": "qin_kneeling_archer",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q03",
+    "bucket": "baseline_12",
+    "query": "陕西历史博物馆8人版三彩双峰骆驼载乐俑演奏哪些西域乐器",
+    "expected_artifact_id": "tang_sancai_camel_musicians",
+    "expected_aspect": "source_passage"
+  },
+  {
+    "qid": "q04",
+    "bucket": "baseline_12",
+    "query": "甘肃武威雷台汉墓三足腾空一足踏飞鸟的东汉青铜马",
+    "expected_artifact_id": "han_galloping_horse",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q05",
+    "bucket": "baseline_12",
+    "query": "春秋晚期黑色菱形暗格纹鸟篆铭文越王鸠浅自作用剑",
+    "expected_artifact_id": "spring_autumn_goujian_sword",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q06",
+    "bucket": "baseline_12",
+    "query": "战国随州擂鼓墩65件一钟双音青铜礼乐器怎么多人敲击演奏",
+    "expected_artifact_id": "warring_states_zenghouyi_bells",
+    "expected_aspect": "historical_context"
+  },
+  {
+    "qid": "q07",
+    "bucket": "baseline_12",
+    "query": "商代武丁时期第一位女将军殷墟墓葬出土的猫头鹰造型青铜酒器",
+    "expected_artifact_id": "shang_fuhao_owl_zun",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q08",
+    "bucket": "baseline_12",
+    "query": "四川广汉古蜀文明2.62米赤足虚握双手青铜大立人像祭祀场景",
+    "expected_artifact_id": "shang_sanxingdui_standing_figure",
+    "expected_aspect": "historical_context"
+  },
+  {
+    "qid": "q09",
+    "bucket": "baseline_12",
+    "query": "春秋新郑郑公大墓盖顶双层镂空莲瓣展翅仙鹤青铜方壶",
+    "expected_artifact_id": "spring_autumn_lotus_crane_fanghu",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q10",
+    "bucket": "baseline_12",
+    "query": "西汉满城汉墓窦绾墓鎏金跪坐宫女右袖导烟环保灯具与阳信家铭文",
+    "expected_artifact_id": "western_han_changxin_palace_lamp",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q11",
+    "bucket": "baseline_12",
+    "query": "长沙马王堆一号汉墓49克薄如蝉翼轻若烟雾三眠蚕丝织品罩衣",
+    "expected_artifact_id": "western_han_plain_gauze_gown",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q12",
+    "bucket": "baseline_12",
+    "query": "北宋18岁王希孟石青石绿矿物颜料近12米青绿山水长卷蔡京题跋",
+    "expected_artifact_id": "northern_song_thousand_li_rivers",
+    "expected_aspect": "source_passage"
+  },
+  {
+    "qid": "q13",
+    "bucket": "cross_lingual_en",
+    "query": "Eastern Han bronze galloping horse balancing on a flying bird",
+    "expected_artifact_id": "han_galloping_horse",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q14",
+    "bucket": "cross_lingual_en",
+    "query": "Tang dynasty dancing horse holding wine cup silver leather pouch ewer",
+    "expected_artifact_id": "tang_gilt_silver_ewer",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q15",
+    "bucket": "baseline_12",
+    "query": "马踏飞燕为什么不是现代金属抛光，西汉还是东汉时期出土的",
+    "expected_artifact_id": "han_galloping_horse",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q16",
+    "bucket": "porcelain_disambiguation",
+    "query": "北宋五大名窑之首淡天青釉七道弦纹芝麻支钉痕仿汉青铜樽瓷器",
+    "expected_artifact_id": "northern_song_ru_celadon_zun",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q17",
+    "bucket": "porcelain_disambiguation",
+    "query": "南宋临安皇室以瓷代铜行礼祭的粉青厚釉紫口铁足弦纹长颈瓶",
+    "expected_artifact_id": "southern_song_guan_celadon_vase",
+    "expected_aspect": "historical_context"
+  },
+  {
+    "qid": "q18",
+    "bucket": "porcelain_disambiguation",
+    "query": "宋代标志性金丝铁线双色开片圆管贯耳仿投壶形制厚釉瓷瓶",
+    "expected_artifact_id": "song_ge_celadon_tubular_ear_vase",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q19",
+    "bucket": "porcelain_disambiguation",
+    "query": "河北曲阳定窑牙白色釉伏卧榻上男童造型雕塑白瓷枕头",
+    "expected_artifact_id": "northern_song_ding_boy_pillow",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q20",
+    "bucket": "porcelain_disambiguation",
+    "query": "高温铜红窑变玫瑰紫海棠红六瓣菱花口底刻七字编号北宋皇家花盆",
+    "expected_artifact_id": "song_jun_rose_purple_flowerpot",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q21",
+    "bucket": "porcelain_disambiguation",
+    "query": "法门寺唐代地宫衣物账碑文实证如冰似玉青绿釉八棱净水瓶",
+    "expected_artifact_id": "tang_mise_octagonal_bottle",
+    "expected_aspect": "source_passage"
+  },
+  {
+    "qid": "q22",
+    "bucket": "porcelain_disambiguation",
+    "query": "元代进口苏麻离青料带铁锈斑绘一虎一豹木车营救孙膑人物故事罐",
+    "expected_artifact_id": "yuan_blue_white_guiguzi_jar",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q23",
+    "bucket": "porcelain_disambiguation",
+    "query": "元代景德镇氧化铜高温釉下白地红花缠枝牡丹玉壶春瓶，绝对不能画成蓝白青花",
+    "expected_artifact_id": "yuan_underglaze_red_yuhuchun_vase",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q24",
+    "bucket": "porcelain_disambiguation",
+    "query": "明永乐迎光见胎内暗刻藏文吉祥经句三阶口沿甜白釉僧帽形壶",
+    "expected_artifact_id": "ming_yongle_sweet_white_ewer",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q25",
+    "bucket": "porcelain_disambiguation",
+    "query": "明成化釉下青花勾线加釉上五彩庭院公鸡母鸡雏鸡觅食小杯",
+    "expected_artifact_id": "ming_chenghua_doucai_chicken_cup",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q26",
+    "bucket": "porcelain_disambiguation",
+    "query": "上海博物馆清雍正玻璃白打底粉彩八颗寿桃两只珊瑚红蝙蝠橄榄形瓶",
+    "expected_artifact_id": "qing_yongzheng_fencai_peach_vase",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q27",
+    "bucket": "porcelain_disambiguation",
+    "query": "清乾隆唐英督陶集萃17种历代名釉彩绘的86厘米瓷母大瓶",
+    "expected_artifact_id": "qing_qianlong_variegated_glaze_vase",
+    "expected_aspect": "historical_context"
+  },
+  {
+    "qid": "q28",
+    "bucket": "hejiacun_gold_silver",
+    "query": "西安何家村窖藏通体纯金锤揲上下两层二十枚仰莲瓣刻鸳鸯珍禽底书九两半的金碗",
+    "expected_artifact_id": "tang_gold_mandarin_duck_lotus_bowl",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q29",
+    "bucket": "hejiacun_gold_silver",
+    "query": "何家村唐代窖藏纯银胎体局部鎏金展翅回首鹦鹉纹双耳提梁圆鼓腹大银罐",
+    "expected_artifact_id": "tang_gilt_silver_parrot_jar",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q30",
+    "bucket": "hejiacun_gold_silver",
+    "query": "唐代镂空圆球内藏两层陀螺仪持平机环翻转不倾洒香灰的葡萄花鸟银香囊",
+    "expected_artifact_id": "tang_silver_grape_sachet",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q31",
+    "bucket": "hejiacun_gold_silver",
+    "query": "何家村出土红白缠丝缟玛瑙圆雕角状来通杯带可拆卸纯金兽嘴塞酒器",
+    "expected_artifact_id": "tang_agate_beast_head_rhyton",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q32",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "浙江余杭反山12号墓外方内圆6.5公斤微雕神人兽面纹良渚古国玉礼器",
+    "expected_artifact_id": "neolithic_liangzhu_jade_cong_king",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q33",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "内蒙古翁牛特旗墨绿色岫岩玉蜷曲如C形长鬣无角无足中华第一龙",
+    "expected_artifact_id": "neolithic_hongshan_jade_dragon",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q34",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "满城一号汉墓中山靖王2498片玉片配1100克金丝编缀全长1.88米敛服",
+    "expected_artifact_id": "western_han_liu_sheng_jade_suit",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q35",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "宝鸡出土西周成王时期内底122字铭文最早出现宅兹中国词组的青铜尊",
+    "expected_artifact_id": "western_zhou_he_zun",
+    "expected_aspect": "source_passage"
+  },
+  {
+    "qid": "q36",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "西周武王甲子日清晨牧野之战克商33字铭文方座青铜簋",
+    "expected_artifact_id": "western_zhou_li_gui",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q37",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "内壁铸497字迄今最长青铜铭文记录周宣王册命叔父中兴王朝的西周晚期鼎",
+    "expected_artifact_id": "western_zhou_maogong_ding",
+    "expected_aspect": "source_passage"
+  },
+  {
+    "qid": "q38",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "战国秦惠文王错金40字铭文用兵五十人以上必会君符烽火应急青铜猛虎兵符",
+    "expected_artifact_id": "warring_states_qin_du_tiger_tally",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q39",
+    "bucket": "jade_and_bronze_inscriptions",
+    "query": "战国随州失蜡法铸造多层镂空蟠螭纹细如蛛网互不粘连的套合青铜尊盘",
+    "expected_artifact_id": "warring_states_zenghouyi_zun_pan",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q40",
+    "bucket": "painting_and_narrative",
+    "query": "五代南唐李煜派画院待诏夜窥大臣府邸以屏风分隔听乐观舞暂歇清吹散宴五幕长卷",
+    "expected_artifact_id": "five_dynasties_han_xizai_night_banquet",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q41",
+    "bucket": "painting_and_narrative",
+    "query": "贞观十五年唐太宗坐步辇接见吐蕃使臣禄东赞求婚历史瞬间绢本设色画",
+    "expected_artifact_id": "tang_yan_liben_sedan_chair",
+    "expected_aspect": "historical_context"
+  },
+  {
+    "qid": "q42",
+    "bucket": "painting_and_narrative",
+    "query": "元代黄公望纯水墨披麻皴山水长卷遭火殉断为剩山图与无用师卷严禁画成青绿设色",
+    "expected_artifact_id": "yuan_huang_gongwang_fuchun_mountains",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q43",
+    "bucket": "painting_and_narrative",
+    "query": "新疆尼雅遗址五色提花蜀锦射箭护臂织出云气瑞兽与汉隶五星出东方利中国吉语",
+    "expected_artifact_id": "han_five_stars_rise_east_brocade",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q44",
+    "bucket": "cross_lingual_en",
+    "query": "Song dynasty Ru kiln sky blue celadon three legged zun with sesame spur marks",
+    "expected_artifact_id": "northern_song_ru_celadon_zun",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q45",
+    "bucket": "cross_lingual_en",
+    "query": "Tang dynasty silver gimbaled incense sachet ball with grape and bird openwork",
+    "expected_artifact_id": "tang_silver_grape_sachet",
+    "expected_aspect": "visual_spec"
+  }
+]

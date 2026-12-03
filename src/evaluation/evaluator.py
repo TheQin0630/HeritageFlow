@@ -16,9 +16,15 @@ from src.paths import EVAL_QUERIES_PATH, OUT_OF_KB_EVAL_QUERIES_PATH, PLAN_COMPA
 from src.planner.planner import strip_negations
 
 
-def evaluate_retrieval(backend: str = "tfidf", top_k: int = 5) -> dict:
-    queries = json.loads(EVAL_QUERIES_PATH.read_text(encoding="utf-8"))
-    retriever = ArtifactHybridRetriever(embedding_backend=backend)
+def evaluate_retrieval(
+    backend: str = "tfidf",
+    top_k: int = 5,
+    include_extended: bool = False,
+    queries_path: Path | None = None,
+) -> dict:
+    q_path = queries_path or EVAL_QUERIES_PATH
+    queries = json.loads(q_path.read_text(encoding="utf-8"))
+    retriever = ArtifactHybridRetriever(embedding_backend=backend, include_extended=include_extended)
 
     modes = ["bm25", "dense", "hybrid"]
     summary: dict[str, dict] = {}
@@ -69,12 +75,12 @@ def evaluate_retrieval(backend: str = "tfidf", top_k: int = 5) -> dict:
     return {"backend": backend, "results": summary}
 
 
-def evaluate_out_of_kb_rejection(backend: str = "tfidf") -> dict | None:
+def evaluate_out_of_kb_rejection(backend: str = "tfidf", include_extended: bool = False) -> dict | None:
     """Evaluate out-of-KB hard-gating rejection rate (True Negative Rate)."""
     if not OUT_OF_KB_EVAL_QUERIES_PATH.exists():
         return None
     queries = json.loads(OUT_OF_KB_EVAL_QUERIES_PATH.read_text(encoding="utf-8"))
-    retriever = ArtifactHybridRetriever(embedding_backend=backend)
+    retriever = ArtifactHybridRetriever(embedding_backend=backend, include_extended=include_extended)
     rejected = 0
     false_positives = []
     for item in queries:
@@ -153,10 +159,28 @@ def audit_plan_comparisons() -> list[dict]:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate HeritageFlow retrieval and V3 narrative plan comparisons")
     parser.add_argument("--backend", type=str, default="tfidf", choices=["tfidf", "bge-m3", "openai"])
+    parser.add_argument(
+        "--include-extended",
+        action="store_true",
+        help="Evaluate on full extended KB (Tier 1+2+3, e.g. 3,060 artifacts)",
+    )
+    parser.add_argument(
+        "--queries",
+        type=str,
+        default=None,
+        help="Optional custom retrieval evaluation queries JSON path",
+    )
     args = parser.parse_args()
 
-    ret_eval = evaluate_retrieval(backend=args.backend)
-    print(f"=== Retrieval Benchmark (backend={ret_eval['backend']}, N=15 queries) ===")
+    q_path = Path(args.queries).expanduser().resolve() if args.queries else EVAL_QUERIES_PATH
+    ret_eval = evaluate_retrieval(
+        backend=args.backend,
+        include_extended=args.include_extended,
+        queries_path=q_path,
+    )
+    n_q = ret_eval["results"]["hybrid"]["queries"]
+    scope_tag = "extended (Tier 1+2+3)" if args.include_extended else "core (Tier 1+2)"
+    print(f"=== Retrieval Benchmark (backend={ret_eval['backend']}, scope={scope_tag}, N={n_q} queries) ===")
     print("| Mode | Recall@1 | Recall@3 | Aspect-Hit@3 | MRR@5 |")
     print("| :--- | :---: | :---: | :---: | :---: |")
     for mode, m in ret_eval["results"].items():
@@ -165,7 +189,7 @@ def main() -> None:
             f"{m['aspect_hit_at_3']:.2%} | {m['mrr_at_5']:.4f} |"
         )
 
-    ook_eval = evaluate_out_of_kb_rejection(backend=args.backend)
+    ook_eval = evaluate_out_of_kb_rejection(backend=args.backend, include_extended=args.include_extended)
     if ook_eval:
         print(
             f"\n=== Out-of-KB Gating Benchmark (N={ook_eval['queries']} negative queries) ===\n"

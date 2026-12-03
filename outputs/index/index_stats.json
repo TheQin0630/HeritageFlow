@@ -70,7 +70,7 @@
     "yuan_huang_gongwang_fuchun_mountains",
     "yuan_underglaze_red_yuhuchun_vase"
   ],
-  "num_extended_artifacts": 0,
-  "num_extended_chunks": 0,
-  "num_kg_triples": 416
+  "num_extended_artifacts": 3000,
+  "num_extended_chunks": 12000,
+  "num_kg_triples": 26043
 }

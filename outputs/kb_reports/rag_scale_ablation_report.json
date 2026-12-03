@@ -1,0 +1,499 @@
+{
+  "timestamp": "2026-12-03T18:01:29",
+  "backend": "tfidf",
+  "core_count": 60,
+  "tier3_count": 3000,
+  "scales_15q": [
+    {
+      "label": "N=12 (原始基线)",
+      "num_artifacts": 12,
+      "num_chunks": 61,
+      "index_build_ms": 11.98,
+      "metrics": {
+        "bm25": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8667,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.182,
+          "top1_misses": []
+        },
+        "dense": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8667,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.151,
+          "top1_misses": []
+        },
+        "hybrid": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.9333,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.149,
+          "top1_misses": []
+        }
+      },
+      "ook": {
+        "queries": 8,
+        "rejected": 8,
+        "rejection_rate": 1.0,
+        "avg_latency_ms": 0.133,
+        "false_positives": []
+      }
+    },
+    {
+      "label": "N=60 (Tier 1+2)",
+      "num_artifacts": 60,
+      "num_chunks": 351,
+      "index_build_ms": 69.68,
+      "metrics": {
+        "bm25": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8667,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.816,
+          "top1_misses": []
+        },
+        "dense": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8667,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.709,
+          "top1_misses": []
+        },
+        "hybrid": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.9333,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.767,
+          "top1_misses": []
+        }
+      },
+      "ook": {
+        "queries": 8,
+        "rejected": 8,
+        "rejection_rate": 1.0,
+        "avg_latency_ms": 0.829,
+        "false_positives": []
+      }
+    },
+    {
+      "label": "N=660 (+600 Tier-3)",
+      "num_artifacts": 660,
+      "num_chunks": 2751,
+      "index_build_ms": 374.49,
+      "metrics": {
+        "bm25": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.9333,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 6.508,
+          "top1_misses": []
+        },
+        "dense": {
+          "queries": 15,
+          "recall_at_1": 0.9333,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8,
+          "mrr_at_5": 0.9667,
+          "avg_latency_ms": 6.311,
+          "top1_misses": [
+            {
+              "qid": "q07",
+              "expected": "shang_fuhao_owl_zun",
+              "got_top1": "shang_yachang_ox_zun"
+            }
+          ]
+        },
+        "hybrid": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.9333,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 6.225,
+          "top1_misses": []
+        }
+      },
+      "ook": {
+        "queries": 8,
+        "rejected": 8,
+        "rejection_rate": 1.0,
+        "avg_latency_ms": 6.583,
+        "false_positives": []
+      }
+    },
+    {
+      "label": "N=3060 (全量 Tier 1+2+3)",
+      "num_artifacts": 3060,
+      "num_chunks": 12351,
+      "index_build_ms": 2185.17,
+      "metrics": {
+        "bm25": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.9333,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 65.114,
+          "top1_misses": []
+        },
+        "dense": {
+          "queries": 15,
+          "recall_at_1": 0.9333,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8,
+          "mrr_at_5": 0.9667,
+          "avg_latency_ms": 48.34,
+          "top1_misses": [
+            {
+              "qid": "q07",
+              "expected": "shang_fuhao_owl_zun",
+              "got_top1": "shang_yachang_ox_zun"
+            }
+          ]
+        },
+        "hybrid": {
+          "queries": 15,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.9333,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 49.712,
+          "top1_misses": []
+        }
+      },
+      "ook": {
+        "queries": 8,
+        "rejected": 8,
+        "rejection_rate": 1.0,
+        "avg_latency_ms": 63.59,
+        "false_positives": []
+      }
+    }
+  ],
+  "scales_45q": [
+    {
+      "label": "N=60 (Tier 1+2)",
+      "num_artifacts": 60,
+      "num_chunks": 351,
+      "index_build_ms": 69.68,
+      "metrics": {
+        "bm25": {
+          "queries": 45,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8889,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.925,
+          "top1_misses": []
+        },
+        "dense": {
+          "queries": 45,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.7778,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.909,
+          "top1_misses": []
+        },
+        "hybrid": {
+          "queries": 45,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8889,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 0.894,
+          "top1_misses": []
+        }
+      }
+    },
+    {
+      "label": "N=660 (+600 Tier-3)",
+      "num_artifacts": 660,
+      "num_chunks": 2751,
+      "index_build_ms": 374.49,
+      "metrics": {
+        "bm25": {
+          "queries": 45,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8667,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 8.253,
+          "top1_misses": []
+        },
+        "dense": {
+          "queries": 45,
+          "recall_at_1": 0.9778,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.7556,
+          "mrr_at_5": 0.9889,
+          "avg_latency_ms": 6.87,
+          "top1_misses": [
+            {
+              "qid": "q07",
+              "expected": "shang_fuhao_owl_zun",
+              "got_top1": "shang_yachang_ox_zun"
+            }
+          ]
+        },
+        "hybrid": {
+          "queries": 45,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8667,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 6.783,
+          "top1_misses": []
+        }
+      }
+    },
+    {
+      "label": "N=3060 (全量 Tier 1+2+3)",
+      "num_artifacts": 3060,
+      "num_chunks": 12351,
+      "index_build_ms": 2185.17,
+      "metrics": {
+        "bm25": {
+          "queries": 45,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.9111,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 64.341,
+          "top1_misses": []
+        },
+        "dense": {
+          "queries": 45,
+          "recall_at_1": 0.9556,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.7333,
+          "mrr_at_5": 0.9778,
+          "avg_latency_ms": 67.331,
+          "top1_misses": [
+            {
+              "qid": "q07",
+              "expected": "shang_fuhao_owl_zun",
+              "got_top1": "shang_yachang_ox_zun"
+            },
+            {
+              "qid": "q15",
+              "expected": "han_galloping_horse",
+              "got_top1": "bronze_ciqi_tr_e59d963c"
+            }
+          ]
+        },
+        "hybrid": {
+          "queries": 45,
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "aspect_hit_at_3": 0.8889,
+          "mrr_at_5": 1.0,
+          "avg_latency_ms": 74.653,
+          "top1_misses": []
+        }
+      }
+    }
+  ],
+  "full_scale_bucket_45q": {
+    "baseline_12": {
+      "bm25": {
+        "queries": 13,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.9231,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 81.188,
+        "top1_misses": []
+      },
+      "dense": {
+        "queries": 13,
+        "recall_at_1": 0.8462,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.7692,
+        "mrr_at_5": 0.9231,
+        "avg_latency_ms": 64.699,
+        "top1_misses": [
+          {
+            "qid": "q07",
+            "expected": "shang_fuhao_owl_zun",
+            "got_top1": "shang_yachang_ox_zun"
+          },
+          {
+            "qid": "q15",
+            "expected": "han_galloping_horse",
+            "got_top1": "bronze_ciqi_tr_e59d963c"
+          }
+        ]
+      },
+      "hybrid": {
+        "queries": 13,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.9231,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 76.356,
+        "top1_misses": []
+      }
+    },
+    "cross_lingual_en": {
+      "bm25": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 1.0,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 0.611,
+        "top1_misses": []
+      },
+      "dense": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 1.0,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 0.471,
+        "top1_misses": []
+      },
+      "hybrid": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 1.0,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 0.468,
+        "top1_misses": []
+      }
+    },
+    "porcelain_disambiguation": {
+      "bm25": {
+        "queries": 12,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.9167,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 71.842,
+        "top1_misses": []
+      },
+      "dense": {
+        "queries": 12,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.75,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 84.06,
+        "top1_misses": []
+      },
+      "hybrid": {
+        "queries": 12,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.8333,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 71.615,
+        "top1_misses": []
+      }
+    },
+    "hejiacun_gold_silver": {
+      "bm25": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.75,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 92.648,
+        "top1_misses": []
+      },
+      "dense": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.25,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 44.84,
+        "top1_misses": []
+      },
+      "hybrid": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.75,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 92.329,
+        "top1_misses": []
+      }
+    },
+    "jade_and_bronze_inscriptions": {
+      "bm25": {
+        "queries": 8,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 1.0,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 72.005,
+        "top1_misses": []
+      },
+      "dense": {
+        "queries": 8,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 1.0,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 72.957,
+        "top1_misses": []
+      },
+      "hybrid": {
+        "queries": 8,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 1.0,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 71.211,
+        "top1_misses": []
+      }
+    },
+    "painting_and_narrative": {
+      "bm25": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.75,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 55.557,
+        "top1_misses": []
+      },
+      "dense": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.25,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 105.407,
+        "top1_misses": []
+      },
+      "hybrid": {
+        "queries": 4,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "aspect_hit_at_3": 0.75,
+        "mrr_at_5": 1.0,
+        "avg_latency_ms": 57.627,
+        "top1_misses": []
+      }
+    }
+  }
+}
