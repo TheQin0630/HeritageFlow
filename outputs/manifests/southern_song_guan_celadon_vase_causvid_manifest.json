@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为南宋南宋官窑青釉弦纹瓶设计多镜头历史叙事视频规划",
+  "artifact_id": "southern_song_guan_celadon_vase",
+  "artifact_name_zh": "南宋官窑青釉弦纹瓶",
+  "artifact_name_en": "Southern Song Guan Celadon Vase with Bow-String Bands",
+  "dynasty": "南宋",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Southern Song Guan ware celadon vase, 33.6 cm tall, imitating a Han bronze hu shape: dish-shaped mouth, long neck, sloping shoulder, bulging belly, high flared ring foot with a rectangular pierced hole on each side. Multiple raised bow-string bands encircle the neck and belly. Covered overall in a thick, opaque powder-blue celadon glaze with a natural ice-crackle pattern; the rim and foot ring expose a purplish-brown body, creating the classic 'purple mouth and iron foot' effect. Museum studio lighting, soft shadows, high detail, photorealistic.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "器物特写",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Southern Song Guan ware celadon vase, 33.6 cm tall, imitating a Han bronze hu shape: dish-shaped mouth, long neck, sloping shoulder, bulging belly, high flared ring foot with a rectangular pierced hole on each side. Multiple raised bow-string bands encircle the neck and belly. Covered overall in a thick, opaque powder-blue celadon glaze with a natural ice-crackle pattern; the rim and foot ring expose a purplish-brown body, creating the classic 'purple mouth and iron foot' effect. Museum studio lighting, soft shadows, high detail, photorealistic.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "在柔和的博物馆灯光下，镜头缓慢环绕南宋官窑青釉弦纹瓶，展现其粉青色釉面、冰裂开片和紫口铁足特征。",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "历史场景再现",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A Southern Song Guan ware celadon vase, 33.6 cm tall, imitating a Han bronze hu shape: dish-shaped mouth, long neck, sloping shoulder, bulging belly:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "南宋宫廷祭祀场景，官员身着宋代服饰，在祭案前行礼，案上陈设官窑青釉弦纹瓶。",
+      "evidence_source_ids": [
+        "song_ritual_text",
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "工艺展示",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "窑工在窑址内修坯、施釉，随后瓷器入窑烧制，釉面逐渐形成冰裂开片。",
+      "evidence_source_ids": [
+        "guan_yao_study"
+      ]
+    }
+  ]
+}

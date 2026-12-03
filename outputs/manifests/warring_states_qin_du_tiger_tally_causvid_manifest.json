@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为战国战国秦杜虎符设计多镜头历史叙事视频规划",
+  "artifact_id": "warring_states_qin_du_tiger_tally",
+  "artifact_name_zh": "战国秦杜虎符",
+  "artifact_name_en": "Tiger Tally of Du, Qin State, Warring States Period",
+  "dynasty": "战国",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A bronze tiger tally from the Warring States period, shaped as a fierce tiger in a dynamic walking pose with head raised and tail curled, inlaid with gold small seal script inscriptions on its body, the back hollowed with a mortise and tenon joint for matching, green and brown patina, gold inlays gleaming, museum artifact photography, high detail, realistic texture, soft studio lighting, neutral background.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A bronze tiger tally from the Warring States period, shaped as a fierce tiger in a dynamic walking pose with head raised and tail curled, inlaid with gold small seal script inscriptions on its body, the back hollowed with a mortise and tenon joint for matching, green and brown patina, gold inlays gleaming, museum artifact photography, high detail, realistic texture, soft studio lighting, neutral background.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "博物馆展柜内，杜虎符左半符静静陈列，灯光聚焦于错金铭文，虎形栩栩如生。",
+      "evidence_source_ids": [
+        "sxhm_du_tiger_tally"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "历史重现",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Warring States period scene in a Warring States bronze-age ritual music hall with lacquered wooden frames, musicians in deep-garment shenyi robes:. Flickering bronze-lamp torchlight, solemn ceremonial mood, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "战国秦国军营，将领与君主使者各持半符，合符验证，气氛庄重。",
+      "evidence_source_ids": [
+        "academic_study_du_tally"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "制度说明",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Warring States period scene in a Warring States bronze-age ritual music hall with lacquered wooden frames, musicians in deep-garment shenyi robes:. Flickering bronze-lamp torchlight, solemn ceremonial mood, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "烽火台燃起狼烟，士兵迅速集结，将领持虎符调兵，展现应急军制。",
+      "evidence_source_ids": [
+        "sxhm_du_tiger_tally",
+        "academic_study_du_tally"
+      ]
+    }
+  ]
+}

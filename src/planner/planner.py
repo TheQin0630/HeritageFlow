@@ -258,28 +258,145 @@ ERA_DEFAULT_SCENE_EN = {
 }
 
 
+DEFAULT_SHOT_LATENT_FRAMES = 21  # Wan2.1 causal VAE: 21 latents -> 81 pixel frames (~5.06s @ 16fps)
+DEFAULT_LATENTS_PER_BLOCK = 3
+DEFAULT_VIDEO_FPS = 16
+
+_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+_SHOT_INDEX_RE = re.compile(r"^shot[_-]?(\d+)(?:[^0-9]|$)", flags=re.IGNORECASE)
+_OVERVIEW_HINTS = ("full", "front", "whole", "overview", "intro", "wide", "main", "01")
+_DETAIL_HINTS = ("detail", "macro", "close", "closeup", "relief", "part", "return", "craft", "pattern", "motif")
+
+
 def load_shot_spec(artifact_id: str) -> dict | None:
     path = SHOT_SPECS_DIR / f"{artifact_id}.json"
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+def discover_reference_images(artifact_id: str, spec: dict | None = None) -> list[str]:
+    """Discover all available reference images relative to data/reference_images/ (ordered, deduplicated)."""
+    refs: list[str] = []
+    seen: set[str] = set()
+
+    def add_ref(rel: str | None) -> None:
+        if not rel or rel.lower() in {"none", "null"}:
+            return
+        if rel not in seen:
+            refs.append(rel)
+            seen.add(rel)
+
+    if spec and spec.get("shots"):
+        for s in spec["shots"]:
+            add_ref(s.get("reference_image"))
+
+    ref_dir = REFERENCE_IMAGES_DIR / artifact_id
+    if ref_dir.exists():
+        imgs = sorted(
+            p for p in ref_dir.iterdir() if p.is_file() and p.suffix.lower() in _IMAGE_EXTS
+        )
+        for p in imgs:
+            add_ref(f"{artifact_id}/{p.name}")
+    return refs
+
+
 def discover_default_reference_images(artifact_id: str, spec: dict | None = None) -> tuple[str | None, str | None]:
-    """Discover (intro_ref, return_ref) relative to data/reference_images/."""
+    """Backward-compatible helper returning (intro_ref, return_ref) relative to data/reference_images/."""
     if spec and spec.get("shots"):
         intro = spec["shots"][0].get("reference_image")
         ret = spec["shots"][-1].get("reference_image") if len(spec["shots"]) >= 2 else intro
         if intro or ret:
             return intro, ret or intro
 
-    ref_dir = REFERENCE_IMAGES_DIR / artifact_id
-    if not ref_dir.exists():
+    refs = discover_reference_images(artifact_id, spec=spec)
+    if not refs:
         return None, None
-    imgs = sorted(
-        p for p in ref_dir.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
-    )
-    if not imgs:
+    return refs[0], refs[min(1, len(refs) - 1)]
+
+
+def _index_shot_named_refs(refs: list[str]) -> dict[int, str]:
+    """Map filenames like `shot3_macro.jpg` or `shot_5.png` directly to 1-based shot_id."""
+    by_shot: dict[int, str] = {}
+    for rel in refs:
+        stem = Path(rel).stem
+        m = _SHOT_INDEX_RE.match(stem)
+        if m:
+            sid = int(m.group(1))
+            if sid >= 1 and sid not in by_shot:
+                by_shot[sid] = rel
+    return by_shot
+
+
+def _default_fit_for_shot(shot: dict[str, Any], idx: int, total: int) -> str:
+    """Choose 'crop' for macro/close-up detail shots and 'pad' for wider full-artifact shots."""
+    scale = str(shot.get("shot_scale") or "").lower()
+    role = str(shot.get("shot_role") or "").lower()
+    if scale in {"macro", "close", "close_up", "closeup"}:
+        return "crop"
+    if scale in {"wide", "medium", "full"}:
+        return "pad"
+    if any(k in role for k in ("macro", "detail", "relief", "craft")) or (idx == total - 1 and idx >= 2):
+        return "crop"
+    return "pad"
+
+
+def _pick_auto_reference_image(
+    idx: int,
+    total: int,
+    shot: dict[str, Any],
+    ref_pool: list[str],
+    shot_named_refs: dict[int, str],
+    spec: dict | None,
+    last_used_ref: str | None,
+    auto_pick_count: int,
+) -> tuple[str | None, str | None]:
+    """Pick the best reference image and fit mode for any museum/artifact shot across arbitrary shot counts."""
+    shot_id = idx + 1
+    default_fit = _default_fit_for_shot(shot, idx, total)
+
+    # 1. Exact filename match `shot{N}_*.jpg` in data/reference_images/<artifact_id>/
+    if shot_id in shot_named_refs:
+        return shot_named_refs[shot_id], default_fit
+
+    if not ref_pool:
         return None, None
-    return f"{artifact_id}/{imgs[0].name}", f"{artifact_id}/{imgs[min(1, len(imgs) - 1)].name}"
+
+    # 2. Honor spec intro/return preferences when available (keeps V3 baselines bit-identical)
+    if spec and spec.get("shots"):
+        if idx == 0 and spec["shots"][0].get("reference_image"):
+            return spec["shots"][0]["reference_image"], spec["shots"][0].get("reference_fit") or "pad"
+        if idx == total - 1 and idx >= 2 and spec["shots"][-1].get("reference_image"):
+            return spec["shots"][-1]["reference_image"], spec["shots"][-1].get("reference_fit") or "crop"
+
+    # 3. Semantic preference (overview vs detail) + round-robin diversity across all pool images
+    is_detail = default_fit == "crop"
+    preferred_hints = _DETAIL_HINTS if is_detail else _OVERVIEW_HINTS
+    preferred = [r for r in ref_pool if any(h in Path(r).stem.lower() for h in preferred_hints)]
+    candidates = preferred or ref_pool
+
+    # Prefer a different angle from the immediately preceding anchored shot when multiple images exist
+    non_repeating = [r for r in candidates if r != last_used_ref]
+    pool_to_use = non_repeating or [r for r in ref_pool if r != last_used_ref] or candidates
+    chosen = pool_to_use[auto_pick_count % len(pool_to_use)]
+    return chosen, default_fit
+
+
+def _normalize_num_latent_frames(raw_value: Any, default: int = DEFAULT_SHOT_LATENT_FRAMES) -> int:
+    """Validate per-shot latent frames as a positive multiple of Wan causal block size (3)."""
+    if raw_value is None:
+        return default
+    val = int(raw_value)
+    if val < DEFAULT_LATENTS_PER_BLOCK:
+        val = DEFAULT_LATENTS_PER_BLOCK
+    rem = val % DEFAULT_LATENTS_PER_BLOCK
+    if rem:
+        val = val + (DEFAULT_LATENTS_PER_BLOCK - rem)
+    return val
+
+
+def estimate_shot_duration_sec(num_latent_frames: int, fps: int = DEFAULT_VIDEO_FPS) -> float:
+    """Compute exact Wan 3D VAE pixel duration: pixel_frames = 4 * (num_latent_frames - 1) + 1."""
+    pixel_frames = 4 * (num_latent_frames - 1) + 1
+    return round(pixel_frames / float(fps), 2)
 
 
 def _dynasty_to_en(dynasty_zh: str) -> str:
@@ -415,14 +532,52 @@ def _compact_visual_anchor(visual_anchor: str, max_words: int = 34) -> str:
     return ", ".join(kept) if kept else " ".join(words[:max_words])
 
 
+def _is_museum_artifact_shot(
+    idx: int,
+    shot: dict[str, Any],
+    role_lower: str,
+    involves_artifact: bool,
+) -> bool:
+    """Return True if the shot is a museum/object showcase or macro detail shot suitable for static I2V anchoring."""
+    if _is_historical_scene_role(role_lower):
+        return False
+    if any(kw in role_lower for kw in _IN_SCENE_EVOLUTION_ROLES) and not any(
+        kw in role_lower for kw in ("artifact", "return", "macro", "detail", "museum")
+    ):
+        return False
+    if idx == 0:
+        return True
+    if not involves_artifact:
+        return False
+    return any(
+        kw in role_lower
+        for kw in (
+            "artifact",
+            "return",
+            "macro",
+            "detail",
+            "relief",
+            "craft",
+            "showcase",
+            "sculptural",
+            "overview",
+            "reveal",
+            "establishing",
+            "introduction",
+            "museum",
+        )
+    )
+
+
 def _infer_transition_and_kv_policy(
     idx: int,
     shot: dict,
     prev_shot: dict | None,
     artifact_entities: set[str],
     has_reference: bool = False,
+    explicit_reference: bool = False,
 ) -> tuple[str, str, bool, str]:
-    """Route each shot to a CausVid KV-cache & start_latents policy."""
+    """Route each shot to a CausVid KV-cache & start_latents policy (supports anchoring on ANY shot index)."""
     motion_lower = shot.get("primary_motion", "").lower()
     role_lower = shot.get("shot_role", "").lower()
     curr_entities = set(shot.get("key_entities", []))
@@ -445,11 +600,12 @@ def _infer_transition_and_kv_policy(
     shared_entities = curr_entities & prev_entities
     prev_explicit = prev_shot.get("involves_artifact")
     prev_had_artifact = bool(prev_explicit) if prev_explicit is not None else bool(prev_entities & artifact_entities)
+    curr_is_historical = _is_historical_scene_role(role_lower)
 
     if (
         "cross-fading" in motion_lower
         or "return" in role_lower
-        or (idx >= 2 and involves_artifact and not prev_had_artifact)
+        or (idx >= 2 and involves_artifact and not prev_had_artifact and not curr_is_historical)
     ):
         if has_reference:
             return "return_to_artifact", "reanchor_reference", True, "return to artifact: reset KV + re-anchor on reference image"
@@ -457,23 +613,52 @@ def _infer_transition_and_kv_policy(
 
     curr_scale, prev_scale = shot.get("shot_scale"), prev_shot.get("shot_scale")
     prev_is_static = any(kw in prev_role_lower for kw in _MUSEUM_STATIC_ROLES) and not _is_historical_scene_role(prev_role_lower)
-    curr_is_historical = _is_historical_scene_role(role_lower)
+    curr_is_static = _is_museum_artifact_shot(idx, shot, role_lower, involves_artifact)
 
-    if prev_is_static and curr_is_historical:
-        return "hard_cut", "reset_kv_cache", involves_artifact, "museum-to-historical scene jump"
-    if "formation" in role_lower and "formation" not in prev_role_lower:
-        return "hard_cut", "reset_kv_cache", involves_artifact, "single-subject to wide formation jump"
+    base_transition = "hard_cut"
+    base_policy = "reset_kv_cache"
+    base_reason = "cross-time/space jump"
 
-    if shared_entities:
+    if prev_is_static and (curr_is_historical or (not curr_is_static and not shared_entities)):
+        base_transition, base_policy, base_reason = "hard_cut", "reset_kv_cache", "museum-to-historical scene jump"
+    elif "formation" in role_lower and "formation" not in prev_role_lower:
+        base_transition, base_policy, base_reason = "hard_cut", "reset_kv_cache", "single-subject to wide formation jump"
+    elif shared_entities:
         if curr_scale and prev_scale and curr_scale != prev_scale:
-            return "hard_cut", "reset_kv_cache", involves_artifact, f"cut-in: shot scale {prev_scale} -> {curr_scale}"
-        return "continuous", "keep_and_decay_kv", involves_artifact, "same subject, same framing"
-    if any(kw in role_lower for kw in _IN_SCENE_EVOLUTION_ROLES):
+            base_transition, base_policy, base_reason = (
+                "hard_cut",
+                "reset_kv_cache",
+                f"cut-in: shot scale {prev_scale} -> {curr_scale}",
+            )
+        else:
+            base_transition, base_policy, base_reason = "continuous", "keep_and_decay_kv", "same subject, same framing"
+    elif any(kw in role_lower for kw in _IN_SCENE_EVOLUTION_ROLES) and not prev_is_static:
         if curr_scale and prev_scale and curr_scale != prev_scale:
-            return "hard_cut", "reset_kv_cache", involves_artifact, f"cut-in: shot scale {prev_scale} -> {curr_scale}"
-        return "continuous", "keep_and_decay_kv", involves_artifact, "gradual in-scene evolution"
+            base_transition, base_policy, base_reason = (
+                "hard_cut",
+                "reset_kv_cache",
+                f"cut-in: shot scale {prev_scale} -> {curr_scale}",
+            )
+        else:
+            base_transition, base_policy, base_reason = "continuous", "keep_and_decay_kv", "gradual in-scene evolution"
 
-    return "hard_cut", "reset_kv_cache", involves_artifact, "cross-time/space jump"
+    if has_reference:
+        if base_policy == "reset_kv_cache":
+            return (
+                base_transition,
+                "reanchor_reference",
+                True,
+                f"{base_reason}; re-anchor on reference image",
+            )
+        if explicit_reference:
+            return (
+                "hard_cut",
+                "reanchor_reference",
+                True,
+                "explicit reference image on shot: reset KV + re-anchor",
+            )
+
+    return base_transition, base_policy, involves_artifact, base_reason
 
 
 def _build_shot_prompt_en(
@@ -516,39 +701,86 @@ def compile_raw_shots(
     artifact: dict,
     raw_shots: list[dict[str, Any]],
     spec: dict | None = None,
+    default_latent_frames: int = DEFAULT_SHOT_LATENT_FRAMES,
 ) -> list[dict[str, Any]]:
     """Compile raw shot dicts (from LLM or offline spec/KB) into routed CausVid-ready shot records."""
     negative_prompt_en = build_audit_negative_tags(artifact)
     valid_source_ids = {s["source_id"] for s in artifact.get("sources", [])}
     default_source_id = next(iter(valid_source_ids), "kb_record")
-    intro_ref, return_ref = discover_default_reference_images(artifact["artifact_id"], spec=spec)
+    ref_pool = discover_reference_images(artifact["artifact_id"], spec=spec)
+    shot_named_refs = _index_shot_named_refs(ref_pool)
 
     first_shot_entities = set(raw_shots[0].get("key_entities", [])) if raw_shots else set()
     compiled: list[dict[str, Any]] = []
     prev_shot: dict[str, Any] | None = None
+    last_used_ref: str | None = None
+    auto_pick_count = 0
     total = len(raw_shots)
 
     for idx, s in enumerate(raw_shots):
         shot_copy = dict(s)
         role_low = str(shot_copy.get("shot_role", "")).lower()
         explicit_inv = shot_copy.get("involves_artifact")
-        is_artifact_shot = (
+        involves_artifact = (
             bool(explicit_inv)
             if explicit_inv is not None
             else (
                 idx == 0
                 or bool(set(shot_copy.get("key_entities", [])) & first_shot_entities)
-                or any(k in role_low for k in ("artifact", "return", "macro", "relief", "craft"))
+                or any(k in role_low for k in ("artifact", "return", "macro", "detail", "relief", "craft", "sculptural"))
             )
         )
 
-        if not shot_copy.get("reference_image") and is_artifact_shot:
-            if idx == 0 and intro_ref:
-                shot_copy["reference_image"] = intro_ref
-                shot_copy.setdefault("reference_fit", "pad")
-            elif idx == total - 1 and idx >= 2 and return_ref:
-                shot_copy["reference_image"] = return_ref
-                shot_copy.setdefault("reference_fit", "crop")
+        raw_ref = shot_copy.get("reference_image")
+        ref_disabled = (
+            shot_copy.get("auto_reference") is False
+            or (isinstance(raw_ref, str) and raw_ref.strip().lower() in {"none", "null", "off", "false"})
+        )
+        explicit_reference = False
+
+        if ref_disabled:
+            shot_copy["reference_image"] = None
+            shot_copy["reference_fit"] = None
+        elif raw_ref:
+            explicit_reference = True
+            shot_copy.setdefault("reference_fit", _default_fit_for_shot(shot_copy, idx, total))
+        else:
+            # First probe whether this shot would naturally be a continuous carry without a reference image.
+            _, probe_policy, _, _ = _infer_transition_and_kv_policy(
+                idx=idx,
+                shot=shot_copy,
+                prev_shot=prev_shot,
+                artifact_entities=first_shot_entities,
+                has_reference=False,
+                explicit_reference=False,
+            )
+            shot_id = idx + 1
+            if shot_id in shot_named_refs:
+                shot_copy["reference_image"] = shot_named_refs[shot_id]
+                shot_copy.setdefault("reference_fit", _default_fit_for_shot(shot_copy, idx, total))
+                explicit_reference = True
+            elif (
+                ref_pool
+                and probe_policy != "keep_and_decay_kv"
+                and _is_museum_artifact_shot(idx, shot_copy, role_low, involves_artifact)
+            ):
+                picked_ref, picked_fit = _pick_auto_reference_image(
+                    idx=idx,
+                    total=total,
+                    shot=shot_copy,
+                    ref_pool=ref_pool,
+                    shot_named_refs=shot_named_refs,
+                    spec=spec,
+                    last_used_ref=last_used_ref,
+                    auto_pick_count=auto_pick_count,
+                )
+                if picked_ref:
+                    shot_copy["reference_image"] = picked_ref
+                    shot_copy.setdefault("reference_fit", picked_fit or "pad")
+                    auto_pick_count += 1
+
+        if shot_copy.get("reference_image"):
+            last_used_ref = shot_copy["reference_image"]
 
         transition_type, kv_cache_policy, ref_anchor, routing_reason = _infer_transition_and_kv_policy(
             idx=idx,
@@ -556,9 +788,13 @@ def compile_raw_shots(
             prev_shot=prev_shot,
             artifact_entities=first_shot_entities,
             has_reference=bool(shot_copy.get("reference_image")),
+            explicit_reference=explicit_reference,
         )
-        chunk_count = 2 if idx == 0 else 3
-        duration_sec = round(chunk_count * 1.67, 1)
+        num_latent_frames = _normalize_num_latent_frames(
+            shot_copy.get("num_latent_frames"), default=default_latent_frames
+        )
+        chunk_count = num_latent_frames // DEFAULT_LATENTS_PER_BLOCK
+        duration_sec = estimate_shot_duration_sec(num_latent_frames)
         shot_prompt_en = _build_shot_prompt_en(
             artifact, shot_copy, idx, transition_type, reference_anchor_required=ref_anchor
         )
@@ -582,6 +818,7 @@ def compile_raw_shots(
                 "transition_type": transition_type,
                 "kv_cache_policy": kv_cache_policy,
                 "routing_reason": routing_reason,
+                "num_latent_frames": num_latent_frames,
                 "chunk_count": chunk_count,
                 "duration_sec": duration_sec,
                 "reference_anchor_required": ref_anchor,
@@ -601,18 +838,34 @@ def compile_raw_shots(
 # ---------------------------------------------------------------------------
 
 
-def build_rag_llm_messages(user_request: str, knowledge_pack: dict, target_shots: str = "3 or 4") -> list[dict[str, str]]:
+def build_rag_llm_messages(
+    user_request: str,
+    knowledge_pack: dict,
+    target_shots: str | int = "3 or 4",
+) -> list[dict[str, str]]:
     artifact = knowledge_pack["primary_artifact"]
     valid_sids = [s["source_id"] for s in artifact.get("sources", [])]
     evidence_block = "\n\n".join(
         f"[{c['chunk_id']} | {c['fact_level']} | sources={','.join(c['source_ids'])}]\n{c['text']}"
         for c in knowledge_pack["evidence_chunks"]
     )
+    target_shots_str = str(target_shots)
+    is_long_form = isinstance(target_shots, int) and target_shots >= 5
+    long_form_rule = (
+        "   For long multi-shot sequences (5+ shots), pace the documentary across distinct narrative beats "
+        "(e.g., museum establishing shot -> craft/detail macro -> historical living-scene acts -> optional mid-story "
+        "artifact craft cut-back -> climax -> closing artifact return). Use `artifact_introduction`, `craft_macro`, "
+        "`artifact_detail`, or `artifact_return` ONLY for real museum artifact shots (which may receive I2V reference "
+        "anchoring), and `historical_scene` / `climax_action` for animated historical live-action scenes.\n"
+        if is_long_form
+        else ""
+    )
     system_prompt = (
         "You are the Knowledge-Enhanced Multi-Shot Narrative Video Planner for HeritageFlow "
         "(targeting CausVid Wan2.1-1.3B 4-step DMD autoregressive generation).\n"
         "Strict rules:\n"
-        f"1. Design {target_shots} shots tailored DIRECTLY to the user's narrative request.\n"
+        f"1. Design EXACTLY {target_shots_str} shots tailored DIRECTLY to the user's narrative request.\n"
+        f"{long_form_rule}"
         "2. Ground all artifact proportions, materials, motifs, historical settings, and attire strictly in the retrieved evidence.\n"
         "3. POSITIVE-ONLY English `prompt_en` (45–80 words per shot, pure English ASCII): CausVid 4-step DMD has NO CFG negative prompt branch. "
         "NEVER write 'no ...', 'not ...', 'without ...', 'avoid ...', or 'never ...' in `prompt_en` — translate every constraint into "
@@ -632,7 +885,7 @@ def build_rag_llm_messages(user_request: str, knowledge_pack: dict, target_shots
         '  "shots": [\n'
         "    {\n"
         '      "shot_id": 1,\n'
-        '      "shot_role": "artifact_introduction | craft_macro | historical_scene | climax_action | artifact_return",\n'
+        '      "shot_role": "artifact_introduction | craft_macro | artifact_detail | historical_scene | climax_action | artifact_return",\n'
         '      "shot_scale": "macro | close | medium | wide",\n'
         '      "involves_artifact": true,\n'
         '      "scene_summary_zh": "中文单镜画面与叙事说明",\n'
@@ -697,6 +950,7 @@ def generate_grounded_plan_offline(
     user_request: str,
     knowledge_pack: dict,
     use_shot_spec: bool = True,
+    default_latent_frames: int = DEFAULT_SHOT_LATENT_FRAMES,
 ) -> dict[str, Any]:
     """Deterministic zero-API grounded plan compilation."""
     artifact = knowledge_pack["primary_artifact"]
@@ -705,7 +959,9 @@ def generate_grounded_plan_offline(
 
     spec = load_shot_spec(artifact["artifact_id"]) if use_shot_spec else None
     source_shots = spec["shots"] if spec else artifact["suggested_shots"]
-    shots = compile_raw_shots(artifact, source_shots, spec=spec)
+    shots = compile_raw_shots(
+        artifact, source_shots, spec=spec, default_latent_frames=default_latent_frames
+    )
     neg_tags = build_audit_negative_tags(artifact)
 
     return {
@@ -736,7 +992,8 @@ def generate_grounded_plan_llm(
     user_request: str,
     knowledge_pack: dict,
     model: str | None = None,
-    target_shots: str = "3 or 4",
+    target_shots: str | int = "3 or 4",
+    default_latent_frames: int = DEFAULT_SHOT_LATENT_FRAMES,
 ) -> dict[str, Any]:
     """Dynamic LLM-driven fine-grained planner wired directly into V3 compiler & KV router."""
     artifact = knowledge_pack["primary_artifact"]
@@ -750,7 +1007,9 @@ def generate_grounded_plan_llm(
         raise RuntimeError("LLM 返回的分镜列表为空。")
 
     spec = load_shot_spec(artifact["artifact_id"])
-    compiled_shots = compile_raw_shots(artifact, llm_shots, spec=spec)
+    compiled_shots = compile_raw_shots(
+        artifact, llm_shots, spec=spec, default_latent_frames=default_latent_frames
+    )
     raw_neg = parsed.get("audit_negative_tags_en", "")
     neg_tags = raw_neg if ("," in raw_neg and "." not in raw_neg) else build_audit_negative_tags(artifact)
 
@@ -786,15 +1045,34 @@ def generate_plan(
     planner_mode: str = "auto",
     prefer_dynamic: bool = False,
     model: str | None = None,
+    num_shots: int | None = None,
+    default_latent_frames: int = DEFAULT_SHOT_LATENT_FRAMES,
 ) -> dict[str, Any]:
     """Unified planner dispatcher: 'llm' | 'offline' | 'auto'."""
+    target_shots: str | int = num_shots if (num_shots is not None and num_shots > 0) else "3 or 4"
     if planner_mode == "llm":
-        return generate_grounded_plan_llm(user_request, knowledge_pack, model=model)
+        return generate_grounded_plan_llm(
+            user_request,
+            knowledge_pack,
+            model=model,
+            target_shots=target_shots,
+            default_latent_frames=default_latent_frames,
+        )
     if planner_mode == "offline":
-        return generate_grounded_plan_offline(user_request, knowledge_pack)
-    if prefer_dynamic and has_valid_llm_key():
-        return generate_grounded_plan_llm(user_request, knowledge_pack, model=model)
-    return generate_grounded_plan_offline(user_request, knowledge_pack)
+        return generate_grounded_plan_offline(
+            user_request, knowledge_pack, default_latent_frames=default_latent_frames
+        )
+    if (prefer_dynamic or num_shots is not None) and has_valid_llm_key():
+        return generate_grounded_plan_llm(
+            user_request,
+            knowledge_pack,
+            model=model,
+            target_shots=target_shots,
+            default_latent_frames=default_latent_frames,
+        )
+    return generate_grounded_plan_offline(
+        user_request, knowledge_pack, default_latent_frames=default_latent_frames
+    )
 
 
 def export_causvid_bundle(plan: dict[str, Any], out_dir: Path = MANIFESTS_DIR) -> dict[str, Path]:
@@ -816,8 +1094,9 @@ def export_causvid_bundle(plan: dict[str, Any], out_dir: Path = MANIFESTS_DIR) -
         "global_visual_anchor_en": plan["global_constraints"]["visual_anchor_en"],
         "global_negative_prompt_en": plan["global_constraints"]["negative_prompt_en"],
         "negative_prompt_consumed_by_causvid": False,
+        "num_shots": len(plan["shots"]),
         "total_chunks": sum(s["chunk_count"] for s in plan["shots"]),
-        "estimated_total_duration_sec": round(sum(s["duration_sec"] for s in plan["shots"]), 1),
+        "estimated_total_duration_sec": round(sum(s["duration_sec"] for s in plan["shots"]), 2),
         "shots": [
             {
                 "shot_id": s["shot_id"],
@@ -826,6 +1105,7 @@ def export_causvid_bundle(plan: dict[str, Any], out_dir: Path = MANIFESTS_DIR) -
                 "transition_type": s["transition_type"],
                 "kv_cache_policy": s["kv_cache_policy"],
                 "routing_reason": s.get("routing_reason"),
+                "num_latent_frames": s.get("num_latent_frames", DEFAULT_SHOT_LATENT_FRAMES),
                 "chunk_count": s["chunk_count"],
                 "duration_sec": s["duration_sec"],
                 "reference_anchor_required": s["reference_anchor_required"],
@@ -868,7 +1148,7 @@ def run_plan_comparison(
 
     print(f"[1/2] Calling LLM (RAG-Enhanced V3, {num_shots} shots)...", flush=True)
     rag_plan = generate_grounded_plan_llm(
-        user_request, knowledge_pack, model=model, target_shots=str(num_shots)
+        user_request, knowledge_pack, model=model, target_shots=num_shots
     )
 
     print(f"[2/2] Calling LLM (No-RAG Baseline, {num_shots} shots)...", flush=True)
@@ -997,6 +1277,18 @@ def main() -> None:
         action="store_true",
         help="批量编译导出全部已收录文物的基准 CausVid 多镜头清单至 outputs/manifests/",
     )
+    parser.add_argument(
+        "--num-shots",
+        type=int,
+        default=None,
+        help="期望规划的总镜头数（如 4 / 6 / 8，支持更长多幕叙事视频；在 LLM 模式下精确控制分镜数）",
+    )
+    parser.add_argument(
+        "--shot-latent-frames",
+        type=int,
+        default=DEFAULT_SHOT_LATENT_FRAMES,
+        help=f"单镜默认潜帧数（需为 3 的倍数，默认 {DEFAULT_SHOT_LATENT_FRAMES} -> 81 帧约 5.06s）",
+    )
     parser.add_argument("--model", type=str, default=os.environ.get("LLM_MODEL", "deepseek-chat"))
     args = parser.parse_args()
 
@@ -1009,7 +1301,9 @@ def main() -> None:
             m = raw["metadata"]
             q = f"请为{m['dynasty']}{m['name_zh']}设计多镜头历史叙事视频规划"
             pack = retriever.get_knowledge_pack(q, top_k=args.top_k)
-            plan = generate_grounded_plan_offline(q, pack)
+            plan = generate_grounded_plan_offline(
+                q, pack, default_latent_frames=args.shot_latent_frames
+            )
             paths = export_causvid_bundle(plan)
             exported.append(
                 {
@@ -1030,7 +1324,9 @@ def main() -> None:
         raise SystemExit(pack.get("unmatched_reason") or "未在知识库中检索到匹配文物。")
 
     if args.compare_no_rag:
-        paths = run_plan_comparison(args.query, pack, model=args.model)
+        paths = run_plan_comparison(
+            args.query, pack, model=args.model, num_shots=args.num_shots
+        )
         print(f"已完成同场 No-RAG vs RAG 规划对比：\n  JSON: {paths['json']}\n  MD:   {paths['markdown']}")
         return
 
@@ -1040,6 +1336,8 @@ def main() -> None:
         planner_mode=args.planner,
         prefer_dynamic=True,
         model=args.model,
+        num_shots=args.num_shots,
+        default_latent_frames=args.shot_latent_frames,
     )
     if args.export_manifest:
         paths = export_causvid_bundle(plan)

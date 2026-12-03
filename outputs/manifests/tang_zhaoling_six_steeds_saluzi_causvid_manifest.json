@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为唐代唐昭陵六骏之飒露紫石刻设计多镜头历史叙事视频规划",
+  "artifact_id": "tang_zhaoling_six_steeds_saluzi",
+  "artifact_name_zh": "唐昭陵六骏之飒露紫石刻",
+  "artifact_name_en": "Stone Relief of Saluzi, One of the Six Steeds of Zhao Mausoleum",
+  "dynasty": "唐代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A high-relief stone carving of a purple warhorse named Saluzi, with a warrior in armor and helmet gently pulling an arrow from its chest. The horse stands with head lowered, enduring pain. The warrior, Qiu Xinggong, leans forward with both hands carefully extracting the arrow. The carving is in a rectangular stone panel, with realistic muscle lines and a sense of heroic tragedy. The stone is bluish-gray with weathered texture, in the style of Tang dynasty stone relief.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A high-relief stone carving of a purple warhorse named Saluzi, with a warrior in armor and helmet gently pulling an arrow from its chest. The horse stands with head lowered, enduring pain. The warrior, Qiu Xinggong, leans forward with both hands carefully extracting the arrow. The carving is in a rectangular stone panel, with realistic muscle lines and a sense of heroic tragedy. The stone is bluish-gray with weathered texture, in the style of Tang dynasty stone relief.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "石刻上丘行恭拔箭的局部特写，突出手部动作和马的忍痛表情",
+      "evidence_source_ids": [
+        "beilin_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "全景",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes:. Warm candlelight, rich timber reflections, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "石刻整体展示，人马同框，背景为昭陵北司马门环境",
+      "evidence_source_ids": [
+        "beilin_archive"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "中景",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A high-relief stone carving of a purple warhorse named Saluzi, with a warrior in armor and helmet gently pulling an arrow from its chest. The horse stands with head lowered, enduring pain. The warrior, Qiu Xinggong, leans forward with both hands carefully extracting the arrow. The carving is in a rectangular stone panel, with realistic muscle lines and a sense of heroic tragedy. The stone is bluish-gray with weathered texture, in the style of Tang dynasty stone relief.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "想象场景：战场上丘行恭让马给李世民，飒露紫中箭站立",
+      "evidence_source_ids": [
+        "academic_paper_1"
+      ]
+    }
+  ]
+}

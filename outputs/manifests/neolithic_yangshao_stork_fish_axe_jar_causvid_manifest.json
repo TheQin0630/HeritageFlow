@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为新石器时代仰韶文化仰韶文化彩陶鹳鱼石斧图缸设计多镜头历史叙事视频规划",
+  "artifact_id": "neolithic_yangshao_stork_fish_axe_jar",
+  "artifact_name_zh": "仰韶文化彩陶鹳鱼石斧图缸",
+  "artifact_name_en": "Yangshao Culture Painted Pottery Jar with Stork, Fish, and Stone Axe",
+  "dynasty": "新石器时代仰韶文化",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Neolithic Yangshao culture painted pottery jar, 47 cm tall, deep cylindrical body with straight mouth and flat base, made of reddish sandy clay with a white slip. On the exterior, a large black and white painting depicts a long-beaked white stork holding a large fish in its beak on the left, and a perforated stone axe with a wooden handle bound with rope on the right. The painting covers about 37 cm in height. The jar has a slightly weathered surface with visible traces of handcrafting. The scene is lit by soft natural light, emphasizing the contrast between the white slip and black pigment. The background is a neutral archaeological context, with subtle textures of earth and stone.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "文物特写",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Neolithic Yangshao culture painted pottery jar, 47 cm tall, deep cylindrical body with straight mouth and flat base, made of reddish sandy clay with a white slip. On the exterior, a large black and white painting depicts a long-beaked white stork holding a large fish in its beak on the left, and a perforated stone axe with a wooden handle bound with rope on the right. The painting covers about 37 cm in height. The jar has a slightly weathered surface with visible traces of handcrafting. The scene is lit by soft natural light, emphasizing the contrast between the white slip and black pigment. The background is a neutral archaeological context, with subtle textures of earth and stone.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "陶缸外壁彩绘鹳鸟衔鱼与石斧图案的缓慢平移镜头，突出黑白彩绘的对比与细节。",
+      "evidence_source_ids": [
+        "chnmuseum_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "考古场景",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "1978年阎村遗址发掘现场，考古人员小心清理陶缸周围的泥土。",
+      "evidence_source_ids": [
+        "linru_excavation_report"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "仪式想象",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "夜晚，氏族成员围绕墓葬举行仪式，火光映照陶缸上的图案。",
+      "evidence_source_ids": [
+        "academic_study_stork_fish_axe"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为五代十国五代顾闳中《韩熙载夜宴图》设计多镜头历史叙事视频规划",
+  "artifact_id": "five_dynasties_han_xizai_night_banquet",
+  "artifact_name_zh": "五代顾闳中《韩熙载夜宴图》",
+  "artifact_name_en": "The Night Revels of Han Xizai by Gu Hongzhong",
+  "dynasty": "五代十国",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A highly detailed Chinese handscroll painting in the style of Five Dynasties period, ink and color on silk, depicting a nocturnal banquet scene with multiple figures in a traditional Chinese mansion, divided by screens and couches into five sequential episodes: listening to pipa music, watching a dancer perform the Liuyao dance accompanied by a man playing a drum, a brief rest with handwashing, a female ensemble playing flutes and pipes, and the farewell of guests. The central figure, Han Xizai, appears in each scene with a solemn and melancholic expression despite the festive atmosphere. The painting features fine brushwork, rich mineral colors, and intricate details of furniture, clothing, and musical instruments, capturing the elegance and tension of the Southern Tang dynasty court.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "开场：夜探韩府",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A highly detailed Chinese handscroll painting in the style of Five Dynasties period, ink and color on silk, depicting a nocturnal banquet scene with multiple figures in a traditional Chinese mansion, divided by screens and couches into five sequential episodes: listening to pipa music, watching a dancer perform the Liuyao dance accompanied by a man playing a drum, a brief rest with handwashing, a female ensemble playing flutes and pipes, and the farewell of guests. The central figure, Han Xizai, appears in each scene with a solemn and melancholic expression despite the festive atmosphere. The painting features fine brushwork, rich mineral colors, and intricate details of furniture, clothing, and musical instruments, capturing the elegance and tension of the Southern Tang dynasty court.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "夜色中，顾闳中身着便服，悄悄潜入韩府，透过窗棂窥见室内灯火通明，韩熙载与宾客宴饮。",
+      "evidence_source_ids": [
+        "dpm_digicol",
+        "academic_study"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "听乐场景",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "韩熙载坐于榻上，宾客围坐，教坊副使妹妹弹奏琵琶，众人聆听。韩熙载眉头微锁。",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "观舞场景",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "韩熙载亲自击羯鼓，王屋山跳六幺舞，众人围观，气氛热烈但韩熙载神情依旧沉郁。",
+      "evidence_source_ids": [
+        "dpm_digicol",
+        "xuanhe_huapu"
+      ]
+    }
+  ]
+}

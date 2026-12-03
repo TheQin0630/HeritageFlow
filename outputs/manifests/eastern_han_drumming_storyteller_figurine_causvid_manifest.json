@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为东汉东汉击鼓说唱陶俑设计多镜头历史叙事视频规划",
+  "artifact_id": "eastern_han_drumming_storyteller_figurine",
+  "artifact_name_zh": "东汉击鼓说唱陶俑",
+  "artifact_name_en": "Eastern Han Pottery Figurine of a Drumming Storyteller",
+  "dynasty": "东汉",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A lively Eastern Han gray pottery figurine of a storyteller, 56 cm tall, seated on the ground with a flat oval drum tucked under his left arm, right hand raised high holding a drumstick, left leg crouched and right foot kicked up, face expressive with wide smile and open mouth, traces of red and white pigment on the surface, realistic sculptural details of a bare-chested performer with a cloth cap and long trousers, barefoot, capturing the dynamic moment of a drumming performance.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "全景展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A lively Eastern Han gray pottery figurine of a storyteller, 56 cm tall, seated on the ground with a flat oval drum tucked under his left arm, right hand raised high holding a drumstick, left leg crouched and right foot kicked up, face expressive with wide smile and open mouth, traces of red and white pigment on the surface, realistic sculptural details of a bare-chested performer with a cloth cap and long trousers, barefoot, capturing the dynamic moment of a drumming performance.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "陶俑整体造型，席地而坐，击鼓说唱姿态",
+      "evidence_source_ids": [
+        "chnmuseum_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "面部特写",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Eastern Han Dynasty scene along an Eastern Han frontier post with lacquered banners and figures in wide-sleeved Han robes:. Golden natural sunlight, crisp depth, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "陶俑眉飞色舞、张口大笑的表情细节",
+      "evidence_source_ids": [
+        "chnmuseum_archive"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "动作细节",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A lively Eastern Han gray pottery figurine of a storyteller, 56 cm tall, seated on the ground with a flat oval drum tucked under his left arm, right hand raised high holding a drumstick, left leg crouched and right foot kicked up, face expressive with wide smile and open mouth, traces of red and white pigment on the surface, realistic sculptural details of a bare-chested performer with a cloth cap and long trousers, barefoot, capturing the dynamic moment of a drumming performance.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "右手高举鼓槌，左臂夹鼓，右脚扬起的动态瞬间",
+      "evidence_source_ids": [
+        "chnmuseum_archive"
+      ]
+    }
+  ]
+}

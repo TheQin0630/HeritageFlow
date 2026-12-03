@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为战国中晚期楚国战国楚彩绘漆木虎座鸟架鼓设计多镜头历史叙事视频规划",
+  "artifact_id": "warring_states_chu_lacquer_tiger_bird_drum",
+  "artifact_name_zh": "战国楚彩绘漆木虎座鸟架鼓",
+  "artifact_name_en": "Warring States Chu Painted Lacquer Wood Tiger-Base Bird-Frame Drum",
+  "dynasty": "战国中晚期楚国",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A large painted lacquer wood drum stand from the Warring States period, Chu culture, featuring two crouching tigers as the base, facing opposite directions with heads raised and tails curled, each tiger supporting a standing phoenix bird with outstretched neck and long feathers, the two phoenixes facing away from each other, a large drum suspended between them, overall black lacquer ground with painted decorations in vermilion red, bright yellow, and silver-grey, depicting scrolling cloud patterns, tiger stripes, and feather motifs, intricate carving and painting, museum artifact photography, high detail, dramatic lighting.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "全景展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A large painted lacquer wood drum stand from the Warring States period, Chu culture, featuring two crouching tigers as the base, facing opposite directions with heads raised and tails curled, each tiger supporting a standing phoenix bird with outstretched neck and long feathers, the two phoenixes facing away from each other, a large drum suspended between them, overall black lacquer ground with painted decorations in vermilion red, bright yellow, and silver-grey, depicting scrolling cloud patterns, tiger stripes, and feather motifs, intricate carving and painting, museum artifact photography, high detail, dramatic lighting.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "博物馆展厅内，虎座鸟架鼓静静矗立，灯光勾勒出虎与凤的轮廓。",
+      "evidence_source_ids": [
+        "hubei_museum_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "细节特写",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Warring States period scene in a Warring States bronze-age ritual music hall with lacquered wooden frames, musicians in deep-garment shenyi robes:. Flickering bronze-lamp torchlight, solemn ceremonial mood, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "特写凤鸟头部与虎斑纹饰，展现漆绘的精细。",
+      "evidence_source_ids": [
+        "hubei_museum_archive",
+        "tianxingguan_report"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "历史场景再现",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A large painted lacquer wood drum stand from the Warring States period, Chu culture, featuring two crouching tigers as the base, facing opposite directions with heads raised and tails curled, each tiger supporting a standing phoenix bird with outstretched neck and long feathers, the two phoenixes facing away from each other, a large drum suspended between them, overall black lacquer ground with painted decorations in vermilion red, bright yellow, and silver-grey, depicting scrolling cloud patterns, tiger stripes, and feather motifs, intricate carving and painting, museum artifact photography, high detail, dramatic lighting.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "楚国祭祀场景，巫师击鼓，凤鸟在烟雾中若隐若现。",
+      "evidence_source_ids": [
+        "jiuliandun_report"
+      ]
+    }
+  ]
+}

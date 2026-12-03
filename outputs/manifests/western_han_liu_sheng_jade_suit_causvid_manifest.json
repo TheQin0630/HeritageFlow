@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为西汉西汉刘胜金缕玉衣设计多镜头历史叙事视频规划",
+  "artifact_id": "western_han_liu_sheng_jade_suit",
+  "artifact_name_zh": "西汉刘胜金缕玉衣",
+  "artifact_name_en": "Jade Burial Suit Sewn with Gold Thread of Liu Sheng, Western Han Dynasty",
+  "dynasty": "西汉",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A complete jade burial suit sewn with gold thread, 1.88 meters long, composed of 2498 polished green and white jade pieces linked by approximately 1100 grams of pure gold wire, divided into head cover, upper garment, sleeves, gloves, trousers, and shoes, reflecting the highest rank of Han dynasty funerary attire, displayed in a museum case with soft lighting, ultra-detailed, photorealistic, 8K, museum artifact photography.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "出土瞬间",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A complete jade burial suit sewn with gold thread, 1.88 meters long, composed of 2498 polished green and white jade pieces linked by approximately 1100 grams of pure gold wire, divided into head cover, upper garment, sleeves, gloves, trousers, and shoes, reflecting the highest rank of Han dynasty funerary attire, displayed in a museum case with soft lighting, ultra-detailed, photorealistic, 8K, museum artifact photography.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "1968年考古人员在满城汉墓墓室中发现玉衣，玉片散落但整体结构清晰。",
+      "evidence_source_ids": [
+        "hebeimuseum_archive",
+        "kaogu_1972_1"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "修复过程",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Western Han Dynasty scene in a Western Han lacquered red-and-black timber hall, figures in layered Han quju robes with wide flowing sleeves:. Warm oil-lamp glow, serene atmospheric lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "博物馆修复师在工作室中仔细清理玉片，用金丝重新编缀。",
+      "evidence_source_ids": [
+        "hebeimuseum_archive"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "陈列展示",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A complete jade burial suit sewn with gold thread, 1.88 meters long, composed of 2498 polished green and white jade pieces linked by approximately 1100 grams of pure gold wire, divided into head cover, upper garment, sleeves, gloves, trousers, and shoes, reflecting the highest rank of Han dynasty funerary attire, displayed in a museum case with soft lighting, ultra-detailed, photorealistic, 8K, museum artifact photography.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "河北博物院展厅内，玉衣在恒温恒湿展柜中陈列，灯光柔和。",
+      "evidence_source_ids": [
+        "hebeimuseum_archive"
+      ]
+    }
+  ]
+}

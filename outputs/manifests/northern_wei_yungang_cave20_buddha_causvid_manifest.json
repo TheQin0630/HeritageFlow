@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为北魏北魏云冈石窟第20窟露天大佛设计多镜头历史叙事视频规划",
+  "artifact_id": "northern_wei_yungang_cave20_buddha",
+  "artifact_name_zh": "北魏云冈石窟第20窟露天大佛",
+  "artifact_name_en": "Northern Wei Open-Air Buddha of Cave 20, Yungang Grottoes",
+  "dynasty": "北魏",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A colossal 13.7-meter-tall seated Buddha carved from sandstone in Cave 20 of the Yungang Grottoes, Northern Wei dynasty, open to the sky due to the collapse of the front wall. The Buddha has a full round face, high nose, deep-set eyes, elongated earlobes, and a moustache. He wears a thick, close-fitting robe draped over the right shoulder, with deep, stepped drapery folds. The halo behind him is decorated with flame patterns and small seated Buddha reliefs. The style blends Gandharan and Northern Wei imperial aesthetics. The sculpture is weathered, with a grey-brown stone texture, set against a backdrop of blue sky and rugged cliffs.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "establishing",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A colossal 13.7-meter-tall seated Buddha carved from sandstone in Cave 20 of the Yungang Grottoes, Northern Wei dynasty, open to the sky due to the collapse of the front wall. The Buddha has a full round face, high nose, deep-set eyes, elongated earlobes, and a moustache. He wears a thick, close-fitting robe draped over the right shoulder, with deep, stepped drapery folds. The halo behind him is decorated with flame patterns and small seated Buddha reliefs. The style blends Gandharan and Northern Wei imperial aesthetics. The sculpture is weathered, with a grey-brown stone texture, set against a backdrop of blue sky and rugged cliffs.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "云冈石窟第20窟外景，露天大佛全景，背景为武周山崖壁与蓝天。",
+      "evidence_source_ids": [
+        "yungang_official"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "detail",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A colossal 13.7-meter-tall seated Buddha carved from sandstone in Cave 20 of the Yungang Grottoes, Northern Wei dynasty:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "大佛面部特写，展示丰圆面庞、高鼻深目、八字胡须与双耳垂肩。",
+      "evidence_source_ids": [
+        "yungang_official"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "context",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "museum-to-historical scene jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "北魏工匠在脚手架上雕凿佛像的场景（合理想象）。",
+      "evidence_source_ids": [
+        "yungang_official"
+      ]
+    }
+  ]
+}

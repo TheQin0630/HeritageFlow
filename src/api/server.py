@@ -654,6 +654,10 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     planner_mode = "offline"
                 top_k = int(body.get("top_k", 5))
                 export_bundle = bool(body.get("export_bundle", True))
+                num_shots_raw = body.get("num_shots")
+                num_shots = int(num_shots_raw) if num_shots_raw not in (None, "", 0) else None
+                shot_latents_raw = body.get("shot_latent_frames")
+                shot_latents = int(shot_latents_raw) if shot_latents_raw not in (None, "", 0) else 21
 
                 t0 = time.perf_counter()
                 with STATE._lock:
@@ -673,7 +677,9 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     user_request=query,
                     knowledge_pack=pack,
                     planner_mode=planner_mode,
-                    prefer_dynamic=(planner_mode == "llm"),
+                    prefer_dynamic=(planner_mode == "llm" or num_shots is not None),
+                    num_shots=num_shots,
+                    default_latent_frames=shot_latents,
                 )
                 exported_paths: dict[str, str] = {}
                 if export_bundle:
@@ -684,10 +690,14 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 rec = STATE.retriever.artifacts.get(aid)
                 ref_urls = STATE._resolve_ref_image_urls(aid, rec) if rec else []
 
-                cli_cmd = (
-                    f'python3 run_demo.py --query "{query}" --planner-mode {planner_mode} '
-                    f"--mode remote"
-                )
+                cli_parts = [
+                    f'python3 run_demo.py --query "{query}"',
+                    f"--planner {planner_mode}",
+                    "--mode ours",
+                ]
+                if num_shots is not None:
+                    cli_parts.append(f"--num-shots {num_shots}")
+                cli_cmd = " ".join(cli_parts)
                 self._send_json(
                     {
                         "matched": True,
@@ -783,27 +793,48 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 if not query:
                     self._send_json({"error": "query 不能为空"}, status=400)
                     return
-                mode = body.get("mode", "remote")
+                exec_target = body.get("mode", "remote")
                 planner_mode = body.get("planner_mode", "offline")
+                if planner_mode not in {"offline", "llm", "auto"}:
+                    planner_mode = "offline"
                 dry_run = bool(body.get("dry_run", True))
                 routing_mode = body.get("routing_mode", "routed")
+                run_mode_map = {
+                    "routed": "ours",
+                    "ours": "ours",
+                    "ablation": "ablation",
+                    "naive_continuous": "no_routing",
+                    "no_routing": "no_routing",
+                    "independent": "no_ref",
+                    "no_ref": "no_ref",
+                    "no_rag": "no_rag",
+                }
+                run_mode = run_mode_map.get(routing_mode, "ours")
                 cmd = [
                     sys.executable,
                     str(ROOT / "run_demo.py"),
                     "--query",
                     query,
                     "--mode",
-                    mode,
-                    "--planner-mode",
+                    run_mode,
+                    "--planner",
                     planner_mode,
-                    "--routing-mode",
-                    routing_mode,
                 ]
+                if exec_target == "local":
+                    cmd.append("--local")
+                if body.get("num_shots"):
+                    cmd.extend(["--num-shots", str(int(body["num_shots"]))])
+                if body.get("shot_latent_frames"):
+                    cmd.extend(["--shot-latent-frames", str(int(body["shot_latent_frames"]))])
+                for spec in body.get("shot_refs") or []:
+                    cmd.extend(["--shot-ref", str(spec)])
+                if body.get("save_shot_clips"):
+                    cmd.append("--save-shot-clips")
                 if dry_run:
                     cmd.append("--dry-run")
                 task = STATE.tasks.start_subprocess(
                     kind="run_demo",
-                    title=f"run_demo ({mode}{', dry-run' if dry_run else ''}): {query[:24]}",
+                    title=f"run_demo ({exec_target}/{run_mode}{', dry-run' if dry_run else ''}): {query[:24]}",
                     cmd=cmd,
                 )
                 self._send_json(task, status=202)

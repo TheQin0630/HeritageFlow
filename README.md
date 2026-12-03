@@ -95,38 +95,49 @@ python3 -m src.kb.ingest_artifact \
 - `--ref-images`：可选，传入 1~N 张本地图片路径，自动拷贝至 `data/reference_images/<artifact_id>/` 并写入档案 `media_assets.reference_images`。
 - `--overwrite`：覆盖已有同 `artifact_id` 的档案时必须显式添加。
 
-### 3. 为已有文物永久添加参考图
+### 3. 为已有文物永久添加参考图（支持任意多镜头自动匹配）
 将真品高清图放入对应文物的目录 `data/reference_images/<artifact_id>/`（支持 `.jpg` / `.jpeg` / `.png` / `.webp`），例如：
 ```bash
 mkdir -p data/reference_images/qin_kneeling_archer
-cp /path/to/archer_01_full.jpg /path/to/archer_02_detail.jpg data/reference_images/qin_kneeling_archer/
+cp /path/to/01_full.jpg /path/to/02_macro.jpg /path/to/shot4_back.jpg data/reference_images/qin_kneeling_archer/
 ```
-- **默认自动选图规则**（见 `src/planner/planner.py`）：未配置 `configs/shot_specs/<artifact_id>.json` 时，按文件名**字典序**自动取第 1 张作为首镜（Shot 1）锚定图、第 2 张作为尾镜重锚定图（仅 1 张时首尾复用同一张）。建议用 `01_full.jpg`、`02_detail.jpg` 命名控制顺序。
-- **精细控制**：若需为每个镜头单独指定参考图与缩放模式（`pad` / `crop`），可参考 `configs/shot_specs/tang_gilt_silver_ewer.json` 新增 `configs/shot_specs/<artifact_id>.json`。
+- **多镜自动选图规则**（见 `src/planner/planner.py`）：
+  1. **按镜号精准命名**（最高自动优先级）：目录中以 `shot{N}_` 开头的文件（如 `shot1_full.jpg`、`shot3_macro.jpg`、`shot6_return.jpg`）会自动精准绑定到第 `N` 镜，适合 6~10 镜长视频。
+  2. **按镜头语义自动分配**：未显式指定参考图的**博物馆实拍/特写/工艺微距/回归文物镜头**（不限首尾镜，均自动跳过同景别连续镜与动态历史实景镜），会根据文件名关键词（`full`/`front`/`overview` vs `detail`/`macro`/`closeup`/`relief`）及轮换策略从该文物全部参考图池中挑选不重复的角度图，并按景别自动选 `pad`（中/全景）或 `crop`（微距/近景）。
+  3. **精细控制**：若需在配置文件中逐镜锁定参考图、缩放模式或单镜时长（`num_latent_frames`），可在 `configs/shot_specs/<artifact_id>.json` 中直接为任意镜编写 `reference_image`、`reference_fit`、`num_latent_frames`（设 `"reference_image": "none"` 可显式禁用某镜自动配图）。
 
-### 4. 执行 `run_demo.py` 时临时使用自己的参考图（不修改资料库）
-无需把图片拷进 `data/reference_images/`，也**不会污染 Git 追踪文件**，直接通过命令行参数覆盖首镜与尾镜参考图即可：
+### 4. 执行 `run_demo.py` 时任意镜挂载参考图与生成更长多镜视频（不修改资料库）
+无需把图片拷进 `data/reference_images/`，也**不会污染 Git 追踪文件**，可通过 `--shot-ref`（可重复指定任意镜号）或 `--shot-refs-json` 自由挂载/禁用任意镜参考图，并用 `--num-shots` 生成更长的多幕叙事视频：
 
 ```bash
-# 仅覆盖 Shot 1 首帧参考图（默认 --ref-fit pad：保比例补边，适合展示完整器型）
+# 按任意镜号挂载或禁用参考图（支持 1..N、first、last、负索引，及末尾 :pad / :crop）
 python3 run_demo.py \
-  --artifact qin_kneeling_archer \
-  --ref-image /path/to/my_archer_front.jpg \
-  --ref-fit pad
+  --artifact tang_sancai_camel_musicians \
+  --shot-ref 1=/path/to/camel_full.jpg:pad \
+  --shot-ref 3=/path/to/camel_musicians_macro.jpg:crop \
+  --shot-ref last=/path/to/camel_side.jpg:crop
 
-# 同时覆盖首镜与尾镜参考图（尾镜默认 --return-ref-fit crop：居中裁切，适合局部微距特写）
+# 禁用某镜自动参考图（例如让第 3 镜纯文本生成）
+python3 run_demo.py --artifact tang_gilt_silver_ewer --shot-ref 4=none
+
+# 6~8 镜长视频 + 批量 JSON 参考图映射 + 同步保存每镜独立 MP4 切片
 python3 run_demo.py \
-  --query "请为唐代鎏金舞马衔杯纹银壶生成视频，重点展示纯银胎体与局部鎏金舞马纹" \
-  --ref-image /path/to/my_ewer_front.jpg \
-  --ref-fit pad \
-  --return-ref-image /path/to/my_ewer_horse_closeup.jpg \
-  --return-ref-fit crop
+  --query "请为唐三彩载乐骆驼俑设计6镜头丝路音乐纪录片" \
+  --num-shots 6 \
+  --shot-refs-json /path/to/camel_6shots_refs.json \
+  --save-shot-clips
+
+# 向后兼容的快捷写法（等价于 --shot-ref 1=<path>:pad 与 --shot-ref last=<path>:crop）
+python3 run_demo.py \
+  --artifact tang_gilt_silver_ewer \
+  --ref-image /path/to/my_ewer_front.jpg --ref-fit pad \
+  --return-ref-image /path/to/my_ewer_horse_closeup.jpg --return-ref-fit crop
 ```
 
-- `--ref-image`：覆盖 Shot 1 首帧参考图，并自动将 Shot 1 的 `kv_cache_policy` 设为 `init_from_reference`。
-- `--return-ref-image`：覆盖最后一个镜头（总镜数 ≥ 2 时）的参考图，并自动将其 `kv_cache_policy` 设为 `reanchor_reference`。
-- `--ref-fit` / `--return-ref-fit`：`pad` 保留文物完整轮廓与比例（推荐用于整体定场镜）；`crop` 居中裁切铺满 `832×480` 画幅（推荐用于局部纹饰/材质微距镜）。
-- 底层会自动将临时参考图同步上传到远程 GPU 服务器的工作目录，并在实验输出目录的 `README.md` 中如实记录所用参考图与缩放模式。
+- `--shot-ref <镜号>=<路径|none>[:pad|crop]`：可重复传入多次，支持任意镜号（1..N / `first` / `last` / `-1`），自动将 Shot 1 设为 `init_from_reference`、其余任意挂图镜设为 `reanchor_reference`；传入 `none` 则显式取消该镜参考图并恢复为纯文本路由。
+- `--shot-refs-json <file.json>`：长视频批量绑定多镜参考图，格式如 `{"1": {"image": "full.jpg", "fit": "pad"}, "3": "macro.jpg:crop", "6": "none"}`（若同时传 `--shot-ref`，以 `--shot-ref` 优先）。
+- `--num-shots N` / `--shot-latent-frames K` / `--save-shot-clips`：控制更长多幕视频的总镜头数、每镜潜帧长度（3 的倍数，默认 21 潜帧 ≈ 5.06s）以及额外导出每镜独立切片 MP4。
+- 底层会自动将临时参考图同步上传到远程 GPU 服务器的工作目录，并在实验输出目录的 `README.md` 中如实记录逐镜参考图、缩放模式与潜帧数。
 
 ## 常用运行与复现命令
 

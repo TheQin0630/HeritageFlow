@@ -1,0 +1,83 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为东晋（原作）；宋代（摹本）东晋顾恺之《洛神赋图》（宋摹本）设计多镜头历史叙事视频规划",
+  "artifact_id": "eastern_jin_nymph_of_luo_river",
+  "artifact_name_zh": "东晋顾恺之《洛神赋图》（宋摹本）",
+  "artifact_name_en": "Nymph of the Luo River (Song Dynasty Copy after Gu Kaizhi)",
+  "dynasty": "东晋（原作）；宋代（摹本）",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A long horizontal silk handscroll painting in ancient Chinese style, depicting a continuous narrative scene along the Luo River. On the left, the poet Cao Zhi and his entourage stand by the riverbank, gazing at the ethereal goddess of the Luo River, who floats above the water with flowing ribbons and graceful posture. In the center, the goddess is surrounded by mythical creatures: winged fish, jade phoenixes, and a chariot drawn by six dragons. On the right, Cao Zhi sits in a boat, looking back with longing. The painting features fine, even line work like spring silkworm silk, with mineral colors of azurite, malachite, cinnabar, and shell white. The landscape elements are archaic, with figures larger than mountains and water that does not ripple. The overall composition is continuous and episodic, typical of early Chinese narrative scrolls.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "开场：初遇",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A long horizontal silk handscroll painting in ancient Chinese style, depicting a continuous narrative scene along the Luo River. On the left, the poet Cao Zhi and his entourage stand by the riverbank, gazing at the ethereal goddess of the Luo River, who floats above the water with flowing ribbons and graceful posture. In the center, the goddess is surrounded by mythical creatures: winged fish, jade phoenixes, and a chariot drawn by six dragons. On the right, Cao Zhi sits in a boat, looking back with longing. The painting features fine, even line work like spring silkworm silk, with mineral colors of azurite, malachite, cinnabar, and shell white. The landscape elements are archaic, with figures larger than mountains and water that does. The overall composition is continuous and episodic, typical of early Chinese narrative scrolls.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "曹植与随从驻马洛水之滨，遥望洛神宓妃翩若惊鸿的身影。",
+      "evidence_source_ids": [
+        "dpm_digicol",
+        "luoshenfu_text"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "发展：赠佩寄情",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A long horizontal silk handscroll painting in ancient Chinese style, depicting a continuous narrative scene along the Luo River. On the left:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "洛神与曹植互赠玉佩，众神灵（文鱼、玉鸾）环绕。",
+      "evidence_source_ids": [
+        "dpm_digicol",
+        "luoshenfu_text"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "高潮：升腾而去",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A long horizontal silk handscroll painting in ancient Chinese style, depicting a continuous narrative scene along the Luo River. On the left:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "洛神乘六龙云车，在众神簇拥下升腾离去，曹植怅然目送。",
+      "evidence_source_ids": [
+        "dpm_digicol",
+        "academic_consensus_narrative"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为清代乾隆清乾隆各种釉彩大瓶设计多镜头历史叙事视频规划",
+  "artifact_id": "qing_qianlong_variegated_glaze_vase",
+  "artifact_name_zh": "清乾隆各种釉彩大瓶",
+  "artifact_name_en": "Qing Dynasty Qianlong Variegated Glaze Vase",
+  "dynasty": "清代乾隆",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A massive Chinese porcelain vase from the Qianlong period, 86.4 cm tall, with a flared mouth, long neck, round belly, and circular foot. Symmetrical gilt-bronze openwork handles in the shape of kui-dragons flank the neck. The surface is divided into horizontal bands, each showcasing a different glaze or enamel technique: imitations of Ru, Guan, Ge, and Jun wares, blue-and-white, doucai, fencai, falangcai, flambé, and brown-gold painted glaze. Central medallions on the belly depict auspicious scenes such as 'abundance through the year' and 'three yang bringing peace'. Rich, vibrant colors and intricate patterns cover the entire vessel, reflecting the pinnacle of Qing dynasty ceramic craftsmanship.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "overview",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A massive Chinese porcelain vase from the Qianlong period, 86.4 cm tall, with a flared mouth, long neck, round belly, and circular foot. Symmetrical gilt-bronze openwork handles in the shape of kui-dragons flank the neck. The surface is divided into horizontal bands, each showcasing a different glaze or enamel technique: imitations of Ru, Guan, Ge, and Jun wares, blue-and-white, doucai, fencai, falangcai, flambé, and brown-gold painted glaze. Central medallions on the belly depict auspicious scenes such as 'abundance through the year' and 'three yang bringing peace'. Rich, vibrant colors and intricate patterns cover the entire vessel, reflecting the pinnacle of Qing dynasty ceramic craftsmanship.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "大瓶全貌展示，突出其高大器型和丰富釉彩",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "detail",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A massive Chinese porcelain vase from the Qianlong period, 86.4 cm tall, with a flared mouth, long neck, round belly:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "特写颈部鎏金镂空夔凤耳和腹部开光祥瑞图案",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "context",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A massive Chinese porcelain vase from the Qianlong period, 86.4 cm tall, with a flared mouth, long neck, round belly, and circular foot. Symmetrical gilt-bronze openwork handles in the shape of kui-dragons flank the neck. The surface is divided into horizontal bands, each showcasing a different glaze or enamel technique: imitations of Ru, Guan, Ge, and Jun wares, blue-and-white, doucai, fencai, falangcai, flambé, and brown-gold painted glaze. Central medallions on the belly depict auspicious scenes such as 'abundance through the year' and 'three yang bringing peace'. Rich, vibrant colors and intricate patterns cover the entire vessel, reflecting the pinnacle of Qing dynasty ceramic craftsmanship.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "清代宫廷殿堂中，大瓶陈设于案几上，周围有宫廷陈设",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    }
+  ]
+}

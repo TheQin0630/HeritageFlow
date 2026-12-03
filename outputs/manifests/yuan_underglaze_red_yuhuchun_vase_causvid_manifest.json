@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为元代元釉里红缠枝牡丹纹玉壶春瓶设计多镜头历史叙事视频规划",
+  "artifact_id": "yuan_underglaze_red_yuhuchun_vase",
+  "artifact_name_zh": "元釉里红缠枝牡丹纹玉壶春瓶",
+  "artifact_name_en": "Yuan Underglaze-Red Yuhuchun Vase with Peony Scrolls",
+  "dynasty": "元代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Yuan dynasty porcelain yuhuchun vase, flared mouth, slender neck, sloping shoulders, bulging lower body, ring foot, white porcelain ground painted in underglaze copper red with banana leaf and key-fret bands on the neck and a continuous scrolling peony design on the body, the red pigment soft and slightly diffused, high-temperature reduction fired, Jingdezhen ware, museum studio lighting, ultra-detailed, 8K, photorealistic.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Yuan dynasty porcelain yuhuchun vase, flared mouth, slender neck, sloping shoulders, bulging lower body, ring foot, white porcelain ground painted in underglaze copper red with banana leaf and key-fret bands on the neck and a continuous scrolling peony design on the body, the red pigment soft and slightly diffused, high-temperature reduction fired, Jingdezhen ware, museum studio lighting, ultra-detailed, 8K, photorealistic.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "窑工用毛笔蘸铜红料在瓷胎上绘制缠枝牡丹纹",
+      "evidence_source_ids": [
+        "dpm_digicol",
+        "academic_yuan_underglaze_red"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "中景",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "窑炉内火焰熊熊，匣钵中瓷器正在高温烧制",
+      "evidence_source_ids": [
+        "academic_yuan_underglaze_red"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "全景",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "书房案头，玉壶春瓶插一枝梅花，文人驻足欣赏",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    }
+  ]
+}

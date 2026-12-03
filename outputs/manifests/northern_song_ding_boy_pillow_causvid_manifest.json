@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为北宋定窑白釉孩儿枕设计多镜头历史叙事视频规划",
+  "artifact_id": "northern_song_ding_boy_pillow",
+  "artifact_name_zh": "定窑白釉孩儿枕",
+  "artifact_name_en": "Ding Ware White Glazed Boy Pillow",
+  "dynasty": "北宋",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Northern Song Dynasty Ding ware white glazed boy pillow, 18.3 cm high, 30 cm long, 11.8 cm wide, depicting a reclining boy on a couch, with arms folded under his cheek, head slightly tilted to the right, wearing a long robe and a printed sleeveless jacket, trousers, and crossed feet pointing upward, the back gently concave as a pillow surface, covered with a warm ivory-white glaze, thin and even, with small ventilation holes on the bottom of the couch, fine sculptural details, soft matte sheen, studio lighting, high resolution, museum artifact photography.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "overview",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Northern Song Dynasty Ding ware white glazed boy pillow, 18.3 cm high, 30 cm long, 11.8 cm wide, depicting a reclining boy on a couch, with arms folded under his cheek, head slightly tilted to the right, wearing a long robe and a printed sleeveless jacket, trousers, and crossed feet pointing upward, the back gently concave as a pillow surface, covered with a warm ivory-white glaze, thin and even, with small ventilation holes on the bottom of the couch, fine sculptural details, soft matte sheen, studio lighting, high resolution, museum artifact photography.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "全景展示定窑白釉孩儿枕的整体造型与釉色，背景为宋代书房陈设。",
+      "evidence_source_ids": [
+        "dpm_ding_boy_pillow"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "detail",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Northern Song Dynasty scene in a refined Northern Song timber scholar pavilion with lattice windows, figures in Song round-collar robes and soft futou caps, featuring A Northern Song Dynasty Ding ware white glazed boy pillow, 18.3 cm high, 30 cm long, 11.8 cm wide, depicting a reclining boy on a couch:. Soft natural window daylight, subtle ink-wash mood, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "特写男童面部神态与服饰细节，突出天真恬静的表情和印花坎肩纹样。",
+      "evidence_source_ids": [
+        "dpm_ding_boy_pillow"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "craft",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Northern Song Dynasty Ding ware white glazed boy pillow, 18.3 cm high, 30 cm long, 11.8 cm wide, depicting a reclining boy on a couch, with arms folded under his cheek, head slightly tilted to the right, wearing a long robe and a printed sleeveless jacket, trousers, and crossed feet pointing upward, the back gently concave as a pillow surface, covered with a warm ivory-white glaze, thin and even, with small ventilation holes on the bottom of the couch, fine sculptural details, soft matte sheen, studio lighting, high resolution, museum artifact photography.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "展示枕面凹弧与底部通风孔，体现模印与雕塑结合的工艺。",
+      "evidence_source_ids": [
+        "dpm_ding_boy_pillow",
+        "academic_ding_kiln"
+      ]
+    }
+  ]
+}

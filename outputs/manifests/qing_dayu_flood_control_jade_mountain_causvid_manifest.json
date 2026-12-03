@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为清乾隆清大禹治水图玉山设计多镜头历史叙事视频规划",
+  "artifact_id": "qing_dayu_flood_control_jade_mountain",
+  "artifact_name_zh": "清大禹治水图玉山",
+  "artifact_name_en": "Qing Dynasty Jade Mountain Depicting Yu Controlling the Flood",
+  "dynasty": "清乾隆",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A massive Qing Dynasty jade mountain sculpture carved from a single block of greenish jade, 224 cm tall and 5350 kg heavy, depicting the legendary scene of Yu the Great controlling the flood. The jade surface is intricately carved with towering mountains, cascading waterfalls, ancient pine trees, and dozens of laborers quarrying rocks and channeling water, with Yu the Great directing the work. The reverse side bears an imperial poem by Emperor Qianlong and seal inscriptions. The jade has a natural greenish hue with some brownish skin, and the carving is in high relief and openwork, showing fine details of the figures and landscape. The overall shape follows the original irregular shape of the jade boulder, creating a dynamic and monumental composition.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "开采与运输",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A massive Qing Dynasty jade mountain sculpture carved from a single block of greenish jade, 224 cm tall and 5350 kg heavy, depicting the legendary scene of Yu the Great controlling the flood. The jade surface is intricately carved with towering mountains, cascading waterfalls, ancient pine trees, and dozens of laborers quarrying rocks and channeling water, with Yu the Great directing the work. The reverse side bears an imperial poem by Emperor Qianlong and seal inscriptions. The jade has a natural greenish hue with some brownish skin, and the carving is in high relief and openwork, showing fine details of the figures and landscape. The overall shape follows the original irregular shape of the jade boulder, creating a dynamic and monumental composition.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "新疆和田密勒塔山采玉场，工匠们用简单工具开采巨大青玉原石，随后在崎岖道路上用滚木和人力拖运，历时数年运往北京。",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "设计与雕刻",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "扬州玉作坊内，玉工们根据宫廷画师的图样，用传统砣具精心雕琢玉山，展现崇山峻岭、瀑布和人物，历时六年。",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "陈设与题诗",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "故宫殿堂内，巨大的玉山陈设于基座上，乾隆帝在玉山前驻足欣赏，并命人将御题诗刻于背面。",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    }
+  ]
+}

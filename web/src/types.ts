@@ -166,7 +166,10 @@ export interface CompiledShot {
   transition_type: string;
   kv_cache_policy: string;
   chunk_count: number;
+  num_latent_frames?: number;
   duration_sec: number;
+  reference_image?: string | null;
+  reference_fit?: string | null;
   reference_image_rel?: string | null;
   verified_source_ids?: string[];
   evidence_source_ids?: string[];

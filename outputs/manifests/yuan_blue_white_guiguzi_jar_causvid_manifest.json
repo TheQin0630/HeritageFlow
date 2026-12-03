@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为元代元青花鬼谷子下山图罐设计多镜头历史叙事视频规划",
+  "artifact_id": "yuan_blue_white_guiguzi_jar",
+  "artifact_name_zh": "元青花鬼谷子下山图罐",
+  "artifact_name_en": "Yuan Blue-and-White Jar with Guiguzi Descending the Mountain",
+  "dynasty": "元代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Yuan dynasty blue-and-white porcelain jar, 27.5 cm high, straight mouth with short neck, broad shoulders and rounded belly tapering to a flat unglazed base. The body is painted in vivid cobalt blue with underglaze decoration: the main scene depicts the Warring States strategist Guiguzi seated in a two-wheeled wooden cart pulled by a tiger and a leopard, escorted by the general Su Dai, descending the mountain to rescue Sun Bin. The shoulder is decorated with scrolling peony motifs, and the lower part with upright lotus petal panels. The cobalt blue has deep, brilliant hues with iron-rust spots and slight diffusion, characteristic of imported sumali blue pigment. The porcelain surface is glossy white with fine crackles. The jar is presented in a museum display case with soft, even lighting, highlighting the narrative painting and the rich blue tones.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "overview",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Yuan dynasty blue-and-white porcelain jar, 27.5 cm high, straight mouth with short neck, broad shoulders and rounded belly tapering to a flat unglazed base. The body is painted in vivid cobalt blue with underglaze decoration: the main scene depicts the Warring States strategist Guiguzi seated in a two-wheeled wooden cart pulled by a tiger and a leopard, escorted by the general Su Dai, descending the mountain to rescue Sun Bin. The shoulder is decorated with scrolling peony motifs, and the lower part with upright lotus petal panels. The cobalt blue has deep, brilliant hues with iron-rust spots and slight diffusion, characteristic of imported sumali blue pigment. The porcelain surface is glossy white with fine crackles. The jar is presented in a museum display case with soft, even lighting, highlighting the narrative painting and the rich blue tones.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "博物馆展柜中，元青花鬼谷子下山图罐静静陈列，灯光柔和，突出青花发色和器型。",
+      "evidence_source_ids": [
+        "src_ceramic_society_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "detail",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A Yuan dynasty blue-and-white porcelain jar, 27.5 cm high, straight mouth with short neck:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "特写罐腹部的鬼谷子坐车图案，虎豹拉车，苏代护送，青花发色浓艳带铁锈斑。",
+      "evidence_source_ids": [
+        "src_ceramic_society_archive"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "context",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "museum-to-historical scene jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "元代景德镇窑场，工匠正在用毛笔蘸取苏麻离青料在瓷胎上绘画，旁边摆放着已完成的青花罐。",
+      "evidence_source_ids": [
+        "src_ceramic_society_archive"
+      ]
+    }
+  ]
+}

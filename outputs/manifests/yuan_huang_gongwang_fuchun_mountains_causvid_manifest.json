@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为元代元黄公望《富春山居图》（无用师卷）设计多镜头历史叙事视频规划",
+  "artifact_id": "yuan_huang_gongwang_fuchun_mountains",
+  "artifact_name_zh": "元黄公望《富春山居图》（无用师卷）",
+  "artifact_name_en": "Dwelling in the Fuchun Mountains (Wuyong Master Scroll) by Huang Gongwang, Yuan Dynasty",
+  "dynasty": "元代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A traditional Chinese ink painting long scroll, monochrome black and white, depicting the Fuchun River landscape in early autumn, with rolling mountains, calm river, fishing boats, thatched villages, pine forests, and bamboo bridges, using hemp-fiber texture strokes (pima cun), dry and wet ink variations, pure ink wash, no color, masterpiece of Yuan Dynasty literati painting, serene and expansive composition.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "开场",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A traditional Chinese ink painting long scroll, monochrome black and white, depicting the Fuchun River landscape in early autumn, with rolling mountains, calm river, fishing boats, thatched villages, pine forests, and bamboo bridges, using hemp-fiber texture strokes (pima cun), dry and wet ink variations, pure ink wash, masterpiece of Yuan Dynasty literati painting, serene and expansive composition.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "富春江畔初秋景色，黄公望漫步观察山水，构思画作。",
+      "evidence_source_ids": [
+        "zhejiang_museum",
+        "academic_paper_1"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "创作",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A traditional Chinese ink painting long scroll, monochrome black and white, depicting the Fuchun River landscape in early autumn, with rolling mountains, calm river, fishing boats, thatched villages:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "黄公望在书斋中挥毫绘制长卷，笔墨变化丰富。",
+      "evidence_source_ids": [
+        "academic_paper_1"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "流传",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "明代吴洪裕临终火殉，画作被抢救断为两段。",
+      "evidence_source_ids": [
+        "taipei_palace"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为清代乾隆清乾隆金嵌珍珠宝石金瓯永固杯设计多镜头历史叙事视频规划",
+  "artifact_id": "qing_qianlong_gold_cup_eternal_stability",
+  "artifact_name_zh": "清乾隆金嵌珍珠宝石金瓯永固杯",
+  "artifact_name_en": "Gold Cup of Eternal Stability with Inlaid Pearls and Gemstones, Qianlong Reign, Qing Dynasty",
+  "dynasty": "清代乾隆",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A magnificent pure gold cup of eternal stability, Qianlong reign, Qing Dynasty, 12.5 cm high, 8 cm diameter, deep U-shaped body with straight rim, flanked by two handles shaped as stylized Kui dragons, supported by three curled elephant-trunk feet, the exterior densely decorated with kingfisher-feather blue floral scrolls and inlaid with 36 gemstones including red rubies, blue sapphires, tourmalines, and large eastern pearls, the front rim engraved with seal-script characters '金瓯永固' and the back with '乾隆年制', gleaming under warm imperial court lighting, ultra-detailed, 8K, museum quality.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A magnificent pure gold cup of eternal stability, Qianlong reign, Qing Dynasty, 12.5 cm high, 8 cm diameter, deep U-shaped body with straight rim, flanked by two handles shaped as stylized Kui dragons, supported by three curled elephant-trunk feet, the exterior densely decorated with kingfisher-feather blue floral scrolls and inlaid with 36 gemstones including red rubies, blue sapphires, tourmalines, and large eastern pearls, the front rim engraved with seal-script characters ' ' and the back with ' ', gleaming under warm imperial court lighting, ultra-detailed, 8K, museum quality.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "金瓯永固杯在烛光下熠熠生辉，镜头缓缓环绕，展现杯身宝石与点翠细节。",
+      "evidence_source_ids": [
+        "dpm_gold_cup"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "中景",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A magnificent pure gold cup of eternal stability, Qianlong reign, Qing Dynasty, 12.5 cm high, 8 cm diameter, deep U-shaped body with straight rim:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "乾隆皇帝身着龙袍，立于养心殿明窗前，手持金瓯永固杯，举杯向天祈愿。",
+      "evidence_source_ids": [
+        "dpm_gold_cup",
+        "qing_ritual_record"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "全景",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Ancient China scene in an authentic Ancient China historical setting with period attire, featuring A magnificent pure gold cup of eternal stability, Qianlong reign, Qing Dynasty, 12.5 cm high, 8 cm diameter, deep U-shaped body with straight rim:. Warm cinematic lighting, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "养心殿内，皇帝与侍从举行开笔仪式，窗外天色渐亮，象征新年伊始。",
+      "evidence_source_ids": [
+        "qing_ritual_record"
+      ]
+    }
+  ]
+}

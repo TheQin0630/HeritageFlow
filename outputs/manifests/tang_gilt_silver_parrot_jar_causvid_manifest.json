@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为唐代唐鎏金鹦鹉纹提梁银罐设计多镜头历史叙事视频规划",
+  "artifact_id": "tang_gilt_silver_parrot_jar",
+  "artifact_name_zh": "唐鎏金鹦鹉纹提梁银罐",
+  "artifact_name_en": "Tang Gilt Silver Jar with Parrot Motif and Handle",
+  "dynasty": "唐代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Tang dynasty silver jar with gilt decoration, 24.2 cm high, wide flared rim, straight neck, plump shoulder and round belly, flat base with ring foot, two handles on shoulder connected by an arched handle, domed cover. Pure silver body with partial gilding. On each side of the belly, a gilded parrot with spread wings and turned head is engraved, surrounded by dense scrolling floral sprays and fish-roe pattern. The parrot and flowers are gilded, contrasting with the silver background. The surface is slightly tarnished with age, showing fine engraved details. Museum lighting highlights the gilded areas.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Tang dynasty silver jar with gilt decoration, 24.2 cm high, wide flared rim, straight neck, plump shoulder and round belly, flat base with ring foot, two handles on shoulder connected by an arched handle, domed cover. Pure silver body with partial gilding. On each side of the belly, a gilded parrot with spread wings and turned head is engraved, surrounded by dense scrolling floral sprays and fish-roe pattern. The parrot and flowers are gilded, contrasting with the silver background. The surface is slightly tarnished with age, showing fine engraved details. Museum lighting highlights the gilded areas.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "银罐在博物馆展柜中缓慢旋转，灯光聚焦于鎏金鹦鹉纹饰，展现錾刻细节。",
+      "evidence_source_ids": [
+        "sxhm_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "历史重现",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes, featuring A Tang dynasty silver jar with gilt decoration, 24.2 cm high, wide flared rim, straight neck, plump shoulder and round belly, flat base with ring foot:. Warm candlelight, rich timber reflections, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "唐代工匠在作坊中錾刻银罐，手持锤子和錾子，专注地敲击银板。",
+      "evidence_source_ids": [
+        "sxhm_archive",
+        "hejiacun_report"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "场景使用",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes, featuring A Tang dynasty silver jar with gilt decoration, 24.2 cm high, wide flared rim, straight neck, plump shoulder and round belly, flat base with ring foot:. Warm candlelight, rich timber reflections, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "唐代贵族宴饮场景，银罐置于案上，侍女用银勺从罐中舀酒。",
+      "evidence_source_ids": [
+        "sxhm_archive"
+      ]
+    }
+  ]
+}

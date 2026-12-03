@@ -1,0 +1,82 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为唐代唐阎立本《步辇图》设计多镜头历史叙事视频规划",
+  "artifact_id": "tang_yan_liben_sedan_chair",
+  "artifact_name_zh": "唐阎立本《步辇图》",
+  "artifact_name_en": "Emperor Taizong Receiving the Tibetan Envoy (Sedan Chair Scroll) by Yan Liben",
+  "dynasty": "唐代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A classical Chinese silk scroll painting in the style of Yan Liben, depicting Emperor Taizong of Tang seated on a sedan chair carried by nine court ladies with high buns and ruqun dresses, holding fans and a canopy; on the left, a red-robed official introduces the Tibetan envoy Lu Dongzan wearing a narrow-sleeved robe with linked-pearl roundel patterns, accompanied by a translator; fine brushwork, mineral pigments, historical scene of 641 CE, detailed figures, Tang dynasty court attire, horizontal composition.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "全景展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A classical Chinese silk scroll painting in the style of Yan Liben, depicting Emperor Taizong of Tang seated on a sedan chair carried by nine court ladies with high buns and ruqun dresses, holding fans and a canopy; on the left, a red-robed official introduces the Tibetan envoy Lu Dongzan wearing a narrow-sleeved robe with linked-pearl roundel patterns, accompanied by a translator; fine brushwork, mineral pigments, historical scene of 641 CE, detailed figures, Tang dynasty court attire, horizontal composition.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "横向展开画卷，展现唐太宗坐步辇被宫女抬行的场景",
+      "evidence_source_ids": [
+        "dpm_digicol"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "细节特写",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes:. Warm candlelight, rich timber reflections, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "聚焦禄东赞的联珠纹团锦窄袖袍与恭敬姿态",
+      "evidence_source_ids": [
+        "dpm_digicol",
+        "academic_yanliben"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "情景再现",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A classical Chinese silk scroll painting in the style of Yan Liben, depicting Emperor Taizong of Tang seated on a sedan chair carried by nine court ladies with high buns and ruqun dresses, holding fans and a canopy; on the left, a red-robed official introduces the Tibetan envoy Lu Dongzan wearing a narrow-sleeved robe with linked-pearl roundel patterns, accompanied by a translator; fine brushwork, mineral pigments, historical scene of 641 CE, detailed figures, Tang dynasty court attire, horizontal composition.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "唐太宗与禄东赞对视交流，礼官在旁引见",
+      "evidence_source_ids": [
+        "tang_huiyao",
+        "academic_yanliben"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为西周西周利簋设计多镜头历史叙事视频规划",
+  "artifact_id": "western_zhou_li_gui",
+  "artifact_name_zh": "西周利簋",
+  "artifact_name_en": "Li Gui of Western Zhou",
+  "dynasty": "西周",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A bronze ritual food vessel (gui) from the Western Zhou dynasty, 28 cm high, with a flared mouth, bulging body, two animal-head handles with pendants, and a square base. The body and base are densely decorated with a background of cloud-and-thunder patterns and taotie mask motifs. The surface shows a green and brown patina typical of ancient bronze. The vessel is displayed in a museum setting with soft lighting highlighting the intricate cast decoration.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "开场",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A bronze ritual food vessel (gui) from the Western Zhou dynasty, 28 cm high, with a flared mouth, bulging body, two animal-head handles with pendants, and a square base. The body and base are densely decorated with a background of cloud-and-thunder patterns and taotie mask motifs. The surface shows a green and brown patina typical of ancient bronze. The vessel is displayed in a museum setting with soft lighting highlighting the intricate cast decoration.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "博物馆展厅内，利簋静静陈列在展柜中，灯光聚焦于器身的饕餮纹和铭文。",
+      "evidence_source_ids": [
+        "chnmuseum_li_gui"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "历史重现",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "牧野之战前夜，周武王军营，甲子日清晨，岁星（木星）明亮地悬挂在天际，周军整装待发。",
+      "evidence_source_ids": [
+        "chnmuseum_li_gui"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "铸造场景",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A bronze ritual food vessel (gui) from the Western Zhou dynasty, 28 cm high, with a flared mouth, bulging body, two animal-head handles with pendants, and a square base. The body and base are densely decorated with a background of cloud-and-thunder patterns and taotie mask motifs. The surface shows a green and brown patina typical of ancient bronze. The vessel is displayed in a museum setting with soft lighting highlighting the intricate cast decoration.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "西周工匠在作坊中铸造利簋，陶范合拢，铜液浇注，纹饰逐渐成形。",
+      "evidence_source_ids": [
+        "chnmuseum_li_gui"
+      ]
+    }
+  ]
+}

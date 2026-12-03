@@ -9,14 +9,20 @@ HeritageFlow 一键端到端运行入口（本地 RAG 编译 -> 服务器/本机
   # 2. 跑完整 4 组消融对比（约 8 分钟）
   python3 run_demo.py --artifact tang_gilt_silver_ewer --mode ablation
 
-  # 3. 自定义首帧参考图 + 指定 GPU 卡号
-  python3 run_demo.py --artifact tang_gilt_silver_ewer --ref-image /path/to/my_ewer.jpg --gpu 5
+  # 3. 任意指定多镜参考图（支持按镜号、last、none 禁用，及 :pad / :crop 模式）
+  python3 run_demo.py --artifact tang_sancai_camel_musicians \
+    --shot-ref 1=/path/to/camel_full.jpg:pad \
+    --shot-ref 3=/path/to/camel_macro.jpg:crop \
+    --shot-ref last=/path/to/camel_side.jpg:crop
 
-  # 4. 换新服务器 / 升级设备后切换配置，或直接在本机 GPU 上运行
+  # 4. 生成更长、镜头更多的多幕视频（如 6~8 镜，约 30~40 秒）
+  python3 run_demo.py --query "请为唐三彩载乐骆驼俑生成6镜头丝路纪录片" --num-shots 6 --save-shot-clips
+
+  # 5. 换新服务器 / 升级设备后切换配置，或直接在本机 GPU 上运行
   python3 run_demo.py --artifact tang_gilt_silver_ewer --server my_a100_server
   python3 run_demo.py --artifact tang_gilt_silver_ewer --local --gpu 0
 
-  # 5. 只做编译和命令预览，不实际占用 GPU
+  # 6. 只做编译和命令预览，不实际占用 GPU
   python3 run_demo.py --query "鎏金舞马衔杯纹银壶" --dry-run
 """
 
@@ -44,6 +50,7 @@ from src.paths import (
     default_video_output_base,
 )
 from src.planner.planner import (
+    DEFAULT_SHOT_LATENT_FRAMES,
     export_causvid_bundle,
     generate_plan,
     has_valid_llm_key,
@@ -67,7 +74,7 @@ RUN_DESC_ZH: dict[str, tuple[str, str]] = {
     "01_baseline_no_rag": ("No-RAG 提示词 + 独立重置", "验证无外部文物知识约束时的材质与器型幻觉"),
     "02_rag_ref_no_routing": ("RAG 正向提示词 + 首帧参考图 + 全程强连", "验证跨时空切场不重置 KV-Cache 导致的残影粘连"),
     "03_rag_routed_no_ref": ("RAG 正向提示词 + KV 路由（无参考图）", "验证纯文本条件下对复杂器型轮廓与细节的约束局限"),
-    "04_ours_rag_routed_ref": ("RAG 正向提示词 + KV 路由 + 真品图首尾重锚定", "完整方法（Ours）：语义、跨镜隔离与器型保真协同验证"),
+    "04_ours_rag_routed_ref": ("RAG 正向提示词 + KV 路由 + 真品图多镜重锚定", "完整方法（Ours）：语义、跨镜隔离与多镜器型保真协同验证"),
 }
 
 
@@ -169,39 +176,174 @@ def resolve_query(args: argparse.Namespace) -> str:
     raise SystemExit("请至少提供 --query \"中文需求\" 或 --artifact <artifact_id>。")
 
 
+def _infer_default_fit_for_manifest_shot(shot: dict[str, Any], idx: int, total: int) -> str:
+    scale = str(shot.get("shot_scale") or "").lower()
+    role = str(shot.get("shot_role") or "").lower()
+    if scale in {"macro", "close", "close_up", "closeup"}:
+        return "crop"
+    if scale in {"wide", "medium", "full"}:
+        return "pad"
+    if any(k in role for k in ("macro", "detail", "relief", "craft")) or (idx == total - 1 and idx >= 2):
+        return "crop"
+    return "pad"
+
+
+def _resolve_shot_selector(selector: str, total_shots: int) -> int:
+    """Resolve 1-based shot_id, 'first', 'last', or negative index into 0-based list index."""
+    sel = selector.strip().lower()
+    if total_shots <= 0:
+        raise SystemExit("当前分镜列表为空，无法绑定参考图。")
+    if sel == "first":
+        return 0
+    if sel == "last":
+        return total_shots - 1
+    try:
+        num = int(sel)
+    except ValueError as exc:
+        raise SystemExit(
+            f"无效的镜号选择器 '{selector}'（应为 1..{total_shots}、first、last 或负数索引如 -1）。"
+        ) from exc
+    if num == 0:
+        raise SystemExit("镜号从 1 开始编号（不能为 0），请使用 1 表示第 1 镜或 last 表示最后一镜。")
+    idx = (num - 1) if num > 0 else (total_shots + num)
+    if not (0 <= idx < total_shots):
+        raise SystemExit(f"镜号 '{selector}' 超出当前总镜数范围（当前共 {total_shots} 镜，合法范围 1..{total_shots}）。")
+    return idx
+
+
+def _parse_ref_value(raw_val: str) -> tuple[str | None, str | None]:
+    """Parse '<path>[:pad|crop]' or 'none' into (path_or_none, fit_or_none)."""
+    val = raw_val.strip()
+    if not val or val.lower() in {"none", "null", "off", "false"}:
+        return None, None
+    fit: str | None = None
+    lower = val.lower()
+    if lower.endswith(":pad"):
+        val, fit = val[:-4].strip(), "pad"
+    elif lower.endswith(":crop"):
+        val, fit = val[:-5].strip(), "crop"
+    if not val or val.lower() in {"none", "null", "off", "false"}:
+        return None, None
+    return val, fit
+
+
+def parse_shot_ref_overrides(
+    total_shots: int,
+    shot_refs_cli: list[str] | None = None,
+    shot_refs_json: str | None = None,
+    ref_image: str | None = None,
+    ref_fit: str = "pad",
+    return_ref_image: str | None = None,
+    return_ref_fit: str = "crop",
+) -> dict[int, tuple[str | None, str | None]]:
+    """Merge JSON, legacy intro/return flags, and repeatable `--shot-ref` overrides into {shot_idx: (path|None, fit|None)}."""
+    overrides: dict[int, tuple[str | None, str | None]] = {}
+
+    # 1. Batch JSON mapping (lowest precedence)
+    if shot_refs_json:
+        cfg_path = Path(shot_refs_json).expanduser().resolve()
+        if not cfg_path.exists():
+            raise SystemExit(f"--shot-refs-json 文件不存在：{cfg_path}")
+        raw_map = json.loads(cfg_path.read_text(encoding="utf-8"))
+        if not isinstance(raw_map, dict):
+            raise SystemExit(f"--shot-refs-json 内容必须为 JSON 对象（镜号 -> 路径或 {{image, fit}}）：{cfg_path}")
+        for key, item in raw_map.items():
+            idx = _resolve_shot_selector(str(key), total_shots)
+            if item is None:
+                overrides[idx] = (None, None)
+            elif isinstance(item, str):
+                overrides[idx] = _parse_ref_value(item)
+            elif isinstance(item, dict):
+                img = item.get("image") or item.get("reference_image") or item.get("path")
+                fit = item.get("fit") or item.get("reference_fit")
+                if fit is not None and fit not in {"pad", "crop"}:
+                    raise SystemExit(f"--shot-refs-json 镜号 '{key}' 的 fit 必须为 pad 或 crop，收到：{fit}")
+                if img is None or str(img).strip().lower() in {"", "none", "null", "off", "false"}:
+                    overrides[idx] = (None, None)
+                else:
+                    overrides[idx] = (str(img).strip(), fit)
+            else:
+                raise SystemExit(f"--shot-refs-json 镜号 '{key}' 的值格式不支持：{item!r}")
+
+    # 2. Backward-compatible --ref-image (Shot 1) and --return-ref-image (last shot)
+    if ref_image and total_shots >= 1:
+        overrides[0] = (ref_image, ref_fit)
+    if return_ref_image and total_shots >= 2:
+        overrides[total_shots - 1] = (return_ref_image, return_ref_fit)
+
+    # 3. Repeatable --shot-ref <selector>=<path|none>[:pad|crop] (highest precedence)
+    for spec in shot_refs_cli or []:
+        if "=" not in spec:
+            raise SystemExit(
+                f"无效的 --shot-ref 参数 '{spec}'，格式应为 <镜号>=<图片路径|none>[:pad|crop]，"
+                "例如：--shot-ref 3=/path/to/macro.jpg:crop 或 --shot-ref last=none"
+            )
+        selector, raw_val = spec.split("=", 1)
+        idx = _resolve_shot_selector(selector, total_shots)
+        overrides[idx] = _parse_ref_value(raw_val)
+
+    return overrides
+
+
 def prepare_run_manifest(
     base_manifest_path: Path,
     stage_dir: Path,
     artifact_id: str,
-    ref_image: str | None,
-    ref_fit: str,
-    return_ref_image: str | None,
-    return_ref_fit: str,
+    ref_image: str | None = None,
+    ref_fit: str = "pad",
+    return_ref_image: str | None = None,
+    return_ref_fit: str = "crop",
+    shot_refs_cli: list[str] | None = None,
+    shot_refs_json: str | None = None,
 ) -> tuple[Path, dict[str, Any], list[tuple[Path, str]]]:
-    """Prepare manifest and reference image (src_path, dest_filename) pairs without mutating tracked files."""
+    """Prepare manifest and reference image (src_path, rel_path_under_ref_root) pairs without mutating tracked files."""
     manifest = json.loads(base_manifest_path.read_text(encoding="utf-8"))
-    extra_files: dict[str, tuple[Path, str]] = {}
+    shots = manifest.get("shots") or []
+    extra_files: dict[str, Path] = {}
     changed = False
 
-    def register_override(src_str: str, slot: str) -> str:
+    def register_override(src_str: str, shot_id: int) -> str:
         src = Path(src_str).expanduser().resolve()
         if not src.exists():
-            raise SystemExit(f"参考图不存在：{src}")
-        dest_name = f"override_{slot}_{src.name}"
+            raise SystemExit(f"Shot {shot_id} 参考图不存在：{src}")
+        dest_name = f"override_shot{shot_id}_{src.name}"
         rel = f"{artifact_id}/{dest_name}"
-        extra_files[rel] = (src, dest_name)
+        extra_files[rel] = src
         return rel
 
-    if ref_image and manifest["shots"]:
-        manifest["shots"][0]["reference_image"] = register_override(ref_image, "intro")
-        manifest["shots"][0]["reference_fit"] = ref_fit
-        manifest["shots"][0]["kv_cache_policy"] = "init_from_reference"
-        changed = True
+    overrides = parse_shot_ref_overrides(
+        total_shots=len(shots),
+        shot_refs_cli=shot_refs_cli,
+        shot_refs_json=shot_refs_json,
+        ref_image=ref_image,
+        ref_fit=ref_fit,
+        return_ref_image=return_ref_image,
+        return_ref_fit=return_ref_fit,
+    )
 
-    if return_ref_image and len(manifest["shots"]) >= 2:
-        manifest["shots"][-1]["reference_image"] = register_override(return_ref_image, "return")
-        manifest["shots"][-1]["reference_fit"] = return_ref_fit
-        manifest["shots"][-1]["kv_cache_policy"] = "reanchor_reference"
+    total = len(shots)
+    for idx, (img_path, fit_opt) in sorted(overrides.items()):
+        shot = shots[idx]
+        shot_id = shot.get("shot_id", idx + 1)
+        if img_path is None:
+            shot["reference_image"] = None
+            shot["reference_fit"] = None
+            shot["reference_anchor_required"] = False
+            if shot.get("kv_cache_policy") == "init_from_reference":
+                shot["kv_cache_policy"] = "init_from_anchor"
+            elif shot.get("kv_cache_policy") == "reanchor_reference":
+                shot["kv_cache_policy"] = "reset_kv_cache"
+            shot["routing_reason"] = "reference image explicitly disabled via CLI"
+        else:
+            shot["reference_image"] = register_override(img_path, shot_id)
+            shot["reference_fit"] = fit_opt or _infer_default_fit_for_manifest_shot(shot, idx, total)
+            shot["reference_anchor_required"] = True
+            shot["kv_cache_policy"] = "init_from_reference" if idx == 0 else "reanchor_reference"
+            shot["routing_reason"] = (
+                "first shot anchored on CLI reference image"
+                if idx == 0
+                else f"shot {shot_id} re-anchored on CLI reference image"
+            )
         changed = True
 
     if changed:
@@ -212,19 +354,33 @@ def prepare_run_manifest(
         active_manifest_path = base_manifest_path
 
     ref_files: list[tuple[Path, str]] = []
-    seen_dests: set[str] = set()
-    for shot in manifest["shots"]:
+    seen_rels: set[str] = set()
+    for shot in shots:
         rel = shot.get("reference_image")
-        if not rel:
+        if not rel or rel in seen_rels:
             continue
         if rel in extra_files:
-            cand, dest_name = extra_files[rel]
+            cand = extra_files[rel]
+            norm_rel = rel
         else:
-            cand = (REFERENCE_IMAGES_DIR / rel).resolve()
-            dest_name = cand.name
-        if cand.exists() and dest_name not in seen_dests:
-            ref_files.append((cand, dest_name))
-            seen_dests.add(dest_name)
+            p = Path(rel).expanduser()
+            if p.is_absolute():
+                cand = p.resolve()
+                norm_rel = f"{artifact_id}/{cand.name}"
+                shot["reference_image"] = norm_rel
+                changed = True
+            else:
+                cand = (REFERENCE_IMAGES_DIR / rel).resolve()
+                norm_rel = rel
+        if cand.exists():
+            ref_files.append((cand, norm_rel))
+            seen_rels.add(norm_rel)
+
+    if changed and active_manifest_path == base_manifest_path:
+        stage_dir.mkdir(parents=True, exist_ok=True)
+        active_manifest_path = stage_dir / base_manifest_path.name
+        active_manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
     return active_manifest_path, manifest, ref_files
 
 
@@ -238,6 +394,12 @@ def generate_experiment_readme(
 ) -> Path:
     """按 .agents/rules/video-experiment-reporting.md 规范自动生成实验输入输出 README.md。"""
     today = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    latent_set = sorted({s.get("num_latent_frames", DEFAULT_SHOT_LATENT_FRAMES) for s in manifest["shots"]})
+    latent_desc = (
+        f"单镜默认 `{latent_set[0]}` 潜帧（`{4 * (latent_set[0] - 1) + 1}` 像素帧 ≈ `{(4 * (latent_set[0] - 1) + 1) / 16:.2f}s`）"
+        if len(latent_set) == 1
+        else f"多镜可变潜帧（`{latent_set}` 潜帧，详见逐镜明细）"
+    )
     lines: list[str] = [
         f"# {manifest['artifact_name_zh']}（`{manifest['artifact_id']}`）CausVid 测试实验说明（{today}）",
         "",
@@ -245,7 +407,7 @@ def generate_experiment_readme(
         f"- **用户触发输入（Query）**：`{user_query}`",
         f"- **执行环境**：`{profile['profile_name']}`（模式：`{profile['mode']}`，GPU：`{gpu_id}`）",
         f"- **生成底座**：`CausVid`（`Wan2.1-T2V-1.3B`，4 步 DMD 自回归蒸馏推理，`num_frame_per_block = 3` 潜帧 = 9 像素帧）",
-        f"- **分辨率与帧率**：`832 × 480`、`16 fps`、单镜采样 `21` 潜帧（`81` 像素帧 ≈ `5.06s`）",
+        f"- **分辨率与帧率**：`832 × 480`、`16 fps`、共 `{len(manifest['shots'])}` 镜，{latent_desc}",
         f"- **随机种子与长链上限**：`seed = {report.get('seed')}`（逐镜递增 `+shot_idx`），`max_carry_chain = {report.get('max_carry_chain')}`",
         "- **反向提示词（Negative Prompt）**：无（CausVid 4 步 DMD 不走 CFG 分支，编译期已自动剥离正向否定词）",
         "",
@@ -268,8 +430,9 @@ def generate_experiment_readme(
             if shot.get("reference_image")
             else "无"
         )
+        n_lat = shot.get("num_latent_frames", DEFAULT_SHOT_LATENT_FRAMES)
         lines += [
-            f"- **Shot {shot['shot_id']}**（角色：`{shot['shot_role']}`，景别：`{shot.get('shot_scale') or '-'}`，转场：`{shot['transition_type']}`，KV 策略：`{shot['kv_cache_policy']}`）",
+            f"- **Shot {shot['shot_id']}**（角色：`{shot['shot_role']}`，景别：`{shot.get('shot_scale') or '-'}`，潜帧：`{n_lat}`，转场：`{shot['transition_type']}`，KV 策略：`{shot['kv_cache_policy']}`）",
             f"  - **参考图**：{ref_txt}",
             f"  - **Prompt**：`{shot['shot_prompt_en']}`",
         ]
@@ -305,9 +468,26 @@ def build_parser() -> argparse.ArgumentParser:
     g_in = p.add_argument_group("输入参数（二选一指定目标文物）")
     g_in.add_argument("--query", type=str, help="中文或英文自然语言需求（走 RAG 混合检索自动匹配文物）")
     g_in.add_argument("--artifact", type=str, help="直接指定文物 artifact_id（跳过手写长句，如 tang_gilt_silver_ewer）")
-    g_in.add_argument("--ref-image", type=str, help="自定义覆盖 Shot 1 首帧参考图（本地路径）")
+    g_in.add_argument(
+        "--shot-ref",
+        action="append",
+        default=[],
+        metavar="SHOT=PATH[:pad|crop]",
+        help=(
+            "按任意镜号挂载或禁用参考图（可重复传入多次，优先级最高）。\n"
+            "支持 1-based 镜号、first、last 或负数索引；支持末尾 :pad / :crop；传 none 可禁用该镜自动参考图。\n"
+            "示例：--shot-ref 1=full.jpg:pad --shot-ref 3=macro.jpg:crop --shot-ref last=detail.jpg:crop --shot-ref 4=none"
+        ),
+    )
+    g_in.add_argument(
+        "--shot-refs-json",
+        type=str,
+        default=None,
+        help="从 JSON 文件批量指定多镜参考图映射（适合 6+ 镜长视频），如 {\"1\": {\"image\": \"a.jpg\", \"fit\": \"pad\"}, \"3\": \"b.jpg:crop\", \"6\": \"none\"}",
+    )
+    g_in.add_argument("--ref-image", type=str, help="快捷参数：自定义覆盖 Shot 1 首帧参考图（等价于 --shot-ref 1=<path>）")
     g_in.add_argument("--ref-fit", choices=["pad", "crop"], default="pad", help="Shot 1 参考图缩放模式（pad=保比例补边，crop=居中裁切）")
-    g_in.add_argument("--return-ref-image", type=str, help="自定义覆盖尾镜（回归文物微距）参考图（本地路径）")
+    g_in.add_argument("--return-ref-image", type=str, help="快捷参数：自定义覆盖尾镜参考图（等价于 --shot-ref last=<path>）")
     g_in.add_argument("--return-ref-fit", choices=["pad", "crop"], default="crop", help="尾镜参考图缩放模式（默认 crop）")
 
     # 2. 规划器与采样参数
@@ -316,7 +496,14 @@ def build_parser() -> argparse.ArgumentParser:
         "--planner",
         choices=["auto", "llm", "offline"],
         default="auto",
-        help="分镜规划后端：\n  auto    = 传入自定义 --query 且已配好 API Key 时调 DeepSeek 动态细粒度规划；传入 --artifact 时走固化规格\n  llm     = 强制调 DeepSeek 按本次输入意图实时生成分镜与正向 Prompt\n  offline = 强制使用离线精调规格 / 知识库模板（零 API 消耗，适合复现固定基线）",
+        help="分镜规划后端：\n  auto    = 传入自定义 --query 或 --num-shots 且已配好 API Key 时调 DeepSeek 动态细粒度规划；否则走固化规格\n  llm     = 强制调 DeepSeek 按本次输入意图实时生成分镜与正向 Prompt\n  offline = 强制使用离线精调规格 / 知识库模板（零 API 消耗，适合复现固定基线）",
+    )
+    g_gen.add_argument("--num-shots", type=int, default=None, help="期望总镜头数（如 4 / 6 / 8，用于生成更长多幕视频；需 LLM 动态规划生效）")
+    g_gen.add_argument(
+        "--shot-latent-frames",
+        type=int,
+        default=None,
+        help=f"全局覆盖单镜潜帧数（需为 3 的倍数，默认按 manifest 或 {DEFAULT_SHOT_LATENT_FRAMES} 潜帧 ≈ 5.06s）",
     )
     g_gen.add_argument("--llm-model", type=str, default=None, help="指定动态规划 LLM 模型名（默认读取 .env 中的 LLM_MODEL 或 deepseek-chat）")
     g_gen.add_argument(
@@ -329,6 +516,7 @@ def build_parser() -> argparse.ArgumentParser:
     g_gen.add_argument("--seed", type=int, default=42, help="基础随机种子（默认 42，逐镜递增 +shot_idx）")
     g_gen.add_argument("--max-carry-chain", type=int, default=1, help="最大连续潜变量继承次数（默认 1，抑制曝光漂移）")
     g_gen.add_argument("--trim-reference-hold", action="store_true", help="裁掉参考图锚定镜头开头 9 帧静止缓冲帧")
+    g_gen.add_argument("--save-shot-clips", action="store_true", help="额外保存每镜独立 MP4 切片（适合长视频逐镜检查或二次剪辑）")
 
     # 3. 服务器与硬件切换（预留升级/换机）
     g_srv = p.add_argument_group("服务器与硬件配置（换服务器/升级显卡用）")
@@ -384,13 +572,16 @@ def main() -> None:
     if not pack.get("primary_artifact"):
         raise SystemExit(f"[拦截] {pack.get('unmatched_reason')}")
 
-    prefer_dynamic = bool(args.query) and args.mode != "ablation"
+    prefer_dynamic = (bool(args.query) or args.num_shots is not None) and args.mode != "ablation"
+    default_latents = args.shot_latent_frames if args.shot_latent_frames is not None else DEFAULT_SHOT_LATENT_FRAMES
     plan = generate_plan(
         user_query,
         pack,
         planner_mode=args.planner,
         prefer_dynamic=prefer_dynamic,
         model=args.llm_model,
+        num_shots=args.num_shots,
+        default_latent_frames=default_latents,
     )
     print(f"      规划后端：{plan['mode']}（共 {len(plan['shots'])} 镜）", flush=True)
     artifact_id = plan["target_artifact"]["artifact_id"]
@@ -434,7 +625,16 @@ def main() -> None:
             ref_fit=args.ref_fit,
             return_ref_image=args.return_ref_image,
             return_ref_fit=args.return_ref_fit,
+            shot_refs_cli=args.shot_ref,
+            shot_refs_json=args.shot_refs_json,
         )
+        for s in manifest["shots"]:
+            ref_disp = f"{s['reference_image']} ({s.get('reference_fit') or 'pad'})" if s.get("reference_image") else "无"
+            print(
+                f"      - Shot {s['shot_id']:02d} [{s['shot_role']}|{s.get('shot_scale') or '-'}] "
+                f"kv={s['kv_cache_policy']} | latents={s.get('num_latent_frames', DEFAULT_SHOT_LATENT_FRAMES)} | ref={ref_disp}",
+                flush=True,
+            )
         if (
             not ref_files
             and "03_rag_routed_no_ref" in target_runs
@@ -442,7 +642,7 @@ def main() -> None:
         ):
             print(
                 f"[警告] 文物 `{artifact_id}` 当前无真品参考图，`03_rag_routed_no_ref` 与 `04_ours_rag_routed_ref` "
-                f"执行路径完全相同；建议传入 `--ref-image` 或在 `data/reference_images/{artifact_id}/` 补充参考图。",
+                f"执行路径完全相同；建议传入 `--shot-ref 1=/path/to/img.jpg` 或在 `data/reference_images/{artifact_id}/` 补充参考图。",
                 flush=True,
             )
 
@@ -455,6 +655,11 @@ def main() -> None:
         remote_ref_root = f"{work_dir}/reference_images"
         remote_comparison = (
             f"{work_dir}/plan_comparisons/{comparison_local.name}" if comparison_local.exists() else None
+        )
+
+        ref_parent_dirs = sorted(
+            {f"{work_dir}/reference_images/{artifact_id}"}
+            | {f"{work_dir}/reference_images/{Path(rel).parent.as_posix()}" for _, rel in ref_files if Path(rel).parent.as_posix() != "."}
         )
 
         print(f"[2/4] 准备运行环境（server={profile['profile_name']}, mode={profile['mode']}, gpu={gpu_id}）", flush=True)
@@ -470,7 +675,7 @@ def main() -> None:
                         for p in [
                             f"{work_dir}/manifests",
                             f"{work_dir}/plan_comparisons",
-                            f"{work_dir}/reference_images/{artifact_id}",
+                            *ref_parent_dirs,
                             remote_out_dir,
                         ]
                     )
@@ -495,12 +700,12 @@ def main() -> None:
                     scp_base + [str(comparison_local), f"{profile['ssh_host']}:{scp_path(work_dir)}/plan_comparisons/"],
                     dry_run=args.dry_run,
                 )
-            for src_path, dest_name in ref_files:
+            for src_path, rel_path in ref_files:
                 run_cmd(
                     scp_base
                     + [
                         str(src_path),
-                        f"{profile['ssh_host']}:{scp_path(work_dir)}/reference_images/{artifact_id}/{dest_name}",
+                        f"{profile['ssh_host']}:{scp_path(work_dir)}/reference_images/{rel_path}",
                     ],
                     dry_run=args.dry_run,
                 )
@@ -516,8 +721,10 @@ def main() -> None:
                 shutil.copy2(manifest_path, local_work / "manifests" / manifest_path.name)
                 if comparison_local.exists():
                     shutil.copy2(comparison_local, local_work / "plan_comparisons" / comparison_local.name)
-                for src_path, dest_name in ref_files:
-                    shutil.copy2(src_path, local_work / "reference_images" / artifact_id / dest_name)
+                for src_path, rel_path in ref_files:
+                    dest_file = local_work / "reference_images" / rel_path
+                    dest_file.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src_path, dest_file)
 
         # Step 3: 执行 CausVid 推理 + 抽帧总览图
         print(f"[3/4] 启动 CausVid 推理（runs={target_runs}, seed={args.seed}）", flush=True)
@@ -537,8 +744,12 @@ def main() -> None:
         ]
         if remote_comparison:
             engine_cmd += ["--plan-comparison-json", shell_quote_path(remote_comparison)]
+        if args.shot_latent_frames is not None:
+            engine_cmd += ["--shot-latent-frames", shlex.quote(str(args.shot_latent_frames))]
         if args.trim_reference_hold:
             engine_cmd.append("--trim-reference-hold")
+        if args.save_shot_clips:
+            engine_cmd.append("--save-shot-clips")
 
         shell_pipeline = f"cd {shell_quote_path(causvid_dir)} && " + " ".join(engine_cmd)
         if not args.skip_sheet:

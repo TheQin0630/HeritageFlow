@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为宋代哥窑青釉贯耳瓶设计多镜头历史叙事视频规划",
+  "artifact_id": "song_ge_celadon_tubular_ear_vase",
+  "artifact_name_zh": "哥窑青釉贯耳瓶",
+  "artifact_name_en": "Ge Ware Celadon Vase with Tubular Handles",
+  "dynasty": "宋代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Song dynasty Ge ware celadon vase with tubular handles, straight mouth, long neck flanked by two symmetrical cylindrical tubular ears, flattened globular body, flared ring foot. Covered overall with a thick opaque pale greyish‑yellow celadon glaze, decorated with characteristic 'golden thread and iron wire' crackles: large dark brown crackles and small light yellow crackles. The foot ring is unglazed, revealing a dark brownish‑black body. Museum studio lighting, high detail, realistic ceramic texture.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Song dynasty Ge ware celadon vase with tubular handles, straight mouth, long neck flanked by two symmetrical cylindrical tubular ears, flattened globular body, flared ring foot. Covered overall with a thick opaque pale greyish‑yellow celadon glaze, decorated with characteristic 'golden thread and iron wire' crackles: large dark brown crackles and small light yellow crackles. The foot ring is unglazed, revealing a dark brownish‑black body. Museum studio lighting, high detail, realistic ceramic texture.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "镜头缓慢环绕哥窑贯耳瓶，突出釉面金丝铁线开片与贯耳造型。",
+      "evidence_source_ids": [
+        "dpm_ge_vase"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "场景还原",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "宋代文人在书房中，将一枝梅花插入贯耳瓶，背景为素雅家具。",
+      "evidence_source_ids": [
+        "academic_ge_ware"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "工艺解析",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "动画演示釉面开片形成过程，铁线与金丝纹理逐渐显现。",
+      "evidence_source_ids": [
+        "dpm_ge_vase",
+        "academic_ge_ware"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为商代晚期商亚长牛尊设计多镜头历史叙事视频规划",
+  "artifact_id": "shang_yachang_ox_zun",
+  "artifact_name_zh": "商亚长牛尊",
+  "artifact_name_en": "Ox-shaped Zun of Ya Chang",
+  "dynasty": "商代晚期",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A highly realistic bronze ox-shaped ritual wine vessel (zun) from the late Shang Dynasty, standing on four sturdy legs with a plump body, backward-curving horns, and an oval removable lid on its back topped with a small standing ox figurine. The surface is densely cast with over twenty animal motifs including tigers, dragons, birds, fish, and kui-dragons, in a dark green and grey-green patina with subtle metallic sheen. The vessel is displayed in a museum setting with soft lighting highlighting the intricate relief decoration and the inscription 'Ya Chang' inside the lid and belly.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "文物展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A highly realistic bronze ox-shaped ritual wine vessel (zun) from the late Shang Dynasty, standing on four sturdy legs with a plump body, backward-curving horns, and an oval removable lid on its back topped with a small standing ox figurine. The surface is densely cast with over twenty animal motifs including tigers, dragons, birds, fish, and kui-dragons, in a dark green and grey-green patina with subtle metallic sheen. The vessel is displayed in a museum setting with soft lighting highlighting the intricate relief decoration and the inscription 'Ya Chang' inside the lid and belly.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "博物馆展柜中，亚长牛尊在灯光下呈现青铜光泽，镜头环绕拍摄其整体造型与纹饰细节。",
+      "evidence_source_ids": [
+        "src_ayyx_museum"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "历史场景",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Shang Dynasty scene in a Shang Dynasty rammed-earth ancestral temple hall with ritual bronzes, figures in woven tunics and bronze ornaments:. Dramatic flickering torchlight, solemn ritual atmosphere, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "商代宗庙内，亚长身着礼服，将酒倒入牛尊，周围有青铜礼器与烟雾缭绕。",
+      "evidence_source_ids": [
+        "src_kaogu_m54"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "考古发现",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Shang Dynasty scene in a Shang Dynasty rammed-earth ancestral temple hall with ritual bronzes, figures in woven tunics and bronze ornaments:. Dramatic flickering torchlight, solemn ritual atmosphere, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "考古队员在M54墓坑中小心清理牛尊上的泥土，牛尊逐渐显露。",
+      "evidence_source_ids": [
+        "src_kaogu_m54"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为西周西周大盂鼎设计多镜头历史叙事视频规划",
+  "artifact_id": "western_zhou_dayu_ding",
+  "artifact_name_zh": "西周大盂鼎",
+  "artifact_name_en": "Da Yu Ding (Great Yu Cauldron) of the Western Zhou",
+  "dynasty": "西周",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A massive Western Zhou bronze round cauldron (ding) with two upright loop handles, a flared rim, a deep bulging belly, and three columnar legs thicker at the top and tapering downward. The neck is decorated with taotie masks on a leiwen thunder pattern ground, and the upper legs feature relief animal faces. The surface shows a dark green-brown patina with traces of silver-grey bronze. The interior wall bears a long inscription of 19 lines and 291 characters in ancient Chinese bronze script. The cauldron stands majestically in a museum display, lit to reveal the intricate cast decoration and the solemn weight of the vessel.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "发现",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A massive Western Zhou bronze round cauldron (ding) with two upright loop handles, a flared rim, a deep bulging belly, and three columnar legs thicker at the top and tapering downward. The neck is decorated with taotie masks on a leiwen thunder pattern ground, and the upper legs feature relief animal faces. The surface shows a dark green-brown patina with traces of silver-grey bronze. The interior wall bears a long inscription of 19 lines and 291 characters in ancient Chinese bronze script. The cauldron stands majestically in a museum display, lit to reveal the intricate cast decoration and the solemn weight of the vessel.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "清道光年间，陕西岐山礼村的田野中，几位农民正在挖土，锄头碰到硬物，发出金属声响，泥土中露出青铜鼎的一角。",
+      "evidence_source_ids": [
+        "chnmuseum_dayu_ding"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "展示",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "现代博物馆展厅内，大盂鼎置于展台上，灯光从上方照亮鼎身，铭文清晰可见，观众在展柜前驻足观看。",
+      "evidence_source_ids": [
+        "chnmuseum_dayu_ding"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "历史再现",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A massive Western Zhou bronze round cauldron (ding) with two upright loop handles, a flared rim, a deep bulging belly, and three columnar legs thicker at the top and tapering downward. The neck is decorated with taotie masks on a leiwen thunder pattern ground, and the upper legs feature relief animal faces. The surface shows a dark green-brown patina with traces of silver-grey bronze. The interior wall bears a long inscription of 19 lines and 291 characters in ancient Chinese bronze script. The cauldron stands majestically in a museum display, lit to reveal the intricate cast decoration and the solemn weight of the vessel.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "西周宗庙内，周康王端坐上位，贵族盂跪受策命，史官在旁记录，鼎置于庭中，香烟缭绕。",
+      "evidence_source_ids": [
+        "academic_dayu_ding_inscription"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为明代明景泰掐丝珐琅缠枝莲纹象耳炉设计多镜头历史叙事视频规划",
+  "artifact_id": "ming_jingtai_cloisonne_lotus_incense_burner",
+  "artifact_name_zh": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+  "artifact_name_en": "Ming Dynasty Jingtai Cloisonné Incense Burner with Lotus Scrolls and Elephant-head Handles",
+  "dynasty": "明代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Ming Dynasty cloisonné enamel incense burner in ding shape, copper body with fine copper wire cloisonné, decorated with scrolling lotus and precious flower motifs on a deep sky-blue ground, elephant-head handles and legs with thick gilding, glossy enamel surface, intricate wirework, studio lighting, high detail, museum artifact photography.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Ming Dynasty cloisonné enamel incense burner in ding shape, copper body with fine copper wire cloisonné, decorated with scrolling lotus and precious flower motifs on a deep sky-blue ground, elephant-head handles and legs with thick gilding, glossy enamel surface, intricate wirework, studio lighting, high detail, museum artifact photography.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "炉身特写，镜头缓慢环绕，突出掐丝莲纹与天蓝釉色，鎏金象耳闪烁。",
+      "evidence_source_ids": [
+        "dpm_cloisonne_incense_burner"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "工艺再现",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene inside a quiet Western Han lacquered chamber at night with bamboo slips on a low lacquered wood table:. Warm flickering oil-lamp glow in clean smoke-free air, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "工匠在铜胎上掐丝、填釉，入窑烧结，打磨鎏金，展现制作流程。",
+      "evidence_source_ids": [
+        "cloisonne_technique_study"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "场景使用",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene inside a quiet Western Han lacquered chamber at night with bamboo slips on a low lacquered wood table:. Warm flickering oil-lamp glow in clean smoke-free air, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "明代宫廷内，炉中香烟袅袅，文士或内侍在旁阅读或静坐。",
+      "evidence_source_ids": [
+        "ming_huidian_gongbu"
+      ]
+    }
+  ]
+}

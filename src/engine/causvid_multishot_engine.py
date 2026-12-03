@@ -158,6 +158,23 @@ def plan_shot_actions(
     return actions
 
 
+def resolve_shot_latent_frames(
+    shot: dict[str, Any],
+    n_lat: int,
+    default_latent_frames: int = NUM_LATENT_FRAMES,
+    override_latent_frames: int | None = None,
+) -> int:
+    """Resolve per-shot latent frame count as a positive multiple of causal block size `n_lat`."""
+    raw = override_latent_frames if override_latent_frames is not None else shot.get("num_latent_frames")
+    val = int(raw) if raw is not None else int(default_latent_frames)
+    if val < n_lat:
+        val = n_lat
+    rem = val % n_lat
+    if rem:
+        val = val + (n_lat - rem)
+    return val
+
+
 def run_multishot_sequence(
     pipeline: InferencePipeline,
     shots: list[dict[str, Any]],
@@ -166,6 +183,9 @@ def run_multishot_sequence(
     seed: int,
     max_carry_chain: int = 1,
     trim_reference_hold: bool = False,
+    default_latent_frames: int = NUM_LATENT_FRAMES,
+    override_latent_frames: int | None = None,
+    shot_clips_dir: Path | None = None,
 ) -> tuple[np.ndarray, list[dict[str, Any]]]:
     n_lat = pipeline.num_frame_per_block
     overlap_pixels = 4 * (n_lat - 1) + 1
@@ -173,9 +193,17 @@ def run_multishot_sequence(
     logs: list[dict[str, Any]] = []
     actions = plan_shot_actions(shots, routing_mode, use_reference, max_carry_chain=max_carry_chain)
     carry_latents = None
+    if shot_clips_dir is not None:
+        shot_clips_dir.mkdir(parents=True, exist_ok=True)
 
     for idx, shot in enumerate(shots):
         action = actions[idx]
+        shot_latents = resolve_shot_latent_frames(
+            shot,
+            n_lat=n_lat,
+            default_latent_frames=default_latent_frames,
+            override_latent_frames=override_latent_frames,
+        )
         reset_pipeline_kv(pipeline)  # KV is rebuilt from start_latents every shot
 
         if action == "carry":
@@ -190,7 +218,7 @@ def run_multishot_sequence(
 
         gen = torch.Generator(device="cuda").manual_seed(seed + idx)
         noise = torch.randn(
-            [1, NUM_LATENT_FRAMES, 16, HEIGHT // 8, WIDTH // 8],
+            [1, shot_latents, 16, HEIGHT // 8, WIDTH // 8],
             generator=gen, device="cuda", dtype=torch.bfloat16,
         )
         t0 = time.time()
@@ -203,6 +231,9 @@ def run_multishot_sequence(
         if action == "anchor_reference" and trim_reference_hold:
             frames = frames[overlap_pixels:]
         segments.append(frames)
+        if shot_clips_dir is not None:
+            clip_path = shot_clips_dir / f"shot_{shot.get('shot_id', idx + 1):02d}.mp4"
+            export_to_video(frames, str(clip_path), fps=FPS)
 
         # Only VAE-encode carry_latents when the next shot actually performs 'carry'.
         next_needs_carry = (idx + 1 < len(actions)) and (actions[idx + 1] == "carry")
@@ -215,16 +246,24 @@ def run_multishot_sequence(
         else:
             carry_latents = None
 
+        # Explicitly release per-shot GPU tensors to keep VRAM flat across long multi-shot sequences.
+        del video, latents, noise, start_latents
+
         logs.append({
             "shot_id": shot.get("shot_id", idx + 1),
             "transition_type": shot.get("transition_type"),
             "kv_cache_policy": shot.get("kv_cache_policy"),
             "action": action,
+            "num_latent_frames": shot_latents,
             "reference_image": shot.get("reference_image") if action == "anchor_reference" else None,
+            "reference_fit": (shot.get("reference_fit") or "pad") if action == "anchor_reference" else None,
             "elapsed_sec": elapsed,
         })
-        print(f"  [{routing_mode}|ref={use_reference}] shot {idx+1}/{len(shots)} action={action} time={elapsed}s",
-              flush=True)
+        print(
+            f"  [{routing_mode}|ref={use_reference}] shot {idx+1}/{len(shots)} "
+            f"latents={shot_latents} action={action} time={elapsed}s",
+            flush=True,
+        )
 
     carry_latents = None
     reset_pipeline_kv(pipeline)
@@ -286,6 +325,7 @@ def load_shots(
                 "prompt_en": clean("no_rag", sid, raw_p),
                 "transition_type": "start" if i == 0 else "hard_cut",
                 "kv_cache_policy": "init_from_anchor" if i == 0 else "reset_kv_cache",
+                "num_latent_frames": s.get("num_latent_frames"),
             })
 
     rag = []
@@ -303,6 +343,7 @@ def load_shots(
             "prompt_en": clean("rag", s["shot_id"], s["shot_prompt_en"]),
             "transition_type": s["transition_type"],
             "kv_cache_policy": s["kv_cache_policy"],
+            "num_latent_frames": s.get("num_latent_frames"),
             "reference_image": ref,
             "reference_image_abs": ref_abs,
             "reference_fit": s.get("reference_fit"),
@@ -336,8 +377,12 @@ def main() -> None:
     parser.add_argument("--runs", nargs="+", default=list(RUNS), choices=list(RUNS))
     parser.add_argument("--max-carry-chain", type=int, default=1,
                         help="Max consecutive continuous carries before forcing a reset (limits exposure drift)")
+    parser.add_argument("--shot-latent-frames", type=int, default=None,
+                        help="Optional global override for per-shot latent frames (multiple of 3, default from manifest or 21)")
     parser.add_argument("--trim-reference-hold", action="store_true",
                         help="Drop the 9 static reference frames at the start of anchored shots")
+    parser.add_argument("--save-shot-clips", action="store_true",
+                        help="Also export per-shot clip MP4 files under <output-dir>/<run_name>_shots/ for long-video editing")
     args = parser.parse_args()
 
     torch.set_grad_enabled(False)
@@ -366,6 +411,7 @@ def main() -> None:
         "manifest": str(manifest_path),
         "seed": args.seed,
         "max_carry_chain": args.max_carry_chain,
+        "shot_latent_frames_override": args.shot_latent_frames,
         "prompts": {k: [{"shot_id": s["shot_id"], "prompt_en": s["prompt_en"]} for s in v]
                     for k, v in shot_sets.items()},
         "negation_clauses_removed": sanitize_log,
@@ -375,9 +421,17 @@ def main() -> None:
     for run_name in args.runs:
         set_name, mode, use_ref = RUNS[run_name]
         print(f"\n=== {run_name} (prompts={set_name}, mode={mode}, ref={use_ref}) ===", flush=True)
+        clips_dir = (out_dir / f"{run_name}_shots") if args.save_shot_clips else None
         video_np, logs = run_multishot_sequence(
-            pipeline, shot_sets[set_name], mode, use_ref, args.seed,
-            max_carry_chain=args.max_carry_chain, trim_reference_hold=args.trim_reference_hold,
+            pipeline,
+            shot_sets[set_name],
+            mode,
+            use_ref,
+            args.seed,
+            max_carry_chain=args.max_carry_chain,
+            trim_reference_hold=args.trim_reference_hold,
+            override_latent_frames=args.shot_latent_frames,
+            shot_clips_dir=clips_dir,
         )
         out_mp4 = out_dir / f"{run_name}.mp4"
         export_to_video(video_np, str(out_mp4), fps=FPS)

@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为唐代唐葡萄花鸟纹银香囊设计多镜头历史叙事视频规划",
+  "artifact_id": "tang_silver_grape_sachet",
+  "artifact_name_zh": "唐葡萄花鸟纹银香囊",
+  "artifact_name_en": "Tang Silver Sachet with Grape and Bird Motif",
+  "dynasty": "唐代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A finely crafted Tang dynasty silver sachet, spherical shape with openwork grapevine and bird motifs, partially gilded, suspended by a delicate chain, intricate filigree details, realistic metallic texture, soft museum lighting, high resolution, 8K, photorealistic.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "特写展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A finely crafted Tang dynasty silver sachet, spherical shape with openwork grapevine and bird motifs, partially gilded, suspended by a delicate chain, intricate filigree details, realistic metallic texture, soft museum lighting, high resolution, 8K, photorealistic.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "香囊在柔和光线下缓慢旋转，展现镂空葡萄花鸟纹和局部鎏金细节",
+      "evidence_source_ids": [
+        "sxhm_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "内部结构演示",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes:. Warm candlelight, rich timber reflections, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "香囊剖开，展示内部两层持平机环与金盂，香盂始终保持水平",
+      "evidence_source_ids": [
+        "sxhm_archive"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "历史场景再现",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes:. Warm candlelight, rich timber reflections, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "唐代贵族女性身着华服，将香囊佩戴于衣襟，行走时香囊摇曳，香烟袅袅",
+      "evidence_source_ids": [
+        "sxhm_archive",
+        "jts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为北宋/辽宋辽彩绘木雕水月观音坐像设计多镜头历史叙事视频规划",
+  "artifact_id": "northern_song_wood_water_moon_guanyin",
+  "artifact_name_zh": "宋辽彩绘木雕水月观音坐像",
+  "artifact_name_en": "Painted Wooden Seated Water-Moon Guanyin of the Song-Liao Period",
+  "dynasty": "北宋/辽",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A large painted wooden sculpture of Water-Moon Guanyin, 240 cm tall, seated in the posture of royal ease on a rocky outcrop, right knee raised with right arm resting on it, left hand supporting on the rock, left foot hanging down stepping on a lotus. The figure wears an elaborate high crown with a small Buddha image, a dignified and compassionate facial expression, ornate necklaces, and flowing scarves draping over shoulders. The surface is painted with polychrome colors and gilded with mud-gold and raised-line details. The sculpture is carved from multiple pieces of willow or cypress wood joined together. The style reflects the humanized, poetic, and transcendent aesthetic of the Song Dynasty.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "overview",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A large painted wooden sculpture of Water-Moon Guanyin, 240 cm tall, seated in the posture of royal ease on a rocky outcrop, right knee raised with right arm resting on it, left hand supporting on the rock, left foot hanging down stepping on a lotus. The figure wears an elaborate high crown with a small Buddha image, a dignified and compassionate facial expression, ornate necklaces, and flowing scarves draping over shoulders. The surface is painted with polychrome colors and gilded with mud-gold and raised-line details. The sculpture is carved from multiple pieces of willow or cypress wood joined together. The style reflects the humanized, poetic, and transcendent aesthetic of the Song Dynasty.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "全景展示观音坐像，突出其高大与庄严，背景为寺院殿堂。",
+      "evidence_source_ids": [
+        "src_1"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "detail",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Northern Song Dynasty scene in a refined Northern Song timber scholar pavilion with lattice windows, figures in Song round-collar robes and soft futou caps, featuring A large painted wooden sculpture of Water-Moon Guanyin, 240 cm tall, seated in the posture of royal ease on a rocky outcrop:. Soft natural window daylight, subtle ink-wash mood, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "特写观音面部与宝冠，展现慈悲神态与化佛细节。",
+      "evidence_source_ids": [
+        "src_1"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "context",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "museum-to-historical scene jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Northern Song Dynasty scene in a refined Northern Song timber scholar pavilion with lattice windows, figures in Song round-collar robes and soft futou caps:. Soft natural window daylight, subtle ink-wash mood, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "工匠制作场景，拼接木材、施彩绘贴金。",
+      "evidence_source_ids": [
+        "src_1"
+      ]
+    }
+  ]
+}

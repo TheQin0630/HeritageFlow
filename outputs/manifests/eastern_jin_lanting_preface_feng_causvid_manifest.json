@@ -1,0 +1,82 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为东晋（原作）；唐代（摹本）东晋王羲之《兰亭集序》（神龙本）设计多镜头历史叙事视频规划",
+  "artifact_id": "eastern_jin_lanting_preface_feng",
+  "artifact_name_zh": "东晋王羲之《兰亭集序》（神龙本）",
+  "artifact_name_en": "Lantingji Xu (Preface to the Orchid Pavilion Gathering), Shenlong Version",
+  "dynasty": "东晋（原作）；唐代（摹本）",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Tang dynasty double-hook tracing copy of Wang Xizhi's Lantingji Xu, ink on paper, handscroll, 28 lines of running script with 324 characters, each 'zhi' character uniquely styled, elegant and fluid brushwork, aged paper with subtle yellowish tone, museum quality, high resolution, detailed calligraphy.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "场景引入",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Tang dynasty double-hook tracing copy of Wang Xizhi's Lantingji Xu, ink on paper, handscroll, 28 lines of running script with 324 characters, each 'zhi' character uniquely styled, elegant and fluid brushwork, aged paper with subtle yellowish tone, museum quality, high resolution, detailed calligraphy.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "东晋兰亭溪边，文人雅士列坐，曲水流觞，王羲之即兴书写",
+      "evidence_source_ids": [
+        "dpm_lanting",
+        "academic_lanting"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "细节展示",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes: ‘ ’. Warm candlelight, rich timber reflections, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "特写神龙本《兰亭集序》局部，展示行书笔法和‘之’字变化",
+      "evidence_source_ids": [
+        "dpm_lanting"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "历史传承",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes:. Warm candlelight, rich timber reflections, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "唐代冯承素双钩廓填摹写场景，卷首钤‘神龙’印",
+      "evidence_source_ids": [
+        "dpm_lanting",
+        "academic_lanting"
+      ]
+    }
+  ]
+}

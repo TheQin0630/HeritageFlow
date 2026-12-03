@@ -1,0 +1,81 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为新石器时代仰韶文化半坡类型仰韶文化半坡人面鱼纹彩陶盆设计多镜头历史叙事视频规划",
+  "artifact_id": "neolithic_banpo_human_face_fish_basin",
+  "artifact_name_zh": "仰韶文化半坡人面鱼纹彩陶盆",
+  "artifact_name_en": "Yangshao Culture Banpo Human-Face-and-Fish Painted Pottery Basin",
+  "dynasty": "新石器时代仰韶文化半坡类型",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A shallow red pottery basin with everted rim and flat base, fine clay texture, interior decorated with black pigment: two symmetrical human-face motifs with pointed topknot and fish-fin-like ornaments, squinting eyes, each mouth holding two small fish, flanked by two swimming fish on each side, symmetrical composition, Neolithic Yangshao culture style, museum artifact photography, soft lighting, high detail.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "文物展示",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A shallow red pottery basin with everted rim and flat base, fine clay texture, interior decorated with black pigment: two symmetrical human-face motifs with pointed topknot and fish-fin-like ornaments, squinting eyes, each mouth holding two small fish, flanked by two swimming fish on each side, symmetrical composition, Neolithic Yangshao culture style, museum artifact photography, soft lighting, high detail.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "博物馆展柜中，柔光照射下的彩陶盆，内壁人面鱼纹清晰可见，镜头缓慢旋转展示全貌。",
+      "evidence_source_ids": [
+        "chnmuseum_banpo_basin"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "历史场景再现",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Ancient China scene in an authentic Ancient China historical setting with period attire:. Warm cinematic lighting, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "半坡先民在陶窑旁，用黑色颜料在陶盆内壁绘制人面鱼纹，神情专注。",
+      "evidence_source_ids": [
+        "banpo_report_1963",
+        "yangshao_study_2000"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "葬仪场景",
+      "shot_scale": null,
+      "transition_type": "return_to_artifact",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "return to artifact: reset KV (no reference image)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A shallow red pottery basin with everted rim and flat base, fine clay texture, interior decorated with black pigment: two symmetrical human-face motifs with pointed topknot and fish-fin-like ornaments, squinting eyes, each mouth holding two small fish, flanked by two swimming fish on each side, symmetrical composition, Neolithic Yangshao culture style, museum artifact photography, soft lighting, high detail.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "氏族成员将彩陶盆盖在装有儿童骨骸的陶瓮上，放置于墓坑中，周围摆放随葬品，巫师祈祷。",
+      "evidence_source_ids": [
+        "banpo_report_1963"
+      ]
+    }
+  ]
+}

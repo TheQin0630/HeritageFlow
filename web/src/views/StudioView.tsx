@@ -74,6 +74,7 @@ function transitionLabel(t: string): string {
   const map: Record<string, string> = {
     start: "起始锚定",
     hard_cut: "硬切重置",
+    continuous: "连续演进",
     in_scene_evolution: "同景演进",
     return_to_artifact: "回归文物",
   };
@@ -598,8 +599,11 @@ export function StudioView({
                         <div className="rounded-[9px] border border-[#E5E5EA] bg-[#FBFBFD] p-3.5">
                           <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#6E6E73]">
                             <span className="font-medium">Positive-Only Compiled Prompt (EN)</span>
-                            {shot.reference_image_rel && (
-                              <Badge tone="green">I2V 参考图：{shot.reference_image_rel}</Badge>
+                            {(shot.reference_image || shot.reference_image_rel) && (
+                              <Badge tone="green">
+                                I2V 参考图：{shot.reference_image || shot.reference_image_rel}
+                                {shot.reference_fit ? ` (${shot.reference_fit})` : ""}
+                              </Badge>
                             )}
                           </div>
                           <p className="font-mono text-[12.5px] leading-relaxed text-[#2C2C2E]">

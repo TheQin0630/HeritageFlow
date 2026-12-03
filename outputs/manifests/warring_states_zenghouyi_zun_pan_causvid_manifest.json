@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为战国早期战国曾侯乙尊盘设计多镜头历史叙事视频规划",
+  "artifact_id": "warring_states_zenghouyi_zun_pan",
+  "artifact_name_zh": "战国曾侯乙尊盘",
+  "artifact_name_en": "Zun and Pan of Marquis Yi of Zeng",
+  "dynasty": "战国早期",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A highly detailed bronze ritual vessel set consisting of a cylindrical zun nested inside a shallow pan, both adorned with intricate openwork interlaced chi-dragon patterns, multiple layers of delicate bronze tendrils and three-dimensional dragons, fine as spider silk, greenish-grey patina with darker recesses, museum lighting, ultra-high definition, photorealistic, 8K, sharp focus on the openwork details.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "overview",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A highly detailed bronze ritual vessel set consisting of a cylindrical zun nested inside a shallow pan, both adorned with intricate openwork interlaced chi-dragon patterns, multiple layers of delicate bronze tendrils and three-dimensional dragons, fine as spider silk, greenish-grey patina with darker recesses, museum lighting, ultra-high definition, photorealistic, 8K, sharp focus on the openwork details.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "博物馆展柜中，曾侯乙尊盘在灯光下熠熠生辉，镜头缓慢环绕，展现其整体造型与镂空细节。",
+      "evidence_source_ids": [
+        "hbmuseum_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "craft_detail",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Warring States period scene in a Warring States bronze-age ritual music hall with lacquered wooden frames, musicians in deep-garment shenyi robes, featuring A highly detailed bronze ritual vessel set consisting of a cylindrical zun nested inside a shallow pan, both adorned with intricate openwork interlaced chi-dragon patterns:. Flickering bronze-lamp torchlight, solemn ceremonial mood, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "特写镜头展示尊口沿的多层镂空蟠螭纹附饰，细如蛛网的铜梗与立体蟠龙，强调其精密铸造工艺。",
+      "evidence_source_ids": [
+        "academic_study_lost_wax"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "historical_scene",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "museum-to-historical scene jump",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic Warring States period scene in a Warring States bronze-age ritual music hall with lacquered wooden frames, musicians in deep-garment shenyi robes:. Flickering bronze-lamp torchlight, solemn ceremonial mood, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, plastic texture, glossy modern coating",
+      "scene_summary_zh": "战国时期曾国宗庙内，曾侯乙身着礼服，主持祭祀仪式，尊盘陈设于祭坛上，烟雾缭绕。",
+      "evidence_source_ids": [
+        "excavation_report_1979"
+      ]
+    }
+  ]
+}

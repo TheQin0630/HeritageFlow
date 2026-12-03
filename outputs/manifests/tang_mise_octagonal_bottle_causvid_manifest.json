@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为唐代唐越窑秘色瓷八棱净水瓶设计多镜头历史叙事视频规划",
+  "artifact_id": "tang_mise_octagonal_bottle",
+  "artifact_name_zh": "唐越窑秘色瓷八棱净水瓶",
+  "artifact_name_en": "Tang Yue Ware Mise Octagonal Bottle",
+  "dynasty": "唐代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A Tang dynasty Yue ware mise octagonal bottle, 21.5 cm tall, straight mouth, slender octagonal prismatic neck, rounded shoulder, deep belly, circular foot, covered overall with a crystalline green mise glaze, smooth and jade-like, no decoration but glossy as water, studio lighting, high detail, museum artifact photography.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "出土瞬间",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A Tang dynasty Yue ware mise octagonal bottle, 21.5 cm tall, straight mouth, slender octagonal prismatic neck, rounded shoulder, deep belly, circular foot, covered overall with a crystalline green mise glaze, smooth and jade-like, studio lighting, high detail, museum artifact photography.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "法门寺地宫考古发掘现场，秘色瓷瓶被小心取出",
+      "evidence_source_ids": [
+        "excavation_report_1987"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "器物特写",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes, featuring A Tang dynasty Yue ware mise octagonal bottle, 21.5 cm tall, straight mouth, slender octagonal prismatic neck, rounded shoulder, deep belly, circular foot:. Warm candlelight, rich timber reflections, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "秘色瓷瓶旋转展示，突出八棱颈和青绿釉",
+      "evidence_source_ids": [
+        "famensi_archive"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "文献对照",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes, featuring A Tang dynasty Yue ware mise octagonal bottle, 21.5 cm tall, straight mouth, slender octagonal prismatic neck, rounded shoulder, deep belly, circular foot:. Warm candlelight, rich timber reflections, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, modern glass cup, plastic texture, glossy modern coating, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "《衣物账》碑文与秘色瓷瓶并置，字幕显示‘秘色瓷’字样",
+      "evidence_source_ids": [
+        "historical_text_yiwu"
+      ]
+    }
+  ]
+}

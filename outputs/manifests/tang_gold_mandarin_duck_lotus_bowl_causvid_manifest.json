@@ -1,0 +1,80 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为唐代唐鸳鸯莲瓣纹金碗设计多镜头历史叙事视频规划",
+  "artifact_id": "tang_gold_mandarin_duck_lotus_bowl",
+  "artifact_name_zh": "唐鸳鸯莲瓣纹金碗",
+  "artifact_name_en": "Tang Gold Bowl with Mandarin Duck and Lotus Petal Motifs",
+  "dynasty": "唐代",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "A pure gold bowl from the Tang Dynasty, with a flared mouth, deep curved belly, and trumpet-shaped foot. The exterior is hammered with two rows of twenty full lotus petals, the upper row engraved with mandarin ducks, wild geese, foxes, and standing deer, the lower row with honeysuckle and cloud scrolls. The interior features a fish-roe ground with a baoxiang flower motif. The bowl is radiant gold, showcasing exquisite Tang goldsmithing techniques.",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "num_shots": 3,
+  "total_chunks": 21,
+  "estimated_total_duration_sec": 15.18,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "制作工艺",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum shot of A pure gold bowl from the Tang Dynasty, with a flared mouth, deep curved belly, and trumpet-shaped foot. The exterior is hammered with two rows of twenty full lotus petals, the upper row engraved with mandarin ducks, wild geese, foxes, and standing deer, the lower row with honeysuckle and cloud scrolls. The interior features a fish-roe ground with a baoxiang flower motif. The bowl is radiant gold, showcasing exquisite Tang goldsmithing techniques.. Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "唐代工匠在作坊中锤揲金碗，錾刻莲瓣和动物纹饰",
+      "evidence_source_ids": [
+        "sxhm_archive"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "使用场景",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes, featuring A pure gold bowl from the Tang Dynasty, with a flared mouth, deep curved belly:. Warm candlelight, rich timber reflections, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "唐代贵族宴饮，桌上摆放金碗，宾客举杯",
+      "evidence_source_ids": [
+        "sxhm_archive"
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "窖藏发现",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "num_latent_frames": 21,
+      "chunk_count": 7,
+      "duration_sec": 5.06,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Tang Dynasty scene in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes, featuring A pure gold bowl from the Tang Dynasty, with a flared mouth, deep curved belly:. Warm candlelight, rich timber reflections, natural motion, filmic color.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "1970年考古发掘何家村窖藏，金碗出土",
+      "evidence_source_ids": [
+        "sxhm_archive"
+      ]
+    }
+  ]
+}
