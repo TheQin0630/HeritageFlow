@@ -34,16 +34,21 @@ from typing import Any
 
 from src.kb.retriever import ArtifactHybridRetriever
 from src.paths import (
-    ABLATION_REPORTS_DIR,
     ARTIFACTS_DIR,
     CONTACT_SHEET_SCRIPT_PATH,
     ENGINE_SCRIPT_PATH,
+    PLAN_COMPARISONS_DIR,
     REFERENCE_IMAGES_DIR,
     SERVERS_CONFIG_PATH as DEFAULT_SERVERS_CONFIG,
     SHOT_SPECS_DIR,
     default_video_output_base,
 )
-from src.planner.plan_generator import export_causvid_bundle, generate_grounded_plan_offline
+from src.planner.planner import (
+    export_causvid_bundle,
+    generate_plan,
+    has_valid_llm_key,
+    run_plan_comparison,
+)
 
 MODE_TO_RUNS: dict[str, list[str]] = {
     "ours": ["04_ours_rag_routed_ref"],
@@ -291,8 +296,15 @@ def build_parser() -> argparse.ArgumentParser:
     g_in.add_argument("--return-ref-image", type=str, help="自定义覆盖尾镜（回归文物微距）参考图（本地路径）")
     g_in.add_argument("--return-ref-fit", choices=["pad", "crop"], default="crop", help="尾镜参考图缩放模式（默认 crop）")
 
-    # 2. 生成模式与超参
-    g_gen = p.add_argument_group("生成模式与采样参数")
+    # 2. 规划器与采样参数
+    g_gen = p.add_argument_group("规划器与生成模式参数")
+    g_gen.add_argument(
+        "--planner",
+        choices=["auto", "llm", "offline"],
+        default="auto",
+        help="分镜规划后端：\n  auto    = 传入自定义 --query 且已配好 API Key 时调 DeepSeek 动态细粒度规划；传入 --artifact 时走固化规格\n  llm     = 强制调 DeepSeek 按本次输入意图实时生成分镜与正向 Prompt\n  offline = 强制使用离线精调规格 / 知识库模板（零 API 消耗，适合复现固定基线）",
+    )
+    g_gen.add_argument("--llm-model", type=str, default=None, help="指定动态规划 LLM 模型名（默认读取 .env 中的 LLM_MODEL 或 deepseek-chat）")
     g_gen.add_argument(
         "--mode",
         choices=list(MODE_TO_RUNS.keys()),
@@ -355,17 +367,30 @@ def main() -> None:
     print(f"[1/4] 本地 RAG 检索与编译：{user_query}", flush=True)
     retriever = ArtifactHybridRetriever()
     pack = retriever.get_knowledge_pack(user_query, top_k=4)
-    plan = generate_grounded_plan_offline(user_query, pack)
-    artifact_id = plan["target_artifact"]["artifact_id"]
-    exported = export_causvid_bundle(plan)
-    base_manifest_path = exported["manifest"]
+    if not pack.get("primary_artifact"):
+        raise SystemExit(f"[拦截] {pack.get('unmatched_reason')}")
 
-    ablation_local = ABLATION_REPORTS_DIR / f"{artifact_id}_ablation.json"
-    if "01_baseline_no_rag" in target_runs and not ablation_local.exists():
-        raise SystemExit(
-            f"运行 01_baseline_no_rag 需要 DeepSeek 消融文件 {ablation_local}，请先运行：\n"
-            f"  python3 -m src.planner.ablation_compare \"{user_query}\""
-        )
+    prefer_dynamic = bool(args.query) and args.mode != "ablation"
+    plan = generate_plan(
+        user_query,
+        pack,
+        planner_mode=args.planner,
+        prefer_dynamic=prefer_dynamic,
+        model=args.llm_model,
+    )
+    print(f"      规划后端：{plan['mode']}（共 {len(plan['shots'])} 镜）", flush=True)
+    artifact_id = plan["target_artifact"]["artifact_id"]
+
+    comparison_local = PLAN_COMPARISONS_DIR / f"{artifact_id}_plan_comparison.json"
+    if "01_baseline_no_rag" in target_runs and not comparison_local.exists():
+        if not args.dry_run and has_valid_llm_key():
+            print("      未检测到 No-RAG 对比基线，自动调用统一规划器生成 plan_comparison...", flush=True)
+            run_plan_comparison(user_query, pack, model=args.llm_model)
+        elif not args.dry_run:
+            raise SystemExit(
+                f"运行 01_baseline_no_rag 需要对比基线 {comparison_local}，请先配置 API Key 并运行：\n"
+                f"  python3 -m src.planner \"{user_query}\" --compare-no-rag"
+            )
 
     ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     run_name = args.run_name or f"{artifact_id}_{args.mode}_{ts}"
@@ -374,9 +399,12 @@ def main() -> None:
     gpu_id = detect_best_gpu(profile, dry_run=args.dry_run)
 
     with tempfile.TemporaryDirectory(prefix="heritageflow_") as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        exported = export_causvid_bundle(plan, out_dir=tmp_path / "base")
+        base_manifest_path = exported["manifest"]
         manifest_path, manifest, ref_files = prepare_run_manifest(
             base_manifest_path=base_manifest_path,
-            stage_dir=Path(tmp_dir),
+            stage_dir=tmp_path,
             artifact_id=artifact_id,
             ref_image=args.ref_image,
             ref_fit=args.ref_fit,
@@ -391,7 +419,9 @@ def main() -> None:
         remote_out_dir = f"{work_dir}/outputs/{run_name}"
         remote_manifest = f"{work_dir}/manifests/{manifest_path.name}"
         remote_ref_root = f"{work_dir}/reference_images"
-        remote_ablation = f"{work_dir}/ablation_reports/{ablation_local.name}" if ablation_local.exists() else None
+        remote_comparison = (
+            f"{work_dir}/plan_comparisons/{comparison_local.name}" if comparison_local.exists() else None
+        )
 
         print(f"[2/4] 准备运行环境（server={profile['profile_name']}, mode={profile['mode']}, gpu={gpu_id}）", flush=True)
         if profile["mode"] == "ssh":
@@ -400,7 +430,7 @@ def main() -> None:
             run_cmd(
                 ssh_base
                 + [
-                    f"mkdir -p {work_dir}/manifests {work_dir}/ablation_reports "
+                    f"mkdir -p {work_dir}/manifests {work_dir}/plan_comparisons "
                     f"{work_dir}/reference_images/{artifact_id} {remote_out_dir}"
                 ],
                 dry_run=args.dry_run,
@@ -418,9 +448,9 @@ def main() -> None:
                 scp_base + [str(manifest_path), f"{profile['ssh_host']}:{scp_path(work_dir)}/manifests/"],
                 dry_run=args.dry_run,
             )
-            if ablation_local.exists():
+            if comparison_local.exists():
                 run_cmd(
-                    scp_base + [str(ablation_local), f"{profile['ssh_host']}:{scp_path(work_dir)}/ablation_reports/"],
+                    scp_base + [str(comparison_local), f"{profile['ssh_host']}:{scp_path(work_dir)}/plan_comparisons/"],
                     dry_run=args.dry_run,
                 )
             if ref_files:
@@ -434,14 +464,14 @@ def main() -> None:
             local_work = Path(work_dir).expanduser()
             if not args.dry_run:
                 (local_work / "manifests").mkdir(parents=True, exist_ok=True)
-                (local_work / "ablation_reports").mkdir(parents=True, exist_ok=True)
+                (local_work / "plan_comparisons").mkdir(parents=True, exist_ok=True)
                 (local_work / "reference_images" / artifact_id).mkdir(parents=True, exist_ok=True)
                 Path(remote_out_dir).expanduser().mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ENGINE_SCRIPT_PATH, local_work / "causvid_multishot_engine.py")
                 shutil.copy2(CONTACT_SHEET_SCRIPT_PATH, local_work / "make_contact_sheets.py")
                 shutil.copy2(manifest_path, local_work / "manifests" / manifest_path.name)
-                if ablation_local.exists():
-                    shutil.copy2(ablation_local, local_work / "ablation_reports" / ablation_local.name)
+                if comparison_local.exists():
+                    shutil.copy2(comparison_local, local_work / "plan_comparisons" / comparison_local.name)
                 for p in ref_files:
                     shutil.copy2(p, local_work / "reference_images" / artifact_id / p.name)
 
@@ -461,8 +491,8 @@ def main() -> None:
             "--max-carry-chain", str(args.max_carry_chain),
             "--runs", *target_runs,
         ]
-        if remote_ablation:
-            engine_cmd += ["--ablation-json", remote_ablation]
+        if remote_comparison:
+            engine_cmd += ["--plan-comparison-json", remote_comparison]
         if args.trim_reference_hold:
             engine_cmd.append("--trim-reference-hold")
 
@@ -485,6 +515,9 @@ def main() -> None:
         return
 
     local_out_dir.mkdir(parents=True, exist_ok=True)
+    (local_out_dir / f"{artifact_id}_causvid_manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     if profile["mode"] == "ssh":
         run_cmd(
             [

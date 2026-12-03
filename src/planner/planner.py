@@ -1,0 +1,975 @@
+#!/usr/bin/env python3
+"""Unified Narrative Planner & CausVid Protocol Compiler (`HeritageFlow`).
+
+Replaces legacy `plan_generator.py`, `ablation_compare.py`, and `sanitizer.py` with ONE clean module:
+  1. `generate_plan()`             : Grounded RAG multi-shot planning (`llm` dynamic or `offline` spec/KB)
+                                     -> deterministic positive-only sanitization, KV routing & I2V reference binding.
+  2. `generate_no_rag_baseline()`  : Zero-KB LLM baseline planning under the exact same CausVid output contract
+                                     (isolating RAG knowledge injection as the sole experimental variable).
+  3. `run_plan_comparison()`       : Paired No-RAG vs RAG comparison -> `outputs/plan_comparisons/<id>_plan_comparison.{json,md}`.
+  4. `export_causvid_bundle()`     : Exports downstream GPU execution bundle (`outputs/manifests/<id>_causvid_manifest.json`).
+
+CLI usage:
+  # Dynamic RAG planning for any user query (uses DeepSeek when API key is configured)
+  python3 -m src.planner.planner "请为西汉长信宫灯设计展示右袖导烟环保结构的多镜头视频"
+
+  # Paired No-RAG vs RAG planning comparison (saves JSON + Markdown to outputs/plan_comparisons/)
+  python3 -m src.planner.planner "请为陕西历史博物馆的鎏金舞马衔杯纹银壶设计多镜头历史叙事视频" --compare-no-rag
+
+  # Batch-compile deterministic CausVid manifests for all 12 KB artifacts
+  python3 -m src.planner.planner --export-all
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import sys
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.kb.retriever import ArtifactHybridRetriever
+from src.paths import (
+    ARTIFACTS_DIR,
+    ENV_PATH,
+    MANIFESTS_DIR,
+    PLAN_COMPARISONS_DIR,
+    REFERENCE_IMAGES_DIR,
+    SHOT_SPECS_DIR,
+)
+
+# ---------------------------------------------------------------------------
+# 1. Environment & LLM Client (single implementation across the repository)
+# ---------------------------------------------------------------------------
+
+
+def load_dotenv(env_path: Path = ENV_PATH) -> None:
+    """Zero-dependency .env loader (does not overwrite already-exported environment variables)."""
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
+def has_valid_llm_key() -> bool:
+    load_dotenv()
+    key = os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
+    return bool(key.strip()) and "your-deepseek-api-key" not in key
+
+
+def call_llm_json(messages: list[dict[str, str]], model: str | None = None, temperature: float = 0.2) -> dict[str, Any]:
+    """Call OpenAI/DeepSeek-compatible chat completions endpoint in strict JSON mode."""
+    load_dotenv()
+    api_key = os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("OPENAI_API_KEY")
+    base_url = os.environ.get("OPENAI_BASE_URL", "https://api.deepseek.com/v1").rstrip("/")
+    llm_model = model or os.environ.get("LLM_MODEL", "deepseek-chat")
+    if not api_key or "your-deepseek-api-key" in api_key:
+        raise RuntimeError(
+            f"未检测到有效 API Key。请在 {ENV_PATH} 中配置 DEEPSEEK_API_KEY，"
+            "或设置环境变量 DEEPSEEK_API_KEY / OPENAI_API_KEY。"
+        )
+
+    payload = json.dumps(
+        {
+            "model": llm_model,
+            "messages": messages,
+            "temperature": temperature,
+            "response_format": {"type": "json_object"},
+        },
+        ensure_ascii=False,
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        f"{base_url}/chat/completions",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+        content = body["choices"][0]["message"]["content"]
+        return {
+            "model": llm_model,
+            "parsed": json.loads(content),
+            "usage": body.get("usage", {}),
+        }
+
+
+# ---------------------------------------------------------------------------
+# 2. CausVid Prompt Sanitization (positive-only, single-shot, pure English)
+# ---------------------------------------------------------------------------
+
+_NEGATION_CLAUSE = re.compile(
+    r"(?:,|;|\.)?\s*\b(?:no|not|without|avoid|never)\b[^,.;]*", flags=re.IGNORECASE
+)
+_CJK_SPAN = re.compile(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+")
+_CROSSFADE_CLAUSE = re.compile(
+    r"(?:,|;|\.)?\s*(?:then\s+|smoothly\s+|gradually\s+)?(?:cross-?fad(?:e|es|ing)|cross-?dissolv(?:e|es|ing)|dissolv(?:e|es|ing)\s+into)[^.;]*",
+    flags=re.IGNORECASE,
+)
+
+BASE_NEGATIVE_PROMPT_EN = (
+    "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, "
+    "wrong material texture, distorted proportions, deformed anatomy, blurry details, "
+    "flickering artifacts, watermark, text overlay, low quality"
+)
+
+
+def strip_negations(prompt: str) -> tuple[str, list[str]]:
+    """Strip negation clauses, mid-shot cross-fades, and stray CJK from an English T2V/I2V prompt."""
+    removed = [m.group(0).strip(" ,;.") for m in _NEGATION_CLAUSE.finditer(prompt)]
+    removed.extend(m.group(0).strip(" ,;.") for m in _CROSSFADE_CLAUSE.finditer(prompt))
+    clean = _NEGATION_CLAUSE.sub("", prompt)
+    clean = _CROSSFADE_CLAUSE.sub("", clean)
+    clean = _CJK_SPAN.sub(" ", clean)
+    clean = re.sub(r"\s{2,}", " ", clean).strip()
+    clean = re.sub(r"\s+([,.;])", r"\1", clean)
+    if clean and clean[-1] not in ".!?":
+        clean += "."
+    return clean, removed
+
+
+def build_audit_negative_tags(artifact: dict) -> str:
+    """Comma-separated negative diffusion tags derived from KB constraints (for audit & CFG engines)."""
+    hints: list[str] = [BASE_NEGATIVE_PROMPT_EN]
+    joined_zh = " ".join(
+        artifact.get("negative_constraints", []) + artifact.get("anachronism_warnings", [])
+    )
+    keyword_map = [
+        ("全金", "all-gold body, solid brass, overly golden lighting"),
+        ("银链", "missing silver chain"),
+        ("现代水壶", "modern kettle, blue-and-white porcelain vase"),
+        ("战马铠甲", "warhorse armor, medieval European saddle"),
+        ("现代玻璃", "modern glass cup"),
+        ("塑料", "plastic texture, glossy modern coating"),
+        ("霓虹", "neon lights, cyberpunk"),
+        ("明清", "Ming or Qing dynasty red wall yellow glazed roof"),
+    ]
+    for zh_key, en_neg in keyword_map:
+        if zh_key in joined_zh:
+            hints.append(en_neg)
+    return ", ".join(hints)
+
+
+# ---------------------------------------------------------------------------
+# 3. Context-Aware Scene Synthesis & Transition-Aware KV Router
+# ---------------------------------------------------------------------------
+
+DYNASTY_EN_MAP = {
+    "商": "Shang Dynasty",
+    "战国": "Warring States period",
+    "春秋": "Spring and Autumn period",
+    "秦": "Qin Dynasty",
+    "西汉": "Western Han Dynasty",
+    "东汉": "Eastern Han Dynasty",
+    "唐": "Tang Dynasty",
+    "北宋": "Northern Song Dynasty",
+}
+
+ERA_DEFAULT_SCENE_EN = {
+    "Tang Dynasty": (
+        "in a grand Tang Dynasty timber palace hall with carved bracket sets and hanging silk lanterns, "
+        "court figures in black silk futou caps and vermilion round-collar Tang robes",
+        "Warm candlelight, rich timber reflections",
+    ),
+    "Qin Dynasty": (
+        "in a monumental Qin Dynasty rammed-earth military court with dark lacquered timber, "
+        "warriors in black Qin robes and square lamellar armor with hair topknots",
+        "Crisp directional daylight, solemn historical atmosphere",
+    ),
+    "Western Han Dynasty": (
+        "in a Western Han lacquered red-and-black timber hall, "
+        "figures in layered Han quju robes with wide flowing sleeves",
+        "Warm oil-lamp glow, serene atmospheric lighting",
+    ),
+    "Eastern Han Dynasty": (
+        "along an Eastern Han frontier post with lacquered banners and figures in wide-sleeved Han robes",
+        "Golden natural sunlight, crisp depth",
+    ),
+    "Northern Song Dynasty": (
+        "in a refined Northern Song timber scholar pavilion with lattice windows, "
+        "figures in Song round-collar robes and soft futou caps",
+        "Soft natural window daylight, subtle ink-wash mood",
+    ),
+    "Warring States period": (
+        "in a Warring States bronze-age ritual music hall with lacquered wooden frames, "
+        "musicians in deep-garment shenyi robes",
+        "Flickering bronze-lamp torchlight, solemn ceremonial mood",
+    ),
+    "Spring and Autumn period": (
+        "in a Spring and Autumn bronze-age ritual hall with bronze vessels, figures in shenyi robes",
+        "Warm ceremonial torchlight, rich bronze highlights",
+    ),
+    "Shang Dynasty": (
+        "in a Shang Dynasty rammed-earth ancestral temple hall with ritual bronzes, "
+        "figures in woven tunics and bronze ornaments",
+        "Dramatic flickering torchlight, solemn ritual atmosphere",
+    ),
+}
+
+
+def load_shot_spec(artifact_id: str) -> dict | None:
+    path = SHOT_SPECS_DIR / f"{artifact_id}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def discover_default_reference_images(artifact_id: str, spec: dict | None = None) -> tuple[str | None, str | None]:
+    """Discover (intro_ref, return_ref) relative to data/reference_images/."""
+    if spec and spec.get("shots"):
+        intro = spec["shots"][0].get("reference_image")
+        ret = spec["shots"][-1].get("reference_image") if len(spec["shots"]) >= 2 else intro
+        if intro or ret:
+            return intro, ret or intro
+
+    ref_dir = REFERENCE_IMAGES_DIR / artifact_id
+    if not ref_dir.exists():
+        return None, None
+    imgs = sorted(
+        p for p in ref_dir.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+    )
+    if not imgs:
+        return None, None
+    return f"{artifact_id}/{imgs[0].name}", f"{artifact_id}/{imgs[min(1, len(imgs) - 1)].name}"
+
+
+def _dynasty_to_en(dynasty_zh: str) -> str:
+    for key, val in DYNASTY_EN_MAP.items():
+        if key in dynasty_zh:
+            return val
+    return "Ancient China"
+
+
+def _infer_scene_backdrop_en(artifact: dict, shot: dict, era: str) -> tuple[str, str]:
+    """Match indoor/outdoor historical backdrop to shot cues instead of forcing indoor palace templates."""
+    cues = " ".join([
+        shot.get("scene_summary_zh", ""),
+        shot.get("scene_summary", ""),
+        shot.get("primary_motion", ""),
+        shot.get("shot_role", ""),
+        artifact.get("typical_setting", ""),
+    ]).lower()
+
+    if any(k in cues for k in ("西市", "东市", "街市", "大道", "丝路", "market", "street", "parade", "camel")):
+        return (
+            "along a bustling open-air Tang Dynasty Chang'an Western Market boulevard lined with timber shopfronts, "
+            "hanging silk banners, and townspeople in round-collar Tang robes",
+            "Warm golden afternoon sunlight, natural outdoor shadows",
+        )
+    if any(k in cues for k in ("河西走廊", "戈壁", "大漠", "烽燧", "gobi", "desert", "hexi")):
+        return (
+            "across the vast sunlit Gobi desert of the Hexi Corridor with distant snow-capped Qilian mountains "
+            "and earthen Han Dynasty frontier beacon towers",
+            "Golden desert sunlight, sweeping dust motes",
+        )
+    if any(k in cues for k in ("铸剑", "炉火", "陶范", "熔液", "molten", "forge", "molds")):
+        return (
+            "inside an ancient Spring and Autumn bronze sword-casting workshop with glowing charcoal furnaces, "
+            "terracotta casting molds, and craftsmen in coarse hemp tunics",
+            "Fiery molten-bronze glow and rising embers",
+        )
+    if any(k in cues for k in ("青绿山河", "峰峦", "江面", "孤舟", "scroll", "fly-through", "malachite")):
+        return (
+            "through a living Northern Song blue-and-green mineral-pigment landscape painting world with layered "
+            "azurite and malachite mountain peaks, wooden bridge, and misty river",
+            "Luminous diffused morning mist over mineral-green peaks",
+        )
+    if any(k in cues for k in ("画院", "画案", "研钵", "矿彩", "执笔", "brush", "pigments")):
+        return (
+            "at a serene Northern Song imperial painting studio desk beside a wooden lattice window with porcelain "
+            "mineral-pigment dishes and fine silk scroll",
+            "Soft natural window daylight, warm studio tones",
+        )
+    if any(k in cues for k in ("露天高台祭坛", "神树", "岷山", "ancient_shu", "incense smoke", "sunbeams")):
+        return (
+            "atop an open-air Ancient Shu stepped rammed-earth ritual altar surrounded by mountain mist, "
+            "towering bronze sacred tree silhouette, and ceremonial offerings",
+            "Golden sunbeams piercing drifting mountain mist and ceremonial smoke",
+        )
+    if any(k in cues for k in ("庭院回廊", "微风", "corridor", "breeze")):
+        return (
+            "along a tranquil Western Han red-and-black lacquered wooden courtyard corridor overlooking spring greenery",
+            "Soft backlit morning sunlight and gentle breeze",
+        )
+    if any(k in cues for k in ("飞向长空", "苍茫云天", "soaring", "morning sky", "芦苇")):
+        return (
+            "from an ancient Spring and Autumn bronze-age ritual hall opening out into misty reed marshes "
+            "beneath a vast morning sky",
+            "Slanting golden dawn rays breaking through morning mist",
+        )
+    if any(k in cues for k in ("弓弩兵阵", "齐射", "军阵", "crossbowmen", "volley", "formation")):
+        return (
+            "across a vast Qin Dynasty military formation with disciplined ranks of standing and kneeling "
+            "crossbowmen in dark lamellar armor holding bronze-triggered wooden crossbows",
+            "Dramatic overcast battlefield daylight, crisp depth of field",
+        )
+    if any(k in cues for k in ("暖阁", "漆案", "右袖", "导烟", "hollow bronze sleeve", "oil flame")):
+        return (
+            "inside a quiet Western Han lacquered chamber at night with bamboo slips on a low lacquered wood table",
+            "Warm flickering oil-lamp glow in clean smoke-free air",
+        )
+    return ERA_DEFAULT_SCENE_EN.get(
+        era, (f"in an authentic {era} historical setting with period attire", "Warm cinematic lighting")
+    )
+
+
+def _infer_transition_and_kv_policy(
+    idx: int,
+    shot: dict,
+    prev_shot: dict | None,
+    artifact_entities: set[str],
+    has_reference: bool = False,
+) -> tuple[str, str, bool, str]:
+    """Route each shot to a CausVid KV-cache & start_latents policy."""
+    motion_lower = shot.get("primary_motion", "").lower()
+    role_lower = shot.get("shot_role", "").lower()
+    curr_entities = set(shot.get("key_entities", []))
+
+    explicit_involves = shot.get("involves_artifact")
+    if explicit_involves is not None:
+        involves_artifact = bool(explicit_involves)
+    else:
+        involves_artifact = bool(curr_entities & artifact_entities) or any(
+            kw in role_lower for kw in ("artifact", "relief", "craft", "macro", "detail", "sculptural", "return")
+        )
+
+    if idx == 0 or prev_shot is None:
+        if has_reference:
+            return "start", "init_from_reference", True, "first shot anchored on artifact reference image"
+        return "start", "init_from_anchor", involves_artifact, "first shot (text-only anchor)"
+
+    prev_entities = set(prev_shot.get("key_entities", []))
+    shared_entities = curr_entities & prev_entities
+    prev_explicit = prev_shot.get("involves_artifact")
+    prev_had_artifact = bool(prev_explicit) if prev_explicit is not None else bool(prev_entities & artifact_entities)
+
+    if (
+        "cross-fading" in motion_lower
+        or "return" in role_lower
+        or (idx >= 2 and involves_artifact and not prev_had_artifact)
+    ):
+        if has_reference:
+            return "return_to_artifact", "reanchor_reference", True, "return to artifact: reset KV + re-anchor on reference image"
+        return "return_to_artifact", "reset_kv_cache", True, "return to artifact: reset KV (no reference image)"
+
+    curr_scale, prev_scale = shot.get("shot_scale"), prev_shot.get("shot_scale")
+    if shared_entities:
+        if curr_scale and prev_scale and curr_scale != prev_scale:
+            return "hard_cut", "reset_kv_cache", involves_artifact, f"cut-in: shot scale {prev_scale} -> {curr_scale}"
+        return "continuous", "keep_and_decay_kv", involves_artifact, "same subject, same framing"
+    if any(kw in role_lower for kw in ("restoration", "flythrough", "eco_engineering", "climax")):
+        if curr_scale and prev_scale and curr_scale != prev_scale:
+            return "hard_cut", "reset_kv_cache", involves_artifact, f"cut-in: shot scale {prev_scale} -> {curr_scale}"
+        return "continuous", "keep_and_decay_kv", involves_artifact, "gradual in-scene evolution"
+
+    return "hard_cut", "reset_kv_cache", involves_artifact, "cross-time/space jump"
+
+
+def _build_shot_prompt_en(
+    artifact: dict,
+    shot: dict,
+    idx: int,
+    transition_type: str,
+    reference_anchor_required: bool,
+) -> str:
+    """Assemble a positive-only English T2V/I2V prompt for Wan2.1/CausVid."""
+    if shot.get("prompt_en"):
+        return strip_negations(shot["prompt_en"])[0]
+
+    visual_anchor = artifact["visual_prompt_en"].strip().rstrip(".")
+    motion = shot["primary_motion"].strip().rstrip(".")
+    era = _dynasty_to_en(artifact.get("dynasty", ""))
+    backdrop_en, lighting_en = _infer_scene_backdrop_en(artifact, shot, era)
+
+    if idx == 0 or transition_type == "return_to_artifact":
+        prompt = (
+            f"Museum documentary shot of {visual_anchor}. "
+            f"Camera and motion: {motion}. "
+            f"Dark museum background, soft side light, ultra-detailed material texture, the artifact stays still."
+        )
+    elif reference_anchor_required:
+        prompt = (
+            f"Historical Chinese {era} scene {backdrop_en}, featuring {visual_anchor}: {motion}. "
+            f"{lighting_en}, smooth cinematic camera movement, natural physics, filmic color grading."
+        )
+    else:
+        prompt = (
+            f"Cinematic live-action scene {backdrop_en}: {motion}. "
+            f"{lighting_en}, wide-to-medium cinematic framing, vivid natural motion."
+        )
+    return strip_negations(prompt)[0]
+
+
+def compile_raw_shots(
+    artifact: dict,
+    raw_shots: list[dict[str, Any]],
+    spec: dict | None = None,
+) -> list[dict[str, Any]]:
+    """Compile raw shot dicts (from LLM or offline spec/KB) into routed CausVid-ready shot records."""
+    negative_prompt_en = build_audit_negative_tags(artifact)
+    valid_source_ids = {s["source_id"] for s in artifact.get("sources", [])}
+    default_source_id = next(iter(valid_source_ids), "kb_record")
+    intro_ref, return_ref = discover_default_reference_images(artifact["artifact_id"], spec=spec)
+
+    first_shot_entities = set(raw_shots[0].get("key_entities", [])) if raw_shots else set()
+    compiled: list[dict[str, Any]] = []
+    prev_shot: dict[str, Any] | None = None
+    total = len(raw_shots)
+
+    for idx, s in enumerate(raw_shots):
+        shot_copy = dict(s)
+        role_low = str(shot_copy.get("shot_role", "")).lower()
+        explicit_inv = shot_copy.get("involves_artifact")
+        is_artifact_shot = (
+            bool(explicit_inv)
+            if explicit_inv is not None
+            else (
+                idx == 0
+                or bool(set(shot_copy.get("key_entities", [])) & first_shot_entities)
+                or any(k in role_low for k in ("artifact", "return", "macro", "relief", "craft"))
+            )
+        )
+
+        if not shot_copy.get("reference_image") and is_artifact_shot:
+            if idx == 0 and intro_ref:
+                shot_copy["reference_image"] = intro_ref
+                shot_copy.setdefault("reference_fit", "pad")
+            elif idx == total - 1 and idx >= 2 and return_ref:
+                shot_copy["reference_image"] = return_ref
+                shot_copy.setdefault("reference_fit", "crop")
+
+        transition_type, kv_cache_policy, ref_anchor, routing_reason = _infer_transition_and_kv_policy(
+            idx=idx,
+            shot=shot_copy,
+            prev_shot=prev_shot,
+            artifact_entities=first_shot_entities,
+            has_reference=bool(shot_copy.get("reference_image")),
+        )
+        chunk_count = 2 if idx == 0 else 3
+        duration_sec = round(chunk_count * 1.67, 1)
+        shot_prompt_en = _build_shot_prompt_en(
+            artifact, shot_copy, idx, transition_type, reference_anchor_required=ref_anchor
+        )
+
+        raw_cites = shot_copy.get("evidence_source_ids") or shot_copy.get("evidence_citation") or []
+        if isinstance(raw_cites, str):
+            raw_cites = [raw_cites]
+        clean_cites = [cid for cid in raw_cites if cid in valid_source_ids] or [default_source_id]
+
+        compiled.append(
+            {
+                "shot_id": idx + 1,
+                "shot_role": shot_copy.get("shot_role", f"shot_{idx + 1}"),
+                "shot_scale": shot_copy.get("shot_scale"),
+                "scene_summary_zh": shot_copy.get("scene_summary_zh") or shot_copy.get("scene_summary") or shot_copy.get("scene_zh", ""),
+                "key_entities": shot_copy.get("key_entities", []),
+                "primary_motion_en": shot_copy.get("primary_motion") or shot_copy.get("motion_en", ""),
+                "visual_anchor_en": artifact["visual_prompt_en"],
+                "negative_constraints": artifact["negative_constraints"],
+                "evidence_source_ids": clean_cites,
+                "transition_type": transition_type,
+                "kv_cache_policy": kv_cache_policy,
+                "routing_reason": routing_reason,
+                "chunk_count": chunk_count,
+                "duration_sec": duration_sec,
+                "reference_anchor_required": ref_anchor,
+                "reference_image": shot_copy.get("reference_image"),
+                "reference_fit": shot_copy.get("reference_fit"),
+                "shot_prompt_en": shot_prompt_en,
+                "negative_prompt_en": negative_prompt_en,
+            }
+        )
+        prev_shot = shot_copy
+
+    return compiled
+
+
+# ---------------------------------------------------------------------------
+# 4. Grounded Planners (RAG LLM / RAG Offline / No-RAG Baseline) & Comparison
+# ---------------------------------------------------------------------------
+
+
+def build_rag_llm_messages(user_request: str, knowledge_pack: dict, target_shots: str = "3 or 4") -> list[dict[str, str]]:
+    artifact = knowledge_pack["primary_artifact"]
+    valid_sids = [s["source_id"] for s in artifact.get("sources", [])]
+    evidence_block = "\n\n".join(
+        f"[{c['chunk_id']} | {c['fact_level']} | sources={','.join(c['source_ids'])}]\n{c['text']}"
+        for c in knowledge_pack["evidence_chunks"]
+    )
+    system_prompt = (
+        "You are the Knowledge-Enhanced Multi-Shot Narrative Video Planner for HeritageFlow "
+        "(targeting CausVid Wan2.1-1.3B 4-step DMD autoregressive generation).\n"
+        "Strict rules:\n"
+        f"1. Design {target_shots} shots tailored DIRECTLY to the user's narrative request.\n"
+        "2. Ground all artifact proportions, materials, motifs, historical settings, and attire strictly in the retrieved evidence.\n"
+        "3. POSITIVE-ONLY English `prompt_en` (45–80 words per shot, pure English ASCII): CausVid 4-step DMD has NO CFG negative prompt branch. "
+        "NEVER write 'no ...', 'not ...', 'without ...', 'avoid ...', or 'never ...' in `prompt_en` — translate every constraint into "
+        "concrete positive visual descriptions (e.g. 'pure matte brushed silver body with selective warm gold gilding strictly on the horse relief'; "
+        "'lone unmounted white horse with embroidered silk cloth'; 'black silk futou caps and vermilion round-collar Tang robes').\n"
+        "4. ONE single continuous camera action per shot: NEVER write 'cross-fade', 'cross-dissolve', or 'transition into' inside `prompt_en` "
+        "(inter-shot transitions are handled by the KV router).\n"
+        "5. Match indoor/outdoor setting faithfully to the historical event (e.g. outdoor bustling Chang'an market for Silk Road camel parade, "
+        "open Gobi desert for Hexi Corridor horse, forge workshop for sword casting, palace hall for court banquet).\n"
+        "6. Output `audit_negative_tags_en` ONLY as comma-separated short tags (no periods, no full sentences) for offline audit.\n"
+        "7. Output strictly valid JSON matching this schema:\n"
+        "{\n"
+        '  "artifact_summary_zh": "依据权威档案的一句话概述",\n'
+        '  "global_visual_anchor_en": "融合权威视觉锚点的纯正向英文主体描述",\n'
+        '  "audit_negative_tags_en": "comma, separated, short, anti-hallucination, tags",\n'
+        '  "fact_vs_inference": {"verified_facts": ["..."], "reasonable_dramatization": ["..."]},\n'
+        '  "shots": [\n'
+        "    {\n"
+        '      "shot_id": 1,\n'
+        '      "shot_role": "artifact_introduction | craft_macro | historical_scene | climax_action | artifact_return",\n'
+        '      "shot_scale": "macro | close | medium | wide",\n'
+        '      "involves_artifact": true,\n'
+        '      "scene_summary_zh": "中文单镜画面与叙事说明",\n'
+        '      "key_entities": ["entity_tag"],\n'
+        '      "primary_motion": "concise English camera and subject motion",\n'
+        '      "prompt_en": "45-80 words strictly positive English T2V/I2V prompt",\n'
+        '      "evidence_source_ids": ["valid_source_id"]\n'
+        "    }\n"
+        "  ]\n"
+        "}"
+    )
+    user_prompt = (
+        f"User Request:\n{user_request}\n\n"
+        f"Target Artifact: {artifact['name_zh']} ({artifact['name_en']}, {artifact['dynasty']}, {artifact['museum']})\n"
+        f"Visual Anchor (EN): {artifact['visual_prompt_en']}\n"
+        f"Typical Historical Setting (ZH): {artifact.get('typical_setting', '')}\n"
+        f"Associated Figures & Attire (ZH): {artifact.get('associated_figures_and_attire', '')}\n"
+        f"Constraints to Enforce Positively: {json.dumps(artifact['negative_constraints'], ensure_ascii=False)}\n"
+        f"Anachronisms to Prevent Positively: {json.dumps(artifact['anachronism_warnings'], ensure_ascii=False)}\n"
+        f"Valid source_ids: {json.dumps(valid_sids, ensure_ascii=False)}\n\n"
+        f"Retrieved Evidence:\n{evidence_block}"
+    )
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+
+
+def build_no_rag_llm_messages(user_request: str, num_shots: int = 4) -> list[dict[str, str]]:
+    """Zero-KB baseline prompt using the exact same shot count & positive-only format (fair control)."""
+    system_prompt = (
+        "You are a cultural video storyboard planner. Based ONLY on the user's request (with no external museum database), "
+        f"design a {num_shots}-shot narrative video plan.\n"
+        "Formatting rules (for fair comparison on a 4-step non-CFG video model):\n"
+        "1. Write `prompt_en` in pure positive English (45–80 words per shot, zero 'no/without' clauses, one continuous shot per clip).\n"
+        "2. If you know an authoritative archaeological or historical citation ID, list it in `evidence_source_ids`; otherwise output `[]`.\n"
+        "3. Output strictly valid JSON:\n"
+        "{\n"
+        '  "artifact_summary_zh": "一句话概述文物外观、材质、年代与典故",\n'
+        '  "global_visual_anchor_en": "English visual description of the artifact",\n'
+        '  "audit_negative_tags_en": "comma, separated, negative, tags",\n'
+        '  "shots": [\n'
+        "    {\n"
+        '      "shot_id": 1,\n'
+        '      "shot_role": "shot_role",\n'
+        '      "shot_scale": "macro | close | medium | wide",\n'
+        '      "scene_summary_zh": "中文分镜描述",\n'
+        '      "primary_motion": "English camera and subject motion",\n'
+        '      "prompt_en": "45-80 words positive English video generation prompt",\n'
+        '      "evidence_source_ids": []\n'
+        "    }\n"
+        "  ]\n"
+        "}"
+    )
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_request},
+    ]
+
+
+def generate_grounded_plan_offline(
+    user_request: str,
+    knowledge_pack: dict,
+    use_shot_spec: bool = True,
+) -> dict[str, Any]:
+    """Deterministic zero-API grounded plan compilation."""
+    artifact = knowledge_pack["primary_artifact"]
+    if not artifact:
+        raise ValueError(knowledge_pack.get("unmatched_reason") or "No matching artifact retrieved from KB.")
+
+    spec = load_shot_spec(artifact["artifact_id"]) if use_shot_spec else None
+    source_shots = spec["shots"] if spec else artifact["suggested_shots"]
+    shots = compile_raw_shots(artifact, source_shots, spec=spec)
+    neg_tags = build_audit_negative_tags(artifact)
+
+    return {
+        "mode": "rag_offline_spec_plan" if spec else "rag_offline_kb_plan",
+        "user_request": user_request,
+        "shot_spec_version": spec.get("spec_version") if spec else None,
+        "target_artifact": {
+            "artifact_id": artifact["artifact_id"],
+            "name_zh": artifact["name_zh"],
+            "name_en": artifact["name_en"],
+            "dynasty": artifact["dynasty"],
+            "museum": artifact["museum"],
+        },
+        "global_constraints": {
+            "visual_anchor_en": artifact["visual_prompt_en"],
+            "negative_constraints": artifact["negative_constraints"],
+            "anachronism_warnings": artifact["anachronism_warnings"],
+            "negative_prompt_en": neg_tags,
+        },
+        "fact_vs_inference_audit": artifact["fact_vs_inference_boundary"],
+        "shots": shots,
+        "retrieved_evidence_ids": [c["chunk_id"] for c in knowledge_pack["evidence_chunks"]],
+        "sources": artifact["sources"],
+    }
+
+
+def generate_grounded_plan_llm(
+    user_request: str,
+    knowledge_pack: dict,
+    model: str | None = None,
+    target_shots: str = "3 or 4",
+) -> dict[str, Any]:
+    """Dynamic LLM-driven fine-grained planner wired directly into V3 compiler & KV router."""
+    artifact = knowledge_pack["primary_artifact"]
+    if not artifact:
+        raise ValueError(knowledge_pack.get("unmatched_reason") or "No matching artifact retrieved from KB.")
+
+    res = call_llm_json(build_rag_llm_messages(user_request, knowledge_pack, target_shots=target_shots), model=model)
+    parsed = res["parsed"]
+    llm_shots = parsed.get("shots") or []
+    if not llm_shots:
+        raise RuntimeError("LLM 返回的分镜列表为空。")
+
+    spec = load_shot_spec(artifact["artifact_id"])
+    compiled_shots = compile_raw_shots(artifact, llm_shots, spec=spec)
+    raw_neg = parsed.get("audit_negative_tags_en", "")
+    neg_tags = raw_neg if ("," in raw_neg and "." not in raw_neg) else build_audit_negative_tags(artifact)
+
+    return {
+        "mode": f"rag_llm_dynamic_plan ({res['model']})",
+        "user_request": user_request,
+        "shot_spec_version": "dynamic_llm_v3",
+        "llm_usage": res["usage"],
+        "artifact_summary_zh": parsed.get("artifact_summary_zh", ""),
+        "target_artifact": {
+            "artifact_id": artifact["artifact_id"],
+            "name_zh": artifact["name_zh"],
+            "name_en": artifact["name_en"],
+            "dynasty": artifact["dynasty"],
+            "museum": artifact["museum"],
+        },
+        "global_constraints": {
+            "visual_anchor_en": strip_negations(parsed.get("global_visual_anchor_en") or artifact["visual_prompt_en"])[0],
+            "negative_constraints": artifact["negative_constraints"],
+            "anachronism_warnings": artifact["anachronism_warnings"],
+            "negative_prompt_en": neg_tags,
+        },
+        "fact_vs_inference_audit": parsed.get("fact_vs_inference") or artifact["fact_vs_inference_boundary"],
+        "shots": compiled_shots,
+        "retrieved_evidence_ids": [c["chunk_id"] for c in knowledge_pack["evidence_chunks"]],
+        "sources": artifact["sources"],
+    }
+
+
+def generate_plan(
+    user_request: str,
+    knowledge_pack: dict,
+    planner_mode: str = "auto",
+    prefer_dynamic: bool = False,
+    model: str | None = None,
+) -> dict[str, Any]:
+    """Unified planner dispatcher: 'llm' | 'offline' | 'auto'."""
+    if planner_mode == "llm":
+        return generate_grounded_plan_llm(user_request, knowledge_pack, model=model)
+    if planner_mode == "offline":
+        return generate_grounded_plan_offline(user_request, knowledge_pack)
+    if prefer_dynamic and has_valid_llm_key():
+        return generate_grounded_plan_llm(user_request, knowledge_pack, model=model)
+    return generate_grounded_plan_offline(user_request, knowledge_pack)
+
+
+def export_causvid_bundle(plan: dict[str, Any], out_dir: Path = MANIFESTS_DIR) -> dict[str, Path]:
+    """Export CausVid-ready manifest JSON and line-delimited prompt TXT."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    aid = plan["target_artifact"]["artifact_id"]
+
+    manifest = {
+        "schema_version": "causvid_multishot_v2",
+        "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+        "planner_mode": plan.get("mode"),
+        "user_request": plan.get("user_request"),
+        "artifact_id": aid,
+        "artifact_name_zh": plan["target_artifact"]["name_zh"],
+        "artifact_name_en": plan["target_artifact"]["name_en"],
+        "dynasty": plan["target_artifact"]["dynasty"],
+        "shot_spec_version": plan.get("shot_spec_version"),
+        "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+        "global_visual_anchor_en": plan["global_constraints"]["visual_anchor_en"],
+        "global_negative_prompt_en": plan["global_constraints"]["negative_prompt_en"],
+        "negative_prompt_consumed_by_causvid": False,
+        "total_chunks": sum(s["chunk_count"] for s in plan["shots"]),
+        "estimated_total_duration_sec": round(sum(s["duration_sec"] for s in plan["shots"]), 1),
+        "shots": [
+            {
+                "shot_id": s["shot_id"],
+                "shot_role": s["shot_role"],
+                "shot_scale": s.get("shot_scale"),
+                "transition_type": s["transition_type"],
+                "kv_cache_policy": s["kv_cache_policy"],
+                "routing_reason": s.get("routing_reason"),
+                "chunk_count": s["chunk_count"],
+                "duration_sec": s["duration_sec"],
+                "reference_anchor_required": s["reference_anchor_required"],
+                "reference_image": s.get("reference_image"),
+                "reference_fit": s.get("reference_fit"),
+                "shot_prompt_en": s["shot_prompt_en"],
+                "negative_prompt_en": s["negative_prompt_en"],
+                "scene_summary_zh": s["scene_summary_zh"],
+                "evidence_source_ids": s["evidence_source_ids"],
+            }
+            for s in plan["shots"]
+        ],
+    }
+
+    manifest_path = out_dir / f"{aid}_causvid_manifest.json"
+    prompts_txt_path = out_dir / f"{aid}_causvid_prompts.txt"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    prompts_txt_path.write_text(
+        "\n".join(s["shot_prompt_en"] for s in plan["shots"]) + "\n",
+        encoding="utf-8",
+    )
+    return {"manifest": manifest_path, "prompts_txt": prompts_txt_path}
+
+
+def run_plan_comparison(
+    user_request: str,
+    knowledge_pack: dict[str, Any],
+    model: str | None = None,
+    out_dir: Path = PLAN_COMPARISONS_DIR,
+) -> dict[str, Path]:
+    """Run paired No-RAG vs V3 RAG planning under identical LLM & V3 positive-only formatting rules."""
+    artifact = knowledge_pack["primary_artifact"]
+    if not artifact:
+        raise ValueError(knowledge_pack.get("unmatched_reason") or "No matching artifact retrieved from KB.")
+
+    spec = load_shot_spec(artifact["artifact_id"])
+    num_shots = len(spec["shots"]) if spec else max(3, len(artifact.get("suggested_shots", [])))
+
+    print(f"[1/2] Calling LLM (RAG-Enhanced V3, {num_shots} shots)...", flush=True)
+    rag_plan = generate_grounded_plan_llm(
+        user_request, knowledge_pack, model=model, target_shots=str(num_shots)
+    )
+
+    print(f"[2/2] Calling LLM (No-RAG Baseline, {num_shots} shots)...", flush=True)
+    no_rag_res = call_llm_json(build_no_rag_llm_messages(user_request, num_shots=num_shots), model=model)
+    no_rag_parsed = no_rag_res["parsed"]
+    valid_source_ids = {s["source_id"] for s in artifact.get("sources", [])}
+
+    no_rag_shots = []
+    for i, s in enumerate(no_rag_parsed.get("shots") or []):
+        clean_prompt, _ = strip_negations(s.get("prompt_en", ""))
+        raw_cites = s.get("evidence_source_ids") or []
+        if isinstance(raw_cites, str):
+            raw_cites = [raw_cites]
+        # Ground-truth audit: count only citations that actually match authoritative KB source_ids
+        verified_cites = [c for c in raw_cites if c in valid_source_ids]
+        no_rag_shots.append(
+            {
+                "shot_id": i + 1,
+                "shot_role": s.get("shot_role", f"shot_{i + 1}"),
+                "shot_scale": s.get("shot_scale"),
+                "scene_summary_zh": s.get("scene_summary_zh", ""),
+                "primary_motion_en": s.get("primary_motion", ""),
+                "shot_prompt_en": clean_prompt,
+                "transition_type": "start" if i == 0 else "hard_cut",
+                "kv_cache_policy": "init_from_anchor" if i == 0 else "reset_kv_cache",
+                "claimed_citations": raw_cites,
+                "verified_source_ids": verified_cites,
+            }
+        )
+
+    aid = artifact["artifact_id"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / f"{aid}_plan_comparison.json"
+    md_path = out_dir / f"{aid}_plan_comparison.md"
+    ts = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    record = {
+        "schema_version": "plan_comparison_v3",
+        "created_at": ts,
+        "query": user_request,
+        "model": no_rag_res["model"],
+        "artifact_id": aid,
+        "artifact_name_zh": artifact["name_zh"],
+        "retrieved_evidence_ids": rag_plan["retrieved_evidence_ids"],
+        "no_rag": {
+            "artifact_summary_zh": no_rag_parsed.get("artifact_summary_zh", ""),
+            "global_visual_anchor_en": strip_negations(no_rag_parsed.get("global_visual_anchor_en", ""))[0],
+            "audit_negative_tags_en": no_rag_parsed.get("audit_negative_tags_en", ""),
+            "fact_vs_inference": None,
+            "usage": no_rag_res["usage"],
+            "shots": no_rag_shots,
+        },
+        "rag": {
+            "artifact_summary_zh": rag_plan.get("artifact_summary_zh", ""),
+            "global_visual_anchor_en": rag_plan["global_constraints"]["visual_anchor_en"],
+            "audit_negative_tags_en": rag_plan["global_constraints"]["negative_prompt_en"],
+            "fact_vs_inference": rag_plan["fact_vs_inference_audit"],
+            "usage": rag_plan.get("llm_usage", {}),
+            "shots": rag_plan["shots"],
+        },
+    }
+    json_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    fvi = record["rag"]["fact_vs_inference"] or {}
+    md_lines = [
+        f"# 知识增强分镜规划对比报告（V3 统一纯正向协议）：{artifact['name_zh']}",
+        "",
+        f"- **生成时间**：{ts}",
+        f"- **规划模型**：`{record['model']}`",
+        f"- **输入指令**：`{user_request}`",
+        f"- **检索命中**：`{aid}`（证据块：`{', '.join(record['retrieved_evidence_ids'])}`）",
+        "",
+        "## 一、核心维度对比",
+        "",
+        "| 维度 | Baseline（No-RAG 零外部知识） | Ours（RAG 知识增强 + V3 纯正向编译） |",
+        "| :--- | :--- | :--- |",
+        f"| **文物概述** | {record['no_rag']['artifact_summary_zh']} | {record['rag']['artifact_summary_zh']} |",
+        f"| **主体视觉锚点** | {record['no_rag']['global_visual_anchor_en']} | {record['rag']['global_visual_anchor_en']} |",
+        f"| **审计负向标签** | {record['no_rag']['audit_negative_tags_en']} | {record['rag']['audit_negative_tags_en']} |",
+        f"| **史实/推演边界拆分** | 无 | 有（{len(fvi.get('verified_facts', []))} 条史实 / {len(fvi.get('reasonable_dramatization', []))} 条合理演绎） |",
+        "",
+        "## 二、逐镜规划对比（同模型、同镜头数、同纯正向无 CFG 约束）",
+        "",
+        "### 1. Baseline（No-RAG）",
+        "```json",
+        json.dumps(record["no_rag"]["shots"], ensure_ascii=False, indent=2),
+        "```",
+        "",
+        "### 2. Ours（RAG + V3 编译路由）",
+        "```json",
+        json.dumps(record["rag"]["shots"], ensure_ascii=False, indent=2),
+        "```",
+    ]
+    md_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    return {"json": json_path, "markdown": md_path}
+
+
+# ---------------------------------------------------------------------------
+# 5. Unified CLI Entrypoint
+# ---------------------------------------------------------------------------
+
+
+def main() -> None:
+    load_dotenv()
+    parser = argparse.ArgumentParser(description="HeritageFlow Unified Narrative Planner & Protocol Compiler")
+    parser.add_argument("query", nargs="?", type=str, help="中文或英文文物叙事需求")
+    parser.add_argument("--top-k", type=int, default=4)
+    parser.add_argument(
+        "--planner",
+        choices=["auto", "llm", "offline"],
+        default="auto",
+        help="规划模式：auto（配好 API Key 时走 LLM 动态规划，否则离线编译）| llm | offline",
+    )
+    parser.add_argument(
+        "--compare-no-rag",
+        action="store_true",
+        help="同场运行 No-RAG 基线 vs RAG 知识增强规划对比，输出至 outputs/plan_comparisons/",
+    )
+    parser.add_argument(
+        "--export-manifest",
+        action="store_true",
+        help="将生成的规划导出为 outputs/manifests/<id>_causvid_manifest.json",
+    )
+    parser.add_argument(
+        "--export-all",
+        action="store_true",
+        help="批量编译导出全部已收录文物的基准 CausVid 多镜头清单至 outputs/manifests/",
+    )
+    parser.add_argument("--model", type=str, default=os.environ.get("LLM_MODEL", "deepseek-chat"))
+    args = parser.parse_args()
+
+    retriever = ArtifactHybridRetriever()
+
+    if args.export_all:
+        exported = []
+        for path in sorted(ARTIFACTS_DIR.glob("*.json")):
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            m = raw["metadata"]
+            q = f"请为{m['dynasty']}{m['name_zh']}设计多镜头历史叙事视频规划"
+            pack = retriever.get_knowledge_pack(q, top_k=args.top_k)
+            plan = generate_grounded_plan_offline(q, pack)
+            paths = export_causvid_bundle(plan)
+            exported.append(
+                {
+                    "artifact_id": plan["target_artifact"]["artifact_id"],
+                    "num_shots": len(plan["shots"]),
+                    "transitions": [s["transition_type"] for s in plan["shots"]],
+                    "manifest": str(paths["manifest"]),
+                }
+            )
+        print(json.dumps({"exported_count": len(exported), "items": exported}, ensure_ascii=False, indent=2))
+        return
+
+    if not args.query:
+        parser.error("请提供查询语句 query，或使用 --export-all。")
+
+    pack = retriever.get_knowledge_pack(args.query, top_k=args.top_k)
+    if not pack.get("primary_artifact"):
+        raise SystemExit(pack.get("unmatched_reason") or "未在知识库中检索到匹配文物。")
+
+    if args.compare_no_rag:
+        paths = run_plan_comparison(args.query, pack, model=args.model)
+        print(f"已完成同场 No-RAG vs RAG 规划对比：\n  JSON: {paths['json']}\n  MD:   {paths['markdown']}")
+        return
+
+    plan = generate_plan(
+        args.query,
+        pack,
+        planner_mode=args.planner,
+        prefer_dynamic=True,
+        model=args.model,
+    )
+    if args.export_manifest:
+        paths = export_causvid_bundle(plan)
+        print(f"已导出 CausVid 清单：{paths['manifest']}")
+
+    print(
+        json.dumps(
+            {
+                "planner_mode": plan["mode"],
+                "target_artifact": plan["target_artifact"],
+                "num_shots": len(plan["shots"]),
+                "retrieved_evidence_ids": plan["retrieved_evidence_ids"],
+                "shots_preview": [
+                    {
+                        "shot_id": s["shot_id"],
+                        "role": s["shot_role"],
+                        "scale": s.get("shot_scale"),
+                        "transition": s["transition_type"],
+                        "kv_policy": s["kv_cache_policy"],
+                        "ref_image": s.get("reference_image"),
+                        "summary": s["scene_summary_zh"],
+                        "prompt_en": s["shot_prompt_en"],
+                    }
+                    for s in plan["shots"]
+                ],
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

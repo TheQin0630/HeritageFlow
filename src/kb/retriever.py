@@ -268,6 +268,22 @@ class ArtifactHybridRetriever:
         results.sort(key=lambda x: (x["score"], x["bm25_score"]), reverse=True)
         return results[:top_k]
 
+    def _is_direct_entity_mention(self, query: str, rec: dict) -> bool:
+        """True if query directly names the artifact ID, Chinese/English title, or any known alias."""
+        q_low = query.lower()
+        m = rec["metadata"]
+        terms = [rec["artifact_id"], m["name_zh"], m["name_en"], *m.get("aliases", [])]
+        for t in terms:
+            t_low = t.strip().lower()
+            if len(t_low) >= 2 and t_low in q_low:
+                return True
+        # Also check 2+ char core nouns after stripping dynasty prefix (e.g. "银壶", "跪射武士俑")
+        short_zh = m["name_zh"]
+        for prefix in ("鎏金", "东汉", "西汉", "秦始皇陵", "王希孟", "唐三彩", "三星堆", "直裾"):
+            short_zh = short_zh.replace(prefix, "")
+        short_zh = short_zh.strip("《》")
+        return len(short_zh) >= 2 and short_zh in query
+
     def get_knowledge_pack(
         self,
         query: str,
@@ -275,11 +291,19 @@ class ArtifactHybridRetriever:
         mode: str = "hybrid",
         dynasty: Optional[str] = None,
         museum: Optional[str] = None,
+        min_vector_score: float = 0.15,
+        min_bm25_score: float = 26.0,
     ) -> dict:
-        """Assemble a video-generation-ready knowledge pack from retrieved chunks."""
+        """Assemble a video-generation-ready knowledge pack with out-of-KB confidence gating."""
         hits = self.search(query=query, top_k=top_k, mode=mode, dynasty=dynasty, museum=museum)
         if not hits:
-            return {"query": query, "primary_artifact": None, "evidence_chunks": []}
+            return {
+                "query": query,
+                "matched": False,
+                "unmatched_reason": f"未检索到任何与『{query}』相关的文物记录。",
+                "primary_artifact": None,
+                "evidence_chunks": [],
+            }
 
         votes: dict[str, float] = {}
         for h in hits:
@@ -287,8 +311,39 @@ class ArtifactHybridRetriever:
         primary_id = max(votes, key=votes.get)
         rec = self.artifacts[primary_id]
 
+        primary_hits = [h for h in hits if h["artifact_id"] == primary_id]
+        max_vec = max((h["vector_score"] for h in primary_hits), default=0.0)
+        max_bm25 = max((h["bm25_score"] for h in primary_hits), default=0.0)
+        direct_hit = self._is_direct_entity_mention(query, rec)
+
+        if not direct_hit and (max_vec < min_vector_score or max_bm25 < min_bm25_score):
+            cand_name = rec["metadata"]["name_zh"]
+            return {
+                "query": query,
+                "matched": False,
+                "confidence": {
+                    "direct_entity_mention": False,
+                    "max_vector_score": round(max_vec, 4),
+                    "max_bm25_score": round(max_bm25, 2),
+                    "closest_candidate": primary_id,
+                },
+                "unmatched_reason": (
+                    f"知识库当前未收录与『{query}』匹配的文物（最相近库内候选为『{cand_name}』，"
+                    f"语义匹配度 {max_vec:.3f} < 阈值 {min_vector_score}）。"
+                    f"请先运行 `python3 -m src.kb.ingest_artifact` 一键入库该文物。"
+                ),
+                "primary_artifact": None,
+                "evidence_chunks": [],
+            }
+
         return {
             "query": query,
+            "matched": True,
+            "confidence": {
+                "direct_entity_mention": direct_hit,
+                "max_vector_score": round(max_vec, 4),
+                "max_bm25_score": round(max_bm25, 2),
+            },
             "primary_artifact": {
                 "artifact_id": primary_id,
                 "name_zh": rec["metadata"]["name_zh"],
@@ -296,6 +351,8 @@ class ArtifactHybridRetriever:
                 "dynasty": rec["metadata"]["dynasty"],
                 "museum": rec["metadata"]["collection_museum"],
                 "visual_prompt_en": rec["visual_spec"]["visual_prompt_en"],
+                "typical_setting": rec["historical_context"]["typical_setting"],
+                "associated_figures_and_attire": rec["historical_context"]["associated_figures_and_attire"],
                 "negative_constraints": rec["visual_spec"]["negative_constraints"],
                 "anachronism_warnings": rec["historical_context"]["anachronism_warnings"],
                 "fact_vs_inference_boundary": rec["narrative_cues"]["fact_vs_inference_boundary"],

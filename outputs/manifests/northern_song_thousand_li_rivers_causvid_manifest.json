@@ -1,6 +1,8 @@
 {
   "schema_version": "causvid_multishot_v2",
   "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为北宋王希孟《千里江山图》设计多镜头历史叙事视频规划",
   "artifact_id": "northern_song_thousand_li_rivers",
   "artifact_name_zh": "王希孟《千里江山图》",
   "artifact_name_en": "A Panorama of Rivers and Mountains (Qianli Jiangshan Tu) by Wang Ximeng",
@@ -45,7 +47,7 @@
       "reference_anchor_required": false,
       "reference_image": null,
       "reference_fit": null,
-      "shot_prompt_en": "Cinematic live-action scene inside a Northern Song timber pavilion with refined ink-wash style interiors, figures in Song round-collar robes and soft futou caps: slow sweeping horizontal pan and gentle fly-through across layered mineral-green mountains, drifting mist, and a tiny boat gliding on the tranquil river. Warm candlelight, wide-to-medium cinematic framing, vivid natural motion.",
+      "shot_prompt_en": "Cinematic live-action scene through a living Northern Song blue-and-green mineral-pigment landscape painting world with layered azurite and malachite mountain peaks, wooden bridge, and misty river: slow sweeping horizontal pan and gentle fly-through across layered mineral-green mountains, drifting mist, and a tiny boat gliding on the tranquil river. Luminous diffused morning mist over mineral-green peaks, wide-to-medium cinematic framing, vivid natural motion.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, neon lights, cyberpunk, Ming or Qing dynasty red wall yellow glazed roof",
       "scene_summary_zh": "《千里江山图》长卷缓缓展开并幻化为立体流动的青绿山河：镜头穿行于石青石绿叠翠峰峦、木构长桥与薄雾江面之间，孤舟轻荡。",
       "evidence_source_ids": [

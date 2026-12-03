@@ -5,7 +5,7 @@ Five-layer repository structure:
   data/     -> Read-only source-of-truth assets (schema, artifacts, reference images, eval queries)
   src/      -> Core Python packages (kb, planner, engine, evaluation)
   scripts/  -> Environment provisioning & operational shell scripts
-  outputs/  -> Generated indices, compiled manifests, ablation reports, and video runs
+  outputs/  -> Generated indices, compiled manifests, plan comparisons, and video runs
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ INDEX_DIR: Path = OUTPUTS_DIR / "index"
 CHUNKS_PATH: Path = INDEX_DIR / "chunks.jsonl"
 INDEX_STATS_PATH: Path = INDEX_DIR / "index_stats.json"
 MANIFESTS_DIR: Path = OUTPUTS_DIR / "manifests"
-ABLATION_REPORTS_DIR: Path = OUTPUTS_DIR / "ablation_reports"
+PLAN_COMPARISONS_DIR: Path = OUTPUTS_DIR / "plan_comparisons"
 VIDEOS_DIR: Path = OUTPUTS_DIR / "videos"
 
 

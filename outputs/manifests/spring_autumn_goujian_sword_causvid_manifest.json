@@ -1,6 +1,8 @@
 {
   "schema_version": "causvid_multishot_v2",
   "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为春秋晚期越王勾践剑设计多镜头历史叙事视频规划",
   "artifact_id": "spring_autumn_goujian_sword",
   "artifact_name_zh": "越王勾践剑",
   "artifact_name_en": "Sword of Goujian, King of Yue",
@@ -44,7 +46,7 @@
       "reference_anchor_required": true,
       "reference_image": null,
       "reference_fit": null,
-      "shot_prompt_en": "Historical Chinese Spring and Autumn period scene featuring Late Spring and Autumn period bronze Sword of Goujian, 55.7cm long, gleaming golden-bronze blade covered in crisp dark diamond-shaped geometric patterns, two vertical lines of archaic bird-worm seal script near the guard, bronze guard inlaid with blue glass and turquoise, flanged disc pommel with fine concentric rings, razor-sharp uncorroded edge: molten bronze poured into clay molds, transitioning to a slow unsheathing of the gleaming sword. Spring and Autumn bronze-age ritual hall, figures in shenyi robes, smooth cinematic camera movement, natural physics, filmic color grading.",
+      "shot_prompt_en": "Historical Chinese Spring and Autumn period scene inside an ancient Spring and Autumn bronze sword-casting workshop with glowing charcoal furnaces, terracotta casting molds, and craftsmen in coarse hemp tunics, featuring Late Spring and Autumn period bronze Sword of Goujian, 55.7cm long, gleaming golden-bronze blade covered in crisp dark diamond-shaped geometric patterns, two vertical lines of archaic bird-worm seal script near the guard, bronze guard inlaid with blue glass and turquoise, flanged disc pommel with fine concentric rings, razor-sharp uncorroded edge: molten bronze poured into clay molds, transitioning to a slow unsheathing of the gleaming sword. Fiery molten-bronze glow and rising embers, smooth cinematic camera movement, natural physics, filmic color grading.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
       "scene_summary_zh": "春秋铸剑坊炉火通明，炽热青铜熔液缓缓注入陶范，随后寒光闪耀的青铜剑自漆木鞘中缓缓抽出。",
       "evidence_source_ids": [

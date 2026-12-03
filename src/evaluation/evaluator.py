@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Automatic evaluation suite for Artifact RAG retrieval & narrative plan ablation."""
+"""Automatic evaluation suite for HeritageFlow retrieval & V3 narrative plan comparisons."""
+
+from __future__ import annotations
 
 import argparse
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -11,7 +12,8 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.kb.retriever import ArtifactHybridRetriever
-from src.paths import ABLATION_REPORTS_DIR as ABLATION_DIR, EVAL_QUERIES_PATH
+from src.paths import EVAL_QUERIES_PATH, PLAN_COMPARISONS_DIR
+from src.planner.planner import strip_negations
 
 
 def evaluate_retrieval(backend: str = "tfidf", top_k: int = 5) -> dict:
@@ -41,14 +43,12 @@ def evaluate_retrieval(backend: str = "tfidf", top_k: int = 5) -> dict:
             else:
                 misses.append({"qid": item["qid"], "expected": expected_aid, "got": hit_aids[:3]})
 
-            # Check if top-3 contains both expected artifact and expected aspect
             if any(
                 h["artifact_id"] == expected_aid and h["chunk_type"].startswith(expected_aspect)
                 for h in hits[:3]
             ):
                 aspect_hit3 += 1
 
-            # MRR@top_k (artifact level)
             rr = 0.0
             for rank, aid in enumerate(hit_aids, 1):
                 if aid == expected_aid:
@@ -70,69 +70,64 @@ def evaluate_retrieval(backend: str = "tfidf", top_k: int = 5) -> dict:
 
 
 def _check_tag_format(neg_prompt: str) -> bool:
-    """True if negative_prompt_en is formatted as comma-separated diffusion tags (not sentences)."""
-    if not neg_prompt:
-        return False
-    return "." not in neg_prompt and "," in neg_prompt
+    return bool(neg_prompt) and "." not in neg_prompt and "," in neg_prompt
 
 
-def audit_ablation_markdown_reports() -> list[dict]:
-    """Parse existing *_ablation.md reports and compute quantitative quality metrics."""
+def audit_plan_comparisons() -> list[dict]:
+    """Audit structured *_plan_comparison.json files under outputs/plan_comparisons/."""
     rows = []
-    if not ABLATION_DIR.exists():
+    if not PLAN_COMPARISONS_DIR.exists():
         return rows
 
-    for md_path in sorted(ABLATION_DIR.glob("*_ablation.md")):
-        text = md_path.read_text(encoding="utf-8")
-        json_blocks = re.findall(r"```json\n(.*?)\n```", text, flags=re.DOTALL)
-        if len(json_blocks) < 2:
-            continue
-        no_rag_shots = json.loads(json_blocks[0])
-        rag_shots = json.loads(json_blocks[1])
+    for jp in sorted(PLAN_COMPARISONS_DIR.glob("*_plan_comparison.json")):
+        rec = json.loads(jp.read_text(encoding="utf-8"))
+        no_rag_shots = rec.get("no_rag", {}).get("shots", [])
+        rag_shots = rec.get("rag", {}).get("shots", [])
 
-        def citation_rate(shots: list[dict]) -> float:
+        def verified_citation_rate(shots: list[dict], key: str) -> float:
             if not shots:
                 return 0.0
-            cited = 0
-            for s in shots:
-                c = s.get("evidence_citation")
-                if isinstance(c, list) and len(c) > 0:
-                    cited += 1
-                elif isinstance(c, str) and c.strip().lower() not in {"", "none", "无"}:
-                    cited += 1
+            cited = sum(1 for s in shots if s.get(key))
             return round(cited / len(shots), 4)
 
-        def avg_prompt_words(shots: list[dict]) -> float:
+        def avg_words(shots: list[dict]) -> float:
             if not shots:
                 return 0.0
-            return round(sum(len(s.get("prompt_en", "").split()) for s in shots) / len(shots), 1)
+            return round(sum(len(s.get("shot_prompt_en", "").split()) for s in shots) / len(shots), 1)
 
-        neg_match = re.search(r"\|\s*\*\*负向防幻觉约束\*\*\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|", text)
-        rag_neg_str = neg_match.group(2) if neg_match else ""
-        fact_match = re.search(r"\|\s*\*\*事实/演绎边界显式拆分\*\*\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|", text)
-        rag_fact_split = bool(fact_match and "有" in fact_match.group(2))
+        def positive_only_rate(shots: list[dict]) -> float:
+            if not shots:
+                return 0.0
+            clean_cnt = sum(1 for s in shots if not strip_negations(s.get("shot_prompt_en", ""))[1])
+            return round(clean_cnt / len(shots), 4)
+
+        fvi = rec.get("rag", {}).get("fact_vs_inference") or {}
+        has_fact_split = bool(fvi.get("verified_facts") and fvi.get("reasonable_dramatization"))
+        neg_tags = rec.get("rag", {}).get("audit_negative_tags_en", "")
 
         rows.append(
             {
-                "report": md_path.name,
-                "no_rag_citation_rate": citation_rate(no_rag_shots),
-                "rag_citation_rate": citation_rate(rag_shots),
-                "no_rag_avg_prompt_words": avg_prompt_words(no_rag_shots),
-                "rag_avg_prompt_words": avg_prompt_words(rag_shots),
-                "rag_fact_boundary_explicit": rag_fact_split,
-                "rag_neg_tag_format_ok": _check_tag_format(rag_neg_str),
+                "artifact_id": rec.get("artifact_id", jp.stem),
+                "num_shots": len(rag_shots),
+                "no_rag_verified_cite": verified_citation_rate(no_rag_shots, "verified_source_ids"),
+                "rag_verified_cite": verified_citation_rate(rag_shots, "evidence_source_ids"),
+                "no_rag_avg_words": avg_words(no_rag_shots),
+                "rag_avg_words": avg_words(rag_shots),
+                "rag_positive_only": positive_only_rate(rag_shots),
+                "fact_split": has_fact_split,
+                "neg_tag_ok": _check_tag_format(neg_tags),
             }
         )
     return rows
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate Artifact RAG retrieval and ablation reports")
+    parser = argparse.ArgumentParser(description="Evaluate HeritageFlow retrieval and V3 narrative plan comparisons")
     parser.add_argument("--backend", type=str, default="tfidf", choices=["tfidf", "bge-m3", "openai"])
     args = parser.parse_args()
 
     ret_eval = evaluate_retrieval(backend=args.backend)
-    print(f"=== Retrieval Ablation Benchmark (backend={ret_eval['backend']}, N=15 queries) ===")
+    print(f"=== Retrieval Benchmark (backend={ret_eval['backend']}, N=15 queries) ===")
     print("| Mode | Recall@1 | Recall@3 | Aspect-Hit@3 | MRR@5 |")
     print("| :--- | :---: | :---: | :---: | :---: |")
     for mode, m in ret_eval["results"].items():
@@ -141,17 +136,17 @@ def main() -> None:
             f"{m['aspect_hit_at_3']:.2%} | {m['mrr_at_5']:.4f} |"
         )
 
-    plan_audit = audit_ablation_markdown_reports()
+    plan_audit = audit_plan_comparisons()
     if plan_audit:
-        print("\n=== DeepSeek Narrative Plan Ablation Audit ===")
-        print("| Report | No-RAG Citation | RAG Citation | No-RAG Avg Words | RAG Avg Words | Fact Split | Neg Tag Format |")
-        print("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
+        print("\n=== Unified V3 Narrative Plan Comparison Audit (No-RAG vs RAG) ===")
+        print("| Artifact | Shots | No-RAG Verified Cite | RAG Verified Cite | No-RAG Words | RAG Words | Positive-Only | Fact Split | Neg Tags |")
+        print("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for r in plan_audit:
             print(
-                f"| `{r['report']}` | {r['no_rag_citation_rate']:.0%} | {r['rag_citation_rate']:.0%} | "
-                f"{r['no_rag_avg_prompt_words']} | {r['rag_avg_prompt_words']} | "
-                f"{'Yes' if r['rag_fact_boundary_explicit'] else 'No'} | "
-                f"{'OK' if r['rag_neg_tag_format_ok'] else 'Sentence'} |"
+                f"| `{r['artifact_id']}` | {r['num_shots']} | {r['no_rag_verified_cite']:.0%} | "
+                f"{r['rag_verified_cite']:.0%} | {r['no_rag_avg_words']} | {r['rag_avg_words']} | "
+                f"{r['rag_positive_only']:.0%} | {'Yes' if r['fact_split'] else 'No'} | "
+                f"{'OK' if r['neg_tag_ok'] else 'Fail'} |"
             )
 
 

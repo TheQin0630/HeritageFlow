@@ -1,6 +1,8 @@
 {
   "schema_version": "causvid_multishot_v2",
   "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为唐代（盛唐）唐三彩载乐骆驼俑设计多镜头历史叙事视频规划",
   "artifact_id": "tang_sancai_camel_musicians",
   "artifact_name_zh": "唐三彩载乐骆驼俑",
   "artifact_name_en": "Tang Sancai Glazed Pottery Camel Carrying Musicians",
@@ -44,7 +46,7 @@
       "reference_anchor_required": false,
       "reference_image": null,
       "reference_fit": null,
-      "shot_prompt_en": "Cinematic live-action scene inside a grand Tang Dynasty timber palace hall with carved bracket sets and silk lanterns, court figures in black silk futou caps and vermilion round-collar Tang robes: camel walks steadily through Chang'an market while musicians strum pipa and konghou and the central dancer sways. Warm candlelight, wide-to-medium cinematic framing, vivid natural motion.",
+      "shot_prompt_en": "Cinematic live-action scene along a bustling open-air Tang Dynasty Chang'an Western Market boulevard lined with timber shopfronts, hanging silk banners, and townspeople in round-collar Tang robes: camel walks steadily through Chang'an market while musicians strum pipa and konghou and the central dancer sways. Warm golden afternoon sunlight, natural outdoor shadows, wide-to-medium cinematic framing, vivid natural motion.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
       "scene_summary_zh": "盛唐长安西市大道上，高大双峰骆驼稳步前行，驼背乐团齐奏琵琶、箜篌、笙与横笛，中央女乐伎翩然歌咏。",
       "evidence_source_ids": [

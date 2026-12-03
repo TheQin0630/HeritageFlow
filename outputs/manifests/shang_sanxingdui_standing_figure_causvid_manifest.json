@@ -1,6 +1,8 @@
 {
   "schema_version": "causvid_multishot_v2",
   "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为商代晚期（古蜀文明）三星堆青铜大立人像设计多镜头历史叙事视频规划",
   "artifact_id": "shang_sanxingdui_standing_figure",
   "artifact_name_zh": "三星堆青铜大立人像",
   "artifact_name_en": "Sanxingdui Bronze Standing Figure",
@@ -44,7 +46,7 @@
       "reference_anchor_required": true,
       "reference_image": null,
       "reference_fit": null,
-      "shot_prompt_en": "Historical Chinese Shang Dynasty scene featuring Sanxingdui Bronze Standing Figure from Late Shang ancient Shu civilization, monumental 2.62m tall hollow-cast dark verdigris bronze statue, wearing a tall floral crown and three-layered left-lapel robe covered in dragon and taotie motifs, stern face with prominent arched brows and wide eyes, oversized hands held in empty circular grips in front of the chest (one higher, one lower), standing barefoot with anklets atop a high square pedestal supported by four mythical beast heads: slow wide pull-back as ceremonial incense smoke and golden sunbeams drift across the bronze figure. Shang Dynasty rammed-earth ritual hall with bronze vessels and torchlight, figures in simple woven tunics with bronze ornaments, smooth cinematic camera movement, natural physics, filmic color grading.",
+      "shot_prompt_en": "Historical Chinese Shang Dynasty scene atop an open-air Ancient Shu stepped rammed-earth ritual altar surrounded by mountain mist, towering bronze sacred tree silhouette, and ceremonial offerings, featuring Sanxingdui Bronze Standing Figure from Late Shang ancient Shu civilization, monumental 2.62m tall hollow-cast dark verdigris bronze statue, wearing a tall floral crown and three-layered left-lapel robe covered in dragon and taotie motifs, stern face with prominent arched brows and wide eyes, oversized hands held in empty circular grips in front of the chest (one higher, one lower), standing barefoot with anklets atop a high square pedestal supported by four mythical beast heads: slow wide pull-back as ceremonial incense smoke and golden sunbeams drift across the bronze figure. Golden sunbeams piercing drifting mountain mist and ceremonial smoke, smooth cinematic camera movement, natural physics, filmic color grading.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
       "scene_summary_zh": "苍茫云雾与祭坛火光之中，青铜大立人像巍然矗立于高台之上，远处青铜神树剪影若隐若现，微尘与烟霭缓缓升腾。",
       "evidence_source_ids": [

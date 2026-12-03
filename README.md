@@ -26,18 +26,18 @@ HeritageFlow/
 │
 ├── src/                              # 【3. 核心算法源码层】模块化 Python 包
 │   ├── paths.py                      # 全仓统一路径常量中心
-│   ├── kb/                           # 知识库校验、分块构建与混合检索（validate_kb, build_index, retriever）
-│   ├── planner/                      # 纯正向分镜协议编译与 DeepSeek 消融（plan_generator, ablation_compare, sanitizer）
+│   ├── kb/                           # 知识库校验、分块构建、混合检索（带未收录拦截）与半自动入库（validate_kb, build_index, retriever, ingest_artifact）
+│   ├── planner/                      # 统一叙事规划与 V3 纯正向协议编译、No-RAG 对比引擎（planner）
 │   ├── engine/                       # 内核级 KV-Cache 多镜头路由引擎与抽帧工具（causvid_multishot_engine, make_contact_sheets）
 │   └── evaluation/                   # 检索基准评测与规划审计打分（evaluator）
-│
+
 ├── scripts/                          # 【4. 运维部署脚本层】
 │   └── setup_causvid_server.sh       # GPU 服务器 CausVid 环境与权重初始化脚本
-│
+
 └── outputs/                          # 【5. 编译产物与实验报告层】
     ├── index/                        # 分块检索索引（chunks.jsonl，61 条）与词表统计
     ├── manifests/                    # 编译导出的下游 CausVid 多镜头路由协议包（manifest JSON + prompts TXT）
-    ├── ablation_reports/             # DeepSeek No-RAG vs RAG 规划消融对比报告与基线数据
+    ├── plan_comparisons/             # DeepSeek No-RAG vs RAG V3 规划对比报告与结构化数据
     └── videos/                       # 仓内默认视频输出目录（默认忽略大体积视频文件）
 ```
 
@@ -63,23 +63,26 @@ HeritageFlow/
 ```bash
 cd /Users/theqin/XDU/毕业设计/HeritageFlow
 
-# 1. 端到端一键生成（本地检索编译 -> 自动选空闲 GPU -> 拉回成片、抽帧总览图与规范 README）
-python3 run_demo.py --query "唐代鎏金舞马衔杯纹银壶"                  # 默认跑完整方法 Ours（约 2 分钟）
-python3 run_demo.py --artifact tang_gilt_silver_ewer --mode ablation # 跑全套 4 组受控消融（约 8 分钟）
-python3 run_demo.py --list-artifacts                                 # 查看全部 12 件文物 ID
-python3 run_demo.py --list-servers                                   # 查看已配置服务器 / 本机 GPU 模式
+# 1. 端到端一键生成（本地检索 + 动态细粒度规划 + 自动选空闲 GPU + 拉回成片与规范 README）
+python3 run_demo.py --query "请为唐代鎏金舞马衔杯纹银壶生成视频，重点微距展示纯银胎体与局部鎏金工艺"  # 自动调 DeepSeek 按提问动态规划分镜与路由
+python3 run_demo.py --artifact tang_gilt_silver_ewer --mode ablation                                    # 走固化精调规格跑全套 4 组受控消融
+python3 run_demo.py --query "西汉长信宫灯右袖导烟原理" --planner offline                                # 强制离线零 API 编译
+python3 run_demo.py --list-artifacts                                                                    # 查看全部已收录文物 ID
 
-# 2. 知识库校验与检索索引重建
+# 2. 半自动扩充新文物入库（输入权威史料文本 + 可选参考图 -> 自动生成 JSON + Schema 校验 + 重建索引）
+python3 -m src.kb.ingest_artifact --name "后母戊鼎" --source-file museum_intro.txt --ref-images img1.jpg
+
+# 3. 知识库校验与检索索引重建
 python3 -m src.kb.validate_kb && python3 -m src.kb.build_index
 
-# 3. 检索消融评测（BM25 / Dense / Hybrid）与 DeepSeek 规划审计
+# 4. 检索消融评测（BM25 / Dense / Hybrid）与 DeepSeek 规划审计
 python3 -m src.evaluation.evaluator
 
-# 4. 批量编译导出全部 12 件文物的下游 CausVid 多镜头协议清单（输出至 outputs/manifests/）
-python3 -m src.planner.plan_generator --export-all-causvid
+# 5. 批量编译导出全部 12 件文物的下游 CausVid 多镜头协议清单（输出至 outputs/manifests/）
+python3 -m src.planner --export-all
 
-# 5. 运行 DeepSeek No-RAG vs RAG 规划消融对比（需在 .env 配置 API Key，输出至 outputs/ablation_reports/）
-python3 -m src.planner.ablation_compare "请为西汉长信宫灯生成3镜头历史叙事视频分镜"
+# 6. 运行 DeepSeek No-RAG vs RAG V3 规划对比（需在 .env 配置 API Key，输出至 outputs/plan_comparisons/）
+python3 -m src.planner --compare-no-rag "请为西汉长信宫灯生成3镜头历史叙事视频分镜"
 ```
 
 ## 变更记录（Changelog）

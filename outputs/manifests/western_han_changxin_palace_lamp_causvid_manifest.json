@@ -1,6 +1,8 @@
 {
   "schema_version": "causvid_multishot_v2",
   "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "planner_mode": "rag_offline_kb_plan",
+  "user_request": "请为西汉长信宫灯设计多镜头历史叙事视频规划",
   "artifact_id": "western_han_changxin_palace_lamp",
   "artifact_name_zh": "长信宫灯",
   "artifact_name_en": "Changxin Palace Gilt Bronze Lamp",
@@ -44,7 +46,7 @@
       "reference_anchor_required": true,
       "reference_image": null,
       "reference_fit": null,
-      "shot_prompt_en": "Historical Chinese Western Han Dynasty scene featuring Western Han Dynasty Changxin Palace gilt bronze lamp, 48cm tall, gleaming warm antique gold-plated bronze sculpture of a serene kneeling palace maid wearing a wide-sleeved Han quju robe and headscarf, left hand holding a circular oil lamp dish with two sliding curved bronze shade plates, right arm gracefully raised so the hollow wide sleeve arches over the flame as an internal smoke-channeling chimney connected to her hollow body: curved bronze shade slides smoothly to redirect light while a delicate wisp of smoke drifts upward into the hollow bronze sleeve. Western Han palace hall with lacquered red-and-black timber, figures in layered quju robes with wide sleeves, smooth cinematic camera movement, natural physics, filmic color grading.",
+      "shot_prompt_en": "Historical Chinese Western Han Dynasty scene inside a quiet Western Han lacquered chamber at night with bamboo slips on a low lacquered wood table, featuring Western Han Dynasty Changxin Palace gilt bronze lamp, 48cm tall, gleaming warm antique gold-plated bronze sculpture of a serene kneeling palace maid wearing a wide-sleeved Han quju robe and headscarf, left hand holding a circular oil lamp dish with two sliding curved bronze shade plates, right arm gracefully raised so the hollow wide sleeve arches over the flame as an internal smoke-channeling chimney connected to her hollow body: curved bronze shade slides smoothly to redirect light while a delicate wisp of smoke drifts upward into the hollow bronze sleeve. Warm flickering oil-lamp glow in clean smoke-free air, smooth cinematic camera movement, natural physics, filmic color grading.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
       "scene_summary_zh": "一双古装素手轻轻转动弧形灯罩改变光照角度，微距镜头清晰捕捉到一缕轻烟顺着上扬的宽大右袖徐徐吸入宫女体内，室内空气澄澈无烟。",
       "evidence_source_ids": [

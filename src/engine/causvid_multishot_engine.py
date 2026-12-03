@@ -43,7 +43,7 @@ NUM_LATENT_FRAMES = 21  # -> 81 pixel frames (~5 s @ 16 fps)
 FPS = 16
 
 try:
-    from src.planner.sanitizer import strip_negations
+    from src.planner.planner import strip_negations
 except ImportError:
     # Standalone fallback when uploaded as a single file onto a remote GPU worker.
     _NEGATION_CLAUSE = re.compile(
@@ -244,11 +244,17 @@ def load_shots(
 
     no_rag = []
     if ablation is not None:
-        for i, s in enumerate(ablation["no_rag"]["parsed"]["shots"]):
+        raw_no_rag = (
+            ablation.get("no_rag", {}).get("shots")
+            or ablation.get("no_rag", {}).get("parsed", {}).get("shots")
+            or []
+        )
+        for i, s in enumerate(raw_no_rag):
             sid = s.get("shot_id", i + 1)
+            raw_p = s.get("shot_prompt_en") or f"{s.get('prompt_en', '')} {s.get('motion_en', '')}".strip()
             no_rag.append({
                 "shot_id": sid,
-                "prompt_en": clean("no_rag", sid, f"{s['prompt_en']} {s.get('motion_en', '')}".strip()),
+                "prompt_en": clean("no_rag", sid, raw_p),
                 "transition_type": "start" if i == 0 else "hard_cut",
                 "kv_cache_policy": "init_from_anchor" if i == 0 else "reset_kv_cache",
             })
@@ -286,7 +292,13 @@ RUNS = {
 def main() -> None:
     parser = argparse.ArgumentParser(description="CausVid multi-shot comparison engine (V3)")
     parser.add_argument("--manifest", required=True, help="Compiled CausVid manifest (causvid_multishot_v2)")
-    parser.add_argument("--ablation-json", default=None, help="DeepSeek ablation JSON (required only for 01_baseline_no_rag)")
+    parser.add_argument(
+        "--plan-comparison-json",
+        "--ablation-json",
+        dest="plan_comparison_json",
+        default=None,
+        help="Plan comparison JSON containing No-RAG baseline shots (required only for 01_baseline_no_rag)",
+    )
     parser.add_argument("--ref-root", default=None, help="Optional root directory containing <artifact_id>/<image> reference images")
     parser.add_argument("--config-path", default="configs/wan_causal_dmd.yaml")
     parser.add_argument("--checkpoint-folder", default="checkpoints/causvid_1.3b/autoregressive_checkpoint")
@@ -301,14 +313,14 @@ def main() -> None:
 
     torch.set_grad_enabled(False)
     manifest_path = Path(args.manifest).resolve()
-    ablation_path = Path(args.ablation_json) if args.ablation_json else None
+    comparison_path = Path(args.plan_comparison_json) if args.plan_comparison_json else None
     ref_root = Path(args.ref_root).expanduser().resolve() if args.ref_root else None
     needs_ref = any(RUNS[r][2] for r in args.runs)
     no_rag_shots, rag_shots, sanitize_log = load_shots(
-        manifest_path, ablation_path, ref_root=ref_root, require_ref_exists=needs_ref
+        manifest_path, comparison_path, ref_root=ref_root, require_ref_exists=needs_ref
     )
     if "01_baseline_no_rag" in args.runs and not no_rag_shots:
-        raise ValueError("01_baseline_no_rag requires --ablation-json pointing to an existing DeepSeek ablation JSON.")
+        raise ValueError("01_baseline_no_rag requires --plan-comparison-json pointing to a valid *_plan_comparison.json.")
     shot_sets = {"no_rag": no_rag_shots, "rag": rag_shots}
 
     print("Loading CausVid InferencePipeline once...", flush=True)
