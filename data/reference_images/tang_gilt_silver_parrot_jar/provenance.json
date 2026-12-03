@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_gilt_silver_parrot_jar",
+  "name_zh": "唐鎏金鹦鹉纹提梁银罐",
+  "updated_at": "2026-12-03T23:53:04",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/tang_gilt_silver_parrot_jar/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Gilt_silver_bottle_with_a_handle_and_parrot_patterns.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Gilt_silver_bottle_with_a_handle_and_parrot_patterns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Gilt_silver_bottle_with_a_handle_and_parrot_patterns.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Gilt silver bottle with a handle and parrot patterns.jpg",
+      "artist_or_institution": "Original uploader was Mountain at zh.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "width": 600,
+      "height": 800,
+      "size_bytes": 61861,
+      "sha256": "06fe0072e3b590643ba8f84730859fc8abf7a599dda9092b7b6d3b829d7f0110",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:53:04"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

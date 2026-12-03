@@ -38,6 +38,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.kb.retriever import ArtifactHybridRetriever
+from src.kb.taxonomy import normalize_category, read_image_dimensions
 from src.paths import (
     ARTIFACTS_DIR,
     ENV_PATH,
@@ -266,6 +267,59 @@ _IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 _SHOT_INDEX_RE = re.compile(r"^shot[_-]?(\d+)(?:[^0-9]|$)", flags=re.IGNORECASE)
 _OVERVIEW_HINTS = ("full", "front", "whole", "overview", "intro", "wide", "main", "01")
 _DETAIL_HINTS = ("detail", "macro", "close", "closeup", "relief", "part", "return", "craft", "pattern", "motif")
+
+
+SHOT_ARCHETYPES_PATH: Path = SHOT_SPECS_DIR / "_archetypes" / "category_archetypes.json"
+_ARCHETYPES_CACHE: dict[str, Any] | None = None
+
+
+def load_category_archetype(category_raw: str) -> dict[str, Any] | None:
+    """Load the V4 category-level shot archetype (two-layer inheritance base)."""
+    global _ARCHETYPES_CACHE
+    if _ARCHETYPES_CACHE is None:
+        if SHOT_ARCHETYPES_PATH.exists():
+            _ARCHETYPES_CACHE = json.loads(SHOT_ARCHETYPES_PATH.read_text(encoding="utf-8")).get("archetypes", {})
+        else:
+            _ARCHETYPES_CACHE = {}
+    cat_norm = normalize_category(category_raw)
+    return _ARCHETYPES_CACHE.get(cat_norm)
+
+
+def _match_archetype_role_profile(
+    archetype: dict[str, Any] | None, role_low: str, idx: int, total: int
+) -> dict[str, Any]:
+    """Map a shot's role/index to its category archetype profile."""
+    if not archetype:
+        return {}
+    profiles = archetype.get("role_profiles") or {}
+    if idx == 0:
+        return profiles.get("artifact_introduction", {})
+    if "return" in role_low or (total >= 3 and idx == total - 1 and any(k in role_low for k in ("artifact", "macro", "detail"))):
+        return profiles.get("artifact_return", {})
+    if any(k in role_low for k in ("climax", "action", "ritual_action", "restoration")):
+        return profiles.get("climax_action", {})
+    return profiles.get("historical_context", {})
+
+
+def infer_reference_fit(
+    rel_ref: str | None,
+    shot: dict[str, Any],
+    archetype: dict[str, Any] | None,
+    idx: int,
+    total: int,
+) -> str:
+    """Choose pad vs crop using explicit spec, image aspect ratio (>=2.0 wide scrolls -> crop), and category archetype."""
+    if shot.get("reference_fit") in {"pad", "crop"}:
+        return str(shot["reference_fit"])
+    if rel_ref:
+        img_path = REFERENCE_IMAGES_DIR / rel_ref
+        if img_path.exists() and img_path.is_file():
+            w, h = read_image_dimensions(img_path.read_bytes())
+            if w > 0 and h > 0 and (w / float(h)) >= 2.0:
+                return "crop"
+    if archetype and archetype.get("default_reference_fit") in {"pad", "crop"}:
+        return str(archetype["default_reference_fit"])
+    return _default_fit_for_shot(shot, idx, total)
 
 
 def load_shot_spec(artifact_id: str) -> dict | None:
@@ -709,6 +763,10 @@ def compile_raw_shots(
     default_source_id = next(iter(valid_source_ids), "kb_record")
     ref_pool = discover_reference_images(artifact["artifact_id"], spec=spec)
     shot_named_refs = _index_shot_named_refs(ref_pool)
+    archetype = load_category_archetype(
+        (spec or {}).get("archetype") or artifact.get("category_norm") or artifact.get("category", "")
+    )
+    archetype_id = archetype.get("archetype_id") if archetype else None
 
     first_shot_entities = set(raw_shots[0].get("key_entities", [])) if raw_shots else set()
     compiled: list[dict[str, Any]] = []
@@ -776,10 +834,18 @@ def compile_raw_shots(
                 )
                 if picked_ref:
                     shot_copy["reference_image"] = picked_ref
-                    shot_copy.setdefault("reference_fit", picked_fit or "pad")
                     auto_pick_count += 1
 
+        role_profile = _match_archetype_role_profile(archetype, role_low, idx, total)
+        if not shot_copy.get("shot_scale") and role_profile.get("shot_scale"):
+            shot_copy["shot_scale"] = role_profile["shot_scale"]
+        if not shot_copy.get("camera_motion_budget") and role_profile.get("camera_motion_budget"):
+            shot_copy["camera_motion_budget"] = role_profile["camera_motion_budget"]
+
         if shot_copy.get("reference_image"):
+            shot_copy["reference_fit"] = infer_reference_fit(
+                shot_copy["reference_image"], shot_copy, archetype, idx, total
+            )
             last_used_ref = shot_copy["reference_image"]
 
         transition_type, kv_cache_policy, ref_anchor, routing_reason = _infer_transition_and_kv_policy(
@@ -790,8 +856,27 @@ def compile_raw_shots(
             has_reference=bool(shot_copy.get("reference_image")),
             explicit_reference=explicit_reference,
         )
+        kv_override = shot_copy.get("kv_carry_policy_override")
+        if kv_override in {"continuous", "hard_cut", "reanchor_reference"} and idx > 0:
+            if kv_override == "continuous":
+                transition_type, kv_cache_policy, routing_reason = "continuous", "keep_and_decay_kv", "explicit V4 spec override: continuous"
+            elif kv_override == "hard_cut":
+                transition_type, kv_cache_policy, routing_reason = "hard_cut", "reset_kv_cache", "explicit V4 spec override: hard_cut"
+            elif kv_override == "reanchor_reference" and shot_copy.get("reference_image"):
+                transition_type, kv_cache_policy, ref_anchor, routing_reason = (
+                    "return_to_artifact",
+                    "reanchor_reference",
+                    True,
+                    "explicit V4 spec override: reanchor_reference",
+                )
+
+        eff_default_latents = (
+            int(role_profile["num_latent_frames"])
+            if (default_latent_frames == DEFAULT_SHOT_LATENT_FRAMES and role_profile.get("num_latent_frames"))
+            else default_latent_frames
+        )
         num_latent_frames = _normalize_num_latent_frames(
-            shot_copy.get("num_latent_frames"), default=default_latent_frames
+            shot_copy.get("num_latent_frames"), default=eff_default_latents
         )
         chunk_count = num_latent_frames // DEFAULT_LATENTS_PER_BLOCK
         duration_sec = estimate_shot_duration_sec(num_latent_frames)
@@ -809,6 +894,8 @@ def compile_raw_shots(
                 "shot_id": idx + 1,
                 "shot_role": shot_copy.get("shot_role", f"shot_{idx + 1}"),
                 "shot_scale": shot_copy.get("shot_scale"),
+                "camera_motion_budget": shot_copy.get("camera_motion_budget") or "medium",
+                "archetype_id": archetype_id,
                 "scene_summary_zh": shot_copy.get("scene_summary_zh") or shot_copy.get("scene_summary") or shot_copy.get("scene_zh", ""),
                 "key_entities": shot_copy.get("key_entities", []),
                 "primary_motion_en": shot_copy.get("primary_motion") or shot_copy.get("motion_en", ""),
@@ -1102,6 +1189,8 @@ def export_causvid_bundle(plan: dict[str, Any], out_dir: Path = MANIFESTS_DIR) -
                 "shot_id": s["shot_id"],
                 "shot_role": s["shot_role"],
                 "shot_scale": s.get("shot_scale"),
+                "camera_motion_budget": s.get("camera_motion_budget", "medium"),
+                "archetype_id": s.get("archetype_id"),
                 "transition_type": s["transition_type"],
                 "kv_cache_policy": s["kv_cache_policy"],
                 "routing_reason": s.get("routing_reason"),
@@ -1128,6 +1217,47 @@ def export_causvid_bundle(plan: dict[str, Any], out_dir: Path = MANIFESTS_DIR) -
         encoding="utf-8",
     )
     return {"manifest": manifest_path, "prompts_txt": prompts_txt_path}
+
+
+def save_plan_as_shot_spec(
+    plan: dict[str, Any],
+    out_path: Path | None = None,
+    category_zh: str | None = None,
+) -> Path:
+    """Persist a compiled (e.g. LLM-generated) plan as a deterministic V4 shot spec JSON."""
+    aid = plan["target_artifact"]["artifact_id"]
+    target = out_path or (SHOT_SPECS_DIR / f"{aid}.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    spec_shots = []
+    for s in plan.get("shots", []):
+        entry: dict[str, Any] = {
+            "shot_id": s["shot_id"],
+            "shot_role": s["shot_role"],
+            "shot_scale": s.get("shot_scale") or "medium",
+            "num_latent_frames": s.get("num_latent_frames", DEFAULT_SHOT_LATENT_FRAMES),
+            "camera_motion_budget": s.get("camera_motion_budget") or "medium",
+            "scene_summary_zh": s.get("scene_summary_zh", ""),
+            "key_entities": s.get("key_entities", []),
+            "primary_motion": s.get("primary_motion_en", ""),
+            "prompt_en": strip_negations(s.get("shot_prompt_en", ""))[0],
+            "evidence_source_ids": s.get("evidence_source_ids", []),
+        }
+        if s.get("reference_image"):
+            entry["reference_image"] = s["reference_image"]
+            entry["reference_fit"] = s.get("reference_fit") or "pad"
+        spec_shots.append(entry)
+
+    payload: dict[str, Any] = {
+        "artifact_id": aid,
+        "spec_version": "v4",
+        "archetype": normalize_category(category_zh or "") if category_zh else None,
+        "notes_zh": f"由 HeritageFlow Planner ({plan.get('mode', 'unknown')}) 固化生成的 V4 可复现镜头规格。",
+        "shots": spec_shots,
+    }
+    if not payload["archetype"]:
+        payload.pop("archetype", None)
+    target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return target
 
 
 def run_plan_comparison(
@@ -1290,6 +1420,11 @@ def main() -> None:
         help=f"单镜默认潜帧数（需为 3 的倍数，默认 {DEFAULT_SHOT_LATENT_FRAMES} -> 81 帧约 5.06s）",
     )
     parser.add_argument("--model", type=str, default=os.environ.get("LLM_MODEL", "deepseek-chat"))
+    parser.add_argument(
+        "--save-shot-spec",
+        action="store_true",
+        help="将当前生成的规划固化写入 configs/shot_specs/<artifact_id>.json（V4 规格闭环）",
+    )
     args = parser.parse_args()
 
     retriever = ArtifactHybridRetriever()
@@ -1342,6 +1477,10 @@ def main() -> None:
     if args.export_manifest:
         paths = export_causvid_bundle(plan)
         print(f"已导出 CausVid 清单：{paths['manifest']}")
+    if args.save_shot_spec:
+        cat_raw = pack["primary_artifact"].get("category_norm") or pack["primary_artifact"].get("category", "")
+        spec_path = save_plan_as_shot_spec(plan, category_zh=cat_raw)
+        print(f"已固化 V4 镜头规格：{spec_path}")
 
     print(
         json.dumps(

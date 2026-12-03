@@ -1,0 +1,254 @@
+{
+  "schema_version": "shot_spec_archetypes_v4",
+  "notes_zh": "HeritageFlow V4 器物类别镜头语法模板（两层继承基座：artifact spec > category archetype > KB default）。全库 60 件文物按标准 8 大器物类别自动继承镜头景别、时长（num_latent_frames）、运镜强度预算（camera_motion_budget）与参考图适配策略（reference_fit），避免为单件文物逐一硬编码。",
+  "archetypes": {
+    "金银器": {
+      "archetype_id": "gold_silver_vessel",
+      "default_reference_fit": "pad",
+      "lighting_style_en": "dark museum background, soft directional side light emphasizing gilded chasing and brushed metal luster",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "medium",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow steady dolly-in while the metal vessel remains still and upright"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "smooth cinematic tracking shot inside a warm candlelit court hall"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "gentle slow-motion medium close-up with natural exposure"
+        },
+        "artifact_return": {
+          "shot_scale": "macro",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "very slow camera pull-back from fine gilded relief while the artifact stays still"
+        }
+      }
+    },
+    "青铜器": {
+      "archetype_id": "bronze_ritual",
+      "default_reference_fit": "pad",
+      "lighting_style_en": "solemn dark museum gallery lighting, raking side key light highlighting ancient bronze patina and cast relief",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "wide",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow stately tracking glide emphasizing monumental bronze silhouette and patina"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 24,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "solemn cinematic wide shot in a torchlit ancient ritual hall or frontier landscape"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "focused medium close-up capturing ritual action or dynamic motion"
+        },
+        "artifact_return": {
+          "shot_scale": "macro",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow gentle pull-back from cast inscriptions and bronze relief details"
+        }
+      }
+    },
+    "陶俑雕塑": {
+      "archetype_id": "terracotta_sculpture",
+      "default_reference_fit": "pad",
+      "lighting_style_en": "warm archaeological gallery lighting, soft key light modeling sculpted facial expression and armor texture",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "medium",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow vertical tilt-up from base details to sculpted expression while the figurine stays still"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "grounded live-action wide shot capturing historical formation or workshop scene"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "steady medium close-up capturing poised human gesture and authentic period attire"
+        },
+        "artifact_return": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow steady pull-back settling back onto the museum terracotta figure"
+        }
+      }
+    },
+    "书画法帖": {
+      "archetype_id": "scroll_painting",
+      "default_reference_fit": "crop",
+      "lighting_style_en": "soft diffused archival museum illumination preserving mineral pigments, ink washes and aged silk grain",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "medium",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow horizontal scroll pan from right to left across silk and ink brushwork"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 24,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "poetic atmospheric wide shot translating painted landscape or court scene into living depth"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "delicate close-up of figures, calligraphy strokes or misty peaks gently coming alive"
+        },
+        "artifact_return": {
+          "shot_scale": "macro",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow pull-back revealing collector seals and aged silk scroll surface"
+        }
+      }
+    },
+    "陶瓷器": {
+      "archetype_id": "ceramic",
+      "default_reference_fit": "pad",
+      "lighting_style_en": "clean softbox museum lighting revealing smooth glaze luster, crackle lines and painted motifs",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "medium",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow gentle arc around the porcelain vessel highlighting glaze sheen and silhouette"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "warm atmospheric scene of imperial kiln craftsmanship or refined tea and banquet setting"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "intimate close-up of kiln glow, brush painting or glazed vessel in use"
+        },
+        "artifact_return": {
+          "shot_scale": "macro",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow steady pull-back from glazed surface details back to the complete vessel"
+        }
+      }
+    },
+    "玉器": {
+      "archetype_id": "jade_carving",
+      "default_reference_fit": "pad",
+      "lighting_style_en": "subtle translucent rim lighting against dark velvet museum backdrop showcasing jade translucency and incised carvings",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "medium",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow steady dolly-in revealing translucent jade sheen and finely carved contours"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "solemn ancient ceremonial or imperial court scene with warm natural light"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "quiet close-up emphasizing ritual reverence and carved jade symbolism"
+        },
+        "artifact_return": {
+          "shot_scale": "macro",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "very slow pull-back from microscopic jade carving lines"
+        }
+      }
+    },
+    "漆木纺织": {
+      "archetype_id": "lacquer_textile",
+      "default_reference_fit": "pad",
+      "lighting_style_en": "low-lux conservation museum lighting preserving delicate silk weave, crimson-black lacquer sheen and fine embroidery",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "medium",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow delicate glide across woven threads or painted lacquer surfaces"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "warm period interior scene showcasing silk garments, lacquerware or Silk Road caravan context"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "gentle slow-motion close-up of flowing silk drape or lacquered ritual instrument"
+        },
+        "artifact_return": {
+          "shot_scale": "macro",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow pull-back from woven inscriptions or lacquer motifs"
+        }
+      }
+    },
+    "石刻杂项": {
+      "archetype_id": "stone_carving",
+      "default_reference_fit": "crop",
+      "lighting_style_en": "oblique raking architectural light bringing out high-relief stone chisel depth and weathered mineral texture",
+      "role_profiles": {
+        "artifact_introduction": {
+          "shot_scale": "medium",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow lateral pan across carved stone relief emphasizing sculptural depth"
+        },
+        "historical_context": {
+          "shot_scale": "wide",
+          "num_latent_frames": 24,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "epic wide historical scene rooted in monumental architecture or frontier battlefield"
+        },
+        "climax_action": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "medium",
+          "camera_grammar_en": "dramatic medium close-up echoing the carved posture and expression"
+        },
+        "artifact_return": {
+          "shot_scale": "close",
+          "num_latent_frames": 21,
+          "camera_motion_budget": "low",
+          "camera_grammar_en": "slow steady pull-back returning to the weathered stone monument"
+        }
+      }
+    }
+  }
+}

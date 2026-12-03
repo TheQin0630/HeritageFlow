@@ -22,7 +22,7 @@ from src.kb.taxonomy import (
     normalize_category,
     normalize_dynasty,
 )
-from src.paths import ARTIFACTS_DIR, DATA_DIR, ROOT, SCHEMA_PATH
+from src.paths import ARTIFACTS_DIR, DATA_DIR, REFERENCE_IMAGES_DIR, ROOT, SCHEMA_PATH, SHOT_SPECS_DIR
 
 EXTENDED_CORPUS_DIR = DATA_DIR / "corpus_extended"
 
@@ -126,6 +126,65 @@ def _validate_extended_corpus(strict_ook: bool) -> tuple[int, int]:
                     file_ok += 1
         print(f"  [{'OK' if file_bad == 0 else 'FAIL'}] {jf.name:34s} | valid={file_ok}, invalid={file_bad}")
     return total, bad
+
+
+def validate_shot_specs(strict_authentic_images: bool = True) -> tuple[int, list[str]]:
+    """Validate V4 category archetypes and all per-artifact shot_specs JSON files."""
+    from src.planner.planner import strip_negations
+
+    errors: list[str] = []
+    archetypes_path = SHOT_SPECS_DIR / "_archetypes" / "category_archetypes.json"
+    if archetypes_path.exists():
+        arch_data = json.loads(archetypes_path.read_text(encoding="utf-8"))
+        arch_map = arch_data.get("archetypes", {})
+        missing_cats = [c for c in CANONICAL_CATEGORIES if c not in arch_map]
+        if missing_cats:
+            errors.append(f"category_archetypes.json missing canonical categories: {missing_cats}")
+    else:
+        errors.append(f"Missing category archetypes file: {archetypes_path}")
+
+    spec_files = sorted(p for p in SHOT_SPECS_DIR.glob("*.json") if p.is_file())
+    for sp in spec_files:
+        spec = json.loads(sp.read_text(encoding="utf-8"))
+        aid = spec.get("artifact_id", sp.stem)
+        art_fp = ARTIFACTS_DIR / f"{aid}.json"
+        if not art_fp.exists():
+            errors.append(f"{sp.name}: unknown artifact_id '{aid}'")
+            continue
+        art_rec = json.loads(art_fp.read_text(encoding="utf-8"))
+        valid_sids = {s["source_id"] for s in art_rec.get("metadata", {}).get("sources", [])}
+        shots = spec.get("shots") or []
+        if not shots:
+            errors.append(f"{sp.name}: empty shots list")
+            continue
+        for i, sh in enumerate(shots, 1):
+            prompt = sh.get("prompt_en", "")
+            if not prompt:
+                errors.append(f"{sp.name} shot #{i}: missing prompt_en")
+            else:
+                _, removed = strip_negations(prompt)
+                if removed:
+                    errors.append(f"{sp.name} shot #{i}: negation tokens in prompt_en: {removed}")
+            lf = sh.get("num_latent_frames")
+            if lf is not None and (not isinstance(lf, int) or lf < 3 or lf % 3 != 0):
+                errors.append(f"{sp.name} shot #{i}: num_latent_frames must be positive multiple of 3, got {lf}")
+            mb = sh.get("camera_motion_budget")
+            if mb is not None and mb not in {"low", "medium", "high"}:
+                errors.append(f"{sp.name} shot #{i}: invalid camera_motion_budget '{mb}'")
+            cites = sh.get("evidence_source_ids") or []
+            bad_cites = [c for c in cites if c not in valid_sids]
+            if not cites or bad_cites:
+                errors.append(f"{sp.name} shot #{i}: invalid/missing evidence_source_ids {bad_cites or '(empty)'}")
+            ref_rel = sh.get("reference_image")
+            if ref_rel:
+                ref_fp = REFERENCE_IMAGES_DIR / ref_rel
+                if not ref_fp.exists():
+                    errors.append(f"{sp.name} shot #{i}: reference_image not found: {ref_rel}")
+                elif strict_authentic_images:
+                    markers = detect_ai_image_markers(ref_fp.read_bytes())
+                    if markers:
+                        errors.append(f"{sp.name} shot #{i}: AI markers in {ref_rel}: {markers}")
+    return len(spec_files), errors
 
 
 def main() -> int:
@@ -246,6 +305,15 @@ def main() -> int:
         if ext_bad > 0:
             has_error = True
         print(f"Extended Tier-3 Summary: records={ext_total}, invalid={ext_bad}")
+
+    spec_cnt, spec_errs = validate_shot_specs(strict_authentic_images=args.strict_authentic_images)
+    if spec_errs:
+        has_error = True
+        print(f"Shot Specs Validation: FAILED ({len(spec_errs)} errors across {spec_cnt} specs)")
+        for e in spec_errs:
+            print(f"  - {e}")
+    else:
+        print(f"Shot Specs Validation: OK ({spec_cnt} artifact specs + 8 category archetypes)")
 
     return 1 if has_error else 0
 

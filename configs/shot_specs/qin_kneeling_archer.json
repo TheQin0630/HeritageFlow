@@ -1,0 +1,60 @@
+{
+  "artifact_id": "qin_kneeling_archer",
+  "spec_version": "v4",
+  "archetype": "陶俑雕塑",
+  "notes_zh": "秦始皇陵跪射武士俑 V4 编译规格（跨朝代/陶俑雕塑代表作），采用纯正向英文描述与经目检核验的博物馆真品图锚定首尾镜。",
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "artifact_introduction",
+      "shot_scale": "medium",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "low",
+      "scene_summary_zh": "博物馆展柜柔光下，秦始皇陵跪射武士俑右膝跪地、左腿蹲曲，镜头由甲片与鞋底针脚缓缓上摇至专注神态。",
+      "key_entities": ["qin_kneeling_archer"],
+      "primary_motion": "slow steady vertical tilt-up from the kneeling warrior's armor plates to his focused terracotta face while the statue stays still",
+      "reference_image": "qin_kneeling_archer/authentic_01_wikimedia_commons.jpg",
+      "reference_fit": "pad",
+      "prompt_en": "Museum documentary medium shot of the Qin Dynasty terracotta kneeling archer statue on a dark gallery pedestal: right knee kneeling on the ground, left leg bent upright, square leather-style terracotta armor plates laced over the chest and shoulders, topknot hair tied to the right side, calm focused expression gazing left. Warm gallery side light highlighting fine earthen clay texture and subtle traces of mineral pigment. Slow steady vertical tilt-up toward his face while the statue stays still.",
+      "evidence_source_ids": ["bmy_archer", "pit2_report"]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "historical_context_transition",
+      "shot_scale": "wide",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "medium",
+      "scene_summary_zh": "战国末至秦代军阵实景：黄土高坡薄雾晨光中，秦军弓弩兵阵整齐列队，立射与跪射武士身着深色战袍与札甲协同备射。",
+      "key_entities": ["qin_kneeling_archer", "standing_archers"],
+      "primary_motion": "disciplined Qin crossbowmen take kneeling and standing firing stances in synchronized formation",
+      "prompt_en": "Cinematic live-action wide shot on a misty loess plateau at dawn: a disciplined Qin Dynasty crossbow formation of soldiers wearing dark lacquered lamellar armor plates over deep green and vermilion robes, topknots tied neatly on their heads. Front-rank warriors kneel steadily on their right knees while rear-rank soldiers stand upright behind them, both ranks aiming wooden crossbows with bronze trigger mechanisms forward in unison. Crisp morning light, dust drifting across the earth, slow lateral tracking shot.",
+      "evidence_source_ids": ["pit2_report"]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "climax_action",
+      "shot_scale": "close",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "medium",
+      "scene_summary_zh": "近景特写：跪射武士双手紧握青铜弩机木弩，目光沉静锁定左前方，扣动扳机瞬间箭矢疾射而出。",
+      "key_entities": ["qin_kneeling_archer", "qin_crossbow"],
+      "primary_motion": "the kneeling archer holds his breath, steadies the wooden crossbow and releases a bronze-tipped bolt",
+      "prompt_en": "Medium close-up of a Qin Dynasty kneeling archer in dark lacquered lamellar armor plates and vermilion neck trim: hands gripping a finely crafted wooden crossbow fitted with a bronze trigger mechanism, eyes calm and focused toward the left, steady breathing before releasing the bowstring cleanly in gentle slow motion. Soft sunlit haze in the background with blurred standing crossbowmen, cinematic natural color.",
+      "evidence_source_ids": ["bmy_archer", "pit2_report"]
+    },
+    {
+      "shot_id": 4,
+      "shot_role": "artifact_return",
+      "shot_scale": "close",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "low",
+      "scene_summary_zh": "回归博物馆真品：静谧展厅中跪射武士俑侧面近景，镜头缓慢拉远，凝固两千年前的秦军风骨。",
+      "key_entities": ["qin_kneeling_archer"],
+      "primary_motion": "very slow camera pull-back from the terracotta kneeling archer while the statue remains still",
+      "reference_image": "qin_kneeling_archer/authentic_02_wikimedia_commons.jpg",
+      "reference_fit": "pad",
+      "prompt_en": "Museum documentary close-up of the Qin Dynasty terracotta kneeling archer statue from a three-quarter angle in a quiet dark exhibition hall: weathered grey-brown terracotta surface, layered square armor plates across the torso and back, poised kneeling posture preserved intact. Soft directional gallery lighting, very slow steady camera pull-back while the statue remains completely still.",
+      "evidence_source_ids": ["bmy_archer"]
+    }
+  ]
+}

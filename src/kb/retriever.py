@@ -423,6 +423,8 @@ class ArtifactHybridRetriever:
                 "name_zh": rec["metadata"]["name_zh"],
                 "name_en": rec["metadata"]["name_en"],
                 "dynasty": rec["metadata"]["dynasty"],
+                "category": rec["metadata"].get("category", ""),
+                "category_norm": rec["metadata"].get("category_norm", ""),
                 "museum": rec["metadata"]["collection_museum"],
                 "visual_prompt_en": rec["visual_spec"]["visual_prompt_en"],
                 "typical_setting": rec["historical_context"]["typical_setting"],

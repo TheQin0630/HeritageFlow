@@ -30,6 +30,13 @@
         "institution_or_author": "陕西省博物馆",
         "type": "archaeological_report",
         "url": ""
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "唐鎏金鹦鹉纹提梁银罐 博物馆实拍图档案",
+        "institution_or_author": "Original uploader was Mountain at zh.wikipedia",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Gilt_silver_bottle_with_a_handle_and_parrot_patterns.jpg"
       }
     ]
   },
@@ -154,7 +161,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_gilt_silver_parrot_jar/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

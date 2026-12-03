@@ -22,6 +22,13 @@
         "institution_or_author": "辽宁省博物馆",
         "type": "museum_official",
         "url": "https://www.lnmuseum.com.cn/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "唐周昉《簪花仕女图》 博物馆实拍图档案",
+        "institution_or_author": "Zhou Fang",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Zhou_Fang._Court_Ladies_Wearing_Flowered_Headdresses._(46x180)_Liaoning_Provincial_Museum,_Shenyang..jpg"
       }
     ]
   },
@@ -153,7 +160,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_zhou_fang_court_ladies_flowers/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

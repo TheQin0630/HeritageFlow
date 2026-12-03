@@ -1,0 +1,26 @@
+{
+  "artifact_id": "yuan_underglaze_red_yuhuchun_vase",
+  "name_zh": "元釉里红缠枝牡丹纹玉壶春瓶",
+  "updated_at": "2026-12-04T00:07:36",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/yuan_underglaze_red_yuhuchun_vase/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Inner_Mongolia_Museum_red_and_white_glazed_vase_A.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Inner_Mongolia_Museum_red_and_white_glazed_vase_A.jpg/1920px-Inner_Mongolia_Museum_red_and_white_glazed_vase_A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Inner_Mongolia_Museum_red_and_white_glazed_vase_A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Inner Mongolia Museum red and white glazed vase A.jpg",
+      "artist_or_institution": "BabelStone",
+      "license": "CC BY-SA 3.0",
+      "width": 1920,
+      "height": 2945,
+      "size_bytes": 1127770,
+      "sha256": "80b820c36f308d9bc8cda4da00362154de55a2bceb65834cb696439c1ef007a0",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-04T00:07:36"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

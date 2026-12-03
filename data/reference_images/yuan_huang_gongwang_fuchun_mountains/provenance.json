@@ -1,24 +1,24 @@
 {
   "artifact_id": "yuan_huang_gongwang_fuchun_mountains",
   "name_zh": "元黄公望《富春山居图》（无用师卷）",
-  "updated_at": "2026-12-03T19:23:42",
+  "updated_at": "2026-12-03T23:53:14",
   "images": [
     {
       "filename": "authentic_01_wikimedia_commons.jpg",
       "rel_path": "data/reference_images/yuan_huang_gongwang_fuchun_mountains/authentic_01_wikimedia_commons.jpg",
       "source_adapter": "wikimedia_commons",
-      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Dwelling_in_the_Fuchun_Mountains_(first_half).JPG",
-      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Dwelling_in_the_Fuchun_Mountains_%28first_half%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Dwelling_in_the_Fuchun_Mountains_%28first_half%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-      "title": "File:Dwelling in the Fuchun Mountains (first half).JPG",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Dwelling_in_the_Fuchun_Mountains_(second_half).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dwelling_in_the_Fuchun_Mountains_%28second_half%29.jpg/1920px-Dwelling_in_the_Fuchun_Mountains_%28second_half%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Dwelling_in_the_Fuchun_Mountains_%28second_half%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Dwelling in the Fuchun Mountains (second half).jpg",
       "artist_or_institution": "Huang Gongwang",
       "license": "Public domain",
-      "width": 1472,
-      "height": 787,
-      "size_bytes": 600053,
-      "sha256": "818b3f554e93531f1f6f71eb2dcdef7274af3083c8d9438a89aeb49acff889ad",
+      "width": 1920,
+      "height": 66,
+      "size_bytes": 53250,
+      "sha256": "acbbcf84f8167a5177e792d5f72e672987fdffe83f6467231c2582fb9c93a9ce",
       "ai_marker_check": "passed",
-      "fetched_at": "2026-12-03T19:23:42"
+      "fetched_at": "2026-12-03T23:53:14"
     }
   ],
   "quarantined_ai_files": [],

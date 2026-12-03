@@ -1,0 +1,60 @@
+{
+  "artifact_id": "han_galloping_horse",
+  "spec_version": "v4",
+  "archetype": "青铜器",
+  "notes_zh": "东汉铜奔马 V4 编译规格（东汉 · 青铜雕塑代表作），采用纯正向英文描述与甘肃省博真品图锚定首尾镜。",
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "artifact_introduction",
+      "shot_scale": "medium",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "low",
+      "scene_summary_zh": "暗色展柜低角度侧面特写东汉铜奔马，柔和轮廓光勾勒三足腾空、右后蹄轻踏飞鸟的经典力学平衡。",
+      "key_entities": ["bronze_galloping_horse", "flying_bird_base"],
+      "primary_motion": "slow low-angle arc around the bronze galloping horse emphasizing its single-hoof balance on the flying bird while the sculpture stays still",
+      "reference_image": "han_galloping_horse/authentic_01_wikipedia_zh_commons.jpg",
+      "reference_fit": "pad",
+      "prompt_en": "Museum documentary medium shot of the Eastern Han Dynasty Bronze Galloping Horse sculpture on a dark museum plinth: a sleek green-patinated bronze steed with head raised, mouth open, tail streaming back, three hooves lifted mid-air while its right rear hoof rests lightly atop a small outstretched flying bird. Soft rim and side lighting against a dark museum background, slow gentle low-angle arc emphasizing the aerodynamic bronze silhouette while the sculpture stays completely still.",
+      "evidence_source_ids": ["gansumuseum_horse", "leitai_report"]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "historical_context_transition",
+      "shot_scale": "wide",
+      "num_latent_frames": 24,
+      "camera_motion_budget": "high",
+      "scene_summary_zh": "苍茫河西走廊戈壁与远方汉代土筑烽燧背景下，一匹矫健骏马昂首疾驰，飞鸟自低空掠过。",
+      "key_entities": ["galloping_horse", "flying_bird"],
+      "primary_motion": "high-speed lateral tracking shot of a powerful unmounted steed galloping across the sunlit Hexi Corridor desert",
+      "prompt_en": "Cinematic live-action wide shot across the vast golden Gobi desert of the Hexi Corridor under late-afternoon sun, distant rammed-earth Han Dynasty beacon towers standing along the horizon: a powerful dark-bay steed with flowing mane and tail gallops at full speed across the open gravel plain, kicking up fine sunlit dust clouds as a swift wild bird swoops low beside its hooves. Dynamic smooth lateral tracking shot, epic natural light.",
+      "evidence_source_ids": ["gansumuseum_horse", "leitai_report"]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "climax_action",
+      "shot_scale": "close",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "medium",
+      "scene_summary_zh": "慢动作低角度近景：骏马三蹄腾空的飞跃瞬间，右后蹄凌空掠过展翅回眸的飞鸟，呼应青铜雕塑经典定格。",
+      "key_entities": ["galloping_horse", "flying_bird"],
+      "primary_motion": "low-angle slow-motion tracking shot capturing the horse suspended mid-stride above a swooping bird",
+      "prompt_en": "Low-angle cinematic slow-motion close-up in golden desert sunlight: a galloping horse stretches into full airborne stride with three hooves lifted off the ground, muscles rippling under a glossy coat, while a small swift bird glides with outstretched wings just beneath its right rear hoof, turning its head back in mid-flight. Warm backlit dust particles shimmering in the air, crisp natural motion.",
+      "evidence_source_ids": ["gansumuseum_horse"]
+    },
+    {
+      "shot_id": 4,
+      "shot_role": "artifact_return",
+      "shot_scale": "close",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "low",
+      "scene_summary_zh": "回归博物馆真品：东汉铜奔马柔和展柜光影近景，镜头缓慢拉远定格丝路骏影。",
+      "key_entities": ["bronze_galloping_horse", "flying_bird_base"],
+      "primary_motion": "very slow camera pull-back from the bronze galloping horse sculpture while it stays still",
+      "reference_image": "han_galloping_horse/authentic_02_wikimedia_commons.jpg",
+      "reference_fit": "pad",
+      "prompt_en": "Museum documentary close-up of the Eastern Han Dynasty Bronze Galloping Horse sculpture resting poised atop a flying bird inside a quiet dark gallery: rich mottled verdigris bronze patina, expressive open-mouthed horse head and streamlined body, soft gallery spotlight. Very slow steady camera pull-back while the sculpture remains completely still.",
+      "evidence_source_ids": ["gansumuseum_horse"]
+    }
+  ]
+}

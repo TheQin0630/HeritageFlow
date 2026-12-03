@@ -28,6 +28,13 @@
         "title": "元代景德镇釉里红瓷器研究",
         "institution_or_author": "中国古陶瓷学会",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "元釉里红缠枝牡丹纹玉壶春瓶 博物馆实拍图档案",
+        "institution_or_author": "BabelStone",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Inner_Mongolia_Museum_red_and_white_glazed_vase_A.jpg"
       }
     ]
   },
@@ -152,7 +159,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/yuan_underglaze_red_yuhuchun_vase/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

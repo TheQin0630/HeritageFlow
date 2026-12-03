@@ -1,0 +1,60 @@
+{
+  "artifact_id": "warring_states_zenghouyi_bells",
+  "spec_version": "v4",
+  "archetype": "青铜器",
+  "notes_zh": "曾侯乙编钟 V4 编译规格（战国早期 · 青铜礼乐器代表作），采用纯正向英文描述与湖北省博真品图锚定首尾镜。",
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "artifact_introduction",
+      "shot_scale": "wide",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "low",
+      "scene_summary_zh": "展厅暗调光影中，广角缓推展现曾侯乙编钟三层曲尺形宏伟钟架、65件青铜编钟与青铜武士立柱。",
+      "key_entities": ["zenghouyi_bells_rack", "bronze_warrior_pillars"],
+      "primary_motion": "slow sweeping wide shot gliding along the monumental three-tier L-shaped bronze bell rack while the bells stay still",
+      "reference_image": "warring_states_zenghouyi_bells/authentic_01_wikipedia_zh_commons.jpg",
+      "reference_fit": "pad",
+      "prompt_en": "Museum documentary wide shot of the Warring States Chime-bells of Marquis Yi of Zeng inside a dark exhibition hall: a monumental three-tier L-shaped timber and bronze rack holding sixty-five graduated bronze bells suspended in neat rows, supported by sturdy bronze warrior-shaped pillars with inlaid gold inscriptions gleaming softly on the dark patinated bells. Warm directional museum lighting, slow stately horizontal glide along the bell rack while the bells stay completely still.",
+      "evidence_source_ids": ["hbmu_bells", "zhy_report"]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "historical_context_transition",
+      "shot_scale": "wide",
+      "num_latent_frames": 24,
+      "camera_motion_budget": "medium",
+      "scene_summary_zh": "战国曾国宫廷礼乐大殿烛火摇曳，数名身着曲裾深衣的乐师分执T形木槌与长撞木，准备奏响钟磬雅乐。",
+      "key_entities": ["zenghouyi_bells_rack", "warring_states_musicians"],
+      "primary_motion": "court musicians in curved-hem silk robes move gracefully in unison as they strike the mid-tier and lower bronze bells",
+      "prompt_en": "Cinematic live-action wide shot inside a grand Warring States wooden ceremonial hall illuminated by flickering bronze oil lamps and warm torchlight: five court musicians wearing embroidered curved-hem silk shenyi robes with wide sleeves stand before a gleaming three-tier bronze chime-bell rack. Three musicians strike the middle-tier bells with wooden T-shaped mallets while two musicians push long lacquered wooden poles against the giant lower bells in solemn harmony. Warm golden ambiance, slow sweeping camera glide.",
+      "evidence_source_ids": ["hbmu_bells", "zhy_report"]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "climax_ritual_action",
+      "shot_scale": "close",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "medium",
+      "scene_summary_zh": "近景特写：木槌交替轻击青铜编钟正鼓部与侧鼓部，展现“一钟双音”精妙声学结构与错金铭文微光。",
+      "key_entities": ["zenghouyi_bells_rack"],
+      "primary_motion": "a wooden mallet alternates cleanly between the center and side strike zones of a gilded-inscription bronze bell",
+      "prompt_en": "Medium close-up inside a warm torchlit Warring States ceremonial hall: a musician's hand holding a polished wooden mallet strikes the center face and then the side rim of a gleaming almond-shaped bronze bell, revealing delicate gold-inlaid ancient script along its surface. Gentle vibration shimmer in warm candlelight, softly blurred rows of bronze bells receding into the background, slow motion cinematic clarity.",
+      "evidence_source_ids": ["hbmu_bells", "zhy_report"]
+    },
+    {
+      "shot_id": 4,
+      "shot_role": "artifact_return",
+      "shot_scale": "close",
+      "num_latent_frames": 21,
+      "camera_motion_budget": "low",
+      "scene_summary_zh": "回归博物馆真品：中下层青铜编钟错金铭文与纹饰近景，镜头缓慢拉远回归宁静展厅。",
+      "key_entities": ["zenghouyi_bells_rack"],
+      "primary_motion": "very slow camera pull-back from the aligned rows of patinated bronze bells while the artifact stays still",
+      "reference_image": "warring_states_zenghouyi_bells/authentic_02_wikimedia_commons.jpg",
+      "reference_fit": "crop",
+      "prompt_en": "Museum documentary close-up of the ancient patinated bronze chime-bells of Marquis Yi of Zeng hanging in orderly tiers on a lacquered timber beam: crisp cast dragon motifs and gold-inlaid musical inscriptions across dark bronze surfaces, quiet dark gallery backdrop, soft side museum light. Very slow steady camera pull-back while the bells remain completely still.",
+      "evidence_source_ids": ["hbmu_bells"]
+    }
+  ]
+}

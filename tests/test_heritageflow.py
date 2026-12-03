@@ -198,5 +198,41 @@ class TestRetrieverAndOfflinePlans(unittest.TestCase):
             )
 
 
+class TestV4ShotSpecsAndArchetypes(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.retriever = ArtifactHybridRetriever()
+
+    def test_v4_shot_specs_validation_clean(self) -> None:
+        from src.kb.validate_kb import validate_shot_specs
+
+        spec_cnt, errs = validate_shot_specs(strict_authentic_images=True)
+        self.assertGreaterEqual(spec_cnt, 4)
+        self.assertEqual(errs, [], f"V4 shot specs validation errors: {errs}")
+
+    def test_archetype_two_layer_inheritance_for_non_spec_artifact(self) -> None:
+        # Artifact without dedicated shot_spec should still inherit V4 archetype defaults
+        pack = self.retriever.get_knowledge_pack("请为王希孟千里江山图设计多镜头视频", top_k=4)
+        self.assertTrue(pack["matched"])
+        plan = generate_grounded_plan_offline("请为王希孟千里江山图设计多镜头视频", pack)
+        self.assertEqual(plan["shots"][0]["archetype_id"], "scroll_painting")
+        self.assertIn(plan["shots"][0]["camera_motion_budget"], {"low", "medium", "high"})
+        self.assertEqual(plan["shots"][0]["reference_fit"], "crop")
+
+    def test_v4_spec_explicit_frames_and_save_roundtrip(self) -> None:
+        from src.planner.planner import save_plan_as_shot_spec
+
+        pack = self.retriever.get_knowledge_pack("请为曾侯乙编钟设计多镜头历史叙事视频", top_k=4)
+        plan = generate_grounded_plan_offline("请为曾侯乙编钟设计多镜头历史叙事视频", pack)
+        self.assertEqual(plan["shot_spec_version"], "v4")
+        self.assertEqual(plan["shots"][1]["num_latent_frames"], 24)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_fp = save_plan_as_shot_spec(plan, out_path=Path(tmpdir) / "test_spec.json", category_zh="青铜器")
+            saved = json.loads(out_fp.read_text(encoding="utf-8"))
+            self.assertEqual(saved["spec_version"], "v4")
+            self.assertEqual(saved["archetype"], "青铜器")
+            self.assertEqual(len(saved["shots"]), len(plan["shots"]))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -35,6 +35,13 @@
         "title": "法门寺地宫《衣物账》碑文",
         "institution_or_author": "唐代宫廷",
         "type": "historical_text"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "唐越窑秘色瓷八棱净水瓶 博物馆实拍图档案",
+        "institution_or_author": "Siyuwj",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Mise_ware_excavated_at_Famen_Temple,_2019-11-16_06.jpg"
       }
     ]
   },
@@ -152,7 +159,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_mise_octagonal_bottle/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

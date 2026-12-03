@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_mise_octagonal_bottle",
+  "name_zh": "唐越窑秘色瓷八棱净水瓶",
+  "updated_at": "2026-12-03T23:53:08",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/tang_mise_octagonal_bottle/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Mise_ware_excavated_at_Famen_Temple,_2019-11-16_06.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Mise_ware_excavated_at_Famen_Temple%2C_2019-11-16_06.jpg/1920px-Mise_ware_excavated_at_Famen_Temple%2C_2019-11-16_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Mise_ware_excavated_at_Famen_Temple%2C_2019-11-16_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Mise ware excavated at Famen Temple, 2019-11-16 06.jpg",
+      "artist_or_institution": "Siyuwj",
+      "license": "CC BY-SA 4.0",
+      "width": 1920,
+      "height": 2876,
+      "size_bytes": 1197570,
+      "sha256": "72e28206e1cc3a01dbeae115d6447b179f8da35bfe363c746c74deee8100a1a1",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:53:08"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

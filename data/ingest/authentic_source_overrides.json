@@ -184,6 +184,10 @@
     "commons_queries": ["Guiguzi Yuan blue and white", "Yuan blue and white jar"]
   },
   "yuan_underglaze_red_yuhuchun_vase": {
+    "commons_exact_files": [
+      "File:Inner Mongolia Museum red and white glazed vase A.jpg",
+      "File:Underglaze red vase with interlocking lotus design.jpg"
+    ],
     "zh_wiki_titles": ["玉壶春瓶", "釉里红"],
     "commons_queries": ["Underglaze red yuhuchun vase Yuan", "Yuan underglaze red vase"]
   }

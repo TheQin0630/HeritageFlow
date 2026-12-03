@@ -1,0 +1,26 @@
+{
+  "artifact_id": "northern_song_ding_boy_pillow",
+  "name_zh": "定窑白釉孩儿枕",
+  "updated_at": "2026-12-03T23:52:58",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/northern_song_ding_boy_pillow/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Baby_pillow.JPG",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Baby_pillow.JPG/1920px-Baby_pillow.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Baby_pillow.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Baby pillow.JPG",
+      "artist_or_institution": "Rosemania",
+      "license": "CC BY 2.0",
+      "width": 1920,
+      "height": 1219,
+      "size_bytes": 303483,
+      "sha256": "46b6109a66648563b073b526cd4617de30b88cca2cc04f1090532b7ccc946be7",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:52:58"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

@@ -29,6 +29,13 @@
         "title": "《史记·天官书》",
         "institution_or_author": "司马迁",
         "type": "historical_text"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "汉代“五星出东方利中国”锦护膊 博物馆实拍图档案",
+        "institution_or_author": "Unknown author Unknown author",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:%22Five_stars_rising_in_the_East%22_armband.jpg"
       }
     ]
   },
@@ -157,7 +164,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/han_five_stars_rise_east_brocade/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

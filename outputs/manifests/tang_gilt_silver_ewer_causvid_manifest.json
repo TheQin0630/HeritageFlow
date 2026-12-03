@@ -1,16 +1,16 @@
 {
   "schema_version": "causvid_multishot_v2",
   "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
-  "planner_mode": "rag_offline_spec_plan",
-  "user_request": "请为唐代（盛唐）鎏金舞马衔杯纹银壶设计多镜头历史叙事视频规划",
+  "planner_mode": "rag_llm_dynamic_plan (deepseek-chat)",
+  "user_request": "请为唐代鎏金舞马衔杯纹银壶设计多镜头历史叙事视频规划，突出纯银胎体与千秋节舞马衔杯典故",
   "artifact_id": "tang_gilt_silver_ewer",
   "artifact_name_zh": "鎏金舞马衔杯纹银壶",
   "artifact_name_en": "Gilt Silver Ewer with Dancing Horse Holding a Cup",
   "dynasty": "唐代（盛唐）",
-  "shot_spec_version": "v3",
+  "shot_spec_version": "dynamic_llm_v3",
   "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
-  "global_visual_anchor_en": "Tang Dynasty gilt silver leather-pouch-shaped ewer (pinanghu), pure matte silver flat-oval body with minimal warm gold gilt accents strictly on the embossed dancing horse relief holding a wine cup, lotus-petal lid connected by a delicate silver chain to an arched handle, authentic museum artifact proportions",
-  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, all-gold body, solid brass, overly golden lighting, missing silver chain, modern kettle, blue-and-white porcelain vase, warhorse armor, medieval European saddle, modern glass cup, Ming or Qing dynasty red wall yellow glazed roof",
+  "global_visual_anchor_en": "Tang Dynasty gilt silver leather-pouch-shaped ewer (pinanghu), pure matte silver flat-oval body with minimal warm gold gilt accents strictly on the embossed dancing horse relief holding a wine cup, lotus-petal lid connected by a delicate silver chain to an arched handle, authentic museum artifact proportions.",
+  "global_negative_prompt_en": "all-gold-body, brass-material, modern-kettle-shape, tall-vase-shape, missing-silver-chain, oversaturated-golden-lights, ming-qing-red-wall, qing-dynasty-costume, modern-glass-goblet, western-equestrian-gear, warhorse-armor",
   "negative_prompt_consumed_by_causvid": false,
   "num_shots": 4,
   "total_chunks": 28,
@@ -19,7 +19,7 @@
     {
       "shot_id": 1,
       "shot_role": "artifact_introduction",
-      "shot_scale": "medium",
+      "shot_scale": "close",
       "transition_type": "start",
       "kv_cache_policy": "init_from_reference",
       "routing_reason": "first shot anchored on artifact reference image",
@@ -27,11 +27,11 @@
       "chunk_count": 7,
       "duration_sec": 5.06,
       "reference_anchor_required": true,
-      "reference_image": "tang_gilt_silver_ewer/ewer_2.jpg",
+      "reference_image": "tang_gilt_silver_ewer/authentic_01_sxhm_official.jpg",
       "reference_fit": "pad",
-      "shot_prompt_en": "Museum documentary shot of a Tang Dynasty gilt silver flask-shaped ewer standing upright on a dark wooden pedestal: round flat-sided silver body on a short ring foot, small upright mouth with a gilded lotus-petal lid, a fine silver chain linking the lid to a gilded arched handle, a gilded relief of a dancing horse holding a wine cup in its mouth on the side of the body. Matte brushed silver surface, dark museum background, soft side light. Slow steady dolly-in toward the gilded horse relief, the ewer stays still and upright.",
+      "shot_prompt_en": "A Tang Dynasty gilt silver ewer rests on a rustic wooden table, its pure matte silver flat-oval body glowing under soft side-backlight. The delicate silver chain connecting the lotus-petal lid to the arched handle catches the light. Warm gold gilt accents highlight the embossed dancing horse relief on the belly, holding a wine cup. The camera slowly dollies in, revealing the refined hammered texture and the elegant leather-pouch shape.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, all-gold body, solid brass, overly golden lighting, missing silver chain, modern kettle, blue-and-white porcelain vase, warhorse armor, medieval European saddle, modern glass cup, Ming or Qing dynasty red wall yellow glazed roof",
-      "scene_summary_zh": "暗色展台上竖立的唐代鎏金舞马衔杯纹银壶，镜头缓慢推近壶腹鎏金舞马浮雕。",
+      "scene_summary_zh": "古朴木案上静置唐代鎏金舞马衔杯纹银壶，侧逆光突出哑光纯银壶身、细银链与壶腹局部鎏金舞马浮雕。",
       "evidence_source_ids": [
         "sxhm_ewer",
         "hejiacun_report"
@@ -39,7 +39,7 @@
     },
     {
       "shot_id": 2,
-      "shot_role": "historical_context_transition",
+      "shot_role": "historical_scene",
       "shot_scale": "wide",
       "transition_type": "hard_cut",
       "kv_cache_policy": "reset_kv_cache",
@@ -50,37 +50,39 @@
       "reference_anchor_required": false,
       "reference_image": null,
       "reference_fit": null,
-      "shot_prompt_en": "Cinematic live-action scene inside a grand Tang Dynasty wooden palace hall with massive timber columns, carved bracket sets and hanging silk lanterns: a lone unmounted white horse dances by itself in the center of an open polished floor, an embroidered silk cloth draped over its back, golden tassels on its bridle, colorful ribbons braided into its mane. Seated court musicians in black silk futou caps and vermilion round-collar Tang robes play pipa, bamboo flutes and drums along both sides of the hall. Warm candlelight, wide shot, the white horse prances and sways rhythmically to the music.",
+      "shot_prompt_en": "Inside the grand banquet hall of Xingqing Palace, Tang Dynasty musicians in round-collar robes and futou caps play the QINGBEI YUE on traditional instruments. A white horse adorned with embroidered silk trappings, silver-gilt tassels, and flowing ribbons prances into the hall, stepping and swaying rhythmically to the music. Warm lantern light bathes the wooden dougong architecture, creating a festive atmosphere for the emperor's birthday celebration.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, all-gold body, solid brass, overly golden lighting, missing silver chain, modern kettle, blue-and-white porcelain vase, warhorse armor, medieval European saddle, modern glass cup, Ming or Qing dynasty red wall yellow glazed roof",
-      "scene_summary_zh": "盛唐兴庆宫寿宴大殿，唐代乐师（幞头、朱红圆领袍）奏《倾杯乐》，一匹无人骑乘、披锦绣、鬃系彩带的白马在殿中独自踏节起舞。",
+      "scene_summary_zh": "盛唐兴庆宫寿宴厅内，唐代乐师演奏《倾杯乐》，一匹披挂锦绣鞍鞯与飘带的唐代白马踏节步入殿中起舞。",
       "evidence_source_ids": [
-        "minghuang_zalu"
+        "minghuang_zalu",
+        "sxhm_ewer"
       ]
     },
     {
       "shot_id": 3,
-      "shot_role": "climax_ritual_action",
-      "shot_scale": "close",
+      "shot_role": "climax_action",
+      "shot_scale": "medium",
       "transition_type": "hard_cut",
       "kv_cache_policy": "reset_kv_cache",
-      "routing_reason": "cut-in: shot scale wide -> close",
+      "routing_reason": "cut-in: shot scale wide -> medium",
       "num_latent_frames": 21,
       "chunk_count": 7,
       "duration_sec": 5.06,
       "reference_anchor_required": false,
       "reference_image": null,
       "reference_fit": null,
-      "shot_prompt_en": "Medium close-up inside a Tang Dynasty palace hall lit by warm candlelight: a white horse with colorful ribbons in its mane slowly bends its front knees and kneels down on the wooden floor, lowering its head to hold a small golden wine cup in its mouth as a toast. Embroidered silk cloth on its back, softly blurred musicians in vermilion Tang robes in the background, gentle slow motion, soft natural exposure.",
+      "shot_prompt_en": "The white horse gracefully bends its front knees into a kneeling pose, lowers its head, and gently takes a gold wine cup in its mouth, raising it toward the banquet guests in a salute. The camera captures the precise moment of the ritual, then the scene smoothly transforms into the embossed gilt dancing horse relief on the silver ewer's belly, preserving the memory of the Tang Dynasty's spectacular horse dance.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, all-gold body, solid brass, overly golden lighting, missing silver chain, modern kettle, blue-and-white porcelain vase, warhorse armor, medieval European saddle, modern glass cup, Ming or Qing dynasty red wall yellow glazed roof",
-      "scene_summary_zh": "切入近景：舞马前膝弯曲跪下，低头口衔金杯向宴席祝寿（呼应“屈膝衔杯赴节”）。",
+      "scene_summary_zh": "舞马前膝弯曲蹲踞，低头稳稳衔起金杯致意祝寿，随后画面渐变为银壶壶腹上凝固的鎏金舞马纹饰。",
       "evidence_source_ids": [
-        "minghuang_zalu"
+        "minghuang_zalu",
+        "sxhm_ewer"
       ]
     },
     {
       "shot_id": 4,
       "shot_role": "artifact_return",
-      "shot_scale": "macro",
+      "shot_scale": "close",
       "transition_type": "return_to_artifact",
       "kv_cache_policy": "reanchor_reference",
       "routing_reason": "return to artifact: reset KV + re-anchor on reference image",
@@ -88,14 +90,14 @@
       "chunk_count": 7,
       "duration_sec": 5.06,
       "reference_anchor_required": true,
-      "reference_image": "tang_gilt_silver_ewer/ewer_3.jpg",
+      "reference_image": "tang_gilt_silver_ewer/authentic_02_sxhm_official.png",
       "reference_fit": "crop",
-      "shot_prompt_en": "Macro close-up of the gilded relief of a dancing horse holding a wine cup in its mouth on the side of a Tang Dynasty silver flask-shaped ewer, matte brushed silver surface with fine chased cloud scrolls, gilded lotus-petal lid and fine silver chain at the top, dark museum background, soft side light. Very slow camera pull-back, the ewer stays still.",
+      "shot_prompt_en": "The camera returns to a static close-up of the Tang Dynasty gilt silver ewer, focusing on the intricate dancing horse relief and the delicate silver chain. The pure silver body contrasts with the warm gold accents, and the soft lighting emphasizes the artifact's timeless beauty. A slow pull-back reveals the ewer as a solitary witness to a lost courtly art, bridging past and present.",
       "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, all-gold body, solid brass, overly golden lighting, missing silver chain, modern kettle, blue-and-white porcelain vase, warhorse armor, medieval European saddle, modern glass cup, Ming or Qing dynasty red wall yellow glazed roof",
-      "scene_summary_zh": "回归文物：银壶壶腹鎏金舞马衔杯浮雕微距特写，镜头缓慢拉远，定格盛唐记忆。",
+      "scene_summary_zh": "镜头回归静止的银壶特写，定格大唐历史记忆。",
       "evidence_source_ids": [
         "sxhm_ewer",
-        "minghuang_zalu"
+        "hejiacun_report"
       ]
     }
   ]
