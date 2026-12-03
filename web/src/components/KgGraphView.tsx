@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import type { KgTriple } from "../types";
 
 const RELATION_LABEL: Record<string, { zh: string; color: string; bg: string }> = {
@@ -10,7 +10,7 @@ const RELATION_LABEL: Record<string, { zh: string; color: string; bg: string }> 
   associated_with_person: { zh: "关联人物", color: "#0F6B7A", bg: "#E7F6F8" },
   associated_with_event: { zh: "历史事件", color: "#8C3B00", bg: "#FDF1E8" },
   set_in_scene: { zh: "典型场景", color: "#3A3A3C", bg: "#F2F2F7" },
-  similar_to: { zh: "对照器物", color: "#515154", bg: "#F2F2F7" },
+  similar_to: { zh: "对照器物", color: "#48484A", bg: "#F2F2F7" },
 };
 
 function truncate(text: string, maxLen: number) {
@@ -24,32 +24,32 @@ export function KgGraphView({
   artifactName: string;
   triples: KgTriple[];
 }) {
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const visible = triples.slice(0, 8);
   if (visible.length === 0) {
     return (
-      <div className="rounded-[8px] border border-dashed border-[#D2D2D7] bg-[#FBFBFD] py-6 text-center text-[12px] text-[#86868B]">
+      <div className="rounded-[10px] border border-dashed border-[#D2D2D7] bg-[#FBFBFD] py-8 text-center text-[13.5px] text-[#6E6E73]">
         暂无知识图谱三元组
       </div>
     );
   }
 
-  const width = 640;
-  const height = 290;
+  const width = 760;
+  const height = 360;
   const cx = width / 2;
   const cy = height / 2;
-  const rx = 225;
-  const ry = 104;
+  const rx = 268;
+  const ry = 132;
 
   return (
-    <div className="space-y-3">
-      <div className="overflow-x-auto rounded-[10px] border border-[#E5E5EA] bg-[#FBFBFD] p-2">
+    <div className="space-y-3.5">
+      <div className="soft-scroll overflow-x-auto rounded-[12px] border border-[#E5E5EA] bg-[#FBFBFD] p-3">
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          className="h-[260px] w-full min-w-[520px]"
+          className="h-[320px] w-full min-w-[600px]"
           role="img"
           aria-label={`${artifactName} 轻量知识图谱`}
         >
-          {/* Orbit guide */}
           <ellipse
             cx={cx}
             cy={cy}
@@ -57,8 +57,8 @@ export function KgGraphView({
             ry={ry}
             fill="none"
             stroke="#E5E5EA"
-            strokeDasharray="3 4"
-            strokeWidth="1"
+            strokeDasharray="4 4"
+            strokeWidth="1.2"
           />
 
           {visible.map((t, i) => {
@@ -67,60 +67,66 @@ export function KgGraphView({
             const ny = cy + ry * Math.sin(angle);
             const mx = (cx + nx) / 2;
             const my = (cy + ny) / 2;
+            const isHovered = hoverIdx === i;
             const meta = RELATION_LABEL[t.relation] || {
               zh: t.relation,
-              color: "#515154",
+              color: "#48484A",
               bg: "#F2F2F7",
             };
 
             return (
-              <g key={`${t.relation}-${i}`}>
+              <g
+                key={`${t.relation}-${i}`}
+                onMouseEnter={() => setHoverIdx(i)}
+                onMouseLeave={() => setHoverIdx(null)}
+                className="cursor-pointer transition-opacity duration-150"
+                style={{ opacity: hoverIdx !== null && !isHovered ? 0.55 : 1 }}
+              >
                 <line
                   x1={cx}
                   y1={cy}
                   x2={nx}
                   y2={ny}
-                  stroke="#D2D2D7"
-                  strokeWidth="1.25"
+                  stroke={isHovered ? "#0071E3" : "#D2D2D7"}
+                  strokeWidth={isHovered ? "2" : "1.3"}
                 />
-                {/* Relation pill on edge */}
                 <rect
-                  x={mx - 28}
-                  y={my - 9}
-                  width="56"
-                  height="18"
-                  rx="5"
+                  x={mx - 34}
+                  y={my - 11}
+                  width="68"
+                  height="22"
+                  rx="6"
                   fill={meta.bg}
-                  stroke="#E5E5EA"
-                  strokeWidth="0.75"
+                  stroke={isHovered ? meta.color : "#E5E5EA"}
+                  strokeWidth="0.9"
                 />
                 <text
                   x={mx}
-                  y={my + 3.5}
+                  y={my + 4}
                   textAnchor="middle"
-                  fontSize="9.5"
-                  fontWeight="500"
+                  fontSize="11.5"
+                  fontWeight="600"
                   fill={meta.color}
                 >
                   {meta.zh}
                 </text>
 
-                {/* Object node */}
                 <rect
-                  x={nx - 72}
-                  y={ny - 15}
-                  width="144"
-                  height="30"
-                  rx="7"
+                  x={nx - 88}
+                  y={ny - 18}
+                  width="176"
+                  height="36"
+                  rx="8"
                   fill="#FFFFFF"
-                  stroke="#D2D2D7"
-                  strokeWidth="1"
+                  stroke={isHovered ? "#0071E3" : "#D2D2D7"}
+                  strokeWidth={isHovered ? "1.6" : "1.1"}
                 />
                 <text
                   x={nx}
-                  y={ny + 4}
+                  y={ny + 4.5}
                   textAnchor="middle"
-                  fontSize="10.5"
+                  fontSize="12.5"
+                  fontWeight="500"
                   fill="#1D1D1F"
                 >
                   {truncate(t.object, 12)}
@@ -131,18 +137,18 @@ export function KgGraphView({
 
           {/* Center artifact node */}
           <rect
-            x={cx - 82}
-            y={cy - 22}
-            width="164"
-            height="44"
-            rx="10"
+            x={cx - 98}
+            y={cy - 26}
+            width="196"
+            height="52"
+            rx="12"
             fill="#0071E3"
           />
           <text
             x={cx}
-            y={cy + 4}
+            y={cy + 5}
             textAnchor="middle"
-            fontSize="12"
+            fontSize="14.5"
             fontWeight="600"
             fill="#FFFFFF"
           >
@@ -151,21 +157,29 @@ export function KgGraphView({
         </svg>
       </div>
 
-      {/* Compact structured triple list for full readability */}
-      <div className="divide-y divide-[#EFEFF4] rounded-[8px] border border-[#E5E5EA] bg-white">
+      {/* Full readable triple list */}
+      <div className="divide-y divide-[#EFEFF4] rounded-[10px] border border-[#E5E5EA] bg-white">
         {triples.map((t, idx) => {
-          const meta = RELATION_LABEL[t.relation] || { zh: t.relation, color: "#515154", bg: "#F2F2F7" };
+          const meta = RELATION_LABEL[t.relation] || { zh: t.relation, color: "#48484A", bg: "#F2F2F7" };
+          const highlighted = hoverIdx === idx;
           return (
-            <div key={idx} className="flex flex-wrap items-baseline gap-2 px-3 py-2 text-[12px]">
+            <div
+              key={idx}
+              onMouseEnter={() => setHoverIdx(idx)}
+              onMouseLeave={() => setHoverIdx(null)}
+              className={`flex flex-wrap items-baseline gap-2.5 px-3.5 py-2.5 text-[13.5px] transition-colors duration-150 ${
+                highlighted ? "bg-[#EBF4FF]/60" : "hover:bg-[#FBFBFD]"
+              }`}
+            >
               <span
-                className="inline-flex shrink-0 rounded-[5px] px-1.5 py-0.5 text-[11px] font-medium"
+                className="inline-flex shrink-0 rounded-[6px] px-2 py-0.5 text-[12px] font-medium"
                 style={{ backgroundColor: meta.bg, color: meta.color }}
               >
                 {meta.zh}
               </span>
-              <span className="flex-1 text-[#1D1D1F] leading-snug">{t.object}</span>
+              <span className="flex-1 text-[#1D1D1F] leading-relaxed">{t.object}</span>
               {t.evidence_source_id && (
-                <code className="text-[10px] text-[#86868B]">{t.evidence_source_id}</code>
+                <code className="text-[11.5px] text-[#6E6E73]">{t.evidence_source_id}</code>
               )}
             </div>
           );

@@ -9,7 +9,12 @@ import { StudioView } from "./views/StudioView";
 
 type NavKey = "studio" | "kb" | "eval";
 
-const NAV_ITEMS: Array<{ key: NavKey; label: string; subtitle: string; icon: React.ComponentType<{ className?: string }> }> = [
+const NAV_ITEMS: Array<{
+  key: NavKey;
+  label: string;
+  subtitle: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
   {
     key: "studio",
     label: "叙事规划工作台",
@@ -35,14 +40,18 @@ export default function App() {
   const [overview, setOverview] = useState<OverviewData | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
   const [prefillIngestName, setPrefillIngestName] = useState("");
+  const [syncing, setSyncing] = useState(false);
 
   const fetchOverview = useCallback(async () => {
+    setSyncing(true);
     try {
       const data = await api.getOverview();
       setOverview(data);
       setApiError(null);
     } catch (err) {
       setApiError(err instanceof Error ? err.message : "无法连接到 HeritageFlow API (127.0.0.1:8000)");
+    } finally {
+      window.setTimeout(() => setSyncing(false), 220);
     }
   }, []);
 
@@ -57,34 +66,34 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F7] text-[#1D1D1F] flex flex-col lg:flex-row">
-      {/* Sidebar Navigation */}
-      <aside className="w-full lg:w-[244px] lg:shrink-0 border-b lg:border-b-0 lg:border-r border-[#E5E5EA] bg-white/95 backdrop-blur-sm flex flex-col">
+      {/* Sticky full-viewport Sidebar — never scrolls into blank whitespace */}
+      <aside className="w-full lg:sticky lg:top-0 lg:h-screen lg:w-[260px] lg:shrink-0 border-b lg:border-b-0 lg:border-r border-[#E5E5EA] bg-white/95 backdrop-blur-md flex flex-col z-20">
         <div className="flex items-center justify-between lg:block px-5 py-4 border-b border-[#EFEFF4]">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#0071E3] text-white">
-              <Film className="h-4 w-4" />
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#0071E3] text-white shadow-xs">
+              <Film className="h-4.5 w-4.5" />
             </div>
             <div>
-              <h1 className="text-[15px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+              <h1 className="text-[16px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
                 HeritageFlow
               </h1>
-              <p className="text-[11px] text-[#86868B]">文物叙事视频科研台</p>
+              <p className="text-[12px] text-[#6E6E73]">文物叙事视频科研台</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={fetchOverview}
-            className="lg:hidden inline-flex items-center gap-1 rounded-[6px] border border-[#E5E5EA] px-2 py-1 text-[11px] text-[#515154]"
+            className="lg:hidden inline-flex items-center gap-1.5 rounded-[7px] border border-[#D2D2D7] px-2.5 py-1.5 text-[12px] text-[#3A3A3C] transition active:scale-95"
           >
-            <RefreshCw className="h-3 w-3" />
+            <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
             刷新
           </button>
         </div>
 
         <nav
           aria-label="主导航"
-          className="flex lg:flex-col gap-1 overflow-x-auto p-3 lg:flex-1"
+          className="flex lg:flex-col gap-1.5 overflow-x-auto p-3.5 lg:flex-1 lg:overflow-y-auto soft-scroll"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -93,17 +102,24 @@ export default function App() {
               <button
                 key={item.key}
                 type="button"
-                onClick={() => setActiveNav(item.key)}
-                className={`flex shrink-0 items-center gap-2.5 rounded-[9px] px-3 py-2.5 text-left transition ${
+                onClick={() => {
+                  setActiveNav(item.key);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className={`group relative flex shrink-0 items-center gap-3 rounded-[10px] px-3.5 py-2.5 text-left transition-all duration-180 active:scale-[0.985] ${
                   active
-                    ? "bg-[#EBF4FF] text-[#005BB5]"
+                    ? "bg-[#EBF4FF] text-[#005BB5] shadow-[inset_0_0_0_1px_#C7E0FF]"
                     : "text-[#3A3A3C] hover:bg-[#F5F5F7]"
                 }`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#0071E3]" : "text-[#6E6E73]"}`} />
+                <Icon
+                  className={`h-4.5 w-4.5 shrink-0 transition-colors ${
+                    active ? "text-[#0071E3]" : "text-[#6E6E73] group-hover:text-[#1D1D1F]"
+                  }`}
+                />
                 <div>
-                  <div className="text-[13px] font-medium leading-tight">{item.label}</div>
-                  <div className="hidden lg:block mt-0.5 text-[10.5px] text-[#86868B]">
+                  <div className="text-[14px] font-semibold leading-snug">{item.label}</div>
+                  <div className="hidden lg:block mt-0.5 text-[12px] text-[#6E6E73]">
                     {item.subtitle}
                   </div>
                 </div>
@@ -112,29 +128,37 @@ export default function App() {
           })}
         </nav>
 
-        {/* Live System Status Footer */}
-        <div className="hidden lg:block border-t border-[#EFEFF4] p-4 space-y-2.5 text-[11.5px]">
-          <div className="flex items-center justify-between">
-            <span className="text-[#6E6E73]">后端直连状态</span>
+        {/* Pinned Live System Status Footer */}
+        <div className="hidden lg:block border-t border-[#EFEFF4] p-4 space-y-3 bg-[#FBFBFD]/70">
+          <div className="flex items-center justify-between text-[12.5px]">
+            <span className="font-medium text-[#6E6E73]">后端直连状态</span>
             <Badge tone={apiError ? "red" : "green"}>{apiError ? "离线" : "src/ 实时同步"}</Badge>
           </div>
           {overview && (
-            <div className="grid grid-cols-2 gap-1.5 rounded-[8px] border border-[#EFEFF4] bg-[#FBFBFD] p-2.5 text-[11px] tabular-nums">
+            <div className="grid grid-cols-2 gap-2 rounded-[10px] border border-[#E5E5EA] bg-white p-3 text-[12px] tabular-nums">
               <div>
-                <div className="text-[#86868B]">馆藏档案</div>
-                <div className="font-semibold text-[#1D1D1F]">{overview.num_artifacts} 件</div>
+                <div className="text-[#6E6E73]">馆藏档案</div>
+                <div className="mt-0.5 text-[14px] font-semibold text-[#1D1D1F]">
+                  {overview.num_artifacts} 件
+                </div>
               </div>
               <div>
-                <div className="text-[#86868B]">KG 三元组</div>
-                <div className="font-semibold text-[#1D1D1F]">{overview.num_kg_triples} 条</div>
+                <div className="text-[#6E6E73]">KG 三元组</div>
+                <div className="mt-0.5 text-[14px] font-semibold text-[#1D1D1F]">
+                  {overview.num_kg_triples} 条
+                </div>
               </div>
               <div>
-                <div className="text-[#86868B]">消融实验</div>
-                <div className="font-semibold text-[#1D1D1F]">{overview.video_experiments_count} 组</div>
+                <div className="text-[#6E6E73]">消融实验</div>
+                <div className="mt-0.5 text-[14px] font-semibold text-[#1D1D1F]">
+                  {overview.video_experiments_count} 组
+                </div>
               </div>
               <div>
-                <div className="text-[#86868B]">OOK 保护</div>
-                <div className="font-semibold text-[#146C3B]">{overview.ook_holdout_count} 件</div>
+                <div className="text-[#6E6E73]">OOK 保护</div>
+                <div className="mt-0.5 text-[14px] font-semibold text-[#146C3B]">
+                  {overview.ook_holdout_count} 件
+                </div>
               </div>
             </div>
           )}
@@ -143,16 +167,16 @@ export default function App() {
 
       {/* Main Content Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] bg-white/90 px-6 py-3 backdrop-blur-md">
+        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5EA] bg-white/90 px-6 py-3.5 backdrop-blur-md">
           <div>
-            <div className="text-[14px] font-semibold text-[#1D1D1F]">
+            <div className="text-[17px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
               {NAV_ITEMS.find((n) => n.key === activeNav)?.label}
             </div>
-            <div className="text-[11.5px] text-[#86868B]">
+            <div className="text-[12.5px] text-[#6E6E73]">
               知识增强的文物叙事视频生成算法设计与实现 · Thin API Adapter over HeritageFlow/src
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             {overview && (
               <Badge tone="neutral">
                 {overview.num_artifacts} 文物 · {overview.num_chunks} Chunks
@@ -161,36 +185,38 @@ export default function App() {
             <button
               type="button"
               onClick={fetchOverview}
-              className="hidden lg:inline-flex items-center gap-1 rounded-[7px] border border-[#D2D2D7] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#3A3A3C] hover:bg-[#F5F5F7]"
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-[8px] border border-[#D2D2D7] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7] active:scale-[0.98]"
             >
-              <RefreshCw className="h-3 w-3" />
+              <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
               同步状态
             </button>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-5 lg:p-6">
+        <main className="mx-auto w-full max-w-[1460px] flex-1 p-5 lg:p-6">
           {apiError && (
-            <div className="mb-5 rounded-[10px] border border-[#F9C6C6] bg-[#FDECEC] px-4 py-3 text-[12.5px] text-[#B42318]">
+            <div className="animate-panel-enter mb-5 rounded-[10px] border border-[#F9C6C6] bg-[#FDECEC] px-4 py-3 text-[13.5px] text-[#B42318]">
               无法连接到后端服务：{apiError}。请确认已运行{" "}
-              <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[11.5px]">
+              <code className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[12.5px]">
                 python3 -m src.api.server
               </code>
             </div>
           )}
 
-          {activeNav === "studio" && (
-            <StudioView overview={overview} onNavigateIngest={handleNavigateIngest} />
-          )}
-          {activeNav === "kb" && (
-            <KnowledgeBaseView
-              overview={overview}
-              prefillIngestName={prefillIngestName}
-              onClearPrefill={() => setPrefillIngestName("")}
-              onKbMutated={fetchOverview}
-            />
-          )}
-          {activeNav === "eval" && <EvaluationView />}
+          <div key={activeNav} className="animate-view-enter">
+            {activeNav === "studio" && (
+              <StudioView overview={overview} onNavigateIngest={handleNavigateIngest} />
+            )}
+            {activeNav === "kb" && (
+              <KnowledgeBaseView
+                overview={overview}
+                prefillIngestName={prefillIngestName}
+                onClearPrefill={() => setPrefillIngestName("")}
+                onKbMutated={fetchOverview}
+              />
+            )}
+            {activeNav === "eval" && <EvaluationView />}
+          </div>
         </main>
       </div>
     </div>

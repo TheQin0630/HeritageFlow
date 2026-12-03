@@ -11,7 +11,7 @@ export function Panel({
 }) {
   return (
     <section
-      className={`rounded-[12px] border border-[#E5E5EA] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] ${className}`}
+      className={`rounded-[14px] border border-[#E5E5EA] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition-shadow duration-200 hover:shadow-[0_4px_14px_rgba(0,0,0,0.04)] ${className}`}
     >
       {children}
     </section>
@@ -28,10 +28,10 @@ export function PanelHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEFF4] px-5 py-3.5">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEFF4] px-5 py-4">
       <div className="min-w-0">
-        <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#1D1D1F]">{title}</h2>
-        {subtitle && <p className="mt-0.5 text-[12px] text-[#6E6E73]">{subtitle}</p>}
+        <h2 className="text-[16px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">{title}</h2>
+        {subtitle && <p className="mt-1 text-[13px] leading-snug text-[#6E6E73]">{subtitle}</p>}
       </div>
       {action && <div className="flex items-center gap-2">{action}</div>}
     </div>
@@ -59,7 +59,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-[6px] border px-2 py-0.5 text-[11px] font-medium leading-tight ${TONE_MAP[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-[6px] border px-2.5 py-0.5 text-[12px] font-medium leading-tight transition-colors duration-150 ${TONE_MAP[tone]} ${className}`}
     >
       {children}
     </span>
@@ -86,12 +86,12 @@ export function MetricTile({
           ? "text-[#9A5B00]"
           : "text-[#1D1D1F]";
   return (
-    <div className="rounded-[10px] border border-[#E5E5EA] bg-white px-4 py-3">
-      <div className="text-[11px] font-medium tracking-[0.01em] text-[#6E6E73]">{label}</div>
-      <div className={`tabular-nums mt-1 text-[22px] font-semibold tracking-[-0.02em] ${accent}`}>
+    <div className="rounded-[12px] border border-[#E5E5EA] bg-white px-4 py-3.5 transition-all duration-200 hover:-translate-y-[1px] hover:border-[#D2D2D7] hover:shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+      <div className="text-[12.5px] font-medium text-[#6E6E73]">{label}</div>
+      <div className={`tabular-nums mt-1.5 text-[26px] font-semibold tracking-[-0.025em] leading-none ${accent}`}>
         {value}
       </div>
-      {hint && <div className="mt-0.5 truncate text-[11px] text-[#86868B]">{hint}</div>}
+      {hint && <div className="mt-1.5 truncate text-[12px] text-[#86868B]">{hint}</div>}
     </div>
   );
 }
@@ -108,13 +108,13 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[12px] border border-dashed border-[#D2D2D7] bg-[#FBFBFD] px-6 py-12 text-center">
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F2F7] text-[#6E6E73]">
+    <div className="animate-panel-enter flex flex-col items-center justify-center rounded-[14px] border border-dashed border-[#D2D2D7] bg-[#FBFBFD] px-6 py-14 text-center">
+      <div className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-full bg-[#F2F2F7] text-[#6E6E73]">
         {icon}
       </div>
-      <div className="text-[14px] font-medium text-[#1D1D1F]">{title}</div>
-      <p className="mt-1 max-w-md text-[12px] leading-relaxed text-[#6E6E73]">{description}</p>
-      {action && <div className="mt-4">{action}</div>}
+      <div className="text-[16px] font-semibold text-[#1D1D1F]">{title}</div>
+      <p className="mt-1.5 max-w-lg text-[13.5px] leading-relaxed text-[#6E6E73]">{description}</p>
+      {action && <div className="mt-5">{action}</div>}
     </div>
   );
 }
@@ -133,24 +133,24 @@ export function TaskLogCard({
   }, [task.task_id, task.status, onPoll]);
 
   return (
-    <div className="rounded-[10px] border border-[#D2D2D7] bg-[#FBFBFD] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] bg-white px-4 py-2.5">
+    <div className="animate-panel-enter rounded-[12px] border border-[#D2D2D7] bg-[#FBFBFD] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] bg-white px-4 py-3">
         <div className="flex items-center gap-2 min-w-0">
           {task.status === "running" && <Loader2 className="h-4 w-4 animate-spin text-[#0071E3] shrink-0" />}
           {task.status === "succeeded" && <CheckCircle2 className="h-4 w-4 text-[#146C3B] shrink-0" />}
           {task.status === "failed" && <XCircle className="h-4 w-4 text-[#B42318] shrink-0" />}
-          <span className="truncate text-[13px] font-medium text-[#1D1D1F]">{task.title}</span>
+          <span className="truncate text-[14px] font-medium text-[#1D1D1F]">{task.title}</span>
           <Badge tone={task.status === "running" ? "blue" : task.status === "succeeded" ? "green" : "red"}>
             {task.status === "running" ? "运行中" : task.status === "succeeded" ? "已完成" : `失败 (code=${task.return_code})`}
           </Badge>
         </div>
-        <span className="tabular-nums text-[11px] text-[#86868B]">{task.created_at}</span>
+        <span className="tabular-nums text-[12px] text-[#86868B]">{task.created_at}</span>
       </div>
-      <div className="border-b border-[#E5E5EA] bg-[#F5F5F7] px-4 py-1.5 font-mono text-[11px] text-[#515154] flex items-center gap-1.5 overflow-x-auto">
-        <Terminal className="h-3.5 w-3.5 shrink-0 text-[#86868B]" />
+      <div className="border-b border-[#E5E5EA] bg-[#F5F5F7] px-4 py-2 font-mono text-[12px] text-[#48484A] flex items-center gap-2 overflow-x-auto">
+        <Terminal className="h-3.5 w-3.5 shrink-0 text-[#6E6E73]" />
         <code className="whitespace-nowrap">{task.cmd}</code>
       </div>
-      <pre className="max-h-60 overflow-auto bg-[#1C1C1E] px-4 py-3 font-mono text-[11px] leading-relaxed text-[#E5E5EA]">
+      <pre className="soft-scroll max-h-64 overflow-auto bg-[#1C1C1E] px-4 py-3.5 font-mono text-[12.5px] leading-relaxed text-[#E5E5EA]">
         {task.logs.length > 0 ? task.logs.join("\n") : "正在等待子进程输出..."}
       </pre>
     </div>
