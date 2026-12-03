@@ -76,6 +76,15 @@ def scp_path(remote_path: str) -> str:
     return remote_path[2:] if remote_path.startswith("~/") else remote_path
 
 
+def shell_quote_path(path_str: str) -> str:
+    """Safely quote a shell path while preserving leading `~/` expansion for remote/local shells."""
+    if path_str == "~":
+        return "~"
+    if path_str.startswith("~/"):
+        return "~/" + shlex.quote(path_str[2:])
+    return shlex.quote(path_str)
+
+
 def run_cmd(cmd: list[str], dry_run: bool = False, capture: bool = False) -> str:
     printable = " ".join(shlex.quote(c) for c in cmd)
     if dry_run:
@@ -168,49 +177,54 @@ def prepare_run_manifest(
     ref_fit: str,
     return_ref_image: str | None,
     return_ref_fit: str,
-) -> tuple[Path, dict[str, Any], list[Path]]:
-    """Prepare manifest and reference image list without mutating tracked files in data/ or outputs/manifests/."""
+) -> tuple[Path, dict[str, Any], list[tuple[Path, str]]]:
+    """Prepare manifest and reference image (src_path, dest_filename) pairs without mutating tracked files."""
     manifest = json.loads(base_manifest_path.read_text(encoding="utf-8"))
-    extra_files: dict[str, Path] = {}
+    extra_files: dict[str, tuple[Path, str]] = {}
     changed = False
 
-    def register_override(src_str: str) -> str:
+    def register_override(src_str: str, slot: str) -> str:
         src = Path(src_str).expanduser().resolve()
         if not src.exists():
             raise SystemExit(f"参考图不存在：{src}")
-        rel = f"{artifact_id}/{src.name}"
-        extra_files[rel] = src
+        dest_name = f"override_{slot}_{src.name}"
+        rel = f"{artifact_id}/{dest_name}"
+        extra_files[rel] = (src, dest_name)
         return rel
 
     if ref_image and manifest["shots"]:
-        manifest["shots"][0]["reference_image"] = register_override(ref_image)
+        manifest["shots"][0]["reference_image"] = register_override(ref_image, "intro")
         manifest["shots"][0]["reference_fit"] = ref_fit
         manifest["shots"][0]["kv_cache_policy"] = "init_from_reference"
         changed = True
 
     if return_ref_image and len(manifest["shots"]) >= 2:
-        manifest["shots"][-1]["reference_image"] = register_override(return_ref_image)
+        manifest["shots"][-1]["reference_image"] = register_override(return_ref_image, "return")
         manifest["shots"][-1]["reference_fit"] = return_ref_fit
         manifest["shots"][-1]["kv_cache_policy"] = "reanchor_reference"
         changed = True
 
     if changed:
+        stage_dir.mkdir(parents=True, exist_ok=True)
         active_manifest_path = stage_dir / base_manifest_path.name
         active_manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     else:
         active_manifest_path = base_manifest_path
 
-    ref_files: list[Path] = []
+    ref_files: list[tuple[Path, str]] = []
+    seen_dests: set[str] = set()
     for shot in manifest["shots"]:
         rel = shot.get("reference_image")
         if not rel:
             continue
         if rel in extra_files:
-            cand = extra_files[rel]
+            cand, dest_name = extra_files[rel]
         else:
             cand = (REFERENCE_IMAGES_DIR / rel).resolve()
-        if cand.exists() and cand not in ref_files:
-            ref_files.append(cand)
+            dest_name = cand.name
+        if cand.exists() and dest_name not in seen_dests:
+            ref_files.append((cand, dest_name))
+            seen_dests.add(dest_name)
     return active_manifest_path, manifest, ref_files
 
 
@@ -382,15 +396,25 @@ def main() -> None:
     artifact_id = plan["target_artifact"]["artifact_id"]
 
     comparison_local = PLAN_COMPARISONS_DIR / f"{artifact_id}_plan_comparison.json"
-    if "01_baseline_no_rag" in target_runs and not comparison_local.exists():
-        if not args.dry_run and has_valid_llm_key():
-            print("      未检测到 No-RAG 对比基线，自动调用统一规划器生成 plan_comparison...", flush=True)
-            run_plan_comparison(user_query, pack, model=args.llm_model)
-        elif not args.dry_run:
-            raise SystemExit(
-                f"运行 01_baseline_no_rag 需要对比基线 {comparison_local}，请先配置 API Key 并运行：\n"
-                f"  python3 -m src.planner \"{user_query}\" --compare-no-rag"
-            )
+    if "01_baseline_no_rag" in target_runs:
+        if not comparison_local.exists():
+            if not args.dry_run and has_valid_llm_key():
+                print("      未检测到 No-RAG 对比基线，自动调用统一规划器生成 plan_comparison...", flush=True)
+                run_plan_comparison(user_query, pack, model=args.llm_model, num_shots=len(plan["shots"]))
+            elif not args.dry_run:
+                raise SystemExit(
+                    f"运行 01_baseline_no_rag 需要对比基线 {comparison_local}，请先配置 API Key 并运行：\n"
+                    f"  python3 -m src.planner \"{user_query}\" --compare-no-rag"
+                )
+        else:
+            cmp_rec = json.loads(comparison_local.read_text(encoding="utf-8"))
+            no_rag_count = len(cmp_rec.get("no_rag", {}).get("shots", []))
+            if no_rag_count and no_rag_count != len(plan["shots"]):
+                print(
+                    f"[警告] No-RAG 对比基线为 {no_rag_count} 镜，但当前 RAG 规划为 {len(plan['shots'])} 镜，"
+                    f"消融成片总时长将不一致（建议使用 `--planner llm` 或重新生成匹配镜头数的对比基线）。",
+                    flush=True,
+                )
 
     ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     run_name = args.run_name or f"{artifact_id}_{args.mode}_{ts}"
@@ -411,6 +435,16 @@ def main() -> None:
             return_ref_image=args.return_ref_image,
             return_ref_fit=args.return_ref_fit,
         )
+        if (
+            not ref_files
+            and "03_rag_routed_no_ref" in target_runs
+            and "04_ours_rag_routed_ref" in target_runs
+        ):
+            print(
+                f"[警告] 文物 `{artifact_id}` 当前无真品参考图，`03_rag_routed_no_ref` 与 `04_ours_rag_routed_ref` "
+                f"执行路径完全相同；建议传入 `--ref-image` 或在 `data/reference_images/{artifact_id}/` 补充参考图。",
+                flush=True,
+            )
 
         # Step 2: 同步代码、manifest 与参考图
         work_dir = profile["work_dir"]
@@ -430,8 +464,16 @@ def main() -> None:
             run_cmd(
                 ssh_base
                 + [
-                    f"mkdir -p {work_dir}/manifests {work_dir}/plan_comparisons "
-                    f"{work_dir}/reference_images/{artifact_id} {remote_out_dir}"
+                    "mkdir -p "
+                    + " ".join(
+                        shell_quote_path(p)
+                        for p in [
+                            f"{work_dir}/manifests",
+                            f"{work_dir}/plan_comparisons",
+                            f"{work_dir}/reference_images/{artifact_id}",
+                            remote_out_dir,
+                        ]
+                    )
                 ],
                 dry_run=args.dry_run,
             )
@@ -453,11 +495,13 @@ def main() -> None:
                     scp_base + [str(comparison_local), f"{profile['ssh_host']}:{scp_path(work_dir)}/plan_comparisons/"],
                     dry_run=args.dry_run,
                 )
-            if ref_files:
+            for src_path, dest_name in ref_files:
                 run_cmd(
                     scp_base
-                    + [str(p) for p in ref_files]
-                    + [f"{profile['ssh_host']}:{scp_path(work_dir)}/reference_images/{artifact_id}/"],
+                    + [
+                        str(src_path),
+                        f"{profile['ssh_host']}:{scp_path(work_dir)}/reference_images/{artifact_id}/{dest_name}",
+                    ],
                     dry_run=args.dry_run,
                 )
         else:
@@ -472,33 +516,37 @@ def main() -> None:
                 shutil.copy2(manifest_path, local_work / "manifests" / manifest_path.name)
                 if comparison_local.exists():
                     shutil.copy2(comparison_local, local_work / "plan_comparisons" / comparison_local.name)
-                for p in ref_files:
-                    shutil.copy2(p, local_work / "reference_images" / artifact_id / p.name)
+                for src_path, dest_name in ref_files:
+                    shutil.copy2(src_path, local_work / "reference_images" / artifact_id / dest_name)
 
         # Step 3: 执行 CausVid 推理 + 抽帧总览图
         print(f"[3/4] 启动 CausVid 推理（runs={target_runs}, seed={args.seed}）", flush=True)
         engine_cmd = [
-            f"CUDA_VISIBLE_DEVICES={gpu_id}",
-            f"PYTHONPATH={causvid_dir}",
-            python_bin,
-            f"{work_dir}/causvid_multishot_engine.py",
-            "--manifest", remote_manifest,
-            "--ref-root", remote_ref_root,
-            "--config-path", profile["config_path"],
-            "--checkpoint-folder", profile["checkpoint_folder"],
-            "--output-dir", remote_out_dir,
-            "--seed", str(args.seed),
-            "--max-carry-chain", str(args.max_carry_chain),
-            "--runs", *target_runs,
+            f"CUDA_VISIBLE_DEVICES={shlex.quote(str(gpu_id))}",
+            f"PYTHONPATH={shell_quote_path(causvid_dir)}",
+            shell_quote_path(python_bin),
+            shell_quote_path(f"{work_dir}/causvid_multishot_engine.py"),
+            "--manifest", shell_quote_path(remote_manifest),
+            "--ref-root", shell_quote_path(remote_ref_root),
+            "--config-path", shlex.quote(profile["config_path"]),
+            "--checkpoint-folder", shlex.quote(profile["checkpoint_folder"]),
+            "--output-dir", shell_quote_path(remote_out_dir),
+            "--seed", shlex.quote(str(args.seed)),
+            "--max-carry-chain", shlex.quote(str(args.max_carry_chain)),
+            "--runs", *(shlex.quote(r) for r in target_runs),
         ]
         if remote_comparison:
-            engine_cmd += ["--plan-comparison-json", remote_comparison]
+            engine_cmd += ["--plan-comparison-json", shell_quote_path(remote_comparison)]
         if args.trim_reference_hold:
             engine_cmd.append("--trim-reference-hold")
 
-        shell_pipeline = f"cd {causvid_dir} && " + " ".join(engine_cmd)
+        shell_pipeline = f"cd {shell_quote_path(causvid_dir)} && " + " ".join(engine_cmd)
         if not args.skip_sheet:
-            shell_pipeline += f" && {python_bin} {work_dir}/make_contact_sheets.py {remote_out_dir}"
+            shell_pipeline += (
+                f" && {shell_quote_path(python_bin)} "
+                f"{shell_quote_path(f'{work_dir}/make_contact_sheets.py')} "
+                f"{shell_quote_path(remote_out_dir)}"
+            )
 
         if profile["mode"] == "ssh":
             run_cmd(

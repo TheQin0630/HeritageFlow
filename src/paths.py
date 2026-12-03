@@ -27,6 +27,7 @@ ARTIFACTS_DIR: Path = DATA_DIR / "artifacts"
 REFERENCE_IMAGES_DIR: Path = DATA_DIR / "reference_images"
 EVAL_DIR: Path = DATA_DIR / "eval"
 EVAL_QUERIES_PATH: Path = EVAL_DIR / "retrieval_eval_queries.json"
+OUT_OF_KB_EVAL_QUERIES_PATH: Path = EVAL_DIR / "out_of_kb_queries.json"
 
 # 3. Core engine entrypoints (uploaded to remote GPU workers when running in SSH mode)
 ENGINE_DIR: Path = ROOT / "src" / "engine"

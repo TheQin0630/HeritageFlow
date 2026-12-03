@@ -28,6 +28,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -70,8 +72,23 @@ def has_valid_llm_key() -> bool:
     return bool(key.strip()) and "your-deepseek-api-key" not in key
 
 
-def call_llm_json(messages: list[dict[str, str]], model: str | None = None, temperature: float = 0.2) -> dict[str, Any]:
-    """Call OpenAI/DeepSeek-compatible chat completions endpoint in strict JSON mode."""
+def _parse_llm_json_content(content: str) -> dict[str, Any]:
+    """Parse JSON from LLM output, tolerating optional markdown ```json ... ``` fences."""
+    text = (content or "").strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*\n?", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\n?```\s*$", "", text).strip()
+    return json.loads(text)
+
+
+def call_llm_json(
+    messages: list[dict[str, str]],
+    model: str | None = None,
+    temperature: float = 0.2,
+    max_retries: int = 3,
+    retry_backoff_sec: float = 1.5,
+) -> dict[str, Any]:
+    """Call OpenAI/DeepSeek-compatible chat completions endpoint in strict JSON mode with retry."""
     load_dotenv()
     api_key = os.environ.get("DEEPSEEK_API_KEY") or os.environ.get("OPENAI_API_KEY")
     base_url = os.environ.get("OPENAI_BASE_URL", "https://api.deepseek.com/v1").rstrip("/")
@@ -91,22 +108,39 @@ def call_llm_json(messages: list[dict[str, str]], model: str | None = None, temp
         },
         ensure_ascii=False,
     ).encode("utf-8")
-    req = urllib.request.Request(
-        f"{base_url}/chat/completions",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        body = json.loads(resp.read().decode("utf-8"))
-        content = body["choices"][0]["message"]["content"]
-        return {
-            "model": llm_model,
-            "parsed": json.loads(content),
-            "usage": body.get("usage", {}),
-        }
+
+    retryable_http_codes = {408, 429, 500, 502, 503, 504}
+    last_err: Exception | None = None
+    for attempt in range(1, max(1, max_retries) + 1):
+        req = urllib.request.Request(
+            f"{base_url}/chat/completions",
+            data=payload,
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                content = body["choices"][0]["message"]["content"]
+                return {
+                    "model": llm_model,
+                    "parsed": _parse_llm_json_content(content),
+                    "usage": body.get("usage", {}),
+                }
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if exc.code not in retryable_http_codes or attempt == max_retries:
+                raise
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError) as exc:
+            last_err = exc
+            if attempt == max_retries:
+                raise
+        sleep_sec = retry_backoff_sec * (2 ** (attempt - 1))
+        print(f"  [LLM Retry {attempt}/{max_retries}] {type(last_err).__name__}: retrying in {sleep_sec:.1f}s...", flush=True)
+        time.sleep(sleep_sec)
+    raise RuntimeError(f"LLM 请求失败：{last_err}")
 
 
 # ---------------------------------------------------------------------------
@@ -114,7 +148,7 @@ def call_llm_json(messages: list[dict[str, str]], model: str | None = None, temp
 # ---------------------------------------------------------------------------
 
 _NEGATION_CLAUSE = re.compile(
-    r"(?:,|;|\.)?\s*\b(?:no|not|without|avoid|never)\b[^,.;]*", flags=re.IGNORECASE
+    r"(?:,|;|\.)?\s*\b(?:no|not(?!\s+only\b)|without|avoid|never)\b[^,.;]*", flags=re.IGNORECASE
 )
 _CJK_SPAN = re.compile(r"[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+")
 _CROSSFADE_CLAUSE = re.compile(
@@ -138,6 +172,8 @@ def strip_negations(prompt: str) -> tuple[str, list[str]]:
     clean = _CJK_SPAN.sub(" ", clean)
     clean = re.sub(r"\s{2,}", " ", clean).strip()
     clean = re.sub(r"\s+([,.;])", r"\1", clean)
+    clean = re.sub(r"([,.;])\s*[,;]+", r"\1", clean)
+    clean = re.sub(r"^[,;.\s]+", "", clean)
     if clean and clean[-1] not in ".!?":
         clean += "."
     return clean, removed
@@ -326,6 +362,59 @@ def _infer_scene_backdrop_en(artifact: dict, shot: dict, era: str) -> tuple[str,
     )
 
 
+_MUSEUM_STATIC_ROLES = (
+    "artifact",
+    "showcase",
+    "detail",
+    "macro",
+    "overview",
+    "reveal",
+    "establishing",
+    "ascent",
+    "introduction",
+)
+_HISTORICAL_SCENE_ROLES = (
+    "historical",
+    "ritual",
+    "forging",
+    "formation",
+    "performance",
+    "parade",
+    "gallop",
+    "oath",
+    "wear",
+    "flight",
+    "banquet",
+    "market",
+    "battle",
+    "court",
+    "scene",
+)
+_IN_SCENE_EVOLUTION_ROLES = ("restoration", "flythrough", "eco_engineering", "climax")
+
+
+def _is_historical_scene_role(role_lower: str) -> bool:
+    return any(kw in role_lower for kw in _HISTORICAL_SCENE_ROLES) and not any(
+        kw in role_lower for kw in _IN_SCENE_EVOLUTION_ROLES
+    )
+
+
+def _compact_visual_anchor(visual_anchor: str, max_words: int = 34) -> str:
+    """Keep the core visual clauses within a concise word budget for non-intro historical shots."""
+    words = visual_anchor.split()
+    if len(words) <= max_words:
+        return visual_anchor
+    kept: list[str] = []
+    count = 0
+    for clause in [c.strip() for c in visual_anchor.split(",") if c.strip()]:
+        c_words = clause.split()
+        if kept and count + len(c_words) > max_words:
+            break
+        kept.append(clause)
+        count += len(c_words)
+    return ", ".join(kept) if kept else " ".join(words[:max_words])
+
+
 def _infer_transition_and_kv_policy(
     idx: int,
     shot: dict,
@@ -351,6 +440,7 @@ def _infer_transition_and_kv_policy(
             return "start", "init_from_reference", True, "first shot anchored on artifact reference image"
         return "start", "init_from_anchor", involves_artifact, "first shot (text-only anchor)"
 
+    prev_role_lower = prev_shot.get("shot_role", "").lower()
     prev_entities = set(prev_shot.get("key_entities", []))
     shared_entities = curr_entities & prev_entities
     prev_explicit = prev_shot.get("involves_artifact")
@@ -366,11 +456,19 @@ def _infer_transition_and_kv_policy(
         return "return_to_artifact", "reset_kv_cache", True, "return to artifact: reset KV (no reference image)"
 
     curr_scale, prev_scale = shot.get("shot_scale"), prev_shot.get("shot_scale")
+    prev_is_static = any(kw in prev_role_lower for kw in _MUSEUM_STATIC_ROLES) and not _is_historical_scene_role(prev_role_lower)
+    curr_is_historical = _is_historical_scene_role(role_lower)
+
+    if prev_is_static and curr_is_historical:
+        return "hard_cut", "reset_kv_cache", involves_artifact, "museum-to-historical scene jump"
+    if "formation" in role_lower and "formation" not in prev_role_lower:
+        return "hard_cut", "reset_kv_cache", involves_artifact, "single-subject to wide formation jump"
+
     if shared_entities:
         if curr_scale and prev_scale and curr_scale != prev_scale:
             return "hard_cut", "reset_kv_cache", involves_artifact, f"cut-in: shot scale {prev_scale} -> {curr_scale}"
         return "continuous", "keep_and_decay_kv", involves_artifact, "same subject, same framing"
-    if any(kw in role_lower for kw in ("restoration", "flythrough", "eco_engineering", "climax")):
+    if any(kw in role_lower for kw in _IN_SCENE_EVOLUTION_ROLES):
         if curr_scale and prev_scale and curr_scale != prev_scale:
             return "hard_cut", "reset_kv_cache", involves_artifact, f"cut-in: shot scale {prev_scale} -> {curr_scale}"
         return "continuous", "keep_and_decay_kv", involves_artifact, "gradual in-scene evolution"
@@ -385,7 +483,7 @@ def _build_shot_prompt_en(
     transition_type: str,
     reference_anchor_required: bool,
 ) -> str:
-    """Assemble a positive-only English T2V/I2V prompt for Wan2.1/CausVid."""
+    """Assemble a concise positive-only English T2V/I2V prompt for Wan2.1/CausVid."""
     if shot.get("prompt_en"):
         return strip_negations(shot["prompt_en"])[0]
 
@@ -396,19 +494,20 @@ def _build_shot_prompt_en(
 
     if idx == 0 or transition_type == "return_to_artifact":
         prompt = (
-            f"Museum documentary shot of {visual_anchor}. "
-            f"Camera and motion: {motion}. "
-            f"Dark museum background, soft side light, ultra-detailed material texture, the artifact stays still."
+            f"Museum shot of {visual_anchor}. "
+            f"{motion}. "
+            f"Dark gallery backdrop, soft side lighting, fine surface texture, artifact stays still."
         )
     elif reference_anchor_required:
+        compact_anchor = _compact_visual_anchor(visual_anchor, max_words=28)
         prompt = (
-            f"Historical Chinese {era} scene {backdrop_en}, featuring {visual_anchor}: {motion}. "
-            f"{lighting_en}, smooth cinematic camera movement, natural physics, filmic color grading."
+            f"{era} scene {backdrop_en}, featuring {compact_anchor}: {motion}. "
+            f"{lighting_en}, natural motion, filmic color."
         )
     else:
         prompt = (
-            f"Cinematic live-action scene {backdrop_en}: {motion}. "
-            f"{lighting_en}, wide-to-medium cinematic framing, vivid natural motion."
+            f"Cinematic {era} scene {backdrop_en}: {motion}. "
+            f"{lighting_en}, vivid natural motion."
         )
     return strip_negations(prompt)[0]
 
@@ -756,6 +855,7 @@ def run_plan_comparison(
     knowledge_pack: dict[str, Any],
     model: str | None = None,
     out_dir: Path = PLAN_COMPARISONS_DIR,
+    num_shots: int | None = None,
 ) -> dict[str, Path]:
     """Run paired No-RAG vs V3 RAG planning under identical LLM & V3 positive-only formatting rules."""
     artifact = knowledge_pack["primary_artifact"]
@@ -763,7 +863,8 @@ def run_plan_comparison(
         raise ValueError(knowledge_pack.get("unmatched_reason") or "No matching artifact retrieved from KB.")
 
     spec = load_shot_spec(artifact["artifact_id"])
-    num_shots = len(spec["shots"]) if spec else max(3, len(artifact.get("suggested_shots", [])))
+    if num_shots is None:
+        num_shots = len(spec["shots"]) if spec else max(3, len(artifact.get("suggested_shots", [])))
 
     print(f"[1/2] Calling LLM (RAG-Enhanced V3, {num_shots} shots)...", flush=True)
     rag_plan = generate_grounded_plan_llm(

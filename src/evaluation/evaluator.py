@@ -12,7 +12,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.kb.retriever import ArtifactHybridRetriever
-from src.paths import EVAL_QUERIES_PATH, PLAN_COMPARISONS_DIR
+from src.paths import EVAL_QUERIES_PATH, OUT_OF_KB_EVAL_QUERIES_PATH, PLAN_COMPARISONS_DIR
 from src.planner.planner import strip_negations
 
 
@@ -67,6 +67,35 @@ def evaluate_retrieval(backend: str = "tfidf", top_k: int = 5) -> dict:
         }
 
     return {"backend": backend, "results": summary}
+
+
+def evaluate_out_of_kb_rejection(backend: str = "tfidf") -> dict | None:
+    """Evaluate out-of-KB hard-gating rejection rate (True Negative Rate)."""
+    if not OUT_OF_KB_EVAL_QUERIES_PATH.exists():
+        return None
+    queries = json.loads(OUT_OF_KB_EVAL_QUERIES_PATH.read_text(encoding="utf-8"))
+    retriever = ArtifactHybridRetriever(embedding_backend=backend)
+    rejected = 0
+    false_positives = []
+    for item in queries:
+        pack = retriever.get_knowledge_pack(item["query"], top_k=4)
+        if not pack.get("matched"):
+            rejected += 1
+        else:
+            false_positives.append(
+                {
+                    "qid": item["qid"],
+                    "query": item["query"],
+                    "wrongly_matched": pack["primary_artifact"]["artifact_id"],
+                }
+            )
+    n = len(queries)
+    return {
+        "queries": n,
+        "rejected": rejected,
+        "rejection_rate": round(rejected / n, 4) if n else 1.0,
+        "false_positives": false_positives,
+    }
 
 
 def _check_tag_format(neg_prompt: str) -> bool:
@@ -135,6 +164,16 @@ def main() -> None:
             f"| `{mode}` | {m['recall_at_1']:.2%} | {m['recall_at_3']:.2%} | "
             f"{m['aspect_hit_at_3']:.2%} | {m['mrr_at_5']:.4f} |"
         )
+
+    ook_eval = evaluate_out_of_kb_rejection(backend=args.backend)
+    if ook_eval:
+        print(
+            f"\n=== Out-of-KB Gating Benchmark (N={ook_eval['queries']} negative queries) ===\n"
+            f"- **Rejection Rate (True Negative)**: `{ook_eval['rejection_rate']:.2%}` "
+            f"({ook_eval['rejected']}/{ook_eval['queries']})"
+        )
+        if ook_eval["false_positives"]:
+            print(f"- **False Positives**: {json.dumps(ook_eval['false_positives'], ensure_ascii=False)}")
 
     plan_audit = audit_plan_comparisons()
     if plan_audit:

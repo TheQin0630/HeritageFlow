@@ -43,20 +43,90 @@ HeritageFlow/
 
 ## 已收录文物清单（12 件，覆盖 9 大博物馆与全品类材质）
 
-| 编号 | `artifact_id` | 文物名称 | 朝代 | 馆藏单位 | 材质类别 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `tang_gilt_silver_ewer` | 鎏金舞马衔杯纹银壶 | 唐代（盛唐） | 陕西历史博物馆 | 银胎局部鎏金 |
-| 2 | `qin_kneeling_archer` | 秦始皇陵跪射武士俑 | 秦代 | 秦始皇帝陵博物院 | 彩绘陶俑 |
-| 3 | `tang_sancai_camel_musicians` | 唐三彩载乐骆驼俑（8人版） | 唐代（盛唐） | 陕西历史博物馆 | 三彩釉陶 |
-| 4 | `han_galloping_horse` | 东汉铜奔马（马踏飞燕） | 东汉 | 甘肃省博物馆 | 青铜雕塑 |
-| 5 | `spring_autumn_goujian_sword` | 越王勾践剑 | 春秋晚期 | 湖北省博物馆 | 青铜兵器 |
-| 6 | `warring_states_zenghouyi_bells` | 曾侯乙编钟 | 春秋/战国早期 | 湖北省博物馆 | 青铜礼乐器 |
-| 7 | `shang_fuhao_owl_zun` | 妇好鸮尊 | 商代晚期 | 河南博物院 | 青铜礼器酒器 |
-| 8 | `shang_sanxingdui_standing_figure` | 三星堆青铜大立人像 | 商代晚期（古蜀） | 三星堆博物馆 | 青铜宗教雕塑 |
-| 9 | `spring_autumn_lotus_crane_fanghu` | 莲鹤方壶 | 春秋中期 | 河南博物院 | 青铜礼器酒器 |
-| 10 | `western_han_changxin_palace_lamp` | 长信宫灯 | 西汉 | 河北博物院 | 鎏金青铜实用器 |
-| 11 | `western_han_plain_gauze_gown` | 直裾素纱襌衣 | 西汉 | 湖南博物院 | 丝织品服饰 |
-| 12 | `northern_song_thousand_li_rivers` | 王希孟《千里江山图》 | 北宋 | 故宫博物院 | 青绿山水绢本设色 |
+> 随时可运行 `python3 run_demo.py --list-artifacts` 在终端查看当前列表。
+
+| 编号 | `artifact_id` | 文物名称（常用别名） | 朝代 | 馆藏单位 | 材质类别 | 精调 `shot_spec` | 真品参考图 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| 1 | `tang_gilt_silver_ewer` | 鎏金舞马衔杯纹银壶（舞马衔杯纹银壶） | 唐代（盛唐） | 陕西历史博物馆 | 银胎局部鎏金 | 有 | 4 张（`ewer_1~4.jpg`） |
+| 2 | `qin_kneeling_archer` | 秦始皇陵跪射武士俑（跪射俑、绿面跪射俑） | 秦代 | 秦始皇帝陵博物院 | 彩绘陶俑 | 通用模板 | 待补充 |
+| 3 | `tang_sancai_camel_musicians` | 唐三彩载乐骆驼俑（8人版、三彩载乐骆驼俑） | 唐代（盛唐） | 陕西历史博物馆 | 三彩釉陶 | 通用模板 | 待补充 |
+| 4 | `han_galloping_horse` | 东汉铜奔马（马踏飞燕、马超龙雀） | 东汉 | 甘肃省博物馆 | 青铜雕塑 | 通用模板 | 待补充 |
+| 5 | `spring_autumn_goujian_sword` | 越王勾践剑（天下第一剑） | 春秋晚期 | 湖北省博物馆 | 青铜兵器 | 通用模板 | 待补充 |
+| 6 | `warring_states_zenghouyi_bells` | 曾侯乙编钟（战国曾侯乙编钟） | 春秋/战国早期 | 湖北省博物馆 | 青铜礼乐器 | 通用模板 | 待补充 |
+| 7 | `shang_fuhao_owl_zun` | 妇好鸮尊（殷墟妇好鸮尊） | 商代晚期 | 河南博物院 | 青铜礼器酒器 | 通用模板 | 待补充 |
+| 8 | `shang_sanxingdui_standing_figure` | 三星堆青铜大立人像（青铜大立人） | 商代晚期（古蜀） | 三星堆博物馆 | 青铜宗教雕塑 | 通用模板 | 待补充 |
+| 9 | `spring_autumn_lotus_crane_fanghu` | 莲鹤方壶（郑公大墓莲鹤方壶） | 春秋中期 | 河南博物院 | 青铜礼器酒器 | 通用模板 | 待补充 |
+| 10 | `western_han_changxin_palace_lamp` | 长信宫灯（中华第一灯） | 西汉 | 河北博物院 | 鎏金青铜实用器 | 通用模板 | 待补充 |
+| 11 | `western_han_plain_gauze_gown` | 直裾素纱襌衣（素纱单衣、马王堆素纱襌衣） | 西汉 | 湖南博物院 | 丝织品服饰 | 通用模板 | 待补充 |
+| 12 | `northern_song_thousand_li_rivers` | 王希孟《千里江山图》（千里江山图） | 北宋 | 故宫博物院 | 青绿山水绢本设色 | 通用模板 | 待补充 |
+
+## 知识库扩展与参考图使用指南
+
+### 1. 查询未收录文物时会发生什么？（硬拦截机制）
+当调用 `run_demo.py` 或 `python3 -m src.planner` 请求的文物不在上述资料库内时，系统会在本地阶段直接拦截退出，**不会误用其他文物强行生成，也不会消耗 LLM Token 或远程 GPU 算力**：
+- **指定 `--artifact <不存在的ID>`**：在 `resolve_query()` 阶段检测到 `data/artifacts/<id>.json` 不存在，立即报错退出。
+- **指定 `--query "<库外文物>"`**：在 `ArtifactHybridRetriever.get_knowledge_pack()` 触发未收录置信度门控：若零命中，或同时满足「未直接命中任何库内文物的 ID / 中英文名 / 别名 / 核心词」且「`max_vector_score < 0.15` 或 `max_bm25_score < 26.0`」，会打印 `[拦截] 知识库当前未收录与『...』匹配的文物... 请先运行 python3 -m src.kb.ingest_artifact 一键入库该文物` 并以非 0 状态码退出。
+- **边界提示**：若自然语言 query 中碰巧包含了库内某文物的名称/别名，或词面与语义分数同时高于阈值，仍可能命中该库内文物。
+
+### 2. 添加新文物到知识库（半自动入库）
+使用 `src/kb/ingest_artifact.py`，只需提供文物名称与博物馆官网/考古报告等权威文本，脚本会自动完成 **LLM 结构化提取 → Schema 校验 → 拷贝参考图 → 重建混合检索索引 → 导出 CausVid 清单**：
+
+```bash
+# 方式 A：从本地 txt/md 文件读取权威资料，并同时归档多张真品参考图
+python3 -m src.kb.ingest_artifact \
+  --name "后母戊鼎" \
+  --artifact-id "shang_houmuwu_ding" \
+  --source-file /path/to/museum_intro.txt \
+  --source-title "中国国家博物馆藏品档案" \
+  --source-institution "中国国家博物馆" \
+  --source-url "https://www.chnmuseum.cn/..." \
+  --ref-images /path/to/ding_full.jpg /path/to/ding_detail.jpg
+
+# 方式 B：直接命令行粘贴权威文本；可先加 --dry-run 仅预览校验结果、不落盘
+python3 -m src.kb.ingest_artifact \
+  --name "四羊方尊" \
+  --source-text "商代晚期青铜礼器，1938年出土于湖南宁乡，现藏中国国家博物馆……" \
+  --dry-run
+```
+
+常用参数说明：
+- `--source-file` / `--source-text`：二选一或同时提供，作为权威史料依据。
+- `--artifact-id`：可选，默认由模型按朝代+英文名生成（需符合 `^[a-z0-9_]+$`）。
+- `--ref-images`：可选，传入 1~N 张本地图片路径，自动拷贝至 `data/reference_images/<artifact_id>/` 并写入档案 `media_assets.reference_images`。
+- `--overwrite`：覆盖已有同 `artifact_id` 的档案时必须显式添加。
+
+### 3. 为已有文物永久添加参考图
+将真品高清图放入对应文物的目录 `data/reference_images/<artifact_id>/`（支持 `.jpg` / `.jpeg` / `.png` / `.webp`），例如：
+```bash
+mkdir -p data/reference_images/qin_kneeling_archer
+cp /path/to/archer_01_full.jpg /path/to/archer_02_detail.jpg data/reference_images/qin_kneeling_archer/
+```
+- **默认自动选图规则**（见 `src/planner/planner.py`）：未配置 `configs/shot_specs/<artifact_id>.json` 时，按文件名**字典序**自动取第 1 张作为首镜（Shot 1）锚定图、第 2 张作为尾镜重锚定图（仅 1 张时首尾复用同一张）。建议用 `01_full.jpg`、`02_detail.jpg` 命名控制顺序。
+- **精细控制**：若需为每个镜头单独指定参考图与缩放模式（`pad` / `crop`），可参考 `configs/shot_specs/tang_gilt_silver_ewer.json` 新增 `configs/shot_specs/<artifact_id>.json`。
+
+### 4. 执行 `run_demo.py` 时临时使用自己的参考图（不修改资料库）
+无需把图片拷进 `data/reference_images/`，也**不会污染 Git 追踪文件**，直接通过命令行参数覆盖首镜与尾镜参考图即可：
+
+```bash
+# 仅覆盖 Shot 1 首帧参考图（默认 --ref-fit pad：保比例补边，适合展示完整器型）
+python3 run_demo.py \
+  --artifact qin_kneeling_archer \
+  --ref-image /path/to/my_archer_front.jpg \
+  --ref-fit pad
+
+# 同时覆盖首镜与尾镜参考图（尾镜默认 --return-ref-fit crop：居中裁切，适合局部微距特写）
+python3 run_demo.py \
+  --query "请为唐代鎏金舞马衔杯纹银壶生成视频，重点展示纯银胎体与局部鎏金舞马纹" \
+  --ref-image /path/to/my_ewer_front.jpg \
+  --ref-fit pad \
+  --return-ref-image /path/to/my_ewer_horse_closeup.jpg \
+  --return-ref-fit crop
+```
+
+- `--ref-image`：覆盖 Shot 1 首帧参考图，并自动将 Shot 1 的 `kv_cache_policy` 设为 `init_from_reference`。
+- `--return-ref-image`：覆盖最后一个镜头（总镜数 ≥ 2 时）的参考图，并自动将其 `kv_cache_policy` 设为 `reanchor_reference`。
+- `--ref-fit` / `--return-ref-fit`：`pad` 保留文物完整轮廓与比例（推荐用于整体定场镜）；`crop` 居中裁切铺满 `832×480` 画幅（推荐用于局部纹饰/材质微距镜）。
+- 底层会自动将临时参考图同步上传到远程 GPU 服务器的工作目录，并在实验输出目录的 `README.md` 中如实记录所用参考图与缩放模式。
 
 ## 常用运行与复现命令
 

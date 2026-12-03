@@ -41,7 +41,7 @@
       "shot_scale": "wide",
       "transition_type": "hard_cut",
       "kv_cache_policy": "reset_kv_cache",
-      "routing_reason": "cross-time/space jump",
+      "routing_reason": "museum-to-historical scene jump",
       "chunk_count": 3,
       "duration_sec": 5.0,
       "reference_anchor_required": false,

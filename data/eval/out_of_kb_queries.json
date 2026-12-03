@@ -1,0 +1,42 @@
+[
+  {
+    "qid": "OOK01",
+    "query": "商代后母戊鼎青铜铸造工艺与历史叙事视频",
+    "category": "same_era_bronze"
+  },
+  {
+    "qid": "OOK02",
+    "query": "北宋张择端《清明上河图》汴京市井繁华长卷",
+    "category": "same_era_painting"
+  },
+  {
+    "qid": "OOK03",
+    "query": "商代四羊方尊四肩卷角羊造型特写",
+    "category": "same_era_bronze"
+  },
+  {
+    "qid": "OOK04",
+    "query": "元代青花萧何月下追韩信图梅瓶",
+    "category": "out_of_era_porcelain"
+  },
+  {
+    "qid": "OOK05",
+    "query": "清代翠玉白菜微距展示与故宫藏品历史",
+    "category": "out_of_era_jade"
+  },
+  {
+    "qid": "OOK06",
+    "query": "明代孝端皇后凤冠点翠工艺展示",
+    "category": "out_of_era_gold"
+  },
+  {
+    "qid": "OOK07",
+    "query": "和越王勾践剑同时期的吴王夫差矛",
+    "category": "comparative_distractor"
+  },
+  {
+    "qid": "OOK08",
+    "query": "类似于长信宫灯的汉代错金博山炉",
+    "category": "comparative_distractor"
+  }
+]

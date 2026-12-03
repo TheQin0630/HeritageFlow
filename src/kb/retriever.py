@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 import urllib.request
 from collections import Counter
@@ -268,9 +269,20 @@ class ArtifactHybridRetriever:
         results.sort(key=lambda x: (x["score"], x["bm25_score"]), reverse=True)
         return results[:top_k]
 
+    _COMPARATIVE_PREFIX_RE = re.compile(
+        r"(?:(?:和|与|跟|不同于)[^，。！？；,.!?;]*?(?:同时期|同期|类似|相似|相比|不同|齐名|并称)的"
+        r"|(?:类似于?|如同|像)[^，。！？；,.!?;]*?(?:一样|那样|般)?的)"
+    )
+
+    def _strip_comparative_clause(self, query: str) -> str:
+        """Remove comparative reference clauses like '和越王勾践剑同时期的...' so target entity is evaluated cleanly."""
+        stripped = self._COMPARATIVE_PREFIX_RE.sub("", query).strip()
+        return stripped if len(stripped) >= 2 else query
+
     def _is_direct_entity_mention(self, query: str, rec: dict) -> bool:
         """True if query directly names the artifact ID, Chinese/English title, or any known alias."""
-        q_low = query.lower()
+        effective_q = self._strip_comparative_clause(query)
+        q_low = effective_q.lower()
         m = rec["metadata"]
         terms = [rec["artifact_id"], m["name_zh"], m["name_en"], *m.get("aliases", [])]
         for t in terms:
@@ -282,7 +294,7 @@ class ArtifactHybridRetriever:
         for prefix in ("鎏金", "东汉", "西汉", "秦始皇陵", "王希孟", "唐三彩", "三星堆", "直裾"):
             short_zh = short_zh.replace(prefix, "")
         short_zh = short_zh.strip("《》")
-        return len(short_zh) >= 2 and short_zh in query
+        return len(short_zh) >= 2 and short_zh in effective_q
 
     def get_knowledge_pack(
         self,
@@ -295,7 +307,8 @@ class ArtifactHybridRetriever:
         min_bm25_score: float = 26.0,
     ) -> dict:
         """Assemble a video-generation-ready knowledge pack with out-of-KB confidence gating."""
-        hits = self.search(query=query, top_k=top_k, mode=mode, dynasty=dynasty, museum=museum)
+        effective_query = self._strip_comparative_clause(query)
+        hits = self.search(query=effective_query, top_k=top_k, mode=mode, dynasty=dynasty, museum=museum)
         if not hits:
             return {
                 "query": query,
