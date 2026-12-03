@@ -2,4 +2,6 @@
 __pycache__/
 *.pyc
 .DS_Store
-data/ablation_reports/
+outputs/plans/
+outputs/videos/*
+!outputs/videos/.gitkeep

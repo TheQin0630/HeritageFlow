@@ -42,19 +42,22 @@ HEIGHT, WIDTH = 480, 832
 NUM_LATENT_FRAMES = 21  # -> 81 pixel frames (~5 s @ 16 fps)
 FPS = 16
 
-_NEGATION_CLAUSE = re.compile(
-    r"(?:,|;|\.)?\s*\b(?:no|not|without|avoid|never)\b[^,.;]*", flags=re.IGNORECASE
-)
+try:
+    from src.planner.sanitizer import strip_negations
+except ImportError:
+    # Standalone fallback when uploaded as a single file onto a remote GPU worker.
+    _NEGATION_CLAUSE = re.compile(
+        r"(?:,|;|\.)?\s*\b(?:no|not|without|avoid|never)\b[^,.;]*", flags=re.IGNORECASE
+    )
 
-
-def strip_negations(prompt: str) -> tuple[str, list[str]]:
-    removed = [m.group(0).strip(" ,;.") for m in _NEGATION_CLAUSE.finditer(prompt)]
-    clean = _NEGATION_CLAUSE.sub("", prompt)
-    clean = re.sub(r"\s{2,}", " ", clean).strip()
-    clean = re.sub(r"\s+([,.;])", r"\1", clean)
-    if clean and clean[-1] not in ".!?":
-        clean += "."
-    return clean, removed
+    def strip_negations(prompt: str) -> tuple[str, list[str]]:
+        removed = [m.group(0).strip(" ,;.") for m in _NEGATION_CLAUSE.finditer(prompt)]
+        clean = _NEGATION_CLAUSE.sub("", prompt)
+        clean = re.sub(r"\s{2,}", " ", clean).strip()
+        clean = re.sub(r"\s+([,.;])", r"\1", clean)
+        if clean and clean[-1] not in ".!?":
+            clean += "."
+        return clean, removed
 
 
 def encode_vae_frames(vae, videos: torch.Tensor) -> torch.Tensor:
@@ -201,9 +204,36 @@ def run_multishot_sequence(
     return np.concatenate(segments, axis=0), logs
 
 
-def load_shots(manifest_path: Path, ablation_path: Path) -> tuple[list[dict], list[dict], list[dict]]:
+def resolve_reference_image(ref: str, manifest_path: Path, ref_root: Path | None = None) -> Path:
+    """Resolve a manifest's reference_image path across local HeritageFlow and remote GPU workers."""
+    p = Path(ref).expanduser()
+    if p.is_absolute() and p.exists():
+        return p.resolve()
+    candidates: list[Path] = []
+    if ref_root is not None:
+        candidates.append(ref_root / ref)
+    candidates.extend([
+        manifest_path.parent.parent / "data" / "reference_images" / ref,
+        manifest_path.parent.parent.parent / "data" / "reference_images" / ref,
+        manifest_path.parent.parent / "reference_images" / ref,
+        manifest_path.parent / ref,
+    ])
+    for cand in candidates:
+        if cand.exists():
+            return cand.resolve()
+    raise FileNotFoundError(
+        f"reference image '{ref}' not found; searched: {[str(c) for c in candidates]}"
+    )
+
+
+def load_shots(
+    manifest_path: Path,
+    ablation_path: Path | None,
+    ref_root: Path | None = None,
+    require_ref_exists: bool = True,
+) -> tuple[list[dict], list[dict], list[dict]]:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    ablation = json.loads(ablation_path.read_text(encoding="utf-8"))
+    ablation = json.loads(ablation_path.read_text(encoding="utf-8")) if ablation_path and ablation_path.exists() else None
     sanitize_log: list[dict] = []
 
     def clean(tag: str, sid: Any, text: str) -> str:
@@ -213,21 +243,26 @@ def load_shots(manifest_path: Path, ablation_path: Path) -> tuple[list[dict], li
         return out
 
     no_rag = []
-    for i, s in enumerate(ablation["no_rag"]["parsed"]["shots"]):
-        sid = s.get("shot_id", i + 1)
-        no_rag.append({
-            "shot_id": sid,
-            "prompt_en": clean("no_rag", sid, f"{s['prompt_en']} {s.get('motion_en', '')}".strip()),
-            "transition_type": "start" if i == 0 else "hard_cut",
-            "kv_cache_policy": "init_from_anchor" if i == 0 else "reset_kv_cache",
-        })
+    if ablation is not None:
+        for i, s in enumerate(ablation["no_rag"]["parsed"]["shots"]):
+            sid = s.get("shot_id", i + 1)
+            no_rag.append({
+                "shot_id": sid,
+                "prompt_en": clean("no_rag", sid, f"{s['prompt_en']} {s.get('motion_en', '')}".strip()),
+                "transition_type": "start" if i == 0 else "hard_cut",
+                "kv_cache_policy": "init_from_anchor" if i == 0 else "reset_kv_cache",
+            })
 
     rag = []
     for s in manifest["shots"]:
         ref = s.get("reference_image")
-        ref_abs = str((manifest_path.parent / ref).resolve()) if ref else None
-        if ref_abs and not Path(ref_abs).exists():
-            raise FileNotFoundError(f"reference image not found: {ref_abs}")
+        ref_abs: str | None = None
+        if ref:
+            try:
+                ref_abs = str(resolve_reference_image(ref, manifest_path, ref_root=ref_root))
+            except FileNotFoundError:
+                if require_ref_exists:
+                    raise
         rag.append({
             "shot_id": s["shot_id"],
             "prompt_en": clean("rag", s["shot_id"], s["shot_prompt_en"]),
@@ -251,7 +286,8 @@ RUNS = {
 def main() -> None:
     parser = argparse.ArgumentParser(description="CausVid multi-shot comparison engine (V3)")
     parser.add_argument("--manifest", required=True, help="Compiled CausVid manifest (causvid_multishot_v2)")
-    parser.add_argument("--ablation-json", required=True, help="DeepSeek ablation JSON (No-RAG prompts)")
+    parser.add_argument("--ablation-json", default=None, help="DeepSeek ablation JSON (required only for 01_baseline_no_rag)")
+    parser.add_argument("--ref-root", default=None, help="Optional root directory containing <artifact_id>/<image> reference images")
     parser.add_argument("--config-path", default="configs/wan_causal_dmd.yaml")
     parser.add_argument("--checkpoint-folder", default="checkpoints/causvid_1.3b/autoregressive_checkpoint")
     parser.add_argument("--output-dir", required=True)
@@ -265,7 +301,14 @@ def main() -> None:
 
     torch.set_grad_enabled(False)
     manifest_path = Path(args.manifest).resolve()
-    no_rag_shots, rag_shots, sanitize_log = load_shots(manifest_path, Path(args.ablation_json))
+    ablation_path = Path(args.ablation_json) if args.ablation_json else None
+    ref_root = Path(args.ref_root).expanduser().resolve() if args.ref_root else None
+    needs_ref = any(RUNS[r][2] for r in args.runs)
+    no_rag_shots, rag_shots, sanitize_log = load_shots(
+        manifest_path, ablation_path, ref_root=ref_root, require_ref_exists=needs_ref
+    )
+    if "01_baseline_no_rag" in args.runs and not no_rag_shots:
+        raise ValueError("01_baseline_no_rag requires --ablation-json pointing to an existing DeepSeek ablation JSON.")
     shot_sets = {"no_rag": no_rag_shots, "rag": rag_shots}
 
     print("Loading CausVid InferencePipeline once...", flush=True)

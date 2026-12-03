@@ -120,9 +120,7 @@
   ],
   "media_assets": {
     "reference_images": [],
-    "motion_reference_videos": [
-      "/Users/theqin/XDU/毕业设计/code_outputs/DreamRunner_outputs/artifact_archer_generated.mp4"
-    ],
+    "motion_reference_videos": [],
     "lora_weights": {}
   }
 }

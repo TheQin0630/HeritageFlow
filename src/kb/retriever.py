@@ -6,12 +6,17 @@ import hashlib
 import json
 import math
 import os
+import sys
 import urllib.request
 from collections import Counter
 from pathlib import Path
 from typing import Optional
 
-from build_index import ARTIFACTS_DIR, CHUNKS_DIR, CHUNKS_PATH, tokenize_multilingual
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.kb.build_index import tokenize_multilingual
+from src.paths import ARTIFACTS_DIR, CHUNKS_PATH, INDEX_DIR as CHUNKS_DIR
 
 
 def _cosine_dense(v1: list[float], v2: list[float]) -> float:

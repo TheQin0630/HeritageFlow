@@ -1,36 +1,44 @@
 # HeritageFlow：知识增强的文物叙事视频生成核心框架（`HeritageFlow`）
 
-本目录为本科毕业设计《知识增强的文物叙事视频生成算法设计与实现》的核心算法框架 **HeritageFlow**（Heritage + Flow：文化遗产知识流与生成/KV 调度流），覆盖**文物知识库与混合检索（RAG）**、**多镜头叙事分镜规划**、**下游 CausVid 内核级 KV-Cache 多镜头转场路由**以及**自动评测基准**。
+本仓库为本科毕业设计《知识增强的文物叙事视频生成算法设计与实现》的核心算法框架 **HeritageFlow**（Heritage + Flow：文化遗产知识流与生成/KV 调度流），覆盖**权威文物知识库与混合检索（RAG）**、**纯正向多镜头叙事协议编译**、**下游 CausVid 内核级 KV-Cache 动态路由与 3D VAE 参考图首尾锚定引擎**以及**自动化评测基准**。
 
-## 目录结构
+## 目录结构（五层职责分离架构）
 
 ```text
 HeritageFlow/
 ├── README.md
-├── .env.example                  # DeepSeek / OpenAI 兼容 API 配置模板
-├── .gitignore                    # 忽略 .env、缓存与临时报告
-├── requirements.txt              # 可选依赖（升级 BGE-M3 / ChromaDB）
-├── schema/
-│   └── artifact.schema.json      # 面向视频生成的 6 模块文物档案 Schema
-├── data/
-│   ├── artifacts/                # 12 件跨朝代全品类权威文物档案（*.json）
-│   ├── chunks/                   # 多粒度切分块（chunks.jsonl，61 条）与统计
-│   ├── eval/                     # 15 条中英双语检索评测基准集
-│   ├── sample_plans/             # 离线确定性规划样例
-│   ├── ablation_reports/         # DeepSeek No-RAG vs RAG 消融对比报告
-│   ├── causvid_exports/          # 下游 CausVid 多镜头 manifest 与 prompts 导出包
-│   └── media/                    # 多模态参考图与动作视频索引目录
-├── scripts/
-│   ├── setup_causvid_server.sh   # 远程 server3090-6 CausVid 环境与权重安装脚本
-│   ├── causvid_multishot_router.py # 自研多镜头 KV-Cache 转场路由推理器（Baseline vs Ours）
-│   └── causvid_deploy_and_run.md # 远程服务器部署与多镜头推理手册
-└── src/
-    ├── validate_kb.py            # Schema 与引用完整性校验
-    ├── build_index.py            # 面向视频生成的多维度切分与索引构建
-    ├── retriever.py              # 元数据过滤 + BM25 + 可插拔 Dense(TF-IDF/BGE-M3/OpenAI) + RRF
-    ├── plan_generator.py         # RAG -> 结构化多镜头叙事 Plan 与 CausVid 协议导出
-    ├── ablation_compare.py       # DeepSeek No-RAG vs RAG 自动消融对比报告生成
-    └── evaluator.py              # 检索基准评测（Recall@K/MRR/Aspect-Hit）与规划审计打分
+├── requirements.txt                  # 可选扩展依赖（BGE-M3 / ChromaDB）
+├── .env.example                      # DeepSeek / OpenAI 兼容 API 配置模板
+├── .gitignore
+├── run_demo.py                       # 一键端到端 CLI 入口（检索编译 -> 远程/本机 GPU 推理 -> 成片与说明）
+│
+├── configs/                          # 【1. 配置层】环境与模型精调参数
+│   ├── servers.json                  # 远程 SSH / 本机 GPU 服务器环境配置
+│   └── shot_specs/                   # 面向 CausVid 的精调镜头控制规格（景别、正向词、参考图绑定）
+│
+├── data/                             # 【2. 静态源数据层】只读真值资产（绝不混放脚本生成物）
+│   ├── schema/
+│   │   └── artifact.schema.json      # 6 模块文物知识库 JSON Schema
+│   ├── artifacts/                    # 12 件跨朝代全品类权威文物源档案（*.json）
+│   ├── reference_images/             # 文物标准参考图库（按 <artifact_id>/ 组织，供 I2V 锚定）
+│   └── eval/
+│       └── retrieval_eval_queries.json # 15 条中英双语检索评测基准真值集
+│
+├── src/                              # 【3. 核心算法源码层】模块化 Python 包
+│   ├── paths.py                      # 全仓统一路径常量中心
+│   ├── kb/                           # 知识库校验、分块构建与混合检索（validate_kb, build_index, retriever）
+│   ├── planner/                      # 纯正向分镜协议编译与 DeepSeek 消融（plan_generator, ablation_compare, sanitizer）
+│   ├── engine/                       # 内核级 KV-Cache 多镜头路由引擎与抽帧工具（causvid_multishot_engine, make_contact_sheets）
+│   └── evaluation/                   # 检索基准评测与规划审计打分（evaluator）
+│
+├── scripts/                          # 【4. 运维部署脚本层】
+│   └── setup_causvid_server.sh       # GPU 服务器 CausVid 环境与权重初始化脚本
+│
+└── outputs/                          # 【5. 编译产物与实验报告层】
+    ├── index/                        # 分块检索索引（chunks.jsonl，61 条）与词表统计
+    ├── manifests/                    # 编译导出的下游 CausVid 多镜头路由协议包（manifest JSON + prompts TXT）
+    ├── ablation_reports/             # DeepSeek No-RAG vs RAG 规划消融对比报告与基线数据
+    └── videos/                       # 仓内默认视频输出目录（默认忽略大体积视频文件）
 ```
 
 ## 已收录文物清单（12 件，覆盖 9 大博物馆与全品类材质）
@@ -42,7 +50,7 @@ HeritageFlow/
 | 3 | `tang_sancai_camel_musicians` | 唐三彩载乐骆驼俑（8人版） | 唐代（盛唐） | 陕西历史博物馆 | 三彩釉陶 |
 | 4 | `han_galloping_horse` | 东汉铜奔马（马踏飞燕） | 东汉 | 甘肃省博物馆 | 青铜雕塑 |
 | 5 | `spring_autumn_goujian_sword` | 越王勾践剑 | 春秋晚期 | 湖北省博物馆 | 青铜兵器 |
-| 6 | `warring_states_zenghouyi_bells` | 曾侯乙编钟 | 战国早期 | 湖北省博物馆 | 青铜礼乐器 |
+| 6 | `warring_states_zenghouyi_bells` | 曾侯乙编钟 | 春秋/战国早期 | 湖北省博物馆 | 青铜礼乐器 |
 | 7 | `shang_fuhao_owl_zun` | 妇好鸮尊 | 商代晚期 | 河南博物院 | 青铜礼器酒器 |
 | 8 | `shang_sanxingdui_standing_figure` | 三星堆青铜大立人像 | 商代晚期（古蜀） | 三星堆博物馆 | 青铜宗教雕塑 |
 | 9 | `spring_autumn_lotus_crane_fanghu` | 莲鹤方壶 | 春秋中期 | 河南博物院 | 青铜礼器酒器 |
@@ -50,27 +58,31 @@ HeritageFlow/
 | 11 | `western_han_plain_gauze_gown` | 直裾素纱襌衣 | 西汉 | 湖南博物院 | 丝织品服饰 |
 | 12 | `northern_song_thousand_li_rivers` | 王希孟《千里江山图》 | 北宋 | 故宫博物院 | 青绿山水绢本设色 |
 
-## 常用复现命令
+## 常用运行与复现命令
 
 ```bash
 cd /Users/theqin/XDU/毕业设计/HeritageFlow
 
-# 1. 全量校验与重建索引
-python3 src/validate_kb.py && python3 src/build_index.py
+# 1. 端到端一键生成（本地检索编译 -> 自动选空闲 GPU -> 拉回成片、抽帧总览图与规范 README）
+python3 run_demo.py --query "唐代鎏金舞马衔杯纹银壶"                  # 默认跑完整方法 Ours（约 2 分钟）
+python3 run_demo.py --artifact tang_gilt_silver_ewer --mode ablation # 跑全套 4 组受控消融（约 8 分钟）
+python3 run_demo.py --list-artifacts                                 # 查看全部 12 件文物 ID
+python3 run_demo.py --list-servers                                   # 查看已配置服务器 / 本机 GPU 模式
 
-# 2. 运行检索消融评测 + DeepSeek 规划审计
-python3 src/evaluator.py
-# 若在 GPU 服务器或 venv 安装了 sentence-transformers，可切换 BGE-M3：
-# python3 src/evaluator.py --backend bge-m3
+# 2. 知识库校验与检索索引重建
+python3 -m src.kb.validate_kb && python3 -m src.kb.build_index
 
-# 3. 运行 DeepSeek No-RAG vs RAG 消融对比（需先配置 .env）
-python3 src/ablation_compare.py "请为西汉长信宫灯生成3镜头历史叙事视频分镜"
+# 3. 检索消融评测（BM25 / Dense / Hybrid）与 DeepSeek 规划审计
+python3 -m src.evaluation.evaluator
 
-# 4. 批量导出下游 CausVid 多镜头清单与 Prompt
-python3 src/plan_generator.py --export-all-causvid
+# 4. 批量编译导出全部 12 件文物的下游 CausVid 多镜头协议清单（输出至 outputs/manifests/）
+python3 -m src.planner.plan_generator --export-all-causvid
+
+# 5. 运行 DeepSeek No-RAG vs RAG 规划消融对比（需在 .env 配置 API Key，输出至 outputs/ablation_reports/）
+python3 -m src.planner.ablation_compare "请为西汉长信宫灯生成3镜头历史叙事视频分镜"
 ```
 
 ## 变更记录（Changelog）
 
 ### 2026-12-03：`HeritageFlow` 框架立项与初始版本发布
-- **框架定位**：确立知识增强的文物叙事视频生成核心框架 **HeritageFlow**（Heritage 文化遗产 + Flow 生成流/KV 调度流），整合 12 件权威文物知识库、多路混合检索（RAG）、DeepSeek 叙事规划与协议编译、CausVid 内核级 KV-Cache 多镜头路由引擎以及定量评测基准。
+- **框架定位**：确立知识增强的文物叙事视频生成核心框架 **HeritageFlow**（Heritage 文化遗产 + Flow 生成流/KV 调度流），采用 `configs / data / src / scripts / outputs` 五层标准架构，整合 12 件权威文物知识库、多路混合检索（RAG）、纯正向叙事协议编译器、CausVid 内核级 KV-Cache 多镜头路由与参考图首尾重锚定引擎，以及自动化定量评测基准。

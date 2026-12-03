@@ -4,14 +4,14 @@
 import json
 import math
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-ARTIFACTS_DIR = ROOT / "data" / "artifacts"
-CHUNKS_DIR = ROOT / "data" / "chunks"
-CHUNKS_PATH = CHUNKS_DIR / "chunks.jsonl"
-STATS_PATH = CHUNKS_DIR / "index_stats.json"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.paths import ARTIFACTS_DIR, CHUNKS_PATH, INDEX_DIR as CHUNKS_DIR, INDEX_STATS_PATH as STATS_PATH
 
 
 def tokenize_multilingual(text: str) -> list[str]:

@@ -134,18 +134,12 @@
   ],
   "media_assets": {
     "reference_images": [
-      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_1.jpg",
-      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_2.jpg",
-      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_3.jpg",
-      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_4.jpg"
+      "data/reference_images/tang_gilt_silver_ewer/ewer_1.jpg",
+      "data/reference_images/tang_gilt_silver_ewer/ewer_2.jpg",
+      "data/reference_images/tang_gilt_silver_ewer/ewer_3.jpg",
+      "data/reference_images/tang_gilt_silver_ewer/ewer_4.jpg"
     ],
-    "motion_reference_videos": [
-      "/Users/theqin/XDU/毕业设计/code_outputs/DreamRunner_outputs/artifact_dancing_horse_generated.mp4"
-    ],
-    "lora_weights": {
-      "spatial_ewer": "/home/lijingqin/projects/DreamRunner/outputs_custom/train_spatial_ewer/checkpoints/checkpoint-120/spatial/lora/120_transformer.pt",
-      "spatial_horse": "/home/lijingqin/projects/DreamRunner/outputs_custom/train_spatial_horse/checkpoints/checkpoint-120/spatial/lora/120_transformer.pt",
-      "temporal_dancing": "/home/lijingqin/projects/DreamRunner/outputs_custom/train_temporal_dancing/checkpoints/checkpoint-150/temporal/lora/150_transformer.pt"
-    }
+    "motion_reference_videos": [],
+    "lora_weights": {}
   }
 }

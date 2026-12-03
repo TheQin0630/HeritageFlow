@@ -4,15 +4,16 @@
 import argparse
 import json
 import os
+import sys
 import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-from retriever import ArtifactHybridRetriever
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-ROOT = Path(__file__).resolve().parent.parent
-ENV_PATH = ROOT / ".env"
-REPORT_DIR = ROOT / "data" / "ablation_reports"
+from src.kb.retriever import ArtifactHybridRetriever
+from src.paths import ABLATION_REPORTS_DIR as REPORT_DIR, ENV_PATH
 
 
 def load_dotenv(env_path: Path = ENV_PATH) -> None:

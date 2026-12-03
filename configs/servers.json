@@ -1,0 +1,39 @@
+{
+  "default_server": "server3090-6",
+  "servers": {
+    "server3090-6": {
+      "description": "当前实验室 6×RTX 3090 24GB 远程服务器",
+      "mode": "ssh",
+      "ssh_host": "lijingqin@3090-6.grifcc.top",
+      "ssh_port": 22,
+      "gpu": "auto",
+      "causvid_dir": "~/projects/CausVid",
+      "work_dir": "~/projects/heritageflow_worker",
+      "python_bin": "/home/lijingqin/.conda/envs/causvid/bin/python",
+      "config_path": "configs/wan_causal_dmd.yaml",
+      "checkpoint_folder": "checkpoints/causvid_1.3b/autoregressive_checkpoint"
+    },
+    "local_gpu": {
+      "description": "本机直跑模式（升级本地显卡工作站或在云主机本机执行时使用，不走 SSH/SCP）",
+      "mode": "local",
+      "gpu": "auto",
+      "causvid_dir": "~/projects/CausVid",
+      "work_dir": "~/projects/heritageflow_worker",
+      "python_bin": "python3",
+      "config_path": "configs/wan_causal_dmd.yaml",
+      "checkpoint_folder": "checkpoints/causvid_1.3b/autoregressive_checkpoint"
+    },
+    "custom_server_template": {
+      "description": "后续换新服务器/升级 A100/4090/H800 时，复制本项修改字段后用 --server <名称> 切换",
+      "mode": "ssh",
+      "ssh_host": "user@new-gpu-server.example.com",
+      "ssh_port": 22,
+      "gpu": "auto",
+      "causvid_dir": "~/projects/CausVid",
+      "work_dir": "~/projects/heritageflow_worker",
+      "python_bin": "/path/to/conda/envs/causvid/bin/python",
+      "config_path": "configs/wan_causal_dmd.yaml",
+      "checkpoint_folder": "checkpoints/causvid_1.3b/autoregressive_checkpoint"
+    }
+  }
+}

@@ -2,11 +2,13 @@
 """Validate all artifact JSON records against artifact.schema.json and print KB stats."""
 
 import json
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SCHEMA_PATH = ROOT / "schema" / "artifact.schema.json"
-ARTIFACTS_DIR = ROOT / "data" / "artifacts"
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from src.paths import ARTIFACTS_DIR, SCHEMA_PATH
 
 
 def basic_validate(record: dict, schema: dict) -> list[str]:

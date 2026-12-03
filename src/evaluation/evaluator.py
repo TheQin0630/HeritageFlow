@@ -4,13 +4,14 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
-from retriever import ArtifactHybridRetriever
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-ROOT = Path(__file__).resolve().parent.parent
-EVAL_QUERIES_PATH = ROOT / "data" / "eval" / "retrieval_eval_queries.json"
-ABLATION_DIR = ROOT / "data" / "ablation_reports"
+from src.kb.retriever import ArtifactHybridRetriever
+from src.paths import ABLATION_REPORTS_DIR as ABLATION_DIR, EVAL_QUERIES_PATH
 
 
 def evaluate_retrieval(backend: str = "tfidf", top_k: int = 5) -> dict:

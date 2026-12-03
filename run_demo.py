@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""
+HeritageFlow 一键端到端运行入口（本地 RAG 编译 -> 服务器/本机 GPU 推理 -> 拉回成片与规范 README）。
+
+常用示例：
+  # 1. 最常用：按中文需求只跑完整方法 Ours（约 2 分钟）
+  python3 run_demo.py --query "唐代鎏金舞马衔杯纹银壶"
+
+  # 2. 跑完整 4 组消融对比（约 8 分钟）
+  python3 run_demo.py --artifact tang_gilt_silver_ewer --mode ablation
+
+  # 3. 自定义首帧参考图 + 指定 GPU 卡号
+  python3 run_demo.py --artifact tang_gilt_silver_ewer --ref-image /path/to/my_ewer.jpg --gpu 5
+
+  # 4. 换新服务器 / 升级设备后切换配置，或直接在本机 GPU 上运行
+  python3 run_demo.py --artifact tang_gilt_silver_ewer --server my_a100_server
+  python3 run_demo.py --artifact tang_gilt_silver_ewer --local --gpu 0
+
+  # 5. 只做编译和命令预览，不实际占用 GPU
+  python3 run_demo.py --query "鎏金舞马衔杯纹银壶" --dry-run
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import shlex
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from src.kb.retriever import ArtifactHybridRetriever
+from src.paths import (
+    ABLATION_REPORTS_DIR,
+    ARTIFACTS_DIR,
+    CONTACT_SHEET_SCRIPT_PATH,
+    ENGINE_SCRIPT_PATH,
+    REFERENCE_IMAGES_DIR,
+    SERVERS_CONFIG_PATH as DEFAULT_SERVERS_CONFIG,
+    SHOT_SPECS_DIR,
+    default_video_output_base,
+)
+from src.planner.plan_generator import export_causvid_bundle, generate_grounded_plan_offline
+
+MODE_TO_RUNS: dict[str, list[str]] = {
+    "ours": ["04_ours_rag_routed_ref"],
+    "ablation": [
+        "01_baseline_no_rag",
+        "02_rag_ref_no_routing",
+        "03_rag_routed_no_ref",
+        "04_ours_rag_routed_ref",
+    ],
+    "no_ref": ["03_rag_routed_no_ref"],
+    "no_routing": ["02_rag_ref_no_routing"],
+    "no_rag": ["01_baseline_no_rag"],
+}
+
+RUN_DESC_ZH: dict[str, tuple[str, str]] = {
+    "01_baseline_no_rag": ("No-RAG 提示词 + 独立重置", "验证无外部文物知识约束时的材质与器型幻觉"),
+    "02_rag_ref_no_routing": ("RAG 正向提示词 + 首帧参考图 + 全程强连", "验证跨时空切场不重置 KV-Cache 导致的残影粘连"),
+    "03_rag_routed_no_ref": ("RAG 正向提示词 + KV 路由（无参考图）", "验证纯文本条件下对复杂器型轮廓与细节的约束局限"),
+    "04_ours_rag_routed_ref": ("RAG 正向提示词 + KV 路由 + 真品图首尾重锚定", "完整方法（Ours）：语义、跨镜隔离与器型保真协同验证"),
+}
+
+
+def scp_path(remote_path: str) -> str:
+    """OpenSSH macOS 默认走 SFTP 协议，'host:~/...' 可能不展开波浪号；相对家目录路径更稳妥。"""
+    return remote_path[2:] if remote_path.startswith("~/") else remote_path
+
+
+def run_cmd(cmd: list[str], dry_run: bool = False, capture: bool = False) -> str:
+    printable = " ".join(shlex.quote(c) for c in cmd)
+    if dry_run:
+        print(f"[DRY-RUN] {printable}")
+        return ""
+    print(f"[RUN] {printable}", flush=True)
+    if capture:
+        res = subprocess.run(cmd, check=True, text=True, capture_output=True)
+        return res.stdout.strip()
+    subprocess.run(cmd, check=True)
+    return ""
+
+
+def load_server_profile(args: argparse.Namespace) -> dict[str, Any]:
+    cfg_path = Path(args.servers_config)
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    profile_name = args.server or cfg["default_server"]
+    if args.local:
+        profile_name = "local_gpu"
+    if profile_name not in cfg["servers"]:
+        available = ", ".join(cfg["servers"].keys())
+        raise SystemExit(f"未找到服务器配置 '{profile_name}'，可用配置：{available}")
+    profile = dict(cfg["servers"][profile_name])
+    profile["profile_name"] = profile_name
+
+    # CLI 显式参数优先覆盖配置文件
+    if args.local:
+        profile["mode"] = "local"
+    if args.ssh_host:
+        profile["mode"] = "ssh"
+        profile["ssh_host"] = args.ssh_host
+    if args.ssh_port is not None:
+        profile["ssh_port"] = args.ssh_port
+    if args.gpu:
+        profile["gpu"] = args.gpu
+    if args.python_bin:
+        profile["python_bin"] = args.python_bin
+    if args.causvid_dir:
+        profile["causvid_dir"] = args.causvid_dir
+    if args.remote_work_dir:
+        profile["work_dir"] = args.remote_work_dir
+    return profile
+
+
+def detect_best_gpu(profile: dict[str, Any], dry_run: bool) -> str:
+    gpu_req = str(profile.get("gpu", "auto"))
+    if gpu_req != "auto":
+        return gpu_req
+    if dry_run:
+        return "auto(运行时按显存占用最低自动选择)"
+    smi_cmd = "nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits"
+    if profile["mode"] == "ssh":
+        out = run_cmd(
+            ["ssh", "-o", "BatchMode=yes", "-p", str(profile["ssh_port"]), profile["ssh_host"], smi_cmd],
+            capture=True,
+        )
+    else:
+        out = run_cmd(["bash", "-lc", smi_cmd], capture=True)
+    candidates: list[tuple[int, str]] = []
+    for line in out.splitlines():
+        parts = [p.strip() for p in line.split(",")]
+        if len(parts) == 2 and parts[1].isdigit():
+            candidates.append((int(parts[1]), parts[0]))
+    if not candidates:
+        return "0"
+    candidates.sort()
+    chosen_mem, chosen_idx = candidates[0]
+    print(f"[GPU] 自动选择显存最空闲显卡：GPU {chosen_idx}（当前已用 {chosen_mem} MiB）", flush=True)
+    return chosen_idx
+
+
+def resolve_query(args: argparse.Namespace) -> str:
+    if args.query:
+        return args.query
+    if args.artifact:
+        artifact_path = ARTIFACTS_DIR / f"{args.artifact}.json"
+        if not artifact_path.exists():
+            raise SystemExit(f"未找到文物档案：{artifact_path}（可用 --list-artifacts 查看全部 ID）")
+        rec = json.loads(artifact_path.read_text(encoding="utf-8"))
+        m = rec["metadata"]
+        return f"请为{m['dynasty']}{m['name_zh']}设计多镜头历史叙事视频规划"
+    raise SystemExit("请至少提供 --query \"中文需求\" 或 --artifact <artifact_id>。")
+
+
+def prepare_run_manifest(
+    base_manifest_path: Path,
+    stage_dir: Path,
+    artifact_id: str,
+    ref_image: str | None,
+    ref_fit: str,
+    return_ref_image: str | None,
+    return_ref_fit: str,
+) -> tuple[Path, dict[str, Any], list[Path]]:
+    """Prepare manifest and reference image list without mutating tracked files in data/ or outputs/manifests/."""
+    manifest = json.loads(base_manifest_path.read_text(encoding="utf-8"))
+    extra_files: dict[str, Path] = {}
+    changed = False
+
+    def register_override(src_str: str) -> str:
+        src = Path(src_str).expanduser().resolve()
+        if not src.exists():
+            raise SystemExit(f"参考图不存在：{src}")
+        rel = f"{artifact_id}/{src.name}"
+        extra_files[rel] = src
+        return rel
+
+    if ref_image and manifest["shots"]:
+        manifest["shots"][0]["reference_image"] = register_override(ref_image)
+        manifest["shots"][0]["reference_fit"] = ref_fit
+        manifest["shots"][0]["kv_cache_policy"] = "init_from_reference"
+        changed = True
+
+    if return_ref_image and len(manifest["shots"]) >= 2:
+        manifest["shots"][-1]["reference_image"] = register_override(return_ref_image)
+        manifest["shots"][-1]["reference_fit"] = return_ref_fit
+        manifest["shots"][-1]["kv_cache_policy"] = "reanchor_reference"
+        changed = True
+
+    if changed:
+        active_manifest_path = stage_dir / base_manifest_path.name
+        active_manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
+        active_manifest_path = base_manifest_path
+
+    ref_files: list[Path] = []
+    for shot in manifest["shots"]:
+        rel = shot.get("reference_image")
+        if not rel:
+            continue
+        if rel in extra_files:
+            cand = extra_files[rel]
+        else:
+            cand = (REFERENCE_IMAGES_DIR / rel).resolve()
+        if cand.exists() and cand not in ref_files:
+            ref_files.append(cand)
+    return active_manifest_path, manifest, ref_files
+
+
+def generate_experiment_readme(
+    out_dir: Path,
+    manifest: dict[str, Any],
+    report: dict[str, Any],
+    profile: dict[str, Any],
+    gpu_id: str,
+    user_query: str,
+) -> Path:
+    """按 .agents/rules/video-experiment-reporting.md 规范自动生成实验输入输出 README.md。"""
+    today = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    lines: list[str] = [
+        f"# {manifest['artifact_name_zh']}（`{manifest['artifact_id']}`）CausVid 测试实验说明（{today}）",
+        "",
+        "## 一、共享不变控制条件",
+        f"- **用户触发输入（Query）**：`{user_query}`",
+        f"- **执行环境**：`{profile['profile_name']}`（模式：`{profile['mode']}`，GPU：`{gpu_id}`）",
+        f"- **生成底座**：`CausVid`（`Wan2.1-T2V-1.3B`，4 步 DMD 自回归蒸馏推理，`num_frame_per_block = 3` 潜帧 = 9 像素帧）",
+        f"- **分辨率与帧率**：`832 × 480`、`16 fps`、单镜采样 `21` 潜帧（`81` 像素帧 ≈ `5.06s`）",
+        f"- **随机种子与长链上限**：`seed = {report.get('seed')}`（逐镜递增 `+shot_idx`），`max_carry_chain = {report.get('max_carry_chain')}`",
+        "- **反向提示词（Negative Prompt）**：无（CausVid 4 步 DMD 不走 CFG 分支，编译期已自动剥离正向否定词）",
+        "",
+        "## 二、各实验组核心输入差异总表",
+        "",
+        "| 实验组 | 文本提示词来源 | 图片参考（I2V `start_latents`） | 跨镜头控制方法 | 说明与验证目标 |",
+        "| :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for run_name, info in report.get("runs", {}).items():
+        desc, goal = RUN_DESC_ZH.get(run_name, (info.get("routing_mode", ""), ""))
+        ref_str = "启用（见逐镜明细）" if info.get("use_reference") else "无（纯文本生成）"
+        lines.append(
+            f"| `{run_name}` | `{info.get('prompts')}` | {ref_str} | `{info.get('routing_mode')}` | {desc}：{goal} |"
+        )
+
+    lines += ["", "## 三、逐镜输入明细", ""]
+    for shot in manifest["shots"]:
+        ref_txt = (
+            f"`{shot['reference_image']}`（模式：`{shot.get('reference_fit') or 'pad'}`）"
+            if shot.get("reference_image")
+            else "无"
+        )
+        lines += [
+            f"- **Shot {shot['shot_id']}**（角色：`{shot['shot_role']}`，景别：`{shot.get('shot_scale') or '-'}`，转场：`{shot['transition_type']}`，KV 策略：`{shot['kv_cache_policy']}`）",
+            f"  - **参考图**：{ref_txt}",
+            f"  - **Prompt**：`{shot['shot_prompt_en']}`",
+        ]
+
+    lines += [
+        "",
+        "## 四、输出产物与实测耗时",
+        "",
+        "| 成片文件 | 抽帧总览图 | 帧数 / 时长 | 逐镜动作与耗时 |",
+        "| :--- | :--- | :---: | :--- |",
+    ]
+    for run_name, info in report.get("runs", {}).items():
+        mp4_name = f"{run_name}.mp4"
+        sheet_name = f"{run_name}_sheet.jpg" if (out_dir / f"{run_name}_sheet.jpg").exists() else "-"
+        shot_brief = "；".join(
+            f"S{s['shot_id']}:{s['action']}({s['elapsed_sec']}s)" for s in info.get("shots", [])
+        )
+        lines.append(
+            f"| `{mp4_name}` | `{sheet_name}` | {info['total_frames']} 帧 / `{info['duration_sec']}s` | {shot_brief} |"
+        )
+
+    readme_path = out_dir / "README.md"
+    readme_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return readme_path
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        description="HeritageFlow 一键端到端运行入口（本地 RAG 编译 -> 远程/本机 GPU 生成 -> 拉回成片与实验说明）",
+        formatter_class=argparse.RawTextHelpFormatter,
+    )
+    # 1. 输入内容
+    g_in = p.add_argument_group("输入参数（二选一指定目标文物）")
+    g_in.add_argument("--query", type=str, help="中文或英文自然语言需求（走 RAG 混合检索自动匹配文物）")
+    g_in.add_argument("--artifact", type=str, help="直接指定文物 artifact_id（跳过手写长句，如 tang_gilt_silver_ewer）")
+    g_in.add_argument("--ref-image", type=str, help="自定义覆盖 Shot 1 首帧参考图（本地路径）")
+    g_in.add_argument("--ref-fit", choices=["pad", "crop"], default="pad", help="Shot 1 参考图缩放模式（pad=保比例补边，crop=居中裁切）")
+    g_in.add_argument("--return-ref-image", type=str, help="自定义覆盖尾镜（回归文物微距）参考图（本地路径）")
+    g_in.add_argument("--return-ref-fit", choices=["pad", "crop"], default="crop", help="尾镜参考图缩放模式（默认 crop）")
+
+    # 2. 生成模式与超参
+    g_gen = p.add_argument_group("生成模式与采样参数")
+    g_gen.add_argument(
+        "--mode",
+        choices=list(MODE_TO_RUNS.keys()),
+        default="ours",
+        help="预设运行模式：\n  ours       = 仅跑完整方法 04_ours_rag_routed_ref（最快，约 2 分钟）\n  ablation   = 跑全套 4 组消融对比（约 8 分钟）\n  no_ref     = 仅跑 03_rag_routed_no_ref\n  no_routing = 仅跑 02_rag_ref_no_routing\n  no_rag     = 仅跑 01_baseline_no_rag",
+    )
+    g_gen.add_argument("--runs", nargs="+", choices=MODE_TO_RUNS["ablation"], help="高级选项：自定义指定要跑的具体实验组（覆盖 --mode）")
+    g_gen.add_argument("--seed", type=int, default=42, help="基础随机种子（默认 42，逐镜递增 +shot_idx）")
+    g_gen.add_argument("--max-carry-chain", type=int, default=1, help="最大连续潜变量继承次数（默认 1，抑制曝光漂移）")
+    g_gen.add_argument("--trim-reference-hold", action="store_true", help="裁掉参考图锚定镜头开头 9 帧静止缓冲帧")
+
+    # 3. 服务器与硬件切换（预留升级/换机）
+    g_srv = p.add_argument_group("服务器与硬件配置（换服务器/升级显卡用）")
+    g_srv.add_argument("--server", type=str, default=None, help="选择 configs/servers.json 中的服务器配置名（默认 server3090-6）")
+    g_srv.add_argument("--servers-config", type=str, default=str(DEFAULT_SERVERS_CONFIG), help="自定义服务器配置文件路径")
+    g_srv.add_argument("--local", action="store_true", help="直接在本机 GPU 上运行（不走 SSH/SCP，适合升级工作站或云主机内直跑）")
+    g_srv.add_argument("--ssh-host", type=str, default=None, help="临时覆盖 SSH 地址（如 user@new-ip），无需修改配置文件")
+    g_srv.add_argument("--ssh-port", type=int, default=None, help="临时覆盖 SSH 端口（默认按配置文件，通常为 22）")
+    g_srv.add_argument("--gpu", type=str, default=None, help="指定 GPU 卡号（如 5），默认 auto 自动挑显存最空闲的卡")
+    g_srv.add_argument("--python-bin", type=str, default=None, help="临时覆盖目标机器上的 CausVid Python 解释器路径")
+    g_srv.add_argument("--causvid-dir", type=str, default=None, help="临时覆盖目标机器上的 CausVid 仓库目录")
+    g_srv.add_argument("--remote-work-dir", type=str, default=None, help="临时覆盖目标机器上的任务工作目录")
+
+    # 4. 输出与辅助工具
+    g_out = p.add_argument_group("输出控制与查询辅助")
+    g_out.add_argument("--run-name", type=str, default=None, help="本次实验输出目录名（默认 <artifact_id>_<mode>_<时间戳>）")
+    g_out.add_argument("--output-dir", type=str, default=None, help="自定义本地输出目录路径（默认 code_outputs/CausVid_outputs/<run_name>）")
+    g_out.add_argument("--skip-sheet", action="store_true", help="跳过生成每秒抽帧总览图 (*_sheet.jpg)")
+    g_out.add_argument("--dry-run", action="store_true", help="仅执行本地 RAG 编译并打印完整同步/推理命令，不实际运行 GPU")
+    g_out.add_argument("--list-servers", action="store_true", help="列出当前已配置的全部服务器配置并退出")
+    g_out.add_argument("--list-artifacts", action="store_true", help="列出知识库中全部 12 件文物的 artifact_id 并退出")
+    return p
+
+
+def main() -> None:
+    parser = build_parser()
+    args = parser.parse_args()
+
+    if args.list_servers:
+        cfg = json.loads(Path(args.servers_config).read_text(encoding="utf-8"))
+        print(f"默认服务器：{cfg['default_server']}\n")
+        for name, item in cfg["servers"].items():
+            host = item.get("ssh_host", "localhost")
+            print(f"  - {name:24s} | mode={item['mode']:5s} | host={host} | {item.get('description', '')}")
+        return
+
+    if args.list_artifacts:
+        for fp in sorted(ARTIFACTS_DIR.glob("*.json")):
+            rec = json.loads(fp.read_text(encoding="utf-8"))
+            m = rec["metadata"]
+            has_spec = (SHOT_SPECS_DIR / f"{rec['artifact_id']}.json").exists()
+            print(f"  - {rec['artifact_id']:34s} | {m['dynasty']} | {m['name_zh']} | 精调镜头规格={'是' if has_spec else '否(走通用模板)'}")
+        return
+
+    profile = load_server_profile(args)
+    user_query = resolve_query(args)
+    target_runs = args.runs or MODE_TO_RUNS[args.mode]
+
+    # Step 1: 本地 RAG 检索与纯正向协议编译
+    print(f"[1/4] 本地 RAG 检索与编译：{user_query}", flush=True)
+    retriever = ArtifactHybridRetriever()
+    pack = retriever.get_knowledge_pack(user_query, top_k=4)
+    plan = generate_grounded_plan_offline(user_query, pack)
+    artifact_id = plan["target_artifact"]["artifact_id"]
+    exported = export_causvid_bundle(plan)
+    base_manifest_path = exported["manifest"]
+
+    ablation_local = ABLATION_REPORTS_DIR / f"{artifact_id}_ablation.json"
+    if "01_baseline_no_rag" in target_runs and not ablation_local.exists():
+        raise SystemExit(
+            f"运行 01_baseline_no_rag 需要 DeepSeek 消融文件 {ablation_local}，请先运行：\n"
+            f"  python3 -m src.planner.ablation_compare \"{user_query}\""
+        )
+
+    ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_name = args.run_name or f"{artifact_id}_{args.mode}_{ts}"
+    out_base = default_video_output_base()
+    local_out_dir = Path(args.output_dir).expanduser().resolve() if args.output_dir else (out_base / run_name)
+    gpu_id = detect_best_gpu(profile, dry_run=args.dry_run)
+
+    with tempfile.TemporaryDirectory(prefix="heritageflow_") as tmp_dir:
+        manifest_path, manifest, ref_files = prepare_run_manifest(
+            base_manifest_path=base_manifest_path,
+            stage_dir=Path(tmp_dir),
+            artifact_id=artifact_id,
+            ref_image=args.ref_image,
+            ref_fit=args.ref_fit,
+            return_ref_image=args.return_ref_image,
+            return_ref_fit=args.return_ref_fit,
+        )
+
+        # Step 2: 同步代码、manifest 与参考图
+        work_dir = profile["work_dir"]
+        causvid_dir = profile["causvid_dir"]
+        python_bin = profile["python_bin"]
+        remote_out_dir = f"{work_dir}/outputs/{run_name}"
+        remote_manifest = f"{work_dir}/manifests/{manifest_path.name}"
+        remote_ref_root = f"{work_dir}/reference_images"
+        remote_ablation = f"{work_dir}/ablation_reports/{ablation_local.name}" if ablation_local.exists() else None
+
+        print(f"[2/4] 准备运行环境（server={profile['profile_name']}, mode={profile['mode']}, gpu={gpu_id}）", flush=True)
+        if profile["mode"] == "ssh":
+            ssh_base = ["ssh", "-o", "BatchMode=yes", "-p", str(profile["ssh_port"]), profile["ssh_host"]]
+            scp_base = ["scp", "-o", "BatchMode=yes", "-P", str(profile["ssh_port"]), "-q"]
+            run_cmd(
+                ssh_base
+                + [
+                    f"mkdir -p {work_dir}/manifests {work_dir}/ablation_reports "
+                    f"{work_dir}/reference_images/{artifact_id} {remote_out_dir}"
+                ],
+                dry_run=args.dry_run,
+            )
+            run_cmd(
+                scp_base
+                + [
+                    str(ENGINE_SCRIPT_PATH),
+                    str(CONTACT_SHEET_SCRIPT_PATH),
+                    f"{profile['ssh_host']}:{scp_path(work_dir)}/",
+                ],
+                dry_run=args.dry_run,
+            )
+            run_cmd(
+                scp_base + [str(manifest_path), f"{profile['ssh_host']}:{scp_path(work_dir)}/manifests/"],
+                dry_run=args.dry_run,
+            )
+            if ablation_local.exists():
+                run_cmd(
+                    scp_base + [str(ablation_local), f"{profile['ssh_host']}:{scp_path(work_dir)}/ablation_reports/"],
+                    dry_run=args.dry_run,
+                )
+            if ref_files:
+                run_cmd(
+                    scp_base
+                    + [str(p) for p in ref_files]
+                    + [f"{profile['ssh_host']}:{scp_path(work_dir)}/reference_images/{artifact_id}/"],
+                    dry_run=args.dry_run,
+                )
+        else:
+            local_work = Path(work_dir).expanduser()
+            if not args.dry_run:
+                (local_work / "manifests").mkdir(parents=True, exist_ok=True)
+                (local_work / "ablation_reports").mkdir(parents=True, exist_ok=True)
+                (local_work / "reference_images" / artifact_id).mkdir(parents=True, exist_ok=True)
+                Path(remote_out_dir).expanduser().mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ENGINE_SCRIPT_PATH, local_work / "causvid_multishot_engine.py")
+                shutil.copy2(CONTACT_SHEET_SCRIPT_PATH, local_work / "make_contact_sheets.py")
+                shutil.copy2(manifest_path, local_work / "manifests" / manifest_path.name)
+                if ablation_local.exists():
+                    shutil.copy2(ablation_local, local_work / "ablation_reports" / ablation_local.name)
+                for p in ref_files:
+                    shutil.copy2(p, local_work / "reference_images" / artifact_id / p.name)
+
+        # Step 3: 执行 CausVid 推理 + 抽帧总览图
+        print(f"[3/4] 启动 CausVid 推理（runs={target_runs}, seed={args.seed}）", flush=True)
+        engine_cmd = [
+            f"CUDA_VISIBLE_DEVICES={gpu_id}",
+            f"PYTHONPATH={causvid_dir}",
+            python_bin,
+            f"{work_dir}/causvid_multishot_engine.py",
+            "--manifest", remote_manifest,
+            "--ref-root", remote_ref_root,
+            "--config-path", profile["config_path"],
+            "--checkpoint-folder", profile["checkpoint_folder"],
+            "--output-dir", remote_out_dir,
+            "--seed", str(args.seed),
+            "--max-carry-chain", str(args.max_carry_chain),
+            "--runs", *target_runs,
+        ]
+        if remote_ablation:
+            engine_cmd += ["--ablation-json", remote_ablation]
+        if args.trim_reference_hold:
+            engine_cmd.append("--trim-reference-hold")
+
+        shell_pipeline = f"cd {causvid_dir} && " + " ".join(engine_cmd)
+        if not args.skip_sheet:
+            shell_pipeline += f" && {python_bin} {work_dir}/make_contact_sheets.py {remote_out_dir}"
+
+        if profile["mode"] == "ssh":
+            run_cmd(
+                ["ssh", "-o", "BatchMode=yes", "-p", str(profile["ssh_port"]), profile["ssh_host"], shell_pipeline],
+                dry_run=args.dry_run,
+            )
+        else:
+            run_cmd(["bash", "-lc", shell_pipeline], dry_run=args.dry_run)
+
+    # Step 4: 拉回结果并自动生成符合项目规范的 README.md
+    print(f"[4/4] 拉回产物并生成规范实验说明 -> {local_out_dir}", flush=True)
+    if args.dry_run:
+        print(f"[DRY-RUN] 完成后结果将保存至：{local_out_dir}（含 .mp4、_sheet.jpg、comparison_report.json、README.md）")
+        return
+
+    local_out_dir.mkdir(parents=True, exist_ok=True)
+    if profile["mode"] == "ssh":
+        run_cmd(
+            [
+                "scp", "-o", "BatchMode=yes", "-P", str(profile["ssh_port"]), "-r",
+                f"{profile['ssh_host']}:{scp_path(remote_out_dir)}/.",
+                str(local_out_dir),
+            ]
+        )
+    else:
+        src_out = Path(remote_out_dir).expanduser()
+        if src_out.resolve() != local_out_dir.resolve():
+            shutil.copytree(src_out, local_out_dir, dirs_exist_ok=True)
+
+    report_path = local_out_dir / "comparison_report.json"
+    if report_path.exists():
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        readme_path = generate_experiment_readme(local_out_dir, manifest, report, profile, gpu_id, user_query)
+        print(f"\n全部完成！输出目录：{local_out_dir}\n实验说明：{readme_path}", flush=True)
+    else:
+        print(f"\n完成！输出目录：{local_out_dir}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

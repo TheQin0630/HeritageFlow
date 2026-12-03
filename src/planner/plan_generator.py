@@ -4,35 +4,24 @@
 import argparse
 import json
 import os
-import re
+import sys
 import urllib.request
 from pathlib import Path
 
-from ablation_compare import load_dotenv
-from retriever import ArtifactHybridRetriever
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "data" / "sample_plans"
-CAUSVID_EXPORT_DIR = ROOT / "data" / "causvid_exports"
-# Video-compile layer (NOT indexed by RAG): per-artifact positive prompts, shot scale, reference images.
-CAUSVID_SHOT_SPEC_DIR = ROOT / "data" / "causvid_shot_specs"
-
-# CausVid DMD 4-step inference has no CFG branch, so negations inside the positive prompt
-# ("no Qing dynasty costume") ACTIVATE the negated concept. Strip them at compile time.
-_NEGATION_CLAUSE = re.compile(
-    r"(?:,|;|\.)?\s*\b(?:no|not|without|avoid|never)\b[^,.;]*", flags=re.IGNORECASE
+from src.kb.retriever import ArtifactHybridRetriever
+from src.paths import (
+    ARTIFACTS_DIR,
+    MANIFESTS_DIR as CAUSVID_EXPORT_DIR,
+    OUTPUTS_DIR,
+    SHOT_SPECS_DIR as CAUSVID_SHOT_SPEC_DIR,
 )
+from src.planner.ablation_compare import load_dotenv
+from src.planner.sanitizer import strip_negations
 
-
-def strip_negations(prompt: str) -> tuple[str, list[str]]:
-    """Remove 'no X / without X' clauses from a positive prompt. Returns (clean_prompt, removed)."""
-    removed = [m.group(0).strip(" ,;.") for m in _NEGATION_CLAUSE.finditer(prompt)]
-    clean = _NEGATION_CLAUSE.sub("", prompt)
-    clean = re.sub(r"\s{2,}", " ", clean).strip()
-    clean = re.sub(r"\s+([,.;])", r"\1", clean)
-    if clean and clean[-1] not in ".!?":
-        clean += "."
-    return clean, removed
+OUT_DIR = OUTPUTS_DIR / "plans"
 
 
 def load_shot_spec(artifact_id: str) -> dict | None:
@@ -234,7 +223,7 @@ def export_causvid_bundle(plan: dict, out_dir: Path = CAUSVID_EXPORT_DIR) -> dic
                 "chunk_count": s["chunk_count"],
                 "duration_sec": s["duration_sec"],
                 "reference_anchor_required": s["reference_anchor_required"],
-                # Relative to this manifest file's directory.
+                # Relative to data/reference_images/ (or --ref-root on remote GPU worker).
                 "reference_image": s.get("reference_image"),
                 "reference_fit": s.get("reference_fit"),
                 "shot_prompt_en": s["shot_prompt_en"],
@@ -401,11 +390,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a Knowledge-Enhanced Narrative Video Plan")
     parser.add_argument("query", nargs="?", type=str, help="User narrative request")
     parser.add_argument("--top-k", type=int, default=4)
-    parser.add_argument("--save", action="store_true", help="Save plan JSON to data/sample_plans/")
+    parser.add_argument("--save", action="store_true", help="Save full plan JSON to outputs/plans/")
     parser.add_argument(
         "--export-causvid",
         action="store_true",
-        help="Export CausVid-ready manifest JSON & prompts TXT to data/causvid_exports/",
+        help="Export CausVid-ready manifest JSON & prompts TXT to outputs/manifests/",
     )
     parser.add_argument(
         "--export-all-causvid",
@@ -419,7 +408,7 @@ def main() -> None:
     retriever = ArtifactHybridRetriever()
 
     if args.export_all_causvid:
-        artifact_files = sorted((ROOT / "data" / "artifacts").glob("*.json"))
+        artifact_files = sorted(ARTIFACTS_DIR.glob("*.json"))
         exported = []
         for path in artifact_files:
             raw = json.loads(path.read_text(encoding="utf-8"))
