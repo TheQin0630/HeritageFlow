@@ -7,6 +7,7 @@ outputs/index/*.sqlite
 outputs/index/extended_chunks.jsonl
 outputs/kb_reports/batch_ingest_report.json
 data/ingest/raw_public/
+data/reference_images/_quarantine_ai/
 outputs/videos/*
 !outputs/videos/.gitkeep
 web/node_modules/

@@ -158,8 +158,8 @@ class TestRunDemoOverridesAndQuoting(unittest.TestCase):
             self.assertEqual(len(ref_files), 2)
             dest_names = [dest for _, dest in ref_files]
             self.assertNotEqual(dest_names[0], dest_names[1])
-            self.assertEqual(manifest["shots"][0]["reference_image"], f"qin_kneeling_archer/{dest_names[0]}")
-            self.assertEqual(manifest["shots"][-1]["reference_image"], f"qin_kneeling_archer/{dest_names[1]}")
+            self.assertEqual(manifest["shots"][0]["reference_image"], dest_names[0])
+            self.assertEqual(manifest["shots"][-1]["reference_image"], dest_names[1])
             self.assertEqual(manifest["shots"][0]["kv_cache_policy"], "init_from_reference")
             self.assertEqual(manifest["shots"][-1]["kv_cache_policy"], "reanchor_reference")
 

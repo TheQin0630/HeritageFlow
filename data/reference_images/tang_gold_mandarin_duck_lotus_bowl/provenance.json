@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_gold_mandarin_duck_lotus_bowl",
+  "name_zh": "唐鸳鸯莲瓣纹金碗",
+  "updated_at": "2026-12-03T19:21:44",
+  "images": [
+    {
+      "filename": "authentic_01_sxhm_official.jpg",
+      "rel_path": "data/reference_images/tang_gold_mandarin_duck_lotus_bowl/authentic_01_sxhm_official.jpg",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/9977.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2023/03/03/s6401a0d1062e8.JPG",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2023/03/03/s6401a0d1062e8.JPG",
+      "title": "唐鸳鸯莲瓣纹金碗",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 5616,
+      "height": 3744,
+      "size_bytes": 3410867,
+      "sha256": "7a944e63546aaabb0b45df21ea80644f200e9774348248e35856f73f88e382dc",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:21:44"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

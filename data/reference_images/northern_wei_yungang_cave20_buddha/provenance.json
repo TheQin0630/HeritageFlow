@@ -1,0 +1,26 @@
+{
+  "artifact_id": "northern_wei_yungang_cave20_buddha",
+  "name_zh": "北魏云冈石窟第20窟露天大佛",
+  "updated_at": "2026-12-03T23:07:05",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/northern_wei_yungang_cave20_buddha/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%9B%B2%E5%B2%A1%E7%9F%B3%E7%AA%9F",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/61292-Yungang-Grottoes_%2828498548881%29.jpg/1920px-61292-Yungang-Grottoes_%2828498548881%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/61292-Yungang-Grottoes_%2828498548881%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "雲岡石窟 (61292-Yungang-Grottoes_(28498548881).jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1282,
+      "size_bytes": 865610,
+      "sha256": "c9353ec9b4e0647b6cdb8eeba13e08e30f6cae39cabb93f9495506192e9502e6",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:07:05"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

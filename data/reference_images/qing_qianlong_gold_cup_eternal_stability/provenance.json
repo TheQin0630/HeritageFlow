@@ -1,0 +1,26 @@
+{
+  "artifact_id": "qing_qianlong_gold_cup_eternal_stability",
+  "name_zh": "清乾隆金嵌珍珠宝石金瓯永固杯",
+  "updated_at": "2026-12-03T19:21:05",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/qing_qianlong_gold_cup_eternal_stability/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg/1920px-%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "金瓯永固杯 (金瓯永固杯_故宫珍宝馆.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2560,
+      "size_bytes": 520363,
+      "sha256": "f67a66b590b542d516e2593fb2e0daa6435412385a487454016dd53136348456",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:21:05"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

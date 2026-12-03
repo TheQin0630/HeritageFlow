@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "秦始皇陵跪射武士俑",
     "name_en": "Qin Terracotta Kneeling Archer",
-    "aliases": ["跪射俑", "绿面跪射俑（同型特例）"],
+    "aliases": [
+      "跪射俑",
+      "绿面跪射俑（同型特例）"
+    ],
     "dynasty": "秦代",
     "date_range": "公元前221年—公元前207年",
     "excavation_site": "陕西省西安市临潼区秦始皇陵兵马俑二号坑东端弓弩兵阵心",
@@ -21,9 +24,16 @@
       },
       {
         "source_id": "pit2_report",
-        "title": "秦始皇陵兵马俑二号坑考古发掘简报",
-        "institution_or_author": "陕西省考古研究院、秦始皇兵马俑博物馆",
+        "title": "秦始皇陵东侧第二号兵马俑坑钻探试掘简报（《文物》1978年第5期）；秦始皇陵二号兵马俑坑发掘报告（第1分册，科学出版社，2009年）",
+        "institution_or_author": "秦俑考古队 / 陕西省考古研究院、秦始皇兵马俑博物馆",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "秦始皇陵跪射武士俑 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E7%A7%A6%E5%A7%8B%E7%9A%87%E5%85%B5%E9%A9%AC%E4%BF%91"
       }
     ]
   },
@@ -80,25 +90,40 @@
         "shot_id": 1,
         "shot_role": "artifact_detail_inspection",
         "scene_summary": "二号坑遗址光影中，镜头自鞋底针脚缓慢上摇至方形铠甲与专注凝视左前方的跪射武士俑面容。",
-        "key_entities": ["qin_kneeling_archer"],
+        "key_entities": [
+          "qin_kneeling_archer"
+        ],
         "primary_motion": "slow vertical tilt-up revealing shoe sole stitches, square armor plates, and focused face",
-        "evidence_source_ids": ["bmy_archer"]
+        "evidence_source_ids": [
+          "bmy_archer"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "polychrome_restoration",
         "scene_summary": "彩绘色泽在陶俑铠甲与战袍上缓缓浮现，武士双手握持秦代青铜弩机木弩，沉稳瞄准左前方。",
-        "key_entities": ["qin_kneeling_archer", "qin_crossbow"],
+        "key_entities": [
+          "qin_kneeling_archer",
+          "qin_crossbow"
+        ],
         "primary_motion": "subtle breathing and steady aiming posture with a Qin wooden crossbow",
-        "evidence_source_ids": ["bmy_archer", "pit2_report"]
+        "evidence_source_ids": [
+          "bmy_archer",
+          "pit2_report"
+        ]
       },
       {
         "shot_id": 3,
         "shot_role": "tactical_formation",
         "scene_summary": "中景展示秦代弓弩兵阵协同：阵表立射武士与阵心跪射武士交替装填齐射，再定格回博物馆中的陶俑群阵。",
-        "key_entities": ["qin_kneeling_archer", "standing_archers"],
+        "key_entities": [
+          "qin_kneeling_archer",
+          "standing_archers"
+        ],
         "primary_motion": "coordinated alternating volley fire between standing and kneeling crossbowmen",
-        "evidence_source_ids": ["pit2_report"]
+        "evidence_source_ids": [
+          "pit2_report"
+        ]
       }
     ]
   },
@@ -119,7 +144,10 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/qin_kneeling_archer/authentic_01_wikimedia_commons.jpg",
+      "data/reference_images/qin_kneeling_archer/authentic_02_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

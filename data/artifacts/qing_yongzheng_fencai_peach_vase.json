@@ -22,6 +22,13 @@
         "institution_or_author": "上海博物馆",
         "type": "museum_official",
         "url": "https://www.shanghaimuseum.net/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "清雍正粉彩蝠桃纹橄榄瓶 博物馆实拍图档案",
+        "institution_or_author": "Anonymous ( China ) Unknown author",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Chinese_-_Vase_with_Pomegranates,_Peaches,_and_Longans_-_Walters_492217.jpg"
       }
     ]
   },
@@ -136,7 +143,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/qing_yongzheng_fencai_peach_vase/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

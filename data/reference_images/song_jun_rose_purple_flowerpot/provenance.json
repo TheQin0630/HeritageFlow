@@ -1,0 +1,26 @@
+{
+  "artifact_id": "song_jun_rose_purple_flowerpot",
+  "name_zh": "钧窑玫瑰紫釉菱花式花盆",
+  "updated_at": "2026-12-03T23:07:53",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.png",
+      "rel_path": "data/reference_images/song_jun_rose_purple_flowerpot/authentic_01_wikipedia_zh_commons.png",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%92%A7%E7%AA%91",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/%E9%88%9E%E7%AA%AF%E5%A4%A9%E9%9D%92%E8%91%A1%E8%90%84%E7%B4%AB%E9%87%89%E8%91%B5%E8%8A%B1%E5%BC%8F%E8%8A%B1%E7%9B%86.png/1920px-%E9%88%9E%E7%AA%AF%E5%A4%A9%E9%9D%92%E8%91%A1%E8%90%84%E7%B4%AB%E9%87%89%E8%91%B5%E8%8A%B1%E5%BC%8F%E8%8A%B1%E7%9B%86.png?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/%E9%88%9E%E7%AA%AF%E5%A4%A9%E9%9D%92%E8%91%A1%E8%90%84%E7%B4%AB%E9%87%89%E8%91%B5%E8%8A%B1%E5%BC%8F%E8%8A%B1%E7%9B%86.png?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "钧窑 (鈞窯天青葡萄紫釉葵花式花盆.png)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2404,
+      "size_bytes": 8759397,
+      "sha256": "15be0e060563638647de5c250100805c1640fc12cef421b7e7f1e7e5f5c3f583",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:07:53"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

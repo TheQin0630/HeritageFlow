@@ -16,6 +16,7 @@ from src.kb.taxonomy import (
     CANONICAL_CATEGORIES,
     CANONICAL_DYNASTIES,
     check_ook_collision,
+    detect_ai_image_markers,
     extract_kg_triples,
     infer_kb_tier,
     normalize_category,
@@ -135,6 +136,11 @@ def main() -> int:
         action="store_true",
         help="Do not fail validation when an artifact overlaps data/eval/out_of_kb_queries.json",
     )
+    parser.add_argument(
+        "--strict-authentic-images",
+        action="store_true",
+        help="Fail validation if any local reference image contains AI-generation markers (SynthID/C2PA)",
+    )
     args = parser.parse_args()
 
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -156,6 +162,7 @@ def main() -> int:
     total_triples = 0
     has_ref_img = 0
     has_detail_url = 0
+    ai_flagged_total = 0
     has_error = False
 
     tier_counter: Counter[str] = Counter()
@@ -174,6 +181,19 @@ def main() -> int:
         ook_hits = check_ook_collision(m.get("name_zh", ""), m.get("aliases", []))
         if ook_hits and not args.allow_ook:
             errs.extend(f"OOK holdout collision (breaks out_of_kb_queries.json): {h}" for h in ook_hits)
+
+        ref_imgs = record.get("media_assets", {}).get("reference_images", []) or []
+        ai_hits_this: list[str] = []
+        for rel_img in ref_imgs:
+            img_path = ROOT / rel_img
+            if img_path.exists() and img_path.is_file():
+                markers = detect_ai_image_markers(img_path.read_bytes())
+                if markers:
+                    ai_hits_this.append(f"{img_path.name} ({','.join(markers)})")
+        if ai_hits_this:
+            ai_flagged_total += len(ai_hits_this)
+            if args.strict_authentic_images:
+                errs.append(f"AI-generated reference image(s) detected: {', '.join(ai_hits_this)}")
 
         if errs:
             has_error = True
@@ -216,7 +236,7 @@ def main() -> int:
     )
     print(
         f"Coverage: tiers={dict(tier_counter)} | local_ref_images={has_ref_img}/{len(files)} "
-        f"| detail_urls={has_detail_url}/{len(files)}"
+        f"| detail_urls={has_detail_url}/{len(files)} | ai_flagged_images={ai_flagged_total}"
     )
     print(f"Dynasties ({len(dynasty_counter)}): {dict(dynasty_counter)}")
     print(f"Categories ({len(category_counter)}): {dict(category_counter)}")

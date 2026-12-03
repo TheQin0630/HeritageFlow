@@ -1,0 +1,26 @@
+{
+  "artifact_id": "western_han_empress_jade_seal",
+  "name_zh": "西汉皇后之玺玉印",
+  "updated_at": "2026-12-03T19:22:36",
+  "images": [
+    {
+      "filename": "authentic_01_sxhm_official.png",
+      "rel_path": "data/reference_images/western_han_empress_jade_seal/authentic_01_sxhm_official.png",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/466.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba90851f52.png",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba90851f52.png",
+      "title": "汉“皇后之玺”玉印",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 458,
+      "height": 467,
+      "size_bytes": 247552,
+      "sha256": "f007478da92717372efc626d5074692c9a0b4139f208daaf8eebed6d5d12541b",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:36"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

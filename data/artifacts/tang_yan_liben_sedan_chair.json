@@ -35,6 +35,13 @@
         "title": "阎立本《步辇图》研究",
         "institution_or_author": "故宫博物院研究论文",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "唐阎立本《步辇图》 博物馆实拍图档案",
+        "institution_or_author": "Yan Liben",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Receiving_the_Tibetan_Envoy(Bunian_Tu).jpg"
       }
     ]
   },
@@ -169,7 +176,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_yan_liben_sedan_chair/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

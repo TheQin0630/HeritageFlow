@@ -1,0 +1,26 @@
+{
+  "artifact_id": "southern_song_guan_celadon_vase",
+  "name_zh": "南宋官窑青釉弦纹瓶",
+  "updated_at": "2026-12-03T23:07:56",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/southern_song_guan_celadon_vase/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E5%AE%98%E7%AA%91",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Hu_vessel_with_tubular_lugs%2C_Guan_ware%2C_Southern_Song_Dynasty_%28c.1127-1279_C.E.%29.tif/lossy-page1-1920px-Hu_vessel_with_tubular_lugs%2C_Guan_ware%2C_Southern_Song_Dynasty_%28c.1127-1279_C.E.%29.tif.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Hu_vessel_with_tubular_lugs%2C_Guan_ware%2C_Southern_Song_Dynasty_%28c.1127-1279_C.E.%29.tif?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "官窑 (Hu_vessel_with_tubular_lugs,_Guan_ware,_Southern_Song_Dynasty_(c.1127-1279_C.E.).tif)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2560,
+      "size_bytes": 299739,
+      "sha256": "7062e3c95fdd46edc999b8a0c50f4e1193db03ed90c671ebd954c2e652c0fa20",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:07:56"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

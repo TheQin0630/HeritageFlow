@@ -1,0 +1,43 @@
+{
+  "artifact_id": "warring_states_zenghouyi_bells",
+  "name_zh": "曾侯乙编钟",
+  "updated_at": "2026-12-03T19:01:47",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%BC%96%E9%92%9F",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/20230208_Chime_bells_of_Marquis_Yi_of_Zeng.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/20230208_Chime_bells_of_Marquis_Yi_of_Zeng.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "曾侯乙编钟 (20230208_Chime_bells_of_Marquis_Yi_of_Zeng.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1800,
+      "height": 1200,
+      "size_bytes": 2122767,
+      "sha256": "fa9d90b28187151d5830defdad6d07a25437bdf5d26ce3d46d2e4e03e4fe29d8",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:01:20"
+    },
+    {
+      "filename": "authentic_02_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_02_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:CN_-_Hubei_-_Wuhan_-_Hubei_Provincial_Museum_-_Chime_bells.JPG",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/CN_-_Hubei_-_Wuhan_-_Hubei_Provincial_Museum_-_Chime_bells.JPG/1920px-CN_-_Hubei_-_Wuhan_-_Hubei_Provincial_Museum_-_Chime_bells.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/CN_-_Hubei_-_Wuhan_-_Hubei_Provincial_Museum_-_Chime_bells.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:CN - Hubei - Wuhan - Hubei Provincial Museum - Chime bells.JPG",
+      "artist_or_institution": "MonsieurRoi",
+      "license": "CC BY-SA 3.0",
+      "width": 1920,
+      "height": 1440,
+      "size_bytes": 709503,
+      "sha256": "db95bb13d7d759d23f40d3fc8b3b9b40b2b45e1a57a3c77795f297afcdffdac7",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:01:47"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

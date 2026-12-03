@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "三星堆青铜大立人像",
     "name_en": "Sanxingdui Bronze Standing Figure",
-    "aliases": ["青铜大立人", "世界铜像之王"],
+    "aliases": [
+      "青铜大立人",
+      "世界铜像之王"
+    ],
     "dynasty": "商代晚期（古蜀文明）",
     "date_range": "约公元前1200年—公元前1050年",
     "excavation_site": "四川省广汉市三星堆遗址二号祭祀坑",
@@ -24,6 +27,13 @@
         "title": "三星堆祭祀坑",
         "institution_or_author": "四川省文物考古研究所（文物出版社，1999年）",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "三星堆青铜大立人像 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E9%93%9C%E7%AB%8B%E4%BA%BA%E5%83%8F"
       }
     ]
   },
@@ -77,17 +87,27 @@
         "shot_id": 1,
         "shot_role": "monumental_low_angle_reveal",
         "scene_summary": "极低仰拍镜头从四角兽首青铜方座与赤足缓缓上升至龙纹礼服、虚握双手与高冠面容，凸显“世界铜像之王”的威严体量。",
-        "key_entities": ["sanxingdui_standing_figure"],
+        "key_entities": [
+          "sanxingdui_standing_figure"
+        ],
         "primary_motion": "slow dramatic vertical crane-up from the beast-head pedestal to the tall crown",
-        "evidence_source_ids": ["sxd_figure"]
+        "evidence_source_ids": [
+          "sxd_figure"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "ancient_shu_ritual_atmosphere",
         "scene_summary": "苍茫云雾与祭坛火光之中，青铜大立人像巍然矗立于高台之上，远处青铜神树剪影若隐若现，微尘与烟霭缓缓升腾。",
-        "key_entities": ["sanxingdui_standing_figure", "sacrificial_altar"],
+        "key_entities": [
+          "sanxingdui_standing_figure",
+          "sacrificial_altar"
+        ],
         "primary_motion": "slow wide pull-back as ceremonial incense smoke and golden sunbeams drift across the bronze figure",
-        "evidence_source_ids": ["sxd_figure", "sxd_pit2_report"]
+        "evidence_source_ids": [
+          "sxd_figure",
+          "sxd_pit2_report"
+        ]
       }
     ]
   },
@@ -108,7 +128,10 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/shang_sanxingdui_standing_figure/authentic_01_wikipedia_zh_commons.jpg",
+      "data/reference_images/shang_sanxingdui_standing_figure/authentic_02_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

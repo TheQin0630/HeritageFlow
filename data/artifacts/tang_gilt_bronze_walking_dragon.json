@@ -22,7 +22,7 @@
         "title": "陕西历史博物馆馆藏档案：鎏金铁芯铜龙",
         "institution_or_author": "陕西历史博物馆",
         "type": "museum_official",
-        "url": "https://www.sxhm.com/"
+        "url": "https://www.sxhm.com/collections/detail/437.html"
       },
       {
         "source_id": "tang_ritual_text",
@@ -167,7 +167,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_gilt_bronze_walking_dragon/authentic_01_sxhm_official.png"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

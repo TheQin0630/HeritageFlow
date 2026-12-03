@@ -23,6 +23,13 @@
         "institution_or_author": "中国国家博物馆",
         "type": "museum_official",
         "url": "https://www.chnmuseum.cn/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "西周利簋 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E5%88%A9%E7%B0%8B"
       }
     ]
   },
@@ -147,7 +154,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/western_zhou_li_gui/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

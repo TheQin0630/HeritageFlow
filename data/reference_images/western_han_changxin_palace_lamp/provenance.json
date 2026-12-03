@@ -1,0 +1,43 @@
+{
+  "artifact_id": "western_han_changxin_palace_lamp",
+  "name_zh": "长信宫灯",
+  "updated_at": "2026-12-03T19:02:48",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/western_han_changxin_palace_lamp/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%95%B7%E4%BF%A1%E5%AE%AE%E7%87%88",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/%E9%95%BF%E4%BF%A1%E5%AE%AB%E7%81%AF%E6%AD%A3%E9%9D%A2%E7%85%A7.jpg/1920px-%E9%95%BF%E4%BF%A1%E5%AE%AB%E7%81%AF%E6%AD%A3%E9%9D%A2%E7%85%A7.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/%E9%95%BF%E4%BF%A1%E5%AE%AB%E7%81%AF%E6%AD%A3%E9%9D%A2%E7%85%A7.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "長信宮燈 (长信宫灯正面照.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2550,
+      "size_bytes": 871661,
+      "sha256": "cb56c6bcaaa765754af7668b29fb848747b7f086393d0f26d842479789d38d8c",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:02:46"
+    },
+    {
+      "filename": "authentic_02_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/western_han_changxin_palace_lamp/authentic_02_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:20250118_Changxin_Palace_Lamp_01.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/20250118_Changxin_Palace_Lamp_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/20250118_Changxin_Palace_Lamp_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:20250118 Changxin Palace Lamp 01.jpg",
+      "artist_or_institution": "Windmemories",
+      "license": "CC BY-SA 4.0",
+      "width": 1200,
+      "height": 1800,
+      "size_bytes": 1601885,
+      "sha256": "37f41779da5c238b15eea292c5fc37379a2cb140d7480dd02814b28c4d6744d9",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:02:48"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

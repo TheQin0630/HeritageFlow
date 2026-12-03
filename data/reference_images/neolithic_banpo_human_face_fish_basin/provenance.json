@@ -1,0 +1,26 @@
+{
+  "artifact_id": "neolithic_banpo_human_face_fish_basin",
+  "name_zh": "仰韶文化半坡人面鱼纹彩陶盆",
+  "updated_at": "2026-12-03T19:20:28",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/neolithic_banpo_human_face_fish_basin/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E4%BA%BA%E9%9D%A2%E9%B1%BC%E7%BA%B9%E5%BD%A9%E9%99%B6%E7%9B%86",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Banpo_bowl.jpg/1920px-Banpo_bowl.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Banpo_bowl.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "人面鱼纹彩陶盆 (Banpo_bowl.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1398,
+      "size_bytes": 370952,
+      "sha256": "432905d61338bc6044320b78de25039cbf72449dda1c87de4422b3fe3c9c4da4",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:20:28"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

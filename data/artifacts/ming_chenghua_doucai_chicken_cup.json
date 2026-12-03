@@ -22,6 +22,13 @@
         "institution_or_author": "故宫博物院",
         "type": "museum_official",
         "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "明成化斗彩鸡缸杯 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%88%90%E5%8C%96%E6%96%97%E5%BD%A9%E9%B8%A1%E7%BC%B8%E6%9D%AF"
       }
     ]
   },
@@ -143,7 +150,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/ming_chenghua_doucai_chicken_cup/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

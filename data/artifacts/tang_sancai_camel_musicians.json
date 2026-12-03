@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "唐三彩载乐骆驼俑",
     "name_en": "Tang Sancai Glazed Pottery Camel Carrying Musicians",
-    "aliases": ["三彩载乐骆驼俑", "唐三彩骆驼载乐俑（陕历博藏8人版）"],
+    "aliases": [
+      "三彩载乐骆驼俑",
+      "唐三彩骆驼载乐俑（陕历博藏8人版）"
+    ],
     "dynasty": "唐代（盛唐）",
     "date_range": "约8世纪前半叶",
     "excavation_site": "陕西省西安市西郊中堡村唐墓",
@@ -17,7 +20,7 @@
         "title": "三彩载乐骆驼俑馆藏档案",
         "institution_or_author": "陕西历史博物馆",
         "type": "museum_official",
-        "url": "https://www.sxhm.com/"
+        "url": "https://www.sxhm.com/collections/detail/509.html"
       },
       {
         "source_id": "ncha_ban3",
@@ -78,17 +81,29 @@
         "shot_id": 1,
         "shot_role": "artifact_overview",
         "scene_summary": "展台柔和灯光下，镜头由双峰驼昂首嘶鸣的头部平滑移至驼背花毯平台上的8位唐三彩乐舞俑。",
-        "key_entities": ["sancai_camel", "eight_musician_figurines"],
+        "key_entities": [
+          "sancai_camel",
+          "eight_musician_figurines"
+        ],
         "primary_motion": "smooth orbital pan around the glazed camel and the eight miniature musicians",
-        "evidence_source_ids": ["sxhm_camel"]
+        "evidence_source_ids": [
+          "sxhm_camel"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "silk_road_street_parade",
         "scene_summary": "盛唐长安西市大道上，高大双峰骆驼稳步前行，驼背乐团齐奏琵琶、箜篌、笙与横笛，中央女乐伎翩然歌咏。",
-        "key_entities": ["bactrian_camel", "tang_musicians", "female_dancer"],
+        "key_entities": [
+          "bactrian_camel",
+          "tang_musicians",
+          "female_dancer"
+        ],
         "primary_motion": "camel walks steadily through Chang'an market while musicians strum pipa and konghou and the central dancer sways",
-        "evidence_source_ids": ["sxhm_camel", "ncha_ban3"]
+        "evidence_source_ids": [
+          "sxhm_camel",
+          "ncha_ban3"
+        ]
       }
     ]
   },
@@ -109,7 +124,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_sancai_camel_musicians/authentic_01_sxhm_official.png"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

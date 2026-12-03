@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "鎏金舞马衔杯纹银壶",
     "name_en": "Gilt Silver Ewer with Dancing Horse Holding a Cup",
-    "aliases": ["唐代舞马衔杯仿皮囊式银壶", "舞马衔杯纹银壶"],
+    "aliases": [
+      "唐代舞马衔杯仿皮囊式银壶",
+      "舞马衔杯纹银壶"
+    ],
     "dynasty": "唐代（盛唐）",
     "date_range": "约8世纪前半叶（开元、天宝时期）",
     "excavation_site": "陕西省西安市南郊何家村唐代窖藏",
@@ -17,7 +20,7 @@
         "title": "鎏金舞马衔杯纹银壶馆藏档案",
         "institution_or_author": "陕西历史博物馆",
         "type": "museum_official",
-        "url": "https://www.sxhm.com/"
+        "url": "https://www.sxhm.com/collections/detail/10117.html"
       },
       {
         "source_id": "hejiacun_report",
@@ -87,25 +90,41 @@
         "shot_id": 1,
         "shot_role": "artifact_introduction",
         "scene_summary": "古朴木案上静置唐代鎏金舞马衔杯纹银壶，侧逆光突出哑光纯银壶身、细银链与壶腹局部鎏金舞马浮雕。",
-        "key_entities": ["gilt_silver_ewer"],
+        "key_entities": [
+          "gilt_silver_ewer"
+        ],
         "primary_motion": "slow dolly-in around the silver ewer highlighting the embossed gilt dancing horse",
-        "evidence_source_ids": ["sxhm_ewer", "hejiacun_report"]
+        "evidence_source_ids": [
+          "sxhm_ewer",
+          "hejiacun_report"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "historical_context_transition",
         "scene_summary": "盛唐兴庆宫寿宴厅内，唐代乐师演奏《倾杯乐》，一匹披挂锦绣鞍鞯与飘带的唐代白马踏节步入殿中起舞。",
-        "key_entities": ["dancing_horse", "tang_musicians"],
+        "key_entities": [
+          "dancing_horse",
+          "tang_musicians"
+        ],
         "primary_motion": "the decorated white horse prances and sways rhythmically to court music",
-        "evidence_source_ids": ["minghuang_zalu"]
+        "evidence_source_ids": [
+          "minghuang_zalu"
+        ]
       },
       {
         "shot_id": 3,
         "shot_role": "climax_ritual_action",
         "scene_summary": "舞马前膝弯曲蹲踞，低头稳稳衔起金杯致意祝寿，随后画面渐变为银壶壶腹上凝固的鎏金舞马纹饰。",
-        "key_entities": ["dancing_horse", "gilt_silver_ewer"],
+        "key_entities": [
+          "dancing_horse",
+          "gilt_silver_ewer"
+        ],
         "primary_motion": "horse kneels smoothly and lifts a wine cup in its mouth, cross-fading back to the relief on the silver ewer",
-        "evidence_source_ids": ["minghuang_zalu", "sxhm_ewer"]
+        "evidence_source_ids": [
+          "minghuang_zalu",
+          "sxhm_ewer"
+        ]
       }
     ]
   },
@@ -134,10 +153,8 @@
   ],
   "media_assets": {
     "reference_images": [
-      "data/reference_images/tang_gilt_silver_ewer/ewer_1.jpg",
-      "data/reference_images/tang_gilt_silver_ewer/ewer_2.jpg",
-      "data/reference_images/tang_gilt_silver_ewer/ewer_3.jpg",
-      "data/reference_images/tang_gilt_silver_ewer/ewer_4.jpg"
+      "data/reference_images/tang_gilt_silver_ewer/authentic_01_sxhm_official.jpg",
+      "data/reference_images/tang_gilt_silver_ewer/authentic_02_sxhm_official.png"
     ],
     "motion_reference_videos": [],
     "lora_weights": {}

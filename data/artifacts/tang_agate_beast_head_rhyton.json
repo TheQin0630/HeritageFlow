@@ -29,6 +29,13 @@
         "title": "西安南郊何家村发现唐代窖藏文物",
         "institution_or_author": "陕西省博物馆",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "唐镶金兽首玛瑙杯 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E5%85%BD%E9%A6%96%E7%8E%9B%E7%91%99%E6%9D%AF"
       }
     ]
   },
@@ -148,7 +155,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_agate_beast_head_rhyton/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

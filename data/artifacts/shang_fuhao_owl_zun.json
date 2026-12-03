@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "妇好鸮尊",
     "name_en": "Bronze Owl-Shaped Zun Vessel of Fu Hao",
-    "aliases": ["商妇好青铜鸮尊", "殷墟妇好鸮尊"],
+    "aliases": [
+      "商妇好青铜鸮尊",
+      "殷墟妇好鸮尊"
+    ],
     "dynasty": "商代晚期",
     "date_range": "约公元前1250年—公元前1192年（商王武丁时期）",
     "excavation_site": "河南省安阳市殷墟小屯村西南妇好墓",
@@ -24,6 +27,13 @@
         "title": "殷墟妇好墓",
         "institution_or_author": "中国社会科学院考古研究所（文物出版社，1980年）",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "妇好鸮尊 博物馆实拍图档案",
+        "institution_or_author": "Cangminzho",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Fuhao_Owl_Zun_front.jpg"
       }
     ]
   },
@@ -77,17 +87,27 @@
         "shot_id": 1,
         "shot_role": "artifact_relief_showcase",
         "scene_summary": "深色背景侧光下，镜头环绕妇好鸮尊，突出猫头鹰威严圆目、双翅盘蛇与饕餮云雷纹高浮雕，最后略微俯拍器口内壁“妇好”铭文。",
-        "key_entities": ["fuhao_owl_zun"],
+        "key_entities": [
+          "fuhao_owl_zun"
+        ],
         "primary_motion": "slow orbital close-up highlighting the coiled serpent wing reliefs and interior inscription",
-        "evidence_source_ids": ["chnmus_fuhao"]
+        "evidence_source_ids": [
+          "chnmus_fuhao"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "shang_ritual_oath",
         "scene_summary": "商代宗庙祭坛火光摇曳，妇好鸮尊立于礼案之上，祭司倾酒入爵，女将妇好肃立于商军仪仗前方。",
-        "key_entities": ["fuhao_owl_zun", "fu_hao_general"],
+        "key_entities": [
+          "fuhao_owl_zun",
+          "fu_hao_general"
+        ],
         "primary_motion": "ceremonial wine pouring beside the owl zun, slow push-in toward Fu Hao standing solemnly by torchlight",
-        "evidence_source_ids": ["chnmus_fuhao", "yinxu_fuhao_report"]
+        "evidence_source_ids": [
+          "chnmus_fuhao",
+          "yinxu_fuhao_report"
+        ]
       }
     ]
   },
@@ -108,7 +128,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/shang_fuhao_owl_zun/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

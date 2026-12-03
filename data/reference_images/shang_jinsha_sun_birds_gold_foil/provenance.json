@@ -1,0 +1,26 @@
+{
+  "artifact_id": "shang_jinsha_sun_birds_gold_foil",
+  "name_zh": "商周太阳神鸟金饰",
+  "updated_at": "2026-12-03T19:21:20",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/shang_jinsha_sun_birds_gold_foil/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E9%98%B3%E7%A5%9E%E9%B8%9F%E9%87%91%E9%A5%B0",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80%E5%A4%AA%E9%98%B3%E7%A5%9E%E9%B8%9F_2018.jpg/1920px-%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80%E5%A4%AA%E9%98%B3%E7%A5%9E%E9%B8%9F_2018.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/%E9%87%91%E6%B2%99%E9%81%97%E5%9D%80%E5%A4%AA%E9%98%B3%E7%A5%9E%E9%B8%9F_2018.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "太阳神鸟金饰 (金沙遗址太阳神鸟_2018.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1118,
+      "size_bytes": 897825,
+      "sha256": "50ad0d6e5576afb1d42019bed4fec547e8a4d9ac335ae48ccaaec14c83852710",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:21:20"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

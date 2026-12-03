@@ -35,6 +35,13 @@
         "title": "金沙太阳神鸟金饰的工艺与古蜀太阳崇拜研究",
         "institution_or_author": "王毅",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "商周太阳神鸟金饰 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E9%98%B3%E7%A5%9E%E9%B8%9F%E9%87%91%E9%A5%B0"
       }
     ]
   },
@@ -156,7 +163,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/shang_jinsha_sun_birds_gold_foil/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

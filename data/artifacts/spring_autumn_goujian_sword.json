@@ -3,7 +3,9 @@
   "metadata": {
     "name_zh": "越王勾践剑",
     "name_en": "Sword of Goujian, King of Yue",
-    "aliases": ["天下第一剑"],
+    "aliases": [
+      "天下第一剑"
+    ],
     "dynasty": "春秋晚期",
     "date_range": "公元前496年—公元前465年（越王勾践在位时期）",
     "excavation_site": "湖北省江陵县（今荆州市荆州区）望山一号楚墓",
@@ -30,6 +32,13 @@
         "title": "《史记·越王勾践世家》",
         "institution_or_author": "（西汉）司马迁",
         "type": "historical_text"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "越王勾践剑 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E8%B6%8A%E7%8E%8B%E5%8B%BE%E8%B7%B5%E5%89%91"
       }
     ]
   },
@@ -85,17 +94,28 @@
         "shot_id": 1,
         "shot_role": "macro_craft_reveal",
         "scene_summary": "微距镜头沿越王勾践剑剑身匀速推移，清冷光线扫过黑色菱形暗格纹、鸟篆八字铭文与蓝色琉璃剑格。",
-        "key_entities": ["goujian_sword"],
+        "key_entities": [
+          "goujian_sword"
+        ],
         "primary_motion": "slow macro tracking shot gliding along the diamond-patterned bronze blade to the inlaid guard",
-        "evidence_source_ids": ["hbmu_sword"]
+        "evidence_source_ids": [
+          "hbmu_sword"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "ancient_bronze_forging",
         "scene_summary": "春秋铸剑坊炉火通明，炽热青铜熔液缓缓注入陶范，随后寒光闪耀的青铜剑自漆木鞘中缓缓抽出。",
-        "key_entities": ["bronze_foundry", "goujian_sword"],
+        "key_entities": [
+          "bronze_foundry",
+          "goujian_sword"
+        ],
         "primary_motion": "molten bronze poured into clay molds, transitioning to a slow unsheathing of the gleaming sword",
-        "evidence_source_ids": ["hbmu_sword", "wangshan_report", "shiji_yue"]
+        "evidence_source_ids": [
+          "hbmu_sword",
+          "wangshan_report",
+          "shiji_yue"
+        ]
       }
     ]
   },
@@ -116,7 +136,10 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/spring_autumn_goujian_sword/authentic_01_wikipedia_zh_commons.jpg",
+      "data/reference_images/spring_autumn_goujian_sword/authentic_02_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

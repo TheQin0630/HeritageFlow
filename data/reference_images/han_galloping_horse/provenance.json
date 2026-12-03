@@ -1,0 +1,43 @@
+{
+  "artifact_id": "han_galloping_horse",
+  "name_zh": "东汉铜奔马",
+  "updated_at": "2026-12-03T19:01:26",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/han_galloping_horse/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%93%9C%E5%A5%94%E9%A9%AC",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Gansu_Museum_2007_257.jpg/1920px-Gansu_Museum_2007_257.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Gansu_Museum_2007_257.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "铜奔马 (Gansu_Museum_2007_257.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1440,
+      "size_bytes": 518263,
+      "sha256": "dc3e35c081cd993131f0e8fc91579a5fda7a8690438bf96c0cb6e729122c35bc",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:01:23"
+    },
+    {
+      "filename": "authentic_02_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/han_galloping_horse/authentic_02_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Eastern_Han_Bronze_Galloping_Horse_(10094006603).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Eastern_Han_Bronze_Galloping_Horse_%2810094006603%29.jpg/1920px-Eastern_Han_Bronze_Galloping_Horse_%2810094006603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Eastern_Han_Bronze_Galloping_Horse_%2810094006603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Eastern Han Bronze Galloping Horse (10094006603).jpg",
+      "artist_or_institution": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "width": 1920,
+      "height": 1280,
+      "size_bytes": 407825,
+      "sha256": "14f9272f070f2531b0cbc09394d7c68964373b2b6eaae2c38ddcc31d11c3657c",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:01:26"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

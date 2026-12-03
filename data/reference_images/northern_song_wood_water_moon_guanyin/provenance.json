@@ -1,0 +1,26 @@
+{
+  "artifact_id": "northern_song_wood_water_moon_guanyin",
+  "name_zh": "宋辽彩绘木雕水月观音坐像",
+  "updated_at": "2026-12-03T23:07:01",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/northern_song_wood_water_moon_guanyin/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Guanyin_(Dahlem_Berlin)_(2806281537).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Guanyin_%28Dahlem_Berlin%29_%282806281537%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Guanyin_%28Dahlem_Berlin%29_%282806281537%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Guanyin (Dahlem Berlin) (2806281537).jpg",
+      "artist_or_institution": "Jean-Pierre Dalbéra from Paris, France",
+      "license": "CC BY 2.0",
+      "width": 900,
+      "height": 1200,
+      "size_bytes": 268329,
+      "sha256": "50b5d9ab2ee15a29f5e5c6e4c8396db8cd9fa09850a2e0b397c0b123c2dcf687",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:07:01"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

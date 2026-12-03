@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_sancai_camel_musicians",
+  "name_zh": "唐三彩载乐骆驼俑",
+  "updated_at": "2026-12-03T18:57:01",
+  "images": [
+    {
+      "filename": "authentic_01_sxhm_official.png",
+      "rel_path": "data/reference_images/tang_sancai_camel_musicians/authentic_01_sxhm_official.png",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/509.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618bcfa48fb19.png",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618bcfa48fb19.png",
+      "title": "唐三彩载乐骆驼俑",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 458,
+      "height": 467,
+      "size_bytes": 306463,
+      "sha256": "934e55673a7ae6fc2cf26cf02b0b5ca068e81a3dfc726ce3870c50e783b4ed25",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T18:57:01"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

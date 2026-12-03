@@ -1,0 +1,26 @@
+{
+  "artifact_id": "shang_yachang_ox_zun",
+  "name_zh": "商亚长牛尊",
+  "updated_at": "2026-12-03T23:07:32",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/shang_yachang_ox_zun/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Shang_Bronze_Niu_(Ox)_Zun,_M54_Tomb.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Shang_Bronze_Niu_%28Ox%29_Zun%2C_M54_Tomb.jpg/1920px-Shang_Bronze_Niu_%28Ox%29_Zun%2C_M54_Tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Shang_Bronze_Niu_%28Ox%29_Zun%2C_M54_Tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Shang Bronze Niu (Ox) Zun, M54 Tomb.jpg",
+      "artist_or_institution": "Gary Todd",
+      "license": "CC0",
+      "width": 1920,
+      "height": 1280,
+      "size_bytes": 409120,
+      "sha256": "50a6df711325aa801794eae7f26dac5376359b53e85b00d01b02205be307f308",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:07:32"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

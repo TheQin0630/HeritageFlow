@@ -1,0 +1,26 @@
+{
+  "artifact_id": "ming_chenghua_doucai_chicken_cup",
+  "name_zh": "明成化斗彩鸡缸杯",
+  "updated_at": "2026-12-03T19:20:18",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/ming_chenghua_doucai_chicken_cup/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%88%90%E5%8C%96%E6%96%97%E5%BD%A9%E9%B8%A1%E7%BC%B8%E6%9D%AF",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/%E6%98%8E%E6%88%90%E5%8C%96_%E6%99%AF%E5%BE%B7%E9%8E%AE%E7%AA%AF%E9%AC%A5%E5%BD%A9%E9%9B%9E%E7%BC%B8%E6%9D%AF-Chicken_Cup_MET_1987_85_2015AT_001_%28cropped%29.jpg/1920px-%E6%98%8E%E6%88%90%E5%8C%96_%E6%99%AF%E5%BE%B7%E9%8E%AE%E7%AA%AF%E9%AC%A5%E5%BD%A9%E9%9B%9E%E7%BC%B8%E6%9D%AF-Chicken_Cup_MET_1987_85_2015AT_001_%28cropped%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/%E6%98%8E%E6%88%90%E5%8C%96_%E6%99%AF%E5%BE%B7%E9%8E%AE%E7%AA%AF%E9%AC%A5%E5%BD%A9%E9%9B%9E%E7%BC%B8%E6%9D%AF-Chicken_Cup_MET_1987_85_2015AT_001_%28cropped%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "明成化斗彩鸡缸杯 (明成化_景德鎮窯鬥彩雞缸杯-Chicken_Cup_MET_1987_85_2015AT_001_(cropped).jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1358,
+      "size_bytes": 255799,
+      "sha256": "46aaf3529c72343538f510c46acd2c1109b5ed1b562bbf6ff8ef8c2f64033669",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:20:18"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

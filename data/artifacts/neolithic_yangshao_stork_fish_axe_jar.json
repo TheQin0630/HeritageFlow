@@ -35,6 +35,13 @@
         "title": "鹳鱼石斧图考",
         "institution_or_author": "严文明",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "仰韶文化彩陶鹳鱼石斧图缸 博物馆实拍图档案",
+        "institution_or_author": "Acstar",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:%E5%BD%A9%E7%BB%98%E9%B9%B3%E9%B1%BC%E7%9F%B3%E6%96%A7%E5%9B%BE%E9%99%B6%E7%BC%B8.JPG"
       }
     ]
   },
@@ -163,7 +170,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/neolithic_yangshao_stork_fish_axe_jar/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

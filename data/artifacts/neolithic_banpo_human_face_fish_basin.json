@@ -35,6 +35,13 @@
         "title": "仰韶文化彩陶纹饰研究",
         "institution_or_author": "张朋川",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "仰韶文化半坡人面鱼纹彩陶盆 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E4%BA%BA%E9%9D%A2%E9%B1%BC%E7%BA%B9%E5%BD%A9%E9%99%B6%E7%9B%86"
       }
     ]
   },
@@ -170,7 +177,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/neolithic_banpo_human_face_fish_basin/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

@@ -1,0 +1,26 @@
+{
+  "artifact_id": "ming_jingtai_cloisonne_lotus_incense_burner",
+  "name_zh": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+  "updated_at": "2026-12-03T23:04:11",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/ming_jingtai_cloisonne_lotus_incense_burner/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E6%B3%B0%E8%97%8D",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Jingtai_tripod.jpg/1920px-Jingtai_tripod.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Jingtai_tripod.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "景泰藍 (Jingtai_tripod.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1426,
+      "size_bytes": 421170,
+      "sha256": "a220fda152af7d3b2c6c5f22b2f161f3fe7a5fa748b042acdbd7f10aab1d68e2",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:04:11"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

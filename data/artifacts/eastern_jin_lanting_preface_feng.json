@@ -29,6 +29,13 @@
         "title": "兰亭序研究文集",
         "institution_or_author": "故宫博物院研究部",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "东晋王羲之《兰亭集序》（神龙本） 博物馆实拍图档案",
+        "institution_or_author": "Feng Chengsu (馮承素), original by Wang Xizhi (王羲之)",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:LantingXu.jpg"
       }
     ]
   },
@@ -155,7 +162,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/eastern_jin_lanting_preface_feng/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

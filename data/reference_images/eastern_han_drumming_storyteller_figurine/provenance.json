@@ -1,0 +1,26 @@
+{
+  "artifact_id": "eastern_han_drumming_storyteller_figurine",
+  "name_zh": "东汉击鼓说唱陶俑",
+  "updated_at": "2026-12-03T23:01:02",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/eastern_han_drumming_storyteller_figurine/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Eastern_Han_Pottery_Storyteller_Figure.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Eastern_Han_Pottery_Storyteller_Figure.jpg/1920px-Eastern_Han_Pottery_Storyteller_Figure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Eastern_Han_Pottery_Storyteller_Figure.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Eastern Han Pottery Storyteller Figure.jpg",
+      "artist_or_institution": "Gary Todd",
+      "license": "CC0",
+      "width": 1920,
+      "height": 2880,
+      "size_bytes": 947439,
+      "sha256": "b0d2e0da691bc30fbe711b0d5f4b9b75f1e7e6ad49164b2670e671bedb3c35ad",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:01:02"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

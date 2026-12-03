@@ -36,6 +36,13 @@
         "title": "良渚文化玉琮研究",
         "institution_or_author": "方向明等学者",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "良渚文化神人兽面纹玉琮王 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E7%8E%89%E7%90%AE%E7%8E%8B"
       }
     ]
   },
@@ -161,7 +168,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/neolithic_liangzhu_jade_cong_king/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

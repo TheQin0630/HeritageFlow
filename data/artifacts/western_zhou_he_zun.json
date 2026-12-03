@@ -36,6 +36,13 @@
         "title": "史记·周本纪",
         "institution_or_author": "司马迁",
         "type": "historical_text"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "西周何尊 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E4%BD%95%E5%B0%8A"
       }
     ]
   },
@@ -168,7 +175,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/western_zhou_he_zun/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

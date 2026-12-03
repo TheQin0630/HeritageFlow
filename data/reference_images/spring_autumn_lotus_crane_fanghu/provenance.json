@@ -1,0 +1,74 @@
+{
+  "artifact_id": "spring_autumn_lotus_crane_fanghu",
+  "name_zh": "莲鹤方壶",
+  "updated_at": "2026-12-03T19:03:40",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/spring_autumn_lotus_crane_fanghu/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Henan_Museum_2006_9-10.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Henan_Museum_2006_9-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Henan_Museum_2006_9-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Henan Museum 2006 9-10.jpg",
+      "artist_or_institution": "G41rn8",
+      "license": "CC BY-SA 4.0",
+      "width": 1506,
+      "height": 2505,
+      "size_bytes": 3425688,
+      "sha256": "d697a1d4284ea2be5150f0d26dee8734dfb1c2f7f91682f2fc3eb40fe047215e",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:03:01"
+    },
+    {
+      "filename": "authentic_02_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/spring_autumn_lotus_crane_fanghu/authentic_02_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_(10339386713).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_%2810339386713%29.jpg/1920px-Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_%2810339386713%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_%2810339386713%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Rectangular Pot with Lotus Petal Cover and Crane Decoration (10339386713).jpg",
+      "artist_or_institution": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "width": 1920,
+      "height": 1280,
+      "size_bytes": 474471,
+      "sha256": "77e1c03493c8e4858d9d4685dad69ad27c7853859cbfc8b9cb1a03e6c8aa5f35",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:03:40"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/20260408_Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_01.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/20260408_Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/20260408_Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/20260520_Rectangular_Pots_with_Lotus_Petal_Cover_and_Crane_Decoration_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/20260520_Rectangular_Pots_with_Lotus_Petal_Cover_and_Crane_Decoration_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    }
+  ]
+}

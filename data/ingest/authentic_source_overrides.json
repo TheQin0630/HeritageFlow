@@ -59,7 +59,7 @@
     "zh_wiki_titles": ["鸳鸯莲瓣纹金碗"]
   },
   "tang_gilt_silver_parrot_jar": {
-    "sxhm_query": "鹦鹉纹提梁银罐",
+    "commons_exact_files": ["File:Gilt silver bottle with a handle and parrot patterns.jpg"],
     "zh_wiki_titles": ["鎏金鹦鹉纹提梁银罐"]
   },
   "tang_silver_grape_sachet": {
@@ -77,5 +77,114 @@
   "warring_states_qin_du_tiger_tally": {
     "sxhm_query": "杜虎符",
     "zh_wiki_titles": ["杜虎符"]
+  },
+  "tang_zhaoling_six_steeds_saluzi": {
+    "commons_exact_files": [
+      "File:Emperor Taizong Horse Relief, Saluzi, 636-649 CE Tang Dynasty, Shaanxi Province, China Penn Museum 02.jpg",
+      "File:Emperor Taizong Horse Relief, Saluzi, 636-649 CE Tang Dynasty, Shaanxi Province, China Penn Museum.jpg"
+    ],
+    "zh_wiki_titles": ["昭陵六骏"]
+  },
+  "eastern_han_drumming_storyteller_figurine": {
+    "commons_exact_files": ["File:Eastern Han Pottery Storyteller Figure.jpg"],
+    "zh_wiki_titles": ["击鼓说唱俑", "击鼓说唱陶俑"],
+    "commons_queries": ["Storyteller Han dynasty National Museum of China", "Beating drum storyteller Han"]
+  },
+  "eastern_jin_lanting_preface_feng": {
+    "commons_exact_files": ["File:神龍蘭亭序全.JPG", "File:LantingXu.jpg"],
+    "zh_wiki_titles": ["兰亭集序", "神龙本兰亭序"],
+    "commons_queries": ["LantingXu", "Preface to the Poems Composed at the Orchid Pavilion"]
+  },
+  "han_five_stars_rise_east_brocade": {
+    "commons_exact_files": [
+      "File:Five Stars Rising in the East Benefiting for the Central Plains armband (20230921114337).jpg",
+      "File:\"Five stars rising in the East\" armband.jpg"
+    ],
+    "zh_wiki_titles": ["五星出东方利中国"],
+    "commons_queries": ["五星出东方利中国", "Five stars rise in the East brocade"]
+  },
+  "ming_jingtai_cloisonne_lotus_incense_burner": {
+    "zh_wiki_titles": ["景泰蓝", "掐丝珐琅"],
+    "commons_queries": ["Cloisonne incense burner Ming", "Cloisonne Ming dynasty lotus"]
+  },
+  "ming_yongle_sweet_white_ewer": {
+    "commons_exact_files": ["File:Monk's Cap Ewer (Sengmaohu) LACMA AC1999.38.7.jpg"],
+    "zh_wiki_titles": ["僧帽壶", "甜白釉"],
+    "commons_queries": ["Monk's cap ewer Yongle", "Monk cap ewer Ming white"]
+  },
+  "neolithic_yangshao_stork_fish_axe_jar": {
+    "commons_exact_files": ["File:彩绘鹳鱼石斧图陶缸.JPG"],
+    "zh_wiki_titles": ["鹳鱼石斧图彩陶缸", "彩陶鹳鱼石斧图缸"],
+    "commons_queries": ["鹳鱼石斧", "Yangshao painted pottery jar stork"]
+  },
+  "northern_song_ding_boy_pillow": {
+    "commons_exact_files": [
+      "File:Pillow in the form of a boy and a lotus leaf Ding ware ceramic Northern Song dynasty China (249083991).jpg",
+      "File:Baby pillow.JPG"
+    ],
+    "zh_wiki_titles": ["孩儿枕", "定窑白釉孩儿枕"],
+    "commons_queries": ["Ding ware pillow boy", "Porcelain pillow boy Ding"]
+  },
+  "northern_song_ru_celadon_zun": {
+    "zh_wiki_titles": ["汝窑"],
+    "commons_queries": ["Ru ware zun", "Ru ware celadon Song"]
+  },
+  "northern_song_wood_water_moon_guanyin": {
+    "zh_wiki_titles": ["水月观音"],
+    "commons_queries": ["Guanyin wood Song Nelson-Atkins", "Water-Moon Guanyin wood Song"]
+  },
+  "northern_wei_yungang_cave20_buddha": {
+    "zh_wiki_titles": ["云冈石窟"],
+    "commons_queries": ["Yungang Grottoes Cave 20 Buddha", "Yungang Cave 20"]
+  },
+  "qing_dayu_flood_control_jade_mountain": {
+    "commons_exact_files": ["File:Qing Jade Mountain Scenery, Qianlong Reign.jpg"],
+    "zh_wiki_titles": ["大禹治水图玉山"],
+    "commons_queries": ["Da Yu jade mountain", "Yu the Great jade mountain"]
+  },
+  "qing_yongzheng_fencai_peach_vase": {
+    "zh_wiki_titles": ["粉彩蝠桃纹橄榄瓶", "粉彩"],
+    "commons_queries": ["Yongzheng famille rose peach vase", "Famille rose vase peaches Yongzheng"]
+  },
+  "shang_yachang_ox_zun": {
+    "zh_wiki_titles": ["亚长牛尊", "牛尊"],
+    "commons_queries": ["Yachang ox zun", "Bronze ox zun Shang Anyang"]
+  },
+  "song_ge_celadon_tubular_ear_vase": {
+    "zh_wiki_titles": ["哥窑"],
+    "commons_queries": ["Ge ware vase", "Ge ware celadon Song"]
+  },
+  "song_jun_rose_purple_flowerpot": {
+    "zh_wiki_titles": ["钧窑"],
+    "commons_queries": ["Jun ware flowerpot", "Jun ware purple flowerpot"]
+  },
+  "southern_song_guan_celadon_vase": {
+    "zh_wiki_titles": ["官窑", "南宋官窑"],
+    "commons_queries": ["Guan ware vase Southern Song", "Guan ware celadon Song"]
+  },
+  "tang_mise_octagonal_bottle": {
+    "commons_exact_files": ["File:Mise ware excavated at Famen Temple, 2019-11-16 06.jpg"],
+    "zh_wiki_titles": ["秘色瓷"],
+    "commons_queries": ["Mise porcelain Famen", "Yue ware octagonal bottle Famen"]
+  },
+  "tang_zhou_fang_court_ladies_flowers": {
+    "commons_exact_files": ["File:Zhou Fang. Court Ladies Wearing Flowered Headdresses. (46x180) Liaoning Provincial Museum, Shenyang..jpg"],
+    "zh_wiki_titles": ["簪花仕女图"],
+    "commons_queries": ["Court Ladies Adorning Their Hair with Flowers", "Zhou Fang Court Ladies"]
+  },
+  "yuan_huang_gongwang_fuchun_mountains": {
+    "commons_exact_files": [
+      "File:Huang Gongwang. Dwelling in the Fuchun Mountains. detail. National Palace Museum, Taipei.jpg",
+      "File:Dwelling in the Fuchun Mountains (second half).jpg"
+    ],
+    "zh_wiki_titles": ["富春山居图"]
+  },
+  "yuan_blue_white_guiguzi_jar": {
+    "zh_wiki_titles": ["元青花鬼谷子下山图罐", "青花瓷"],
+    "commons_queries": ["Guiguzi Yuan blue and white", "Yuan blue and white jar"]
+  },
+  "yuan_underglaze_red_yuhuchun_vase": {
+    "zh_wiki_titles": ["玉壶春瓶", "釉里红"],
+    "commons_queries": ["Underglaze red yuhuchun vase Yuan", "Yuan underglaze red vase"]
   }
 }

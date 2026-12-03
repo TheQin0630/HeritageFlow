@@ -1,0 +1,26 @@
+{
+  "artifact_id": "five_dynasties_han_xizai_night_banquet",
+  "name_zh": "五代顾闳中《韩熙载夜宴图》",
+  "updated_at": "2026-12-03T19:20:16",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/five_dynasties_han_xizai_night_banquet/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%9F%A9%E7%86%99%E8%BD%BD%E5%A4%9C%E5%AE%B4%E5%9B%BE",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Han_Xizai_Night_Party_%28part%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Han_Xizai_Night_Party_%28part%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "韩熙载夜宴图 (Han_Xizai_Night_Party_(part).jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 850,
+      "height": 462,
+      "size_bytes": 114898,
+      "sha256": "85d8f60812963639c6ea2d3dc2957f79d3a8b81c9d2d14561f70e46ce3058651",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:20:16"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

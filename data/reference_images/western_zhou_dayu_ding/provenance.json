@@ -1,0 +1,26 @@
+{
+  "artifact_id": "western_zhou_dayu_ding",
+  "name_zh": "西周大盂鼎",
+  "updated_at": "2026-12-03T19:23:14",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/western_zhou_dayu_ding/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%9B%82%E9%BC%8E",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Yu_Bronze_Ding_of_Western_Zhou_Dynasty.jpg/1920px-Yu_Bronze_Ding_of_Western_Zhou_Dynasty.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Yu_Bronze_Ding_of_Western_Zhou_Dynasty.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "大盂鼎 (Yu_Bronze_Ding_of_Western_Zhou_Dynasty.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2560,
+      "size_bytes": 963475,
+      "sha256": "d7cbe2d3f6d42865fd6803e23d12f129238727aa3b30a4aada847fd5d11544b7",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:23:14"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

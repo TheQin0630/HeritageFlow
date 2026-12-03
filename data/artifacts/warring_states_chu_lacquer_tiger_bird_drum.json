@@ -35,6 +35,13 @@
         "title": "枣阳九连墩楚墓发掘报告",
         "institution_or_author": "湖北省文物考古研究所",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "战国楚彩绘漆木虎座鸟架鼓 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E5%BA%A7%E9%B8%9F%E6%9E%B6%E9%BC%93"
       }
     ]
   },
@@ -159,7 +166,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/warring_states_chu_lacquer_tiger_bird_drum/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

@@ -23,6 +23,13 @@
         "institution_or_author": "中国国家博物馆",
         "type": "museum_official",
         "url": "https://www.chnmuseum.cn/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "红山文化碧玉C形龙 博物馆实拍图档案",
+        "institution_or_author": "Wheielapn at English Wikipedia",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:C-shaped_jade_dragon.jpg"
       }
     ]
   },
@@ -145,7 +152,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/neolithic_hongshan_jade_dragon/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

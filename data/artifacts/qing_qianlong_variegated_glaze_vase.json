@@ -22,6 +22,13 @@
         "institution_or_author": "故宫博物院",
         "type": "museum_official",
         "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "清乾隆各种釉彩大瓶 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E4%B9%BE%E9%9A%86%E5%90%84%E7%A7%8D%E9%87%89%E5%BD%A9%E5%A4%A7%E7%93%B6"
       }
     ]
   },
@@ -141,7 +148,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/qing_qianlong_variegated_glaze_vase/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

@@ -34,6 +34,13 @@
         "title": "明太宗实录",
         "institution_or_author": "明代官修",
         "type": "historical_text"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "明永乐甜白釉僧帽壶 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons Contributor",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Monk%27s_Cap_Ewer_(Sengmaohu)_LACMA_AC1999.38.7.jpg"
       }
     ]
   },
@@ -159,7 +166,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/ming_yongle_sweet_white_ewer/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

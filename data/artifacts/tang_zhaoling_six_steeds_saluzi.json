@@ -29,6 +29,13 @@
         "title": "昭陵六骏石刻研究",
         "institution_or_author": "王世仁",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "唐昭陵六骏之飒露紫石刻 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E6%98%AD%E9%99%B5%E5%85%AD%E9%AA%8F"
       }
     ]
   },
@@ -151,7 +158,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_zhaoling_six_steeds_saluzi/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

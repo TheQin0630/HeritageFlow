@@ -1,0 +1,26 @@
+{
+  "artifact_id": "northern_song_ru_celadon_zun",
+  "name_zh": "汝窑天青釉弦纹樽",
+  "updated_at": "2026-12-03T23:06:50",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/northern_song_ru_celadon_zun/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns,_Ru_Ware,_2017-05-21.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns%2C_Ru_Ware%2C_2017-05-21.jpg/1920px-Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns%2C_Ru_Ware%2C_2017-05-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns%2C_Ru_Ware%2C_2017-05-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Light-sky-blue Glazed Zun Container with Bowstring Patterns, Ru Ware, 2017-05-21.jpg",
+      "artist_or_institution": "Siyuwj",
+      "license": "CC BY-SA 4.0",
+      "width": 1920,
+      "height": 1282,
+      "size_bytes": 207960,
+      "sha256": "ad067315b4d3b142dd980af368fc10d5fc14344b672647741e4c40c2dd5b49a0",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:06:50"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

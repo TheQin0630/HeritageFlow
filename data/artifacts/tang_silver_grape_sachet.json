@@ -22,7 +22,7 @@
         "title": "陕西历史博物馆馆藏档案：葡萄花鸟纹银香囊（何家村窖藏）",
         "institution_or_author": "陕西历史博物馆",
         "type": "museum_official",
-        "url": "https://www.sxhm.com/"
+        "url": "https://www.sxhm.com/collections/detail/9948.html"
       },
       {
         "source_id": "jts",
@@ -155,7 +155,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_silver_grape_sachet/authentic_01_sxhm_official.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

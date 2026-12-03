@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_yan_liben_sedan_chair",
+  "name_zh": "唐阎立本《步辇图》",
+  "updated_at": "2026-12-03T19:22:32",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/tang_yan_liben_sedan_chair/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Receiving_the_Tibetan_Envoy(Bunian_Tu).jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Emperor_Taizong_Receiving_the_Tibetan_Envoy%28Bunian_Tu%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Emperor_Taizong_Receiving_the_Tibetan_Envoy%28Bunian_Tu%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Emperor Taizong Receiving the Tibetan Envoy(Bunian Tu).jpg",
+      "artist_or_institution": "Yan Liben",
+      "license": "Public domain",
+      "width": 1500,
+      "height": 750,
+      "size_bytes": 230382,
+      "sha256": "498621c930c3046ba082ffb4558413cf7cf1bc663cbdafc3dc0cfd4c55b63dbe",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:32"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

@@ -23,6 +23,13 @@
         "institution_or_author": "中国国家博物馆",
         "type": "museum_official",
         "url": "https://www.chnmuseum.cn/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "西汉错金银云纹铜犀尊 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E9%94%99%E9%87%91%E9%93%B6%E4%BA%91%E7%BA%B9%E9%9D%92%E9%93%9C%E7%8A%80%E5%B0%8A"
       }
     ]
   },
@@ -148,7 +155,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/western_han_inlaid_bronze_rhinoceros_zun/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

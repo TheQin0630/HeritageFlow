@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_silver_grape_sachet",
+  "name_zh": "唐葡萄花鸟纹银香囊",
+  "updated_at": "2026-12-03T19:22:15",
+  "images": [
+    {
+      "filename": "authentic_01_sxhm_official.jpg",
+      "rel_path": "data/reference_images/tang_silver_grape_sachet/authentic_01_sxhm_official.jpg",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/9948.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2023/03/03/s64019e0a01903.JPG",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2023/03/03/s64019e0a01903.JPG",
+      "title": "葡萄花鸟纹银香囊",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 2048,
+      "height": 1371,
+      "size_bytes": 1468223,
+      "sha256": "b0171d1ca6cd29da5082c4e0858c5d0ce3cde2a755259862ebb704d414b71b28",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:15"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

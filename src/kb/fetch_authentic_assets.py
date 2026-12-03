@@ -39,6 +39,7 @@ import json
 import re
 import shutil
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -107,17 +108,48 @@ REJECT_IMAGE_KEYWORDS: tuple[str, ...] = (
 )
 
 
-def _http_get(url: str, headers: dict[str, str], timeout: int = 18, retries: int = 3) -> bytes:
+_WIKI_RATE_LOCK = threading.Lock()
+_WIKI_LAST_REQ_TS = 0.0
+_WIKI_MIN_INTERVAL_SEC = 0.85
+
+
+def _polite_throttle(url: str) -> None:
+    global _WIKI_LAST_REQ_TS
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    if "wikimedia.org" not in host and "wikipedia.org" not in host:
+        return
+    with _WIKI_RATE_LOCK:
+        now = time.monotonic()
+        wait = _WIKI_MIN_INTERVAL_SEC - (now - _WIKI_LAST_REQ_TS)
+        if wait > 0:
+            time.sleep(wait)
+        _WIKI_LAST_REQ_TS = time.monotonic()
+
+
+def _http_get(url: str, headers: dict[str, str], timeout: int = 18, retries: int = 4) -> bytes:
     last_err: Exception | None = None
     for attempt in range(retries):
+        _polite_throttle(url)
         try:
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if attempt < retries - 1:
+                if exc.code in (429, 503):
+                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                    try:
+                        delay = float(retry_after) if retry_after else 4.0 * (attempt + 1)
+                    except ValueError:
+                        delay = 4.0 * (attempt + 1)
+                    time.sleep(min(max(delay, 2.0), 20.0))
+                else:
+                    time.sleep(1.2 * (attempt + 1))
         except Exception as exc:
             last_err = exc
             if attempt < retries - 1:
-                time.sleep(1.2 * (attempt + 1))
+                time.sleep(1.5 * (attempt + 1))
     raise RuntimeError(f"GET failed after {retries} attempts ({url}): {last_err}")
 
 
@@ -373,6 +405,63 @@ def fetch_wikipedia_exact_candidates(record: dict[str, Any], override: dict[str,
 
 
 # ---------------------------------------------------------------------------
+# Adapter 3b: Wikimedia Commons Exact File Titles (Deterministic Override)
+# ---------------------------------------------------------------------------
+def fetch_commons_exact_candidates(record: dict[str, Any], override: dict[str, Any]) -> list[dict[str, Any]]:
+    exact_files: list[str] = list(override.get("commons_exact_files") or [])
+    if not exact_files:
+        return []
+    norm_titles = [t if t.startswith("File:") else f"File:{t}" for t in exact_files]
+    candidates: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    try:
+        url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(
+            {
+                "action": "query",
+                "titles": "|".join(norm_titles[:4]),
+                "redirects": 1,
+                "prop": "imageinfo",
+                "iiprop": "url|size|mime|extmetadata",
+                "iiurlwidth": 1600,
+                "format": "json",
+            }
+        )
+        data = _http_get_json(url, headers={"User-Agent": WIKI_UA}, timeout=18)
+        for page in data.get("query", {}).get("pages", {}).values():
+            if page.get("missing") is not None:
+                continue
+            title = page.get("title", "")
+            ii_list = page.get("imageinfo") or []
+            if not ii_list:
+                continue
+            ii = ii_list[0]
+            orig_url = ii.get("url", "")
+            dl_url = ii.get("thumburl") or orig_url
+            if not dl_url or dl_url in seen:
+                continue
+            ext = ii.get("extmetadata") or {}
+            lic = _clean_html_text((ext.get("LicenseShortName") or {}).get("value", "CC / Public Domain"))
+            artist = _clean_html_text((ext.get("Artist") or {}).get("value", "Wikimedia Commons Contributor"))
+            desc_url = ii.get("descriptionurl", "")
+            seen.add(dl_url)
+            candidates.append(
+                {
+                    "source_adapter": "wikimedia_commons",
+                    "detail_page_url": desc_url,
+                    "image_url": dl_url,
+                    "original_image_url": orig_url,
+                    "title": title,
+                    "artist_or_institution": artist[:120],
+                    "license": lic[:80],
+                    "priority": 95,
+                }
+            )
+    except Exception:
+        pass
+    return candidates
+
+
+# ---------------------------------------------------------------------------
 # Adapter 4: Wikimedia Commons File-Namespace Search (High-Res Authentic Photos)
 # ---------------------------------------------------------------------------
 def fetch_commons_search_candidates(record: dict[str, Any], override: dict[str, Any]) -> list[dict[str, Any]]:
@@ -537,11 +626,18 @@ def process_artifact(
     candidates: list[dict[str, Any]] = []
     candidates.extend(fetch_sxhm_candidates(record, override))
     candidates.extend(fetch_dpm_candidates(record, override))
-    candidates.extend(fetch_wikipedia_exact_candidates(record, override))
+    candidates.extend(fetch_commons_exact_candidates(record, override))
+    if len(candidates) < max_images:
+        candidates.extend(fetch_wikipedia_exact_candidates(record, override))
     if len(candidates) < max_images:
         candidates.extend(fetch_commons_search_candidates(record, override))
 
     candidates.sort(key=lambda c: c.get("priority", 0), reverse=True)
+
+    if overwrite and ref_dir.exists():
+        for old_fp in list(ref_dir.iterdir()):
+            if old_fp.is_file() and old_fp.name.startswith("authentic_") and old_fp.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+                old_fp.unlink()
 
     ref_dir.mkdir(parents=True, exist_ok=True)
     saved_entries: list[dict[str, Any]] = []

@@ -30,6 +30,13 @@
         "title": "毛公鼎铭文考释与西周晚期青铜器研究",
         "institution_or_author": "中国社科院考古所学术资料",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "西周毛公鼎 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E5%85%AC%E9%BC%8E"
       }
     ]
   },
@@ -156,7 +163,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/western_zhou_maogong_ding/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

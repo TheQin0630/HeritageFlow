@@ -1,0 +1,26 @@
+{
+  "artifact_id": "northern_song_thousand_li_rivers",
+  "name_zh": "王希孟《千里江山图》",
+  "updated_at": "2026-12-03T18:57:56",
+  "images": [
+    {
+      "filename": "authentic_01_dpm_official.jpg",
+      "rel_path": "data/reference_images/northern_song_thousand_li_rivers/authentic_01_dpm_official.jpg",
+      "source_adapter": "dpm_official",
+      "detail_page_url": "https://www.dpm.org.cn/collection/paint/228354.html",
+      "image_url": "https://img.dpm.org.cn/Uploads/Picture/2017/04/01/s58defb9d45b7f.jpg",
+      "original_image_url": "https://img.dpm.org.cn/Uploads/Picture/2017/04/01/s58defb9d45b7f.jpg",
+      "title": "王希孟《千里江山图》",
+      "artist_or_institution": "故宫博物院",
+      "license": "Palace Museum Official Digital Collection (Academic Research Use)",
+      "width": 1258,
+      "height": 500,
+      "size_bytes": 140187,
+      "sha256": "0cc4de9f718e39d0c6d0820efdc0c1a4732255ba56402d100b1e699b42c7b9a0",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T18:57:56"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

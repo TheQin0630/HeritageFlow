@@ -21,7 +21,7 @@
         "title": "陕西历史博物馆馆藏档案：鸳鸯莲瓣纹金碗（何家村窖藏）",
         "institution_or_author": "陕西历史博物馆",
         "type": "museum_official",
-        "url": "https://www.sxhm.com/"
+        "url": "https://www.sxhm.com/collections/detail/9977.html"
       }
     ]
   },
@@ -151,7 +151,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/tang_gold_mandarin_duck_lotus_bowl/authentic_01_sxhm_official.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

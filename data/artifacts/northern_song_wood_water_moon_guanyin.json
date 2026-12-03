@@ -22,6 +22,13 @@
         "institution_or_author": "中国古代雕塑学会 / 山西博物院学术资料",
         "type": "academic_paper",
         "url": "https://www.shanximuseum.com/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "宋辽彩绘木雕水月观音坐像 博物馆实拍图档案",
+        "institution_or_author": "Jean-Pierre Dalbéra from Paris, France",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Guanyin_(Dahlem_Berlin)_(2806281537).jpg"
       }
     ]
   },
@@ -149,7 +156,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/northern_song_wood_water_moon_guanyin/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

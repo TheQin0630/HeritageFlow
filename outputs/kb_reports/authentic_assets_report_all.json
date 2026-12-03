@@ -1,0 +1,627 @@
+{
+  "timestamp": "2026-12-03T23:08:29",
+  "target_set": "all",
+  "summary": {
+    "fetched": 19,
+    "already_authentic": 39,
+    "no_match_found": 2
+  },
+  "results": [
+    {
+      "artifact_id": "eastern_han_drumming_storyteller_figurine",
+      "name_zh": "东汉击鼓说唱陶俑",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Eastern_Han_Pottery_Storyteller_Figure.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 66.45
+    },
+    {
+      "artifact_id": "eastern_jin_lanting_preface_feng",
+      "name_zh": "东晋王羲之《兰亭集序》（神龙本）",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:LantingXu.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 48.47
+    },
+    {
+      "artifact_id": "eastern_jin_nymph_of_luo_river",
+      "name_zh": "东晋顾恺之《洛神赋图》（宋摹本）",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "five_dynasties_han_xizai_night_banquet",
+      "name_zh": "五代顾闳中《韩熙载夜宴图》",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "han_five_stars_rise_east_brocade",
+      "name_zh": "汉代“五星出东方利中国”锦护膊",
+      "status": "no_match_found",
+      "downloaded": 0,
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 85.83
+    },
+    {
+      "artifact_id": "han_galloping_horse",
+      "name_zh": "东汉铜奔马",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "ming_chenghua_doucai_chicken_cup",
+      "name_zh": "明成化斗彩鸡缸杯",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "ming_jingtai_cloisonne_lotus_incense_burner",
+      "name_zh": "明景泰掐丝珐琅缠枝莲纹象耳炉",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E6%B3%B0%E8%97%8D",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 54.65
+    },
+    {
+      "artifact_id": "ming_yongle_sweet_white_ewer",
+      "name_zh": "明永乐甜白釉僧帽壶",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Monk%27s_Cap_Ewer_(Sengmaohu)_LACMA_AC1999.38.7.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 56.05
+    },
+    {
+      "artifact_id": "neolithic_banpo_human_face_fish_basin",
+      "name_zh": "仰韶文化半坡人面鱼纹彩陶盆",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "neolithic_hongshan_jade_dragon",
+      "name_zh": "红山文化碧玉C形龙",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "neolithic_liangzhu_jade_cong_king",
+      "name_zh": "良渚文化神人兽面纹玉琮王",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "neolithic_yangshao_stork_fish_axe_jar",
+      "name_zh": "仰韶文化彩陶鹳鱼石斧图缸",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:%E5%BD%A9%E7%BB%98%E9%B9%B3%E9%B1%BC%E7%9F%B3%E6%96%A7%E5%9B%BE%E9%99%B6%E7%BC%B8.JPG",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 4.12
+    },
+    {
+      "artifact_id": "northern_song_ding_boy_pillow",
+      "name_zh": "定窑白釉孩儿枕",
+      "status": "no_match_found",
+      "downloaded": 0,
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 60.15
+    },
+    {
+      "artifact_id": "northern_song_ru_celadon_zun",
+      "name_zh": "汝窑天青釉弦纹樽",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns,_Ru_Ware,_2017-05-21.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 38.56
+    },
+    {
+      "artifact_id": "northern_song_thousand_li_rivers",
+      "name_zh": "王希孟《千里江山图》",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "northern_song_wood_water_moon_guanyin",
+      "name_zh": "宋辽彩绘木雕水月观音坐像",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Guanyin_(Dahlem_Berlin)_(2806281537).jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 10.6
+    },
+    {
+      "artifact_id": "northern_wei_yungang_cave20_buddha",
+      "name_zh": "北魏云冈石窟第20窟露天大佛",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E9%9B%B2%E5%B2%A1%E7%9F%B3%E7%AA%9F",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 3.9
+    },
+    {
+      "artifact_id": "qin_kneeling_archer",
+      "name_zh": "秦始皇陵跪射武士俑",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "artifact_id": "qing_dayu_flood_control_jade_mountain",
+      "name_zh": "清大禹治水图玉山",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:The_Story_of_Pei_Du,_Who_Returned_the_Belt_He_Had_Found_at_the_Fragrant_Hill_WDL7109.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 8.54
+    },
+    {
+      "artifact_id": "qing_qianlong_gold_cup_eternal_stability",
+      "name_zh": "清乾隆金嵌珍珠宝石金瓯永固杯",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "qing_qianlong_variegated_glaze_vase",
+      "name_zh": "清乾隆各种釉彩大瓶",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "qing_yongzheng_fencai_peach_vase",
+      "name_zh": "清雍正粉彩蝠桃纹橄榄瓶",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Chinese_-_Vase_with_Pomegranates,_Peaches,_and_Longans_-_Walters_492217.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 11.56
+    },
+    {
+      "artifact_id": "shang_fuhao_owl_zun",
+      "name_zh": "妇好鸮尊",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "shang_jinsha_sun_birds_gold_foil",
+      "name_zh": "商周太阳神鸟金饰",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "shang_sanxingdui_standing_figure",
+      "name_zh": "三星堆青铜大立人像",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "shang_yachang_ox_zun",
+      "name_zh": "商亚长牛尊",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Shang_Bronze_Niu_(Ox)_Zun,_M54_Tomb.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 6.83
+    },
+    {
+      "artifact_id": "song_ge_celadon_tubular_ear_vase",
+      "name_zh": "哥窑青釉贯耳瓶",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E5%93%A5%E7%AA%91",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 3.1
+    },
+    {
+      "artifact_id": "song_jun_rose_purple_flowerpot",
+      "name_zh": "钧窑玫瑰紫釉菱花式花盆",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E9%92%A7%E7%AA%91",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 18.48
+    },
+    {
+      "artifact_id": "southern_song_guan_celadon_vase",
+      "name_zh": "南宋官窑青釉弦纹瓶",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E5%AE%98%E7%AA%91",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 3.05
+    },
+    {
+      "artifact_id": "spring_autumn_goujian_sword",
+      "name_zh": "越王勾践剑",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "spring_autumn_lotus_crane_fanghu",
+      "name_zh": "莲鹤方壶",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "artifact_id": "tang_agate_beast_head_rhyton",
+      "name_zh": "唐镶金兽首玛瑙杯",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "tang_gilt_bronze_walking_dragon",
+      "name_zh": "唐鎏金铁芯铜龙",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "tang_gilt_silver_ewer",
+      "name_zh": "鎏金舞马衔杯纹银壶",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "artifact_id": "tang_gilt_silver_parrot_jar",
+      "name_zh": "唐鎏金鹦鹉纹提梁银罐",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "sxhm_official"
+      ],
+      "detail_url": "https://www.sxhm.com/collections/detail/10144.html",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 12.59
+    },
+    {
+      "artifact_id": "tang_gold_mandarin_duck_lotus_bowl",
+      "name_zh": "唐鸳鸯莲瓣纹金碗",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "artifact_id": "tang_han_huang_five_oxen",
+      "name_zh": "唐韩滉《五牛图》",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "tang_mise_octagonal_bottle",
+      "name_zh": "唐越窑秘色瓷八棱净水瓶",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E7%A7%98%E8%89%B2%E7%93%B7",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 3.47
+    },
+    {
+      "artifact_id": "tang_sancai_camel_musicians",
+      "name_zh": "唐三彩载乐骆驼俑",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "tang_silver_grape_sachet",
+      "name_zh": "唐葡萄花鸟纹银香囊",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "tang_yan_liben_sedan_chair",
+      "name_zh": "唐阎立本《步辇图》",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "tang_zhaoling_six_steeds_saluzi",
+      "name_zh": "唐昭陵六骏之飒露紫石刻",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "tang_zhou_fang_court_ladies_flowers",
+      "name_zh": "唐周昉《簪花仕女图》",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Zhou_Fang._Court_Ladies_Playing_Double-sixes._Freer._Detail.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 7.56
+    },
+    {
+      "artifact_id": "warring_states_chu_lacquer_tiger_bird_drum",
+      "name_zh": "战国楚彩绘漆木虎座鸟架鼓",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "warring_states_qin_du_tiger_tally",
+      "name_zh": "战国秦杜虎符",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "warring_states_zenghouyi_bells",
+      "name_zh": "曾侯乙编钟",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.02
+    },
+    {
+      "artifact_id": "warring_states_zenghouyi_zun_pan",
+      "name_zh": "战国曾侯乙尊盘",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_han_changxin_palace_lamp",
+      "name_zh": "长信宫灯",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.01
+    },
+    {
+      "artifact_id": "western_han_empress_jade_seal",
+      "name_zh": "西汉皇后之玺玉印",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_han_inlaid_bronze_rhinoceros_zun",
+      "name_zh": "西汉错金银云纹铜犀尊",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_han_liu_sheng_jade_suit",
+      "name_zh": "西汉刘胜金缕玉衣",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_han_plain_gauze_gown",
+      "name_zh": "直裾素纱襌衣",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 2,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_zhou_dayu_ding",
+      "name_zh": "西周大盂鼎",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_zhou_he_zun",
+      "name_zh": "西周何尊",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_zhou_li_gui",
+      "name_zh": "西周利簋",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "western_zhou_maogong_ding",
+      "name_zh": "西周毛公鼎",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "yuan_blue_white_guiguzi_jar",
+      "name_zh": "元青花鬼谷子下山图罐",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E8%8A%B1%E7%93%B7",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 5.64
+    },
+    {
+      "artifact_id": "yuan_huang_gongwang_fuchun_mountains",
+      "name_zh": "元黄公望《富春山居图》（无用师卷）",
+      "status": "already_authentic",
+      "downloaded": 0,
+      "existing_authentic": 1,
+      "quarantined_ai": [],
+      "elapsed_sec": 0.0
+    },
+    {
+      "artifact_id": "yuan_underglaze_red_yuhuchun_vase",
+      "name_zh": "元釉里红缠枝牡丹纹玉壶春瓶",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikipedia_zh_commons"
+      ],
+      "detail_url": "https://zh.wikipedia.org/wiki/%E9%87%89%E8%A3%A1%E7%B4%85",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 3.37
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "artifact_id": "warring_states_qin_du_tiger_tally",
+  "name_zh": "战国秦杜虎符",
+  "updated_at": "2026-12-03T19:22:33",
+  "images": [
+    {
+      "filename": "authentic_01_sxhm_official.png",
+      "rel_path": "data/reference_images/warring_states_qin_du_tiger_tally/authentic_01_sxhm_official.png",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/518.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/11/s618c855ae386e.png",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/11/s618c855ae386e.png",
+      "title": "错金杜虎符",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 575,
+      "height": 264,
+      "size_bytes": 211279,
+      "sha256": "a79aea3f182cc062fde0f53833f36ac802e5c42c792d4083b6b434ad3ad6543a",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:33"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

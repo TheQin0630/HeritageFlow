@@ -236,3 +236,70 @@ def check_ook_collision(name_zh: str, aliases: list[str] | None = None, eval_dir
                 if msg not in collisions:
                     collisions.append(msg)
     return collisions
+
+
+AI_WATERMARK_SIGNATURES: tuple[bytes, ...] = (
+    b"synthid",
+    b"c2pa",
+    b"trainedalgorithmicmedia",
+    b"midjourney",
+    b"stable diffusion",
+    b"comfyui",
+    b"dall-e",
+    b"imagen",
+)
+
+
+def detect_ai_image_markers(data: bytes) -> list[str]:
+    """Inspect raw image bytes for AI-generation provenance markers (SynthID, C2PA, etc.)."""
+    lower = data.lower()
+    found: list[str] = []
+    for sig in AI_WATERMARK_SIGNATURES:
+        if sig in lower:
+            found.append(sig.decode("ascii"))
+    return found
+
+
+def read_image_dimensions(data: bytes) -> tuple[int, int]:
+    """Zero-dependency JPEG / PNG / WEBP dimension parser."""
+    # PNG
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        w = int.from_bytes(data[16:20], "big")
+        h = int.from_bytes(data[20:24], "big")
+        return w, h
+    # WEBP (VP8X / VP8 / VP8L)
+    if len(data) >= 30 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X" and len(data) >= 30:
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return w, h
+    # JPEG SOF markers
+    if len(data) >= 4 and data[:2] == b"\xff\xd8":
+        i = 2
+        n = len(data)
+        while i < n:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            while i < n and data[i] == 0xFF:
+                i += 1
+            if i >= n:
+                break
+            marker = data[i]
+            i += 1
+            if marker in (0xD8, 0xD9, 0x01) or (0xD0 <= marker <= 0xD7):
+                continue
+            if i + 2 > n:
+                break
+            seg_len = int.from_bytes(data[i : i + 2], "big")
+            if seg_len < 2 or i + seg_len > n:
+                break
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                if i + 7 <= n:
+                    h = int.from_bytes(data[i + 3 : i + 5], "big")
+                    w = int.from_bytes(data[i + 5 : i + 7], "big")
+                    return w, h
+            i += seg_len
+    return 0, 0
+

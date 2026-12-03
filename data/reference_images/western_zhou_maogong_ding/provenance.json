@@ -1,0 +1,26 @@
+{
+  "artifact_id": "western_zhou_maogong_ding",
+  "name_zh": "西周毛公鼎",
+  "updated_at": "2026-12-03T19:23:26",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/western_zhou_maogong_ding/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E5%85%AC%E9%BC%8E",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ding_cauldron_of_Duke_Mao.jpg/1920px-Ding_cauldron_of_Duke_Mao.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Ding_cauldron_of_Duke_Mao.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "毛公鼎 (Ding_cauldron_of_Duke_Mao.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2127,
+      "size_bytes": 512181,
+      "sha256": "44596e2e12ef7683342ec006bc389877654b24541624edf252a52d0f6272d4d1",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:23:26"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

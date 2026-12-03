@@ -1,0 +1,26 @@
+{
+  "artifact_id": "song_ge_celadon_tubular_ear_vase",
+  "name_zh": "哥窑青釉贯耳瓶",
+  "updated_at": "2026-12-03T23:07:35",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/song_ge_celadon_tubular_ear_vase/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E5%93%A5%E7%AA%91",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/425203204_640068f512_o.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/425203204_640068f512_o.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "哥窑 (425203204_640068f512_o.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 600,
+      "height": 851,
+      "size_bytes": 484864,
+      "sha256": "78bdf76c58b5508528d6479a6e6cca889f809c5e9d1de697789fd5718656ef43",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:07:35"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

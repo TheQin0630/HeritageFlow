@@ -1,0 +1,26 @@
+{
+  "artifact_id": "western_zhou_he_zun",
+  "name_zh": "西周何尊",
+  "updated_at": "2026-12-03T19:22:52",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/western_zhou_he_zun/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E4%BD%95%E5%B0%8A",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/He_Zun.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/He_Zun.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "何尊 (He_Zun.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 600,
+      "height": 600,
+      "size_bytes": 95438,
+      "sha256": "f5987e1a203f9a2ae1ec3c478b63b2883cb989962840d1b31ae5be610bb8f238",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:52"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

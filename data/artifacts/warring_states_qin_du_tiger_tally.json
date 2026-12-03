@@ -22,7 +22,7 @@
         "title": "陕西历史博物馆馆藏档案：战国杜虎符",
         "institution_or_author": "陕西历史博物馆",
         "type": "museum_official",
-        "url": "https://www.sxhm.com/"
+        "url": "https://www.sxhm.com/collections/detail/518.html"
       },
       {
         "source_id": "archaeology_1973_xian",
@@ -168,7 +168,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/warring_states_qin_du_tiger_tally/authentic_01_sxhm_official.png"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

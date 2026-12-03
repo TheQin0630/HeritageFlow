@@ -29,6 +29,13 @@
         "title": "安阳殷墟花园庄东地54号墓发掘简报",
         "institution_or_author": "中国社会科学院考古研究所安阳工作队",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "商亚长牛尊 博物馆实拍图档案",
+        "institution_or_author": "Gary Todd",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Shang_Bronze_Niu_(Ox)_Zun,_M54_Tomb.jpg"
       }
     ]
   },
@@ -158,7 +165,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/shang_yachang_ox_zun/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

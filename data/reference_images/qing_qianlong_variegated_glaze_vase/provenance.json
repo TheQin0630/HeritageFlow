@@ -1,0 +1,26 @@
+{
+  "artifact_id": "qing_qianlong_variegated_glaze_vase",
+  "name_zh": "清乾隆各种釉彩大瓶",
+  "updated_at": "2026-12-03T19:21:42",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/qing_qianlong_variegated_glaze_vase/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E6%B8%85%E4%B9%BE%E9%9A%86%E5%90%84%E7%A7%8D%E9%87%89%E5%BD%A9%E5%A4%A7%E7%93%B6",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/13_Glazed_Vase.jpg/1920px-13_Glazed_Vase.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/13_Glazed_Vase.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "清乾隆各种釉彩大瓶 (13_Glazed_Vase.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2894,
+      "size_bytes": 882460,
+      "sha256": "c8cf299b9d887e60f7b46b346171d65709a400d65782abc521abe322101f0b62",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:21:42"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

@@ -1,0 +1,26 @@
+{
+  "artifact_id": "eastern_jin_nymph_of_luo_river",
+  "name_zh": "东晋顾恺之《洛神赋图》（宋摹本）",
+  "updated_at": "2026-12-03T19:19:55",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/eastern_jin_nymph_of_luo_river/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:B_Gu_Kaizhi._Nymph_of_the_Luo_River._(section)_Southern_Song_Copy._Liaoning_Provincial_museum.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/B_Gu_Kaizhi._Nymph_of_the_Luo_River._%28section%29_Southern_Song_Copy._Liaoning_Provincial_museum.jpg/1920px-B_Gu_Kaizhi._Nymph_of_the_Luo_River._%28section%29_Southern_Song_Copy._Liaoning_Provincial_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/B_Gu_Kaizhi._Nymph_of_the_Luo_River._%28section%29_Southern_Song_Copy._Liaoning_Provincial_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:B Gu Kaizhi. Nymph of the Luo River. (section) Southern Song Copy. Liaoning Provincial museum.jpg",
+      "artist_or_institution": "Gu Kaizhi",
+      "license": "Public domain",
+      "width": 1920,
+      "height": 458,
+      "size_bytes": 267044,
+      "sha256": "ed1b788d38b7fb6ea19c22ce4820bb74bfc5ebe4b196f26bfc16517fc234ac27",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:19:55"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

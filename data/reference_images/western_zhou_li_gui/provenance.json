@@ -1,0 +1,26 @@
+{
+  "artifact_id": "western_zhou_li_gui",
+  "name_zh": "西周利簋",
+  "updated_at": "2026-12-03T19:23:00",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/western_zhou_li_gui/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E5%88%A9%E7%B0%8B",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Li_Gui%2C_2016-09-09_01.jpg/1920px-Li_Gui%2C_2016-09-09_01.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Li_Gui%2C_2016-09-09_01.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "利簋 (Li_Gui,_2016-09-09_01.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1280,
+      "size_bytes": 491919,
+      "sha256": "bbcbe2d90fa469931e8a33d255eac23cbbbffcee0d0e7040c414d3c480545995",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:23:00"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

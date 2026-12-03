@@ -29,6 +29,13 @@
         "title": "汝窑研究综述",
         "institution_or_author": "中国古陶瓷学会",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "汝窑天青釉弦纹樽 博物馆实拍图档案",
+        "institution_or_author": "Siyuwj",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Light-sky-blue_Glazed_Zun_Container_with_Bowstring_Patterns,_Ru_Ware,_2017-05-21.jpg"
       }
     ]
   },
@@ -152,7 +159,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/northern_song_ru_celadon_zun/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

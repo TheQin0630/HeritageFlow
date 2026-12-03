@@ -1,0 +1,26 @@
+{
+  "artifact_id": "warring_states_chu_lacquer_tiger_bird_drum",
+  "name_zh": "战国楚彩绘漆木虎座鸟架鼓",
+  "updated_at": "2026-12-03T19:22:34",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/warring_states_chu_lacquer_tiger_bird_drum/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E5%BA%A7%E9%B8%9F%E6%9E%B6%E9%BC%93",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%E8%99%8E%E5%BA%A7%E9%B8%9F%E6%9E%B6%E9%BC%93%EF%BC%88%E4%B9%9D%E8%BF%9E%E5%A2%A9%EF%BC%89.jpg/1920px-%E8%99%8E%E5%BA%A7%E9%B8%9F%E6%9E%B6%E9%BC%93%EF%BC%88%E4%B9%9D%E8%BF%9E%E5%A2%A9%EF%BC%89.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/%E8%99%8E%E5%BA%A7%E9%B8%9F%E6%9E%B6%E9%BC%93%EF%BC%88%E4%B9%9D%E8%BF%9E%E5%A2%A9%EF%BC%89.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "虎座鸟架鼓 (虎座鸟架鼓（九连墩）.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2880,
+      "size_bytes": 1380599,
+      "sha256": "67c6f201f87a95dc1b9e5cc888e76287a4ca73023742382b47a4ef486c5492c2",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:34"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

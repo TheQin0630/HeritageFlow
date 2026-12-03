@@ -22,6 +22,13 @@
         "institution_or_author": "故宫博物院",
         "type": "museum_official",
         "url": "https://digicol.dpm.org.cn/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "钧窑玫瑰紫釉菱花式花盆 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E9%92%A7%E7%AA%91"
       }
     ]
   },
@@ -145,7 +152,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/song_jun_rose_purple_flowerpot/authentic_01_wikipedia_zh_commons.png"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

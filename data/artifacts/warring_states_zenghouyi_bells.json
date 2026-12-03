@@ -3,7 +3,9 @@
   "metadata": {
     "name_zh": "曾侯乙编钟",
     "name_en": "Bianzhong of Marquis Yi of Zeng",
-    "aliases": ["战国曾侯乙编钟"],
+    "aliases": [
+      "战国曾侯乙编钟"
+    ],
     "dynasty": "战国早期",
     "date_range": "约公元前433年或稍晚",
     "excavation_site": "湖北省随县（今随州市）擂鼓墩曾侯乙墓中室",
@@ -24,6 +26,13 @@
         "title": "曾侯乙墓",
         "institution_or_author": "湖北省博物馆（文物出版社，1989年）",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "曾侯乙编钟 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%BC%96%E9%92%9F"
       }
     ]
   },
@@ -79,17 +88,29 @@
         "shot_id": 1,
         "shot_role": "monumental_establishing",
         "scene_summary": "广角缓推展现曾侯乙编钟通长7.48米的三层曲尺形宏伟钟架、65件青铜编钟与承托的青铜武士立柱。",
-        "key_entities": ["zenghouyi_bells_rack", "bronze_warrior_pillars"],
+        "key_entities": [
+          "zenghouyi_bells_rack",
+          "bronze_warrior_pillars"
+        ],
         "primary_motion": "slow sweeping wide shot gliding across the monumental three-tier L-shaped bronze bell rack",
-        "evidence_source_ids": ["hbmu_bells", "zhy_report"]
+        "evidence_source_ids": [
+          "hbmu_bells",
+          "zhy_report"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "court_ritual_performance",
         "scene_summary": "战国礼乐大殿烛火摇曳，数名身着曲裾深衣的乐师分执T形木槌与长撞木，有节律地敲击中层编钟正鼓侧鼓与撞击下层巨钟。",
-        "key_entities": ["zenghouyi_bells_rack", "warring_states_musicians"],
+        "key_entities": [
+          "zenghouyi_bells_rack",
+          "warring_states_musicians"
+        ],
         "primary_motion": "musicians strike mid-tier bells with wooden mallets and push long wooden poles against lower giant bells in solemn rhythm",
-        "evidence_source_ids": ["hbmu_bells", "zhy_report"]
+        "evidence_source_ids": [
+          "hbmu_bells",
+          "zhy_report"
+        ]
       }
     ]
   },
@@ -110,7 +131,10 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/warring_states_zenghouyi_bells/authentic_01_wikipedia_zh_commons.jpg",
+      "data/reference_images/warring_states_zenghouyi_bells/authentic_02_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

@@ -1,7 +1,7 @@
 {
   "num_artifacts": 60,
   "num_chunks": 351,
-  "vocab_size": 21179,
+  "vocab_size": 21193,
   "chunk_types": {
     "visual_spec": 60,
     "historical_context": 60,
@@ -70,7 +70,7 @@
     "yuan_huang_gongwang_fuchun_mountains",
     "yuan_underglaze_red_yuhuchun_vase"
   ],
-  "num_extended_artifacts": 3000,
-  "num_extended_chunks": 12000,
-  "num_kg_triples": 26043
+  "num_extended_artifacts": 0,
+  "num_extended_chunks": 0,
+  "num_kg_triples": 416
 }

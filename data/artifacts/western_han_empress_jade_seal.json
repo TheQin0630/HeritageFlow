@@ -22,7 +22,7 @@
         "title": "陕西历史博物馆馆藏档案：皇后之玺",
         "institution_or_author": "陕西历史博物馆",
         "type": "museum_official",
-        "url": "https://www.sxhm.com/"
+        "url": "https://www.sxhm.com/collections/detail/466.html"
       },
       {
         "source_id": "kaogu_report_1968",
@@ -154,7 +154,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/western_han_empress_jade_seal/authentic_01_sxhm_official.png"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

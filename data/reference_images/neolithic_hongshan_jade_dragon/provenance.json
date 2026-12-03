@@ -1,0 +1,26 @@
+{
+  "artifact_id": "neolithic_hongshan_jade_dragon",
+  "name_zh": "红山文化碧玉C形龙",
+  "updated_at": "2026-12-03T19:20:34",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/neolithic_hongshan_jade_dragon/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:C-shaped_jade_dragon.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/C-shaped_jade_dragon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/C-shaped_jade_dragon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:C-shaped jade dragon.jpg",
+      "artist_or_institution": "Wheielapn at English Wikipedia",
+      "license": "GFDL",
+      "width": 640,
+      "height": 643,
+      "size_bytes": 79566,
+      "sha256": "7627a78f86ab8a07dd03dc4b0134b4ee50588368e91f5e81ce421b605c45e99f",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:20:34"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

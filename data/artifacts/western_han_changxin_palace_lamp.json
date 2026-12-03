@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "长信宫灯",
     "name_en": "Changxin Palace Gilt Bronze Lamp",
-    "aliases": ["西汉长信宫灯", "中华第一灯"],
+    "aliases": [
+      "西汉长信宫灯",
+      "中华第一灯"
+    ],
     "dynasty": "西汉",
     "date_range": "约公元前2世纪（西汉前期）",
     "excavation_site": "河北省保定市满城区满城汉墓（中山靖王刘胜妻窦绾墓）",
@@ -24,6 +27,13 @@
         "title": "满城汉墓发掘报告",
         "institution_or_author": "中国社会科学院考古研究所、河北省文物管理处（文物出版社，1980年）",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "长信宫灯 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E9%95%B7%E4%BF%A1%E5%AE%AE%E7%87%88"
       }
     ]
   },
@@ -79,17 +89,27 @@
         "shot_id": 1,
         "shot_role": "lighting_and_craft",
         "scene_summary": "西汉幽静漆案之上，灯芯燃起温暖火光，柔和照亮通体鎏金的跪坐宫女与可调节弧形铜板灯罩。",
-        "key_entities": ["changxin_palace_lamp"],
+        "key_entities": [
+          "changxin_palace_lamp"
+        ],
         "primary_motion": "warm oil flame flickers to life as the camera slowly orbits the gilt bronze kneeling maid",
-        "evidence_source_ids": ["hebeimuseum_lamp"]
+        "evidence_source_ids": [
+          "hebeimuseum_lamp"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "eco_engineering_demo",
         "scene_summary": "一双古装素手轻轻转动弧形灯罩改变光照角度，微距镜头清晰捕捉到一缕轻烟顺着上扬的宽大右袖徐徐吸入宫女体内，室内空气澄澈无烟。",
-        "key_entities": ["changxin_palace_lamp", "lamp_smoke_flow"],
+        "key_entities": [
+          "changxin_palace_lamp",
+          "lamp_smoke_flow"
+        ],
         "primary_motion": "curved bronze shade slides smoothly to redirect light while a delicate wisp of smoke drifts upward into the hollow bronze sleeve",
-        "evidence_source_ids": ["hebeimuseum_lamp", "mancheng_report"]
+        "evidence_source_ids": [
+          "hebeimuseum_lamp",
+          "mancheng_report"
+        ]
       }
     ]
   },
@@ -110,7 +130,10 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/western_han_changxin_palace_lamp/authentic_01_wikipedia_zh_commons.jpg",
+      "data/reference_images/western_han_changxin_palace_lamp/authentic_02_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

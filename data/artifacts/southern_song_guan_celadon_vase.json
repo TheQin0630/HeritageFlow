@@ -35,6 +35,13 @@
         "title": "南宋官窑研究：老虎洞与郊坛下窑址考古报告",
         "institution_or_author": "浙江省文物考古研究所",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "南宋官窑青釉弦纹瓶 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E5%AE%98%E7%AA%91"
       }
     ]
   },
@@ -168,7 +175,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/southern_song_guan_celadon_vase/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

@@ -1,0 +1,43 @@
+{
+  "artifact_id": "shang_sanxingdui_standing_figure",
+  "name_zh": "三星堆青铜大立人像",
+  "updated_at": "2026-12-03T19:02:10",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/shang_sanxingdui_standing_figure/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E9%93%9C%E7%AB%8B%E4%BA%BA%E5%83%8F",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/%E4%B8%89%E6%98%9F%E5%A0%86%E5%87%BA%E5%9C%9F%E9%9D%92%E9%93%9C%E5%A4%A7%E7%AB%8B%E4%BA%BA%E5%83%8F%2C_2017-09-17.jpg/1920px-%E4%B8%89%E6%98%9F%E5%A0%86%E5%87%BA%E5%9C%9F%E9%9D%92%E9%93%9C%E5%A4%A7%E7%AB%8B%E4%BA%BA%E5%83%8F%2C_2017-09-17.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/24/%E4%B8%89%E6%98%9F%E5%A0%86%E5%87%BA%E5%9C%9F%E9%9D%92%E9%93%9C%E5%A4%A7%E7%AB%8B%E4%BA%BA%E5%83%8F%2C_2017-09-17.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "青铜立人像 (三星堆出土青铜大立人像,_2017-09-17.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 2876,
+      "size_bytes": 1001279,
+      "sha256": "8bedb0e9b42dd8fab10fad87f1795cab4b33206f95628d80dffdc7b2a91b5ef8",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:02:08"
+    },
+    {
+      "filename": "authentic_02_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/shang_sanxingdui_standing_figure/authentic_02_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Bronze_Colossal_Standing_Figure,_Sanxingdui_a.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Bronze_Colossal_Standing_Figure%2C_Sanxingdui_a.jpg/1920px-Bronze_Colossal_Standing_Figure%2C_Sanxingdui_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Bronze_Colossal_Standing_Figure%2C_Sanxingdui_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Bronze Colossal Standing Figure, Sanxingdui a.jpg",
+      "artist_or_institution": "Gary Todd",
+      "license": "CC0",
+      "width": 1920,
+      "height": 2880,
+      "size_bytes": 705857,
+      "sha256": "da54736389cea52ffa1e044f8aefa815e3c54cabc35ae60ad6c7cb75846485af",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:02:10"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

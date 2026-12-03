@@ -1,0 +1,26 @@
+{
+  "artifact_id": "western_han_liu_sheng_jade_suit",
+  "name_zh": "西汉刘胜金缕玉衣",
+  "updated_at": "2026-12-03T19:22:47",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/western_han_liu_sheng_jade_suit/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E5%88%98%E8%83%9C%E9%87%91%E7%BC%95%E7%8E%89%E8%A1%A3",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Jade_burial_suit_of_Liu_Sheng.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Jade_burial_suit_of_Liu_Sheng.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "刘胜金缕玉衣 (Jade_burial_suit_of_Liu_Sheng.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 761,
+      "height": 507,
+      "size_bytes": 111096,
+      "sha256": "e0c0c0da8335fb833bb0e645f23839f1efc6e6f8009fab2d369cbc46d1260e31",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:47"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

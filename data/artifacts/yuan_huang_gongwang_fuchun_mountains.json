@@ -35,6 +35,13 @@
         "title": "黄公望《富春山居图》艺术研究",
         "institution_or_author": "学术论文",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "元黄公望《富春山居图》（无用师卷） 博物馆实拍图档案",
+        "institution_or_author": "Huang Gongwang",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Dwelling_in_the_Fuchun_Mountains_(first_half).JPG"
       }
     ]
   },
@@ -161,7 +168,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/yuan_huang_gongwang_fuchun_mountains/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

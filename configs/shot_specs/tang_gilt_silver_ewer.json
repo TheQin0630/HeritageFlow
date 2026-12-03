@@ -10,7 +10,7 @@
       "scene_summary_zh": "暗色展台上竖立的唐代鎏金舞马衔杯纹银壶，镜头缓慢推近壶腹鎏金舞马浮雕。",
       "key_entities": ["gilt_silver_ewer"],
       "primary_motion": "slow steady dolly-in toward the gilded dancing horse relief while the ewer stays still and upright",
-      "reference_image": "tang_gilt_silver_ewer/ewer_2.jpg",
+      "reference_image": "tang_gilt_silver_ewer/authentic_01_sxhm_official.jpg",
       "reference_fit": "pad",
       "prompt_en": "Museum documentary shot of a Tang Dynasty gilt silver flask-shaped ewer standing upright on a dark wooden pedestal: round flat-sided silver body on a short ring foot, small upright mouth with a gilded lotus-petal lid, a fine silver chain linking the lid to a gilded arched handle, a gilded relief of a dancing horse holding a wine cup in its mouth on the side of the body. Matte brushed silver surface, dark museum background, soft side light. Slow steady dolly-in toward the gilded horse relief, the ewer stays still and upright.",
       "evidence_source_ids": ["sxhm_ewer", "hejiacun_report"]
@@ -42,7 +42,7 @@
       "scene_summary_zh": "回归文物：银壶壶腹鎏金舞马衔杯浮雕微距特写，镜头缓慢拉远，定格盛唐记忆。",
       "key_entities": ["gilt_silver_ewer"],
       "primary_motion": "very slow camera pull-back from the gilded horse relief while the ewer stays still",
-      "reference_image": "tang_gilt_silver_ewer/ewer_3.jpg",
+      "reference_image": "tang_gilt_silver_ewer/authentic_02_sxhm_official.png",
       "reference_fit": "crop",
       "prompt_en": "Macro close-up of the gilded relief of a dancing horse holding a wine cup in its mouth on the side of a Tang Dynasty silver flask-shaped ewer, matte brushed silver surface with fine chased cloud scrolls, gilded lotus-petal lid and fine silver chain at the top, dark museum background, soft side light. Very slow camera pull-back, the ewer stays still.",
       "evidence_source_ids": ["sxhm_ewer", "minghuang_zalu"]

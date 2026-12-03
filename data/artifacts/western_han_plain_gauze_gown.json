@@ -3,7 +3,11 @@
   "metadata": {
     "name_zh": "直裾素纱襌衣",
     "name_en": "Western Han Plain Unlined Silk Gauze Gown (Susha Danyi)",
-    "aliases": ["素纱单衣", "素纱襌衣", "马王堆素纱襌衣"],
+    "aliases": [
+      "素纱单衣",
+      "素纱襌衣",
+      "马王堆素纱襌衣"
+    ],
     "dynasty": "西汉",
     "date_range": "约公元前168年以前（西汉初期）",
     "excavation_site": "湖南省长沙市马王堆一号汉墓（轪侯利苍妻辛追墓）",
@@ -24,6 +28,13 @@
         "title": "长沙马王堆一号汉墓",
         "institution_or_author": "湖南省博物馆、中国科学院考古研究所（文物出版社，1973年）",
         "type": "archaeological_report"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "直裾素纱襌衣 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E7%8E%8B%E5%A0%86%E6%B1%89%E5%A2%93"
       }
     ]
   },
@@ -76,17 +87,27 @@
         "shot_id": 1,
         "shot_role": "gossamer_texture_macro",
         "scene_summary": "柔和逆光下，微距镜头掠过直裾素纱襌衣近乎透明的方孔素纱肌理与领口绒圈锦缘，呈现49克“轻若烟雾”的惊人轻薄感。",
-        "key_entities": ["plain_gauze_gown"],
+        "key_entities": [
+          "plain_gauze_gown"
+        ],
         "primary_motion": "ultra-slow backlit macro glide across the gossamer translucent silk mesh and brocade collar trim",
-        "evidence_source_ids": ["hnmuseum_gauze"]
+        "evidence_source_ids": [
+          "hnmuseum_gauze"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "han_silk_craft_and_wear",
         "scene_summary": "微风轻拂西汉庭院回廊，女子内着织锦汉袍、外罩半透明素纱襌衣缓步前行，宽大轻纱袖裾如晨雾般随风飘举。",
-        "key_entities": ["han_noblewoman", "plain_gauze_gown"],
+        "key_entities": [
+          "han_noblewoman",
+          "plain_gauze_gown"
+        ],
         "primary_motion": "gentle breeze lifts the translucent outer silk gauze sleeves as the Han woman walks gracefully along a wooden corridor",
-        "evidence_source_ids": ["hnmuseum_gauze", "mawangdui_report"]
+        "evidence_source_ids": [
+          "hnmuseum_gauze",
+          "mawangdui_report"
+        ]
       }
     ]
   },
@@ -107,7 +128,10 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/western_han_plain_gauze_gown/authentic_01_wikimedia_commons.jpg",
+      "data/reference_images/western_han_plain_gauze_gown/authentic_02_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

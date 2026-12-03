@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "莲鹤方壶",
     "name_en": "Bronze Square Hu Vessel with Lotus Petals and Crane",
-    "aliases": ["春秋莲鹤方壶", "郑公大墓莲鹤方壶"],
+    "aliases": [
+      "春秋莲鹤方壶",
+      "郑公大墓莲鹤方壶"
+    ],
     "dynasty": "春秋中期",
     "date_range": "约公元前7世纪—公元前6世纪",
     "excavation_site": "河南省新郑市李家楼郑公大墓",
@@ -24,11 +27,18 @@
         "title": "青铜时代美学评价与新郑彝器考",
         "institution_or_author": "郭沫若 / 河南博物院学术研究",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "莲鹤方壶 博物馆实拍图档案",
+        "institution_or_author": "G41rn8",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Henan_Museum_2006_9-10.jpg"
       }
     ]
   },
   "visual_spec": {
-    "dimensions": "通高约117—122厘米，口纵约25厘米、口横约31厘米，重约64千克",
+    "dimensions": "通高117厘米，口长30.5厘米，口宽24.9厘米，重64.28千克（河南博物院藏件精确数据；同墓出土另一件藏故宫博物院）",
     "material_and_craft": "春秋青铜分铸焊接与失蜡/精密陶范结合工艺，集圆雕、透雕与浅浮雕于一身，造型打破商周沉重神秘感，转向轻盈灵动",
     "shape_structure": "修长方体长颈鼓腹大壶：壶顶为双层镂空盛开莲瓣形盖，莲瓣中央矗立一只引颈展翅、欲腾空高飞的圆雕仙鹤；颈部两侧饰一对回首卷尾镂空夔龙耳，腹部四角攀附四条立体小龙，壶身满布细密蟠螭纹，底部由两只吐舌伏卧的怪兽承托",
     "key_motifs": [
@@ -77,17 +87,27 @@
         "shot_id": 1,
         "shot_role": "vertical_craft_ascent",
         "scene_summary": "侧逆光下镜头自伏卧双兽底座沿蟠螭纹方腹、镂空双龙耳缓步攀升，最终聚焦双层青铜莲瓣中央展翅欲飞的仙鹤。",
-        "key_entities": ["lotus_crane_fanghu"],
+        "key_entities": [
+          "lotus_crane_fanghu"
+        ],
         "primary_motion": "smooth vertical pedestal-up camera movement culminating in a close-up of the bronze crane atop the openwork lotus petals",
-        "evidence_source_ids": ["chnmus_fanghu"]
+        "evidence_source_ids": [
+          "chnmus_fanghu"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "spirit_of_era_flight",
         "scene_summary": "一缕晨光穿透春秋古殿，莲瓣上的青铜仙鹤舒展双翼化作真实白鹤腾空而起，振翅飞向苍茫云天，象征春秋时代精神的觉醒。",
-        "key_entities": ["bronze_crane", "white_crane"],
+        "key_entities": [
+          "bronze_crane",
+          "white_crane"
+        ],
         "primary_motion": "the bronze crane transforms seamlessly into a living white crane flapping its wings and soaring out into the morning sky",
-        "evidence_source_ids": ["chnmus_fanghu", "guo_moruo_fanghu"]
+        "evidence_source_ids": [
+          "chnmus_fanghu",
+          "guo_moruo_fanghu"
+        ]
       }
     ]
   },
@@ -108,7 +128,10 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/spring_autumn_lotus_crane_fanghu/authentic_01_wikimedia_commons.jpg",
+      "data/reference_images/spring_autumn_lotus_crane_fanghu/authentic_02_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

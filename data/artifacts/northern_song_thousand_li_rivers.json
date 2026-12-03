@@ -3,7 +3,10 @@
   "metadata": {
     "name_zh": "王希孟《千里江山图》",
     "name_en": "A Panorama of Rivers and Mountains (Qianli Jiangshan Tu) by Wang Ximeng",
-    "aliases": ["千里江山图", "北宋千里江山图卷"],
+    "aliases": [
+      "千里江山图",
+      "北宋千里江山图卷"
+    ],
     "dynasty": "北宋",
     "date_range": "北宋政和三年（1113年）",
     "excavation_site": "传世珍品（历代皇室与名家递藏，清宫旧藏）",
@@ -17,7 +20,7 @@
         "title": "王希孟《千里江山图》卷馆藏档案",
         "institution_or_author": "故宫博物院",
         "type": "museum_official",
-        "url": "https://www.dpm.org.cn/"
+        "url": "https://www.dpm.org.cn/collection/paint/228354.html"
       },
       {
         "source_id": "caijing_colophon",
@@ -78,17 +81,29 @@
         "shot_id": 1,
         "shot_role": "mineral_pigment_creation",
         "scene_summary": "北宋画院明窗之下，细研的石青与石绿宝石矿彩在瓷碟中化开，一只执笔素手轻落古绢，勾勒出第一道青绿山脊。",
-        "key_entities": ["mineral_pigments", "silk_handscroll"],
+        "key_entities": [
+          "mineral_pigments",
+          "silk_handscroll"
+        ],
         "primary_motion": "close-up of a calligraphy brush dipping into vibrant azurite blue and malachite green mineral pigments and sweeping smoothly across warm silk",
-        "evidence_source_ids": ["dpm_qljst", "caijing_colophon"]
+        "evidence_source_ids": [
+          "dpm_qljst",
+          "caijing_colophon"
+        ]
       },
       {
         "shot_id": 2,
         "shot_role": "living_scroll_flythrough",
         "scene_summary": "《千里江山图》长卷缓缓展开并幻化为立体流动的青绿山河：镜头穿行于石青石绿叠翠峰峦、木构长桥与薄雾江面之间，孤舟轻荡。",
-        "key_entities": ["blue_green_mountains", "wooden_bridge", "fishing_boat"],
+        "key_entities": [
+          "blue_green_mountains",
+          "wooden_bridge",
+          "fishing_boat"
+        ],
         "primary_motion": "slow sweeping horizontal pan and gentle fly-through across layered mineral-green mountains, drifting mist, and a tiny boat gliding on the tranquil river",
-        "evidence_source_ids": ["dpm_qljst"]
+        "evidence_source_ids": [
+          "dpm_qljst"
+        ]
       }
     ]
   },
@@ -109,7 +124,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/northern_song_thousand_li_rivers/authentic_01_dpm_official.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   }

@@ -1,0 +1,43 @@
+{
+  "artifact_id": "qin_kneeling_archer",
+  "name_zh": "秦始皇陵跪射武士俑",
+  "updated_at": "2026-12-03T19:14:20",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/qin_kneeling_archer/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:2011_Qin_Terracotta_Kneeling_Archer.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/2011_Qin_Terracotta_Kneeling_Archer.jpg/1920px-2011_Qin_Terracotta_Kneeling_Archer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/2011_Qin_Terracotta_Kneeling_Archer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:2011 Qin Terracotta Kneeling Archer.jpg",
+      "artist_or_institution": "Gary Todd",
+      "license": "CC0",
+      "width": 1920,
+      "height": 2880,
+      "size_bytes": 960949,
+      "sha256": "95954b18a7e29b664b6ec6319b0ce6f035bd684256dd8bbf7f312b5107f8fe1c",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:14:18"
+    },
+    {
+      "filename": "authentic_02_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/qin_kneeling_archer/authentic_02_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Kneeling_Archer_(9893941883).jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Qin_Terracotta_Kneeling_Archer_%289893941883%29.jpg/1920px-Qin_Terracotta_Kneeling_Archer_%289893941883%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Qin_Terracotta_Kneeling_Archer_%289893941883%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Qin Terracotta Kneeling Archer (9893941883).jpg",
+      "artist_or_institution": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "width": 1920,
+      "height": 2880,
+      "size_bytes": 1022346,
+      "sha256": "bed0588a02c2885bb56e1f29b193e9c5c15e2af2b3b2eed2947b00dad20f2770",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:14:20"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

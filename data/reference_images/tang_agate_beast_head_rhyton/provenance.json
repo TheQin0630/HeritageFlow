@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_agate_beast_head_rhyton",
+  "name_zh": "唐镶金兽首玛瑙杯",
+  "updated_at": "2026-12-03T19:21:38",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/tang_agate_beast_head_rhyton/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E5%85%BD%E9%A6%96%E7%8E%9B%E7%91%99%E6%9D%AF",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%E5%94%90-%E7%8E%9B%E7%91%99%E5%85%BD%E9%A6%96%E6%9D%AF.jpg/1920px-%E5%94%90-%E7%8E%9B%E7%91%99%E5%85%BD%E9%A6%96%E6%9D%AF.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/%E5%94%90-%E7%8E%9B%E7%91%99%E5%85%BD%E9%A6%96%E6%9D%AF.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "兽首玛瑙杯 (唐-玛瑙兽首杯.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 911,
+      "size_bytes": 223757,
+      "sha256": "6654b09c4a0a003fdff073c78dc98c320b19fd065e3a43bb325aa2af46e268e4",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:21:38"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

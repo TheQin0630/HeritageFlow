@@ -1,0 +1,48 @@
+{
+  "artifact_id": "tang_gilt_silver_ewer",
+  "name_zh": "鎏金舞马衔杯纹银壶",
+  "updated_at": "2026-12-03T18:56:46",
+  "images": [
+    {
+      "filename": "authentic_01_sxhm_official.jpg",
+      "rel_path": "data/reference_images/tang_gilt_silver_ewer/authentic_01_sxhm_official.jpg",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/10117.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2023/03/06/s640540861f16c.JPG",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2023/03/06/s640540861f16c.JPG",
+      "title": "唐鎏金舞马衔杯纹皮囊式银壶",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 2592,
+      "height": 3872,
+      "size_bytes": 3789741,
+      "sha256": "17309a18053344a93ab023d3336464c8d1c4a4c7e5c86dbe971b2a2f9592a974",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T18:56:46"
+    },
+    {
+      "filename": "authentic_02_sxhm_official.png",
+      "rel_path": "data/reference_images/tang_gilt_silver_ewer/authentic_02_sxhm_official.png",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/469.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba98fcbe8b.png",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618ba98fcbe8b.png",
+      "title": "唐鎏金舞马衔杯纹皮囊式银壶",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 458,
+      "height": 467,
+      "size_bytes": 312115,
+      "sha256": "26e4755d35129a69541cf0d89273811554d338e7512427ba6b14fc5aa4ed16c6",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T18:56:46"
+    }
+  ],
+  "quarantined_ai_files": [
+    "ewer_1.jpg (synthid,c2pa,trainedalgorithmicmedia)",
+    "ewer_2.jpg (synthid,c2pa,trainedalgorithmicmedia)",
+    "ewer_3.jpg (synthid,c2pa,trainedalgorithmicmedia)",
+    "ewer_4.jpg (synthid,c2pa,trainedalgorithmicmedia)"
+  ],
+  "blocked_ai_candidates": []
+}

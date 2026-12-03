@@ -1,0 +1,26 @@
+{
+  "artifact_id": "warring_states_zenghouyi_zun_pan",
+  "name_zh": "战国曾侯乙尊盘",
+  "updated_at": "2026-12-03T19:23:33",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_zun_pan/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E6%9B%BE%E4%BE%AF%E4%B9%99%E9%9D%92%E9%93%9C%E5%B0%8A%E7%9B%98",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/%E6%9B%BE%E4%BE%AF%E4%B9%99%E9%9D%92%E9%93%9C%E5%B0%8A%E7%9B%98%EF%BC%8C2015-04-06_02.jpg/1920px-%E6%9B%BE%E4%BE%AF%E4%B9%99%E9%9D%92%E9%93%9C%E5%B0%8A%E7%9B%98%EF%BC%8C2015-04-06_02.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/%E6%9B%BE%E4%BE%AF%E4%B9%99%E9%9D%92%E9%93%9C%E5%B0%8A%E7%9B%98%EF%BC%8C2015-04-06_02.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "曾侯乙青铜尊盘 (曾侯乙青铜尊盘，2015-04-06_02.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1278,
+      "size_bytes": 387016,
+      "sha256": "de9315bbb5f1641cf64fde3df25a5a333997ab784caaad88fb83d1b3306b7c86",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:23:33"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

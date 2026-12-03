@@ -28,6 +28,13 @@
         "title": "清宫造办处活计档（乾隆朝）",
         "institution_or_author": "清宫造办处",
         "type": "historical_text"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "清乾隆金嵌珍珠宝石金瓯永固杯 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF"
       }
     ]
   },
@@ -153,7 +160,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/qing_qianlong_gold_cup_eternal_stability/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

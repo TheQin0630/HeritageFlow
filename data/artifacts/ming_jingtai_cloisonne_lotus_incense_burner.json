@@ -34,6 +34,13 @@
         "title": "明代掐丝珐琅工艺研究",
         "institution_or_author": "李久芳",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "明景泰掐丝珐琅缠枝莲纹象耳炉 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E6%B3%B0%E8%97%8D"
       }
     ]
   },
@@ -158,7 +165,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/ming_jingtai_cloisonne_lotus_incense_burner/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

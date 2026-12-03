@@ -1,0 +1,26 @@
+{
+  "artifact_id": "eastern_jin_lanting_preface_feng",
+  "name_zh": "东晋王羲之《兰亭集序》（神龙本）",
+  "updated_at": "2026-12-03T23:01:51",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/eastern_jin_lanting_preface_feng/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:LantingXu.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/LantingXu.jpg/1920px-LantingXu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/LantingXu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:LantingXu.jpg",
+      "artist_or_institution": "Feng Chengsu (馮承素), original by Wang Xizhi (王羲之)",
+      "license": "Public domain",
+      "width": 1920,
+      "height": 630,
+      "size_bytes": 542998,
+      "sha256": "cef6bdf3682d4ba45a272e299acea308f21aac752ab1a8438262df4ad385922b",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T23:01:51"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

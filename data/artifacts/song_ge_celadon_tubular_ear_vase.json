@@ -28,6 +28,13 @@
         "title": "宋代哥窑研究综述",
         "institution_or_author": "中国古陶瓷学会",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "哥窑青釉贯耳瓶 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E5%93%A5%E7%AA%91"
       }
     ]
   },
@@ -139,7 +146,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/song_ge_celadon_tubular_ear_vase/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

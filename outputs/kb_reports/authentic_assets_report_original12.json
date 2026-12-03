@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-03T23:08:34",
+  "target_set": "original12",
+  "summary": {
+    "fetched": 1
+  },
+  "results": [
+    {
+      "artifact_id": "tang_zhaoling_six_steeds_saluzi",
+      "name_zh": "唐昭陵六骏之飒露紫石刻",
+      "status": "fetched",
+      "downloaded": 1,
+      "adapters": [
+        "wikimedia_commons"
+      ],
+      "detail_url": "https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Horse_Relief,_Saluzi,_636-649_CE_Tang_Dynasty,_Shaanxi_Province,_China_Penn_Museum.jpg",
+      "quarantined_ai": [],
+      "blocked_ai": [],
+      "elapsed_sec": 4.43
+    }
+  ]
+}

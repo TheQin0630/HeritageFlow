@@ -34,6 +34,13 @@
         "title": "中国叙事长卷绘画的开山之作——洛神赋图研究",
         "institution_or_author": "学术共识",
         "type": "academic_paper"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "东晋顾恺之《洛神赋图》（宋摹本） 博物馆实拍图档案",
+        "institution_or_author": "Gu Kaizhi",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:B_Gu_Kaizhi._Nymph_of_the_Luo_River._(section)_Southern_Song_Copy._Liaoning_Provincial_museum.jpg"
       }
     ]
   },
@@ -175,7 +182,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/eastern_jin_nymph_of_luo_river/authentic_01_wikimedia_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

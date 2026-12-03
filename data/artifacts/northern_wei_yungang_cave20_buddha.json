@@ -30,6 +30,13 @@
         "institution_or_author": "UNESCO World Heritage Centre",
         "type": "national_database",
         "url": "https://whc.unesco.org/en/list/1039/"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "北魏云冈石窟第20窟露天大佛 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://zh.wikipedia.org/wiki/%E9%9B%B2%E5%B2%A1%E7%9F%B3%E7%AA%9F"
       }
     ]
   },
@@ -155,7 +162,9 @@
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/northern_wei_yungang_cave20_buddha/authentic_01_wikipedia_zh_commons.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },

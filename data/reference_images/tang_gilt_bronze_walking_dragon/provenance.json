@@ -1,0 +1,26 @@
+{
+  "artifact_id": "tang_gilt_bronze_walking_dragon",
+  "name_zh": "唐鎏金铁芯铜龙",
+  "updated_at": "2026-12-03T19:21:40",
+  "images": [
+    {
+      "filename": "authentic_01_sxhm_official.png",
+      "rel_path": "data/reference_images/tang_gilt_bronze_walking_dragon/authentic_01_sxhm_official.png",
+      "source_adapter": "sxhm_official",
+      "detail_page_url": "https://www.sxhm.com/collections/detail/437.html",
+      "image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618b9aa401b60.png",
+      "original_image_url": "https://www.sxhm.com/Uploads/Picture/2021/11/10/s618b9aa401b60.png",
+      "title": "鎏金铁芯铜龙",
+      "artist_or_institution": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "width": 625,
+      "height": 771,
+      "size_bytes": 121830,
+      "sha256": "3982632d626c3c669e26708e6e6b0d5770a9867746092404ddf5f63b19dc73f4",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:21:40"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

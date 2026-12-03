@@ -1,0 +1,63 @@
+{
+  "artifact_id": "shang_fuhao_owl_zun",
+  "name_zh": "妇好鸮尊",
+  "updated_at": "2026-12-03T19:02:34",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/shang_fuhao_owl_zun/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Fuhao_Owl_Zun_front.jpg",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Fuhao_Owl_Zun_front.jpg/1920px-Fuhao_Owl_Zun_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Fuhao_Owl_Zun_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "title": "File:Fuhao Owl Zun front.jpg",
+      "artist_or_institution": "Cangminzho",
+      "license": "CC BY-SA 4.0",
+      "width": 1920,
+      "height": 2879,
+      "size_bytes": 1334502,
+      "sha256": "95c83976ada3ad2a6e1ac016d36a706cf270247426b62195633648e3f5a4bde2",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:02:34"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/20260408_Bronze_Owl-Shaped_Zun_with_Inscriptions_of_Fu_Hao.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/20260408_Bronze_Owl-Shaped_Zun_with_Inscriptions_of_Fu_Hao%2C_Henan_Museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/20260408_Bronze_Owl-Shaped_Zun_with_Inscriptions_of_Fu_Hao%2C_Henan_Museum_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/20260408_Bronze_Owl-Shaped_Zun_with_Inscriptions_of_Fu_Hao%2C_National_Museum_of_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/20260408_Bronze_Owl-Shaped_Zun_with_Inscriptions_of_Fu_Hao%2C_National_Museum_of_China_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/20260408_Bronze_Owl-Shaped_Zun_with_Inscriptions_of_Fu_Hao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "markers": [
+        "imagen"
+      ]
+    }
+  ]
+}

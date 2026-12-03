@@ -1,0 +1,26 @@
+{
+  "artifact_id": "western_han_inlaid_bronze_rhinoceros_zun",
+  "name_zh": "西汉错金银云纹铜犀尊",
+  "updated_at": "2026-12-03T19:22:46",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/western_han_inlaid_bronze_rhinoceros_zun/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E9%94%99%E9%87%91%E9%93%B6%E4%BA%91%E7%BA%B9%E9%9D%92%E9%93%9C%E7%8A%80%E5%B0%8A",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Western_Han_Bronze_Rhino_Zun_%289832137375%29.jpg/1920px-Western_Han_Bronze_Rhino_Zun_%289832137375%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Western_Han_Bronze_Rhino_Zun_%289832137375%29.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "错金银云纹青铜犀尊 (Western_Han_Bronze_Rhino_Zun_(9832137375).jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1280,
+      "size_bytes": 464232,
+      "sha256": "d888017ed3a394147a73865805f09d883b15b7d4bdef37c9aab6df2a7b9c0370",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:22:46"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

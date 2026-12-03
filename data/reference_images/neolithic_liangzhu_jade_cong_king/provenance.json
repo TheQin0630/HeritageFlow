@@ -1,0 +1,26 @@
+{
+  "artifact_id": "neolithic_liangzhu_jade_cong_king",
+  "name_zh": "良渚文化神人兽面纹玉琮王",
+  "updated_at": "2026-12-03T19:21:04",
+  "images": [
+    {
+      "filename": "authentic_01_wikipedia_zh_commons.jpg",
+      "rel_path": "data/reference_images/neolithic_liangzhu_jade_cong_king/authentic_01_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "detail_page_url": "https://zh.wikipedia.org/wiki/%E7%8E%89%E7%90%AE%E7%8E%8B",
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Jade_Cong_King%2C_2018-06-09_01.jpg/1920px-Jade_Cong_King%2C_2018-06-09_01.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Jade_Cong_King%2C_2018-06-09_01.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=original",
+      "title": "玉琮王 (Jade_Cong_King,_2018-06-09_01.jpg)",
+      "artist_or_institution": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "width": 1920,
+      "height": 1282,
+      "size_bytes": 336451,
+      "sha256": "6081b74e0a4ad37f901e96c0205f031c374b548bdd33e6b00fd5ce1f5d10b278",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-03T19:21:04"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}
