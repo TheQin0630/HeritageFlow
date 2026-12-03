@@ -1,0 +1,115 @@
+{
+  "artifact_id": "shang_sanxingdui_standing_figure",
+  "metadata": {
+    "name_zh": "三星堆青铜大立人像",
+    "name_en": "Sanxingdui Bronze Standing Figure",
+    "aliases": ["青铜大立人", "世界铜像之王"],
+    "dynasty": "商代晚期（古蜀文明）",
+    "date_range": "约公元前1200年—公元前1050年",
+    "excavation_site": "四川省广汉市三星堆遗址二号祭祀坑",
+    "excavation_year": "1986年",
+    "collection_museum": "三星堆博物馆",
+    "collection_grade": "国家一级文物（首批禁止出国（境）展览文物）",
+    "category": "青铜器 / 宗教雕塑",
+    "sources": [
+      {
+        "source_id": "sxd_figure",
+        "title": "青铜大立人像馆藏档案",
+        "institution_or_author": "三星堆博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxd.cn/"
+      },
+      {
+        "source_id": "sxd_pit2_report",
+        "title": "三星堆祭祀坑",
+        "institution_or_author": "四川省文物考古研究所（文物出版社，1999年）",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高260.8—262厘米（人像高约172—180厘米，基座高约90厘米），重约180千克",
+    "material_and_craft": "分段浇铸嵌铸成型、身体中空，展现古蜀高超大型青铜人物冶铸与精雕纹饰技艺",
+    "shape_structure": "头戴高大花状兽面回字纹高冠，浓眉大眼、直鼻阔口、大耳穿孔；身着左衽三层窄袖华服（满饰龙纹、兽面纹、虫纹与回纹），双臂抬于胸前、粗大双手呈一高一低环握虚空状；赤足戴足镯站立于四面兽首托举的方台高座之上",
+    "key_motifs": [
+      "高大花状高冠与极具古蜀特色的浓眉巨目面庞",
+      "左衽燕尾式三层龙纹华服与繁复回纹",
+      "胸前一高一低夸张比例的虚握环形双手",
+      "赤足戴镯立于四角兽首方台高座"
+    ],
+    "color_palette": "深邃青铜古绿锈色与局部灰绿氧化层，表面呈现厚重金属雕塑质感",
+    "visual_prompt_en": "Sanxingdui Bronze Standing Figure from Late Shang ancient Shu civilization, monumental 2.62m tall hollow-cast dark verdigris bronze statue, wearing a tall floral crown and three-layered left-lapel robe covered in dragon and taotie motifs, stern face with prominent arched brows and wide eyes, oversized hands held in empty circular grips in front of the chest (one higher, one lower), standing barefoot with anklets atop a high square pedestal supported by four mythical beast heads",
+    "negative_constraints": [
+      "禁止生成为写实真人比例或西方古希腊铜像风格",
+      "禁止擅自在虚握双手中强行塞入现代物品（若演绎象牙或权杖必须明确标注为学界推测而非定论）",
+      "禁止给大立人穿上鞋履（原像为赤足戴足镯）"
+    ]
+  },
+  "historical_context": {
+    "era_background": "商代晚期四川盆地的古蜀王国拥有独特而辉煌的青铜神权文化，与中原商王朝同期并存且保持文化交流，以大型青铜神树、纵目面具与大立人像为祭祀核心。",
+    "typical_setting": "古蜀国露天高台祭坛，青铜神树矗立、玉璋与象牙陈列、祭祀烟火升腾于岷山云雾之下。",
+    "associated_figures_and_attire": "古蜀大祭司或蜀王（身着左衽龙纹礼服、戴高冠），周围辅以青铜跪坐人像与青铜纵目面具。",
+    "anachronism_warnings": [
+      "禁止混入秦汉或明清道教法器、佛教莲花座",
+      "不可将学界对“大立人手中所握之物”（象牙、玉琮、权杖或纯祭祀手势）的多种假说表述为唯一事实"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "三星堆青铜大立人像是现存商代最高、最完整、体量最大的青铜人物雕像，一般认为其代表集神权与王权于一身的古蜀大祭司或蜀王形象，在大型祭祀仪式中沟通天地人神。",
+    "visualizable_action_chain": [
+      "低角度仰拍镜头自兽首高台方座缓慢上摇，展现2.62米青铜大立人像极具压迫感的庄严气势",
+      "特写其龙纹三层左衽礼服、高冠面容与胸前一高一低虚握的巨大双手",
+      "云雾与祭祀火光升腾，镜头拉远呈现古蜀祭坛中青铜神树与大立人像共迎天光的神秘礼仪氛围"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1986年出土于四川广汉三星堆遗址二号祭祀坑，现藏三星堆博物馆，通高约2.62米、重约180千克",
+        "头戴高冠、着左衽三层龙纹华服、赤足戴镯立于兽首方座，双手一高一低环握虚空",
+        "是现存商代最高大完整的青铜人物雕像，属首批禁止出国（境）展览文物"
+      ],
+      "reasonable_dramatization": [
+        "古蜀祭坛烟雾、天光破云与青铜神树同框的宗教仪式氛围演绎",
+        "保留双手虚握原状（或仅以光晕意象象征祭祀通神，不武断定论手中所握实物）"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "monumental_low_angle_reveal",
+        "scene_summary": "极低仰拍镜头从四角兽首青铜方座与赤足缓缓上升至龙纹礼服、虚握双手与高冠面容，凸显“世界铜像之王”的威严体量。",
+        "key_entities": ["sanxingdui_standing_figure"],
+        "primary_motion": "slow dramatic vertical crane-up from the beast-head pedestal to the tall crown",
+        "evidence_source_ids": ["sxd_figure"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "ancient_shu_ritual_atmosphere",
+        "scene_summary": "苍茫云雾与祭坛火光之中，青铜大立人像巍然矗立于高台之上，远处青铜神树剪影若隐若现，微尘与烟霭缓缓升腾。",
+        "key_entities": ["sanxingdui_standing_figure", "sacrificial_altar"],
+        "primary_motion": "slow wide pull-back as ceremonial incense smoke and golden sunbeams drift across the bronze figure",
+        "evidence_source_ids": ["sxd_figure", "sxd_pit2_report"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "sxd_p1",
+      "source_id": "sxd_figure",
+      "topic": "craft_and_appearance",
+      "content": "青铜大立人像1986年出土于四川广汉三星堆遗址二号祭祀坑，通高约2.62米（人像高约1.8米），重约180千克，采用分段浇铸法嵌铸而成。人像头戴高冠、身穿左衽三层龙纹华服、赤足戴足镯立于方台高座上，双手一高一低呈环握虚空状。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "sxd_p2",
+      "source_id": "sxd_pit2_report",
+      "topic": "excavation_and_value",
+      "content": "作为现存商代最高大完整的青铜人物雕像，青铜大立人像集中体现了古蜀王国独特的神权祭祀体系与高超冶铸技艺；关于其虚握双手中原是否握持象牙或权杖，学术界仍存在多种推测。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

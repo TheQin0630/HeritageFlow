@@ -1,0 +1,92 @@
+[
+  {
+    "qid": "q01",
+    "query": "唐代何家村出土的纯银皮囊壶，如何防止生成时全金化，千秋节舞马衔杯典故是什么",
+    "expected_artifact_id": "tang_gilt_silver_ewer",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q02",
+    "query": "秦始皇陵二号坑弓弩兵阵心单膝跪地武士俑的铠甲和彩绘特征",
+    "expected_artifact_id": "qin_kneeling_archer",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q03",
+    "query": "陕西历史博物馆8人版三彩双峰骆驼载乐俑演奏哪些西域乐器",
+    "expected_artifact_id": "tang_sancai_camel_musicians",
+    "expected_aspect": "source_passage"
+  },
+  {
+    "qid": "q04",
+    "query": "甘肃武威雷台汉墓三足腾空一足踏飞鸟的东汉青铜马",
+    "expected_artifact_id": "han_galloping_horse",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q05",
+    "query": "春秋晚期黑色菱形暗格纹鸟篆铭文越王鸠浅自作用剑",
+    "expected_artifact_id": "spring_autumn_goujian_sword",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q06",
+    "query": "战国随州擂鼓墩65件一钟双音青铜礼乐器怎么多人敲击演奏",
+    "expected_artifact_id": "warring_states_zenghouyi_bells",
+    "expected_aspect": "historical_context"
+  },
+  {
+    "qid": "q07",
+    "query": "商代武丁时期第一位女将军殷墟墓葬出土的猫头鹰造型青铜酒器",
+    "expected_artifact_id": "shang_fuhao_owl_zun",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q08",
+    "query": "四川广汉古蜀文明2.62米赤足虚握双手青铜大立人像祭祀场景",
+    "expected_artifact_id": "shang_sanxingdui_standing_figure",
+    "expected_aspect": "historical_context"
+  },
+  {
+    "qid": "q09",
+    "query": "春秋新郑郑公大墓盖顶双层镂空莲瓣展翅仙鹤青铜方壶",
+    "expected_artifact_id": "spring_autumn_lotus_crane_fanghu",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q10",
+    "query": "西汉满城汉墓窦绾墓鎏金跪坐宫女右袖导烟环保灯具与阳信家铭文",
+    "expected_artifact_id": "western_han_changxin_palace_lamp",
+    "expected_aspect": "narrative_cues"
+  },
+  {
+    "qid": "q11",
+    "query": "长沙马王堆一号汉墓49克薄如蝉翼轻若烟雾三眠蚕丝织品罩衣",
+    "expected_artifact_id": "western_han_plain_gauze_gown",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q12",
+    "query": "北宋18岁王希孟石青石绿矿物颜料近12米青绿山水长卷蔡京题跋",
+    "expected_artifact_id": "northern_song_thousand_li_rivers",
+    "expected_aspect": "source_passage"
+  },
+  {
+    "qid": "q13",
+    "query": "Eastern Han bronze galloping horse balancing on a flying bird",
+    "expected_artifact_id": "han_galloping_horse",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q14",
+    "query": "Changxin Palace gilt bronze lamp hollow sleeve smoke channeling Western Han",
+    "expected_artifact_id": "western_han_changxin_palace_lamp",
+    "expected_aspect": "visual_spec"
+  },
+  {
+    "qid": "q15",
+    "query": "Sanxingdui bronze standing figure tall floral crown barefoot pedestal",
+    "expected_artifact_id": "shang_sanxingdui_standing_figure",
+    "expected_aspect": "visual_spec"
+  }
+]

@@ -1,0 +1,6 @@
+# Core scripts run with Python 3.9+ standard library (zero external dependencies required).
+# Optional packages for upgrading to neural embeddings & vector DB on GPU server or local venv:
+jsonschema>=4.20.0
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+openai>=1.40.0

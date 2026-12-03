@@ -1,0 +1,128 @@
+{
+  "artifact_id": "qin_kneeling_archer",
+  "metadata": {
+    "name_zh": "秦始皇陵跪射武士俑",
+    "name_en": "Qin Terracotta Kneeling Archer",
+    "aliases": ["跪射俑", "绿面跪射俑（同型特例）"],
+    "dynasty": "秦代",
+    "date_range": "公元前221年—公元前207年",
+    "excavation_site": "陕西省西安市临潼区秦始皇陵兵马俑二号坑东端弓弩兵阵心",
+    "excavation_year": "1994年起二号坑正式发掘",
+    "collection_museum": "秦始皇帝陵博物院",
+    "collection_grade": "国家一级文物",
+    "category": "陶俑 / 军事雕塑",
+    "sources": [
+      {
+        "source_id": "bmy_archer",
+        "title": "跪射武士俑馆藏介绍",
+        "institution_or_author": "秦始皇帝陵博物院",
+        "type": "museum_official",
+        "url": "https://www.bmy.com.cn/"
+      },
+      {
+        "source_id": "pit2_report",
+        "title": "秦始皇陵兵马俑二号坑考古发掘简报",
+        "institution_or_author": "陕西省考古研究院、秦始皇兵马俑博物馆",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高约120—130厘米（以典型跪射俑约122厘米计）",
+    "material_and_craft": "泥质灰陶模塑与手塑结合烧制，表面原施生漆底与矿物颜料彩绘（赭黑铠甲、朱红甲带、粉绿/枣红战袍）",
+    "shape_structure": "低重心稳固单膝跪姿：左腿蹲曲、右膝与右足尖着地，上身微向左转，双目凝视左前方，双手一上一下置于身体右侧作持弩待发状；头挽偏髻束朱红发带，身披方形札甲，足登方口齐头履（鞋底刻画细密针脚）",
+    "key_motifs": [
+      "写实方形铠甲甲片与朱红/白色连缀甲带",
+      "单膝跪地、双手右侧持弩的戒备姿态",
+      "鞋底清晰可见的针脚与防滑纹路",
+      "残留矿物彩绘痕迹（或复原彩绘状态）"
+    ],
+    "color_palette": "考古现状为青灰陶土色伴局部残存朱红/粉绿彩绘；历史原貌为赭黑铠甲、朱红缀带与粉绿战袍",
+    "visual_prompt_en": "Qin Dynasty terracotta kneeling archer warrior, 1.22m tall, left knee raised and right knee grounded on the right toe, torso turned slightly left, hands positioned on the right side ready to hold a Qin crossbow, wearing detailed square-plate armor with red lacquer cords, topknot hair tied with a red ribbon, earthy grey terracotta with traces of mineral pigments",
+    "negative_constraints": [
+      "禁止生成为站立姿态或双膝同时着地",
+      "禁止将秦代方形札甲替换为唐宋明光铠或欧洲锁子甲",
+      "禁止使用现代复合弓或中世纪西洋十字弩（应符合秦代木臂青铜弩机形制）",
+      "禁止出现面部表情夸张或漫画化"
+    ]
+  },
+  "historical_context": {
+    "era_background": "秦统一六国前后，秦军实行高度标准化的军阵协同与兵器制造体系，弩兵是远程精准压制的核心兵种。",
+    "typical_setting": "秦始皇陵二号坑曲尺形复合军阵东端弓弩兵方阵：立射俑位于阵表、跪射俑位于阵心，与战车、骑兵协同布阵。",
+    "associated_figures_and_attire": "同阵的立射轻装弓弩俑、披甲步兵与战车御手，均着秦代交领右衽战袍、束发髻或戴帻。",
+    "anachronism_warnings": [
+      "禁止出现马镫（秦代尚未普及双马镫）",
+      "禁止出现火器或后世旗帜形制",
+      "不可将所有陶俑生成为完全相同的克隆脸（秦俑遵循千人千面写实传统）"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "二号坑弓弩兵阵采用“立射在外、跪射在内”的轮番射击战术：前排立射与阵心跪射交替装填与齐射，保证火力持续不断；同时跪姿重心极低，使其在两千年埋藏中成为保存最完整的兵马俑类型。",
+    "visualizable_action_chain": [
+      "微距扫描静止陶俑的铠甲甲片、发髻与鞋底针脚，展示秦代写实雕塑工艺",
+      "陶俑表面剥落的灰土渐次恢复为赭黑、朱红、粉绿的秦代矿物彩绘原貌",
+      "镜头拉远进入秦代弩兵方阵，跪射武士双手紧握秦弩、微调瞄准角度",
+      "前排立射俑与阵心跪射俑交替起身与蹲伏装填，展现轮番齐射战术协同"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "跪射俑出土于秦始皇陵二号坑东端弓弩兵阵心，通高约1.2—1.3米",
+        "采用左腿蹲曲、右膝及右脚尖着地的稳固跪姿，双手位于右侧作持弩状",
+        "秦俑原通体施矿物彩绘，出土后因生漆层失水氧化迅速剥落；二号坑亦出土有极罕见的绿面跪射俑"
+      ],
+      "reasonable_dramatization": [
+        "陶俑表面由考古灰陶渐变为历史彩绘并“苏醒”拉弩的叙事转场",
+        "战场尘烟氛围与慢动作箭矢齐发的电影化镜头语言"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "artifact_detail_inspection",
+        "scene_summary": "二号坑遗址光影中，镜头自鞋底针脚缓慢上摇至方形铠甲与专注凝视左前方的跪射武士俑面容。",
+        "key_entities": ["qin_kneeling_archer"],
+        "primary_motion": "slow vertical tilt-up revealing shoe sole stitches, square armor plates, and focused face",
+        "evidence_source_ids": ["bmy_archer"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "polychrome_restoration",
+        "scene_summary": "彩绘色泽在陶俑铠甲与战袍上缓缓浮现，武士双手握持秦代青铜弩机木弩，沉稳瞄准左前方。",
+        "key_entities": ["qin_kneeling_archer", "qin_crossbow"],
+        "primary_motion": "subtle breathing and steady aiming posture with a Qin wooden crossbow",
+        "evidence_source_ids": ["bmy_archer", "pit2_report"]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "tactical_formation",
+        "scene_summary": "中景展示秦代弓弩兵阵协同：阵表立射武士与阵心跪射武士交替装填齐射，再定格回博物馆中的陶俑群阵。",
+        "key_entities": ["qin_kneeling_archer", "standing_archers"],
+        "primary_motion": "coordinated alternating volley fire between standing and kneeling crossbowmen",
+        "evidence_source_ids": ["pit2_report"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "archer_p1",
+      "source_id": "bmy_archer",
+      "topic": "craft_and_appearance",
+      "content": "跪射俑通高约1.2米，身穿战袍、外披方形铠甲，头挽发髻，足登方口齐头履，鞋底刻画有细密针脚。其左腿蹲曲、右膝与右足尖着地，上身微向左转，双手在右侧作持弩姿态，重心极稳，是兵马俑中保存最完整的个体类型。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "archer_p2",
+      "source_id": "pit2_report",
+      "topic": "usage_and_ritual",
+      "content": "二号坑东端为弓弩兵阵，立射俑位于阵表，跪射俑位于阵心，体现秦代弓弩部队轮番装填、持续射击的实战编成。考古检测证实秦俑表面原本施有生漆底与朱红、石绿、赭黑等矿物彩绘。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [
+      "/Users/theqin/XDU/毕业设计/code_outputs/DreamRunner_outputs/artifact_archer_generated.mp4"
+    ],
+    "lora_weights": {}
+  }
+}

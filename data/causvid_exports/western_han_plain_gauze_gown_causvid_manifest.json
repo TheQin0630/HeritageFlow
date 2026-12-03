@@ -1,0 +1,56 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "artifact_id": "western_han_plain_gauze_gown",
+  "artifact_name_zh": "直裾素纱襌衣",
+  "artifact_name_en": "Western Han Plain Unlined Silk Gauze Gown (Susha Danyi)",
+  "dynasty": "西汉",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "Western Han Dynasty plain unlined silk gauze gown (Susha Danyi) from Mawangdui Tomb No. 1, weighing only 49 grams, cross-collar right-lapel straight-hem wide-sleeve Han robe made of ultra-sheer, gossamer-thin undyed ivory-white square-mesh silk gauze so translucent it resembles morning mist, delicately trimmed along the collar and cuffs with dark patterned woven brocade",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "total_chunks": 5,
+  "estimated_total_duration_sec": 8.3,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "gossamer_texture_macro",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "chunk_count": 2,
+      "duration_sec": 3.3,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum documentary shot of Western Han Dynasty plain unlined silk gauze gown (Susha Danyi) from Mawangdui Tomb. 1, weighing only 49 grams, cross-collar right-lapel straight-hem wide-sleeve Han robe made of ultra-sheer, gossamer-thin undyed ivory-white square-mesh silk gauze so translucent it resembles morning mist, delicately trimmed along the collar and cuffs with dark patterned woven brocade. Camera and motion: ultra-slow backlit macro glide across the gossamer translucent silk mesh and brocade collar trim. Dark museum background, soft side light, ultra-detailed material texture, the artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "柔和逆光下，微距镜头掠过直裾素纱襌衣近乎透明的方孔素纱肌理与领口绒圈锦缘，呈现49克“轻若烟雾”的惊人轻薄感。",
+      "evidence_source_ids": [
+        "hnmuseum_gauze"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "han_silk_craft_and_wear",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "chunk_count": 3,
+      "duration_sec": 5.0,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Historical Chinese Western Han Dynasty scene featuring Western Han Dynasty plain unlined silk gauze gown (Susha Danyi) from Mawangdui Tomb. 1, weighing only 49 grams, cross-collar right-lapel straight-hem wide-sleeve Han robe made of ultra-sheer, gossamer-thin undyed ivory-white square-mesh silk gauze so translucent it resembles morning mist, delicately trimmed along the collar and cuffs with dark patterned woven brocade: gentle breeze lifts the translucent outer silk gauze sleeves as the Han woman walks gracefully along a wooden corridor. Western Han palace hall with lacquered red-and-black timber, figures in layered quju robes with wide sleeves, smooth cinematic camera movement, natural physics, filmic color grading.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "微风轻拂西汉庭院回廊，女子内着织锦汉袍、外罩半透明素纱襌衣缓步前行，宽大轻纱袖裾如晨雾般随风飘举。",
+      "evidence_source_ids": [
+        "hnmuseum_gauze",
+        "mawangdui_report"
+      ]
+    }
+  ]
+}

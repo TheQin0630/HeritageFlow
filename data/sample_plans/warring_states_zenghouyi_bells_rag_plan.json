@@ -1,0 +1,227 @@
+{
+  "mode": "rag_enhanced_grounded_plan",
+  "user_request": "请为战国曾侯乙编钟设计多镜头历史叙事视频规划",
+  "target_artifact": {
+    "artifact_id": "warring_states_zenghouyi_bells",
+    "name_zh": "曾侯乙编钟",
+    "name_en": "Bianzhong of Marquis Yi of Zeng",
+    "dynasty": "战国早期",
+    "museum": "湖北省博物馆"
+  },
+  "global_constraints": {
+    "visual_anchor_en": "Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams",
+    "negative_constraints": [
+      "禁止生成为单排几个小铜铃（必须呈现三层宏大曲尺形编钟架规模）",
+      "禁止将合瓦形编钟生成为现代圆口教堂大钟",
+      "禁止丢失彩绘漆木横梁或青铜武士立柱特征"
+    ],
+    "anachronism_warnings": [
+      "禁止出现汉唐以后的胡乐器（如琵琶、二胡）与唐宋服饰",
+      "禁止演奏者单人用金属铁锤乱敲（史实为木槌敲击上中层、长木棒撞击下层，且正鼓与侧鼓分音）"
+    ],
+    "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality"
+  },
+  "fact_vs_inference_audit": {
+    "verified_facts": [
+      "1978年5月出土于湖北随州擂鼓墩曾侯乙墓中室，现藏湖北省博物馆，属首批禁止出国（境）展览文物",
+      "全套共65件青铜钟（19件钮钟、45件甬钟及1件楚惠王赠镈钟），挂于通长7.48米、高2.73米的三层曲尺形铜木钟架上",
+      "每钟具备“一钟双音”声学特性，总音域C2至D7跨五个八度余，十二半音齐备，钟体与钟架刻有3755字乐律铭文",
+      "随墓出土有6件T形彩绘木槌与2根长撞木，证明原为多人协同演奏"
+    ],
+    "reasonable_dramatization": [
+      "战国宫廷大殿内的烛火氛围、乐师具体服饰纹样与演奏队形走位",
+      "钟体击响时空气微尘震颤的视觉化声效表现"
+    ]
+  },
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "monumental_establishing",
+      "scene_summary_zh": "广角缓推展现曾侯乙编钟通长7.48米的三层曲尺形宏伟钟架、65件青铜编钟与承托的青铜武士立柱。",
+      "key_entities": [
+        "zenghouyi_bells_rack",
+        "bronze_warrior_pillars"
+      ],
+      "primary_motion_en": "slow sweeping wide shot gliding across the monumental three-tier L-shaped bronze bell rack",
+      "visual_anchor_en": "Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams",
+      "negative_constraints": [
+        "禁止生成为单排几个小铜铃（必须呈现三层宏大曲尺形编钟架规模）",
+        "禁止将合瓦形编钟生成为现代圆口教堂大钟",
+        "禁止丢失彩绘漆木横梁或青铜武士立柱特征"
+      ],
+      "evidence_source_ids": [
+        "hbmu_bells",
+        "zhy_report"
+      ],
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "chunk_count": 2,
+      "duration_sec": 3.3,
+      "reference_anchor_required": true,
+      "shot_prompt_en": "Cinematic museum documentary shot of Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams. Camera and motion: slow sweeping wide shot gliding across the monumental three-tier L-shaped bronze bell rack. Authentic historical lighting, ultra-detailed material texture, 4K film grain.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality"
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "court_ritual_performance",
+      "scene_summary_zh": "战国礼乐大殿烛火摇曳，数名身着曲裾深衣的乐师分执T形木槌与长撞木，有节律地敲击中层编钟正鼓侧鼓与撞击下层巨钟。",
+      "key_entities": [
+        "zenghouyi_bells_rack",
+        "warring_states_musicians"
+      ],
+      "primary_motion_en": "musicians strike mid-tier bells with wooden mallets and push long wooden poles against lower giant bells in solemn rhythm",
+      "visual_anchor_en": "Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams",
+      "negative_constraints": [
+        "禁止生成为单排几个小铜铃（必须呈现三层宏大曲尺形编钟架规模）",
+        "禁止将合瓦形编钟生成为现代圆口教堂大钟",
+        "禁止丢失彩绘漆木横梁或青铜武士立柱特征"
+      ],
+      "evidence_source_ids": [
+        "hbmu_bells",
+        "zhy_report"
+      ],
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "chunk_count": 3,
+      "duration_sec": 5.0,
+      "reference_anchor_required": true,
+      "shot_prompt_en": "Continuous historical Chinese Warring States period scene inspired by Bianzhong of Marquis Yi of Zeng: musicians strike mid-tier bells with wooden mallets and push long wooden poles against lower giant bells in solemn rhythm. Consistent visual style and authentic period details referencing Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams. Smooth cinematic camera movement, natural physics, filmic color grading.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality"
+    }
+  ],
+  "retrieved_evidence_ids": [
+    "warring_states_zenghouyi_bells__narrative_cues",
+    "warring_states_zenghouyi_bells__bells_p1",
+    "warring_states_zenghouyi_bells__visual_spec",
+    "warring_states_zenghouyi_bells__bells_p2"
+  ],
+  "sources": [
+    {
+      "source_id": "hbmu_bells",
+      "title": "曾侯乙编钟馆藏档案",
+      "institution_or_author": "湖北省博物馆",
+      "type": "museum_official",
+      "url": "https://www.hbww.org.cn/"
+    },
+    {
+      "source_id": "zhy_report",
+      "title": "曾侯乙墓",
+      "institution_or_author": "湖北省博物馆（文物出版社，1989年）",
+      "type": "archaeological_report"
+    }
+  ],
+  "llm_prompt_messages": [
+    {
+      "role": "system",
+      "content": "You are a Knowledge-Enhanced Cultural Artifact Narrative Video Planner.\nStrict rules:\n1. Ground every visual description and historical event strictly in the retrieved evidence.\n2. Preserve exact artifact material, proportions, and motifs from visual_prompt_en.\n3. Enforce all negative_constraints and anachronism_warnings.\n4. Explicitly separate verified_facts from reasonable_dramatization.\n5. Output valid JSON with global_constraints and shots[].\n6. For each shot, include downstream CausVid control fields: transition_type (start/hard_cut/continuous/continuous_return), kv_cache_policy (init_from_anchor/reset_kv_cache/keep_and_decay_kv), chunk_count (2-3), shot_prompt_en, and negative_prompt_en."
+    },
+    {
+      "role": "user",
+      "content": "User Request:\n请为战国曾侯乙编钟设计多镜头历史叙事视频规划\n\nTarget Artifact: 曾侯乙编钟 (Bianzhong of Marquis Yi of Zeng, 战国早期, 湖北省博物馆)\nVisual Anchor (EN): Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams\nNegative Constraints: [\"禁止生成为单排几个小铜铃（必须呈现三层宏大曲尺形编钟架规模）\", \"禁止将合瓦形编钟生成为现代圆口教堂大钟\", \"禁止丢失彩绘漆木横梁或青铜武士立柱特征\"]\nAnachronism Warnings: [\"禁止出现汉唐以后的胡乐器（如琵琶、二胡）与唐宋服饰\", \"禁止演奏者单人用金属铁锤乱敲（史实为木槌敲击上中层、长木棒撞击下层，且正鼓与侧鼓分音）\"]\n\nRetrieved Evidence:\n[warring_states_zenghouyi_bells__narrative_cues | academic_consensus | sources=hbmu_bells,zhy_report]\n文物：曾侯乙编钟（战国早期）叙事与动作线索。\n历史典故与用途：曾侯乙编钟是迄今发现数量最多、保存最好、音律最全的中国古代青铜编钟。每件编钟均可“一钟双音”，音域横跨五个八度余，中间音域十二半音齐备，可旋宫转调，展现2400年前的宫廷交响礼乐。\n可视觉化动作链：广角航拍式推镜展示通长7.48米的曲尺形三层编钟架与青铜武士立柱全貌 -> 特写钟体错金乐律铭文与漆木黑红龙纹横梁，体现战国青铜礼器工艺 -> 画面转为战国曾国礼乐大殿烛光之中，5位身着深衣的乐师分立钟架两侧协同起奏 -> 近景呈现T形木槌轻击中层编钟正鼓与侧鼓部位、长撞木沉稳撞击下层巨型甬钟，声波般的金色微尘随钟体震颤泛起\n已核验事实：1978年5月出土于湖北随州擂鼓墩曾侯乙墓中室，现藏湖北省博物馆，属首批禁止出国（境）展览文物；全套共65件青铜钟（19件钮钟、45件甬钟及1件楚惠王赠镈钟），挂于通长7.48米、高2.73米的三层曲尺形铜木钟架上；每钟具备“一钟双音”声学特性，总音域C2至D7跨五个八度余，十二半音齐备，钟体与钟架刻有3755字乐律铭文；随墓出土有6件T形彩绘木槌与2根长撞木，证明原为多人协同演奏\n合理演绎边界：战国宫廷大殿内的烛火氛围、乐师具体服饰纹样与演奏队形走位；钟体击响时空气微尘震颤的视觉化声效表现\n推荐分镜参考：镜头1(monumental_establishing): 广角缓推展现曾侯乙编钟通长7.48米的三层曲尺形宏伟钟架、65件青铜编钟与承托的青铜武士立柱。 [动作: slow sweeping wide shot gliding across the monumental three-tier L-shaped bronze bell rack]；镜头2(court_ritual_performance): 战国礼乐大殿烛火摇曳，数名身着曲裾深衣的乐师分执T形木槌与长撞木，有节律地敲击中层编钟正鼓侧鼓与撞击下层巨钟。 [动作: musicians strike mid-tier bells with wooden mallets and push long wooden poles against lower giant bells in solemn rhythm]\n\n[warring_states_zenghouyi_bells__bells_p1 | official_record | sources=hbmu_bells]\n文物：曾侯乙编钟（战国早期）权威原文证据 [craft_and_appearance]。\n出处：湖北省博物馆《曾侯乙编钟馆藏档案》。\n内容：曾侯乙编钟1978年出土于湖北随州擂鼓墩曾侯乙墓，全套共65件青铜钟（上层19件钮钟、中层33件甬钟、下层12件大型甬钟及1件楚惠王所赠镈钟），分三层八组悬挂于通长7.48米、宽3.35米、高2.73米的曲尺形铜木复合钟架上，由6名佩剑青铜武士立柱承托。\n\n[warring_states_zenghouyi_bells__visual_spec | official_record | sources=hbmu_bells,zhy_report]\n文物：曾侯乙编钟（Bianzhong of Marquis Yi of Zeng，别名：战国曾侯乙编钟）。朝代：战国早期（约公元前433年或稍晚），现藏湖北省博物馆，出土于湖北省随县（今随州市）擂鼓墩曾侯乙墓中室。\n尺寸：曲尺形钟架通长7.48米、宽3.35米、高2.73米；全套青铜钟65件，总重约2567千克（含钟架逾4.4吨）。\n材质与工艺：青铜分范合铸，钟体与钟架镌刻错金乐律铭文3755字；合瓦形钟体截面实现“一钟双音”（正鼓与侧鼓呈三度音程）；三层铜木复合钟架由6名佩剑青铜武士立柱承托。\n器型结构：巨大L形（曲尺形）三层八组钟架：上层3组19件小型钮钟，中层3组33件中型甬钟，下层2组12件大型甬钟及1件楚惠王所赠青铜镈钟（共65件）；漆木横梁饰黑红彩绘龙纹，佩剑青铜人立柱托举下层。\n核心纹饰：三层八组排列整齐的65件合瓦形青铜编钟与曲尺形宏大钟架；钟架下层6尊头戴冠、身佩剑的青铜武士承托立柱；漆木横梁上黑底朱红彩绘盘龙纹饰与钟体错金篆书乐律铭文；撞钟长木棒（撞木）与T形彩绘敲钟木槌。\n色彩特征：庄重古青铜绿与暗铜金色为主，钟架漆木横梁呈战国楚地典型黑漆配朱红、金黄彩绘。\n视觉禁忌：禁止生成为单排几个小铜铃（必须呈现三层宏大曲尺形编钟架规模）；禁止将合瓦形编钟生成为现代圆口教堂大钟；禁止丢失彩绘漆木横梁或青铜武士立柱特征。\nEnglish Visual Anchor: Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams\n\n[warring_states_zenghouyi_bells__bells_p2 | official_record | sources=zhy_report]\n文物：曾侯乙编钟（战国早期）权威原文证据 [usage_and_ritual]。\n出处：湖北省博物馆（文物出版社，1989年）《曾侯乙墓》。\n内容：编钟截面呈合瓦形，敲击正鼓部与侧鼓部可发出呈三度音程的两个乐音，实现“一钟双音”。全套音域自C2至D7跨越五个八度余，中间音域十二半音齐备，可旋宫转调；钟体及钟架刻有错金乐律铭文3755字，并伴出6件木槌与2根长撞木。"
+    }
+  ],
+  "llm_generated_plan": {
+    "type": "json_object",
+    "global_constraints": {
+      "artifact_identity": "曾侯乙编钟 (Bianzhong of Marquis Yi of Zeng), Early Warring States period, c. 433 BCE, from Tomb of Marquis Yi of Zeng, Leigudun, Suizhou, Hubei; now in Hubei Provincial Museum.",
+      "visual_anchor_en": "Early Warring States period Bianzhong of Marquis Yi of Zeng, monumental L-shaped three-tier bronze-and-lacquered-wood rack (7.48m long, 2.73m tall) holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina accented with gold-inlaid seal inscriptions and black-and-vermilion painted dragon motifs on wooden beams",
+      "negative_constraints": [
+        "禁止生成为单排几个小铜铃（必须呈现三层宏大曲尺形编钟架规模）",
+        "禁止将合瓦形编钟生成为现代圆口教堂大钟",
+        "禁止丢失彩绘漆木横梁或青铜武士立柱特征"
+      ],
+      "anachronism_warnings": [
+        "禁止出现汉唐以后的胡乐器（如琵琶、二胡）与唐宋服饰",
+        "禁止演奏者单人用金属铁锤乱敲（史实为木槌敲击上中层、长木棒撞击下层，且正鼓与侧鼓分音）"
+      ],
+      "verified_facts": [
+        "1978年5月出土于湖北随州擂鼓墩曾侯乙墓中室，现藏湖北省博物馆，属首批禁止出国（境）展览文物。",
+        "全套共65件青铜钟（19件钮钟、45件甬钟及1件楚惠王赠镈钟），挂于通长7.48米、高2.73米的三层曲尺形铜木钟架上。",
+        "每钟具备“一钟双音”声学特性，总音域C2至D7跨五个八度余，十二半音齐备，钟体与钟架刻有3755字乐律铭文。",
+        "随墓出土有6件T形彩绘木槌与2根长撞木，证明原为多人协同演奏。",
+        "钟架由6名佩剑青铜武士立柱承托，漆木横梁饰黑红彩绘龙纹。"
+      ],
+      "reasonable_dramatization": [
+        "战国宫廷大殿内的烛火氛围、乐师具体服饰纹样与演奏队形走位；",
+        "钟体击响时空气微尘震颤的视觉化声效表现。"
+      ],
+      "downstream_control_defaults": {
+        "transition_type": "continuous",
+        "kv_cache_policy": "keep_and_decay_kv",
+        "chunk_count": 2
+      }
+    },
+    "shots": [
+      {
+        "shot_id": 1,
+        "shot_type": "monumental_establishing",
+        "description": "广角缓推镜头，从大殿入口处缓缓推进，展现曾侯乙编钟通长7.48米的三层曲尺形宏伟钟架、65件青铜编钟与承托的青铜武士立柱全貌。钟架呈L形，上层19件钮钟、中层33件甬钟、下层12件大型甬钟及1件镈钟，分三层八组悬挂。漆木横梁上黑底朱红彩绘龙纹清晰可见，6名佩剑青铜武士立柱托举下层。",
+        "verified_facts": [
+          "三层曲尺形钟架通长7.48米、高2.73米，65件青铜钟分三层八组悬挂。",
+          "钟架由6名佩剑青铜武士立柱承托，漆木横梁饰黑红彩绘龙纹。"
+        ],
+        "reasonable_dramatization": [
+          "大殿内烛光摇曳的氛围。"
+        ],
+        "transition_type": "start",
+        "kv_cache_policy": "init_from_anchor",
+        "chunk_count": 2,
+        "shot_prompt_en": "Wide-angle slow push-in shot gliding across the monumental three-tier L-shaped bronze bell rack of Marquis Yi of Zeng, 7.48 meters long and 2.73 meters tall, holding 65 graduated almond-shaped bronze bells in eight groups, supported by six sword-bearing bronze warrior pillars, dark bronze patina with gold-inlaid seal inscriptions, black-and-vermilion painted dragon motifs on lacquered wooden beams, candlelit Warring States palace hall, cinematic lighting, ultra-detailed.",
+        "negative_prompt_en": "single row of small bells, modern round church bells, missing painted lacquered wooden beams, missing bronze warrior pillars, Han-Tang or later instruments, Tang-Song clothing, single person striking with metal hammer, anachronistic elements."
+      },
+      {
+        "shot_id": 2,
+        "shot_type": "detail_closeup",
+        "description": "特写镜头，聚焦钟体错金乐律铭文与漆木横梁上的黑红龙纹。镜头缓慢横移，展示青铜钟的合瓦形截面和错金篆书铭文，以及横梁上朱红与金黄彩绘的盘龙纹饰，体现战国青铜礼器工艺。",
+        "verified_facts": [
+          "钟体与钟架刻有错金乐律铭文3755字。",
+          "漆木横梁饰黑红彩绘龙纹。",
+          "钟体截面呈合瓦形。"
+        ],
+        "reasonable_dramatization": [
+          "铭文在烛光下闪烁的细节。"
+        ],
+        "transition_type": "hard_cut",
+        "kv_cache_policy": "reset_kv_cache",
+        "chunk_count": 2,
+        "shot_prompt_en": "Close-up shot panning across the surface of a bronze bell with gold-inlaid seal inscriptions, and the lacquered wooden beam with black-and-vermilion painted dragon motifs, almond-shaped bell cross-section, intricate Warring States bronze craftsmanship, warm candlelight reflections, shallow depth of field, macro detail.",
+        "negative_prompt_en": "modern round bells, missing inscriptions, missing painted dragon motifs, anachronistic elements, metal hammer, single person."
+      },
+      {
+        "shot_id": 3,
+        "shot_type": "court_ritual_performance",
+        "description": "战国曾国礼乐大殿内，烛火摇曳，5位身着曲裾深衣的乐师分立钟架两侧。他们手持T形彩绘木槌和长撞木，有节律地敲击中层编钟的正鼓与侧鼓部位，并用长撞木撞击下层巨型甬钟。动作庄重协调，展现多人协同演奏的礼乐场景。",
+        "verified_facts": [
+          "随墓出土有6件T形彩绘木槌与2根长撞木，证明原为多人协同演奏。",
+          "每钟具备“一钟双音”，敲击正鼓与侧鼓可发出两个乐音。"
+        ],
+        "reasonable_dramatization": [
+          "乐师具体服饰纹样与演奏队形走位。",
+          "烛火氛围。"
+        ],
+        "transition_type": "continuous",
+        "kv_cache_policy": "keep_and_decay_kv",
+        "chunk_count": 3,
+        "shot_prompt_en": "Medium shot of five musicians in dark curved-hem robes standing on both sides of the bell rack in a candlelit Warring States palace hall, striking mid-tier bells with T-shaped painted wooden mallets and pushing long wooden poles against lower giant bells in solemn rhythm, coordinated ensemble performance, warm candlelight, cinematic atmosphere.",
+        "negative_prompt_en": "single person striking with metal hammer, Han-Tang or later instruments, Tang-Song clothing, modern round bells, missing warrior pillars, missing painted beams, anachronistic elements."
+      },
+      {
+        "shot_id": 4,
+        "shot_type": "acoustic_visualization",
+        "description": "近景镜头，聚焦中层编钟被T形木槌敲击的瞬间。钟体震颤，声波般的金色微尘从钟体表面泛起，在烛光中飘散。镜头缓慢拉远，展现整个钟架在声波中的微微共振，强调“一钟双音”的声学特性。",
+        "verified_facts": [
+          "一钟双音，正鼓与侧鼓呈三度音程。",
+          "音域跨越五个八度余。"
+        ],
+        "reasonable_dramatization": [
+          "声波般的金色微尘随钟体震颤泛起的视觉化声效表现。"
+        ],
+        "transition_type": "continuous_return",
+        "kv_cache_policy": "keep_and_decay_kv",
+        "chunk_count": 2,
+        "shot_prompt_en": "Close-up of a mid-tier bronze bell being struck by a T-shaped wooden mallet, the bell vibrating and emitting golden dust-like sound waves that shimmer in candlelight, then slow pull-back revealing the entire three-tier L-shaped rack resonating, almond-shaped bells, gold-inlaid inscriptions, black-and-vermilion painted beams, ethereal atmosphere.",
+        "negative_prompt_en": "modern round bells, metal hammer, single person, missing warrior pillars, missing painted beams, anachronistic elements, Han-Tang or later instruments."
+      }
+    ]
+  }
+}

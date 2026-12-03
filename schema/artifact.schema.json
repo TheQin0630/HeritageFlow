@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://xdu.edu.cn/thesis/HeritageFlow/artifact.schema.json",
+  "title": "Cultural Artifact Knowledge Record for Narrative Video Generation",
+  "type": "object",
+  "required": [
+    "artifact_id",
+    "metadata",
+    "visual_spec",
+    "historical_context",
+    "narrative_cues",
+    "source_passages",
+    "media_assets"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Unique snake_case identifier, e.g. tang_gilt_silver_ewer"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["name_zh", "name_en", "dynasty", "date_range", "excavation_site", "collection_museum", "category", "sources"],
+      "properties": {
+        "name_zh": { "type": "string" },
+        "name_en": { "type": "string" },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "dynasty": { "type": "string" },
+        "date_range": { "type": "string" },
+        "excavation_site": { "type": "string" },
+        "excavation_year": { "type": "string" },
+        "collection_museum": { "type": "string" },
+        "collection_grade": { "type": "string" },
+        "category": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_id", "title", "institution_or_author", "type"],
+            "properties": {
+              "source_id": { "type": "string" },
+              "title": { "type": "string" },
+              "institution_or_author": { "type": "string" },
+              "type": { "type": "string", "enum": ["museum_official", "archaeological_report", "historical_text", "academic_paper", "national_database"] },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "visual_spec": {
+      "type": "object",
+      "required": ["dimensions", "material_and_craft", "shape_structure", "key_motifs", "color_palette", "visual_prompt_en", "negative_constraints"],
+      "properties": {
+        "dimensions": { "type": "string" },
+        "material_and_craft": { "type": "string" },
+        "shape_structure": { "type": "string" },
+        "key_motifs": { "type": "array", "items": { "type": "string" } },
+        "color_palette": { "type": "string" },
+        "visual_prompt_en": { "type": "string", "description": "Concise, high-fidelity English visual anchor prompt for video diffusion models" },
+        "negative_constraints": { "type": "array", "items": { "type": "string" }, "description": "Explicit anti-hallucination visual constraints" }
+      }
+    },
+    "historical_context": {
+      "type": "object",
+      "required": ["era_background", "typical_setting", "associated_figures_and_attire", "anachronism_warnings"],
+      "properties": {
+        "era_background": { "type": "string" },
+        "typical_setting": { "type": "string" },
+        "associated_figures_and_attire": { "type": "string" },
+        "anachronism_warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "narrative_cues": {
+      "type": "object",
+      "required": ["historical_events_or_usage", "visualizable_action_chain", "fact_vs_inference_boundary", "suggested_shots"],
+      "properties": {
+        "historical_events_or_usage": { "type": "string" },
+        "visualizable_action_chain": { "type": "array", "items": { "type": "string" } },
+        "fact_vs_inference_boundary": {
+          "type": "object",
+          "required": ["verified_facts", "reasonable_dramatization"],
+          "properties": {
+            "verified_facts": { "type": "array", "items": { "type": "string" } },
+            "reasonable_dramatization": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "suggested_shots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["shot_id", "shot_role", "scene_summary", "key_entities", "primary_motion", "evidence_source_ids"],
+            "properties": {
+              "shot_id": { "type": "integer" },
+              "shot_role": { "type": "string" },
+              "scene_summary": { "type": "string" },
+              "key_entities": { "type": "array", "items": { "type": "string" } },
+              "primary_motion": { "type": "string" },
+              "evidence_source_ids": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "source_passages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["passage_id", "source_id", "topic", "content", "fact_level"],
+        "properties": {
+          "passage_id": { "type": "string" },
+          "source_id": { "type": "string" },
+          "topic": { "type": "string", "enum": ["overview", "craft_and_appearance", "historical_record", "excavation_and_value", "usage_and_ritual"] },
+          "content": { "type": "string" },
+          "fact_level": { "type": "string", "enum": ["official_record", "primary_historical_text", "academic_consensus"] }
+        }
+      }
+    },
+    "media_assets": {
+      "type": "object",
+      "properties": {
+        "reference_images": { "type": "array", "items": { "type": "string" } },
+        "motion_reference_videos": { "type": "array", "items": { "type": "string" } },
+        "lora_weights": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}

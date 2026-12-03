@@ -1,0 +1,56 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "artifact_id": "spring_autumn_lotus_crane_fanghu",
+  "artifact_name_zh": "莲鹤方壶",
+  "artifact_name_en": "Bronze Square Hu Vessel with Lotus Petals and Crane",
+  "dynasty": "春秋中期",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "Middle Spring and Autumn period bronze Lotus and Crane Fanghu square vessel, monumental 1.17m tall dark patinated bronze, rectangular elongated body covered in intricate interlaced dragon (panchi) patterns, two openwork dragon handles on the neck, supported by two crouching mythical beasts at the base, topped with a double-tier openwork blooming lotus-petal crown centering a sculpted crane spreading its wings ready to take flight",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+  "negative_prompt_consumed_by_causvid": false,
+  "total_chunks": 5,
+  "estimated_total_duration_sec": 8.3,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "vertical_craft_ascent",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "chunk_count": 2,
+      "duration_sec": 3.3,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum documentary shot of Middle Spring and Autumn period bronze Lotus and Crane Fanghu square vessel, monumental 1.17m tall dark patinated bronze, rectangular elongated body covered in intricate interlaced dragon (panchi) patterns, two openwork dragon handles on the neck, supported by two crouching mythical beasts at the base, topped with a double-tier openwork blooming lotus-petal crown centering a sculpted crane spreading its wings ready to take flight. Camera and motion: smooth vertical pedestal-up camera movement culminating in a close-up of the bronze crane atop the openwork lotus petals. Dark museum background, soft side light, ultra-detailed material texture, the artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "侧逆光下镜头自伏卧双兽底座沿蟠螭纹方腹、镂空双龙耳缓步攀升，最终聚焦双层青铜莲瓣中央展翅欲飞的仙鹤。",
+      "evidence_source_ids": [
+        "chnmus_fanghu"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "spirit_of_era_flight",
+      "shot_scale": null,
+      "transition_type": "hard_cut",
+      "kv_cache_policy": "reset_kv_cache",
+      "routing_reason": "cross-time/space jump",
+      "chunk_count": 3,
+      "duration_sec": 5.0,
+      "reference_anchor_required": false,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Cinematic live-action scene inside a Spring and Autumn bronze-age ritual hall, figures in shenyi robes: the bronze crane transforms seamlessly into a living white crane flapping its wings and soaring out into the morning sky. Warm candlelight, wide-to-medium cinematic framing, vivid natural motion.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality",
+      "scene_summary_zh": "一缕晨光穿透春秋古殿，莲瓣上的青铜仙鹤舒展双翼化作真实白鹤腾空而起，振翅飞向苍茫云天，象征春秋时代精神的觉醒。",
+      "evidence_source_ids": [
+        "chnmus_fanghu",
+        "guo_moruo_fanghu"
+      ]
+    }
+  ]
+}

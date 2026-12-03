@@ -1,0 +1,116 @@
+{
+  "artifact_id": "tang_sancai_camel_musicians",
+  "metadata": {
+    "name_zh": "唐三彩载乐骆驼俑",
+    "name_en": "Tang Sancai Glazed Pottery Camel Carrying Musicians",
+    "aliases": ["三彩载乐骆驼俑", "唐三彩骆驼载乐俑（陕历博藏8人版）"],
+    "dynasty": "唐代（盛唐）",
+    "date_range": "约8世纪前半叶",
+    "excavation_site": "陕西省西安市西郊中堡村唐墓",
+    "excavation_year": "1959年",
+    "collection_museum": "陕西历史博物馆",
+    "collection_grade": "国家一级文物（第三批禁止出境展览文物）",
+    "category": "三彩釉陶 / 人物动物俑",
+    "sources": [
+      {
+        "source_id": "sxhm_camel",
+        "title": "三彩载乐骆驼俑馆藏档案",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      },
+      {
+        "source_id": "ncha_ban3",
+        "title": "第三批禁止出境展览文物目录",
+        "institution_or_author": "国家文物局（2013年）",
+        "type": "national_database"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高58厘米，长约41—43厘米",
+    "material_and_craft": "低温铅釉三彩陶器（黄/琥珀、绿、白/米白三色釉自然交融流淌），乐俑头部多素烧后加彩绘",
+    "shape_structure": "高大双峰骆驼昂首张口嘶鸣立于长方形底板上，驼背双峰之间架设覆盖彩色花毯的木质平台；平台上共有8位乐舞俑：7名头戴软巾、身着圆领窄袖汉装的男乐伎盘腿围坐四周，1名女乐伎立于中央歌舞",
+    "key_motifs": [
+      "昂首引颈嘶鸣的双峰骆驼，通体施米白与琥珀黄、翠绿三彩釉",
+      "驼背花毯平台上的8人小型流动乐团（7坐男乐伎 + 1立女乐伎）",
+      "7种西域与中原融合乐器：笙、琵琶、排箫、拍板、箜篌、笛、箫"
+    ],
+    "color_palette": "标志性盛唐三彩釉色：琥珀黄（赭黄）、翠绿、乳白为主，釉面温润有自然垂流光泽",
+    "visual_prompt_en": "Tang Dynasty Sancai glazed pottery Bactrian camel standing tall with head raised roaring, glossy amber-yellow, emerald-green, and cream-white tri-color glaze, carrying a patterned carpeted platform on its back with eight Tang musicians: seven seated male musicians playing pipa, konghou, sheng, flute, panpipes, clappers, and xiao around one standing female singer-dancer",
+    "negative_constraints": [
+      "禁止混淆为单峰骆驼（必须为双峰驼）",
+      "禁止将釉色生成为青花瓷蓝白风格或无釉灰陶",
+      "禁止与国家博物馆藏1957年鲜于庭诲墓5人胡俑版混淆（陕历博此件为7男1女共8人）",
+      "禁止出现现代西洋乐器（如小提琴、吉他）"
+    ]
+  },
+  "historical_context": {
+    "era_background": "盛唐时期丝绸之路商旅不绝，长安东市、西市百戏杂技与“胡部新声”风靡一时，西域乐器与中原服饰礼俗深度融合。",
+    "typical_setting": "盛唐长安城繁华街市（西市/东市）或丝路绿洲驿站，驼队缓行、市肆酒肆林立、民众围观百戏。",
+    "associated_figures_and_attire": "身着圆领窄袖长袍与软巾的唐代汉装乐伎、高髻襦裙女乐伎，以及往来西市的胡商与长安市民。",
+    "anachronism_warnings": [
+      "不可将乐伎服饰错绘为清代长袍马褂或近代服饰",
+      "不可在长安街市背景中出现近代牌匾或现代水泥道路"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "该文物生动再现了盛唐长安百戏中的“骆驼载乐”流动乐团演出形态：身着汉装的乐手在驼背平台上演奏源自西域的琵琶、箜篌、笙、笛等“胡部新声”，居中女伎歌咏起舞，是丝绸之路中外音乐文化交流的实物缩影。",
+    "visualizable_action_chain": [
+      "环绕镜头展示唐三彩载乐骆驼俑温润流淌的黄、绿、白釉色与8位微缩乐俑细节",
+      "三彩釉光化作盛唐长安西市晨光，高大双峰驼迈步前行、昂首嘶鸣",
+      "驼背花毯平台上，7位男乐伎拨动琵琶与箜篌、吹响笙与排箫，中央女乐伎挥袖歌唱",
+      "市井人群驻足欢呼，展现丝路“胡部新声”的盛唐气象"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1959年出土于西安西郊中堡村唐墓，现藏陕西历史博物馆，通高58厘米，属第三批禁止出境展览文物",
+        "双峰驼背平台上共有8名乐舞俑（7名盘坐男乐伎、1名站立女乐伎），所持乐器包含笙、琵琶、排箫、拍板、箜篌、笛、箫",
+        "体裁反映唐代盛行的“胡部新声”与丝绸之路音乐文化交融"
+      ],
+      "reasonable_dramatization": [
+        "三彩陶俑幻化为盛唐长安西市真人巡游乐队的场景演绎",
+        "驼队行进节奏与围观市民的动态互动细节"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "artifact_overview",
+        "scene_summary": "展台柔和灯光下，镜头由双峰驼昂首嘶鸣的头部平滑移至驼背花毯平台上的8位唐三彩乐舞俑。",
+        "key_entities": ["sancai_camel", "eight_musician_figurines"],
+        "primary_motion": "smooth orbital pan around the glazed camel and the eight miniature musicians",
+        "evidence_source_ids": ["sxhm_camel"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "silk_road_street_parade",
+        "scene_summary": "盛唐长安西市大道上，高大双峰骆驼稳步前行，驼背乐团齐奏琵琶、箜篌、笙与横笛，中央女乐伎翩然歌咏。",
+        "key_entities": ["bactrian_camel", "tang_musicians", "female_dancer"],
+        "primary_motion": "camel walks steadily through Chang'an market while musicians strum pipa and konghou and the central dancer sways",
+        "evidence_source_ids": ["sxhm_camel", "ncha_ban3"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "camel_p1",
+      "source_id": "sxhm_camel",
+      "topic": "craft_and_appearance",
+      "content": "唐三彩载乐骆驼俑1959年出土于西安市西郊中堡村唐墓，通高58厘米，现藏陕西历史博物馆。高大双峰驼昂首挺立于长方形底板上，驼背架设覆盖花毯的平台，平台上共有8个乐舞俑，7名男乐伎盘坐四周，分别演奏笙、琵琶、排箫、拍板、箜篌、笛、箫，中央站立1名女乐伎作歌舞状。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "camel_p2",
+      "source_id": "sxhm_camel",
+      "topic": "historical_record",
+      "content": "乐伎身着唐代汉族圆领窄袖衣冠而演奏西域传入的“胡乐”，是盛唐开元、天宝时期风靡长安的“胡部新声”与丝绸之路文化交融的珍贵实物见证。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

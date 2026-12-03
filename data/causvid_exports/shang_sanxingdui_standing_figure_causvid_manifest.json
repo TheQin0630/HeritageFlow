@@ -1,0 +1,56 @@
+{
+  "schema_version": "causvid_multishot_v2",
+  "engine_target": "CausVid (Wan2.1-T2V-1.3B, 4-step autoregressive)",
+  "artifact_id": "shang_sanxingdui_standing_figure",
+  "artifact_name_zh": "三星堆青铜大立人像",
+  "artifact_name_en": "Sanxingdui Bronze Standing Figure",
+  "dynasty": "商代晚期（古蜀文明）",
+  "shot_spec_version": null,
+  "prompt_policy": "positive_only (CausVid DMD has no CFG; negations are stripped at compile time)",
+  "global_visual_anchor_en": "Sanxingdui Bronze Standing Figure from Late Shang ancient Shu civilization, monumental 2.62m tall hollow-cast dark verdigris bronze statue, wearing a tall floral crown and three-layered left-lapel robe covered in dragon and taotie motifs, stern face with prominent arched brows and wide eyes, oversized hands held in empty circular grips in front of the chest (one higher, one lower), standing barefoot with anklets atop a high square pedestal supported by four mythical beast heads",
+  "global_negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+  "negative_prompt_consumed_by_causvid": false,
+  "total_chunks": 5,
+  "estimated_total_duration_sec": 8.3,
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "monumental_low_angle_reveal",
+      "shot_scale": null,
+      "transition_type": "start",
+      "kv_cache_policy": "init_from_anchor",
+      "routing_reason": "first shot (text-only anchor)",
+      "chunk_count": 2,
+      "duration_sec": 3.3,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Museum documentary shot of Sanxingdui Bronze Standing Figure from Late Shang ancient Shu civilization, monumental 2.62m tall hollow-cast dark verdigris bronze statue, wearing a tall floral crown and three-layered left-lapel robe covered in dragon and taotie motifs, stern face with prominent arched brows and wide eyes, oversized hands held in empty circular grips in front of the chest (one higher, one lower), standing barefoot with anklets atop a high square pedestal supported by four mythical beast heads. Camera and motion: slow dramatic vertical crane-up from the beast-head pedestal to the tall crown. Dark museum background, soft side light, ultra-detailed material texture, the artifact stays still.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "极低仰拍镜头从四角兽首青铜方座与赤足缓缓上升至龙纹礼服、虚握双手与高冠面容，凸显“世界铜像之王”的威严体量。",
+      "evidence_source_ids": [
+        "sxd_figure"
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "ancient_shu_ritual_atmosphere",
+      "shot_scale": null,
+      "transition_type": "continuous",
+      "kv_cache_policy": "keep_and_decay_kv",
+      "routing_reason": "same subject, same framing",
+      "chunk_count": 3,
+      "duration_sec": 5.0,
+      "reference_anchor_required": true,
+      "reference_image": null,
+      "reference_fit": null,
+      "shot_prompt_en": "Historical Chinese Shang Dynasty scene featuring Sanxingdui Bronze Standing Figure from Late Shang ancient Shu civilization, monumental 2.62m tall hollow-cast dark verdigris bronze statue, wearing a tall floral crown and three-layered left-lapel robe covered in dragon and taotie motifs, stern face with prominent arched brows and wide eyes, oversized hands held in empty circular grips in front of the chest (one higher, one lower), standing barefoot with anklets atop a high square pedestal supported by four mythical beast heads: slow wide pull-back as ceremonial incense smoke and golden sunbeams drift across the bronze figure. Shang Dynasty rammed-earth ritual hall with bronze vessels and torchlight, figures in simple woven tunics with bronze ornaments, smooth cinematic camera movement, natural physics, filmic color grading.",
+      "negative_prompt_en": "modern objects, modern glass, anachronistic clothing, Qing dynasty palace, wrong material texture, distorted proportions, deformed anatomy, blurry details, flickering artifacts, watermark, text overlay, low quality, Ming or Qing dynasty red wall yellow glazed roof",
+      "scene_summary_zh": "苍茫云雾与祭坛火光之中，青铜大立人像巍然矗立于高台之上，远处青铜神树剪影若隐若现，微尘与烟霭缓缓升腾。",
+      "evidence_source_ids": [
+        "sxd_figure",
+        "sxd_pit2_report"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Hybrid retriever (Metadata Filter + BM25 + Pluggable Dense Vector + RRF) with provenance."""
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import urllib.request
+from collections import Counter
+from pathlib import Path
+from typing import Optional
+
+from build_index import ARTIFACTS_DIR, CHUNKS_DIR, CHUNKS_PATH, tokenize_multilingual
+
+
+def _cosine_dense(v1: list[float], v2: list[float]) -> float:
+    dot = sum(a * b for a, b in zip(v1, v2))
+    n1 = math.sqrt(sum(a * a for a in v1)) or 1.0
+    n2 = math.sqrt(sum(b * b for b in v2)) or 1.0
+    return dot / (n1 * n2)
+
+
+class DenseEmbeddingProvider:
+    """Pluggable dense embedding backend: tfidf (zero-dep) | bge-m3 (local) | openai (API)."""
+
+    def __init__(self, backend: str = "tfidf", model_name: Optional[str] = None) -> None:
+        self.backend = backend
+        self.model_name = model_name or (
+            "BAAI/bge-m3" if backend == "bge-m3" else os.environ.get("EMBEDDING_MODEL", "BAAI/bge-m3")
+        )
+        self._st_model = None
+
+    def _ensure_st_model(self):
+        if self._st_model is None:
+            try:
+                from sentence_transformers import SentenceTransformer  # type: ignore
+            except ImportError as exc:
+                raise RuntimeError(
+                    "使用 bge-m3 后端需要安装 sentence-transformers: pip install sentence-transformers"
+                ) from exc
+            self._st_model = SentenceTransformer(self.model_name)
+        return self._st_model
+
+    def encode_texts(self, texts: list[str]) -> list[list[float]]:
+        if self.backend == "bge-m3":
+            model = self._ensure_st_model()
+            vecs = model.encode(texts, normalize_embeddings=True)
+            return [v.tolist() for v in vecs]
+
+        if self.backend == "openai":
+            api_key = os.environ.get("EMBEDDING_API_KEY") or os.environ.get("OPENAI_API_KEY")
+            base_url = os.environ.get("EMBEDDING_BASE_URL") or os.environ.get(
+                "OPENAI_BASE_URL", "https://api.openai.com/v1"
+            )
+            if not api_key:
+                raise RuntimeError("使用 openai embedding 后端需要设置 EMBEDDING_API_KEY 或 OPENAI_API_KEY")
+            payload = json.dumps({"model": self.model_name, "input": texts}).encode("utf-8")
+            req = urllib.request.Request(
+                f"{base_url.rstrip('/')}/embeddings",
+                data=payload,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {api_key}",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                return [item["embedding"] for item in sorted(body["data"], key=lambda x: x["index"])]
+
+        raise ValueError(f"Unsupported neural backend for encode_texts: {self.backend}")
+
+
+class ArtifactHybridRetriever:
+    def __init__(
+        self,
+        chunks_path: Path = CHUNKS_PATH,
+        artifacts_dir: Path = ARTIFACTS_DIR,
+        embedding_backend: str = "tfidf",
+        embedding_model: Optional[str] = None,
+    ) -> None:
+        self.chunks_path = chunks_path
+        self.artifacts_dir = artifacts_dir
+        self.embedding_backend = embedding_backend
+        self.embedding_provider = DenseEmbeddingProvider(embedding_backend, embedding_model)
+        self.chunks: list[dict] = []
+        self.artifacts: dict[str, dict] = {}
+        self.dense_doc_vecs: Optional[list[list[float]]] = None
+
+        self._load_data()
+        self._build_lexical_and_vector_stats()
+        if self.embedding_backend in {"bge-m3", "openai"}:
+            self._load_or_build_neural_embeddings()
+
+    def _load_data(self) -> None:
+        if not self.chunks_path.exists():
+            raise FileNotFoundError(
+                f"Chunks file not found: {self.chunks_path}. Run build_index.py first."
+            )
+        with self.chunks_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                if line.strip():
+                    self.chunks.append(json.loads(line))
+        for fp in sorted(self.artifacts_dir.glob("*.json")):
+            rec = json.loads(fp.read_text(encoding="utf-8"))
+            self.artifacts[rec["artifact_id"]] = rec
+
+    def _build_lexical_and_vector_stats(self) -> None:
+        self.doc_tokens: list[list[str]] = []
+        self.doc_tfs: list[Counter] = []
+        self.df: Counter = Counter()
+
+        for ch in self.chunks:
+            toks = tokenize_multilingual(ch["text"])
+            self.doc_tokens.append(toks)
+            tf = Counter(toks)
+            self.doc_tfs.append(tf)
+            for t in tf:
+                self.df[t] += 1
+
+        self.n_docs = len(self.chunks)
+        self.avg_dl = sum(len(t) for t in self.doc_tokens) / max(self.n_docs, 1)
+
+        # Precompute L2-normalized TF-IDF vectors (zero-dependency dense fallback)
+        self.idf: dict[str, float] = {
+            t: math.log((self.n_docs + 1) / (freq + 1)) + 1.0
+            for t, freq in self.df.items()
+        }
+        self.doc_vecs: list[dict[str, float]] = []
+        for tf in self.doc_tfs:
+            vec = {t: (1.0 + math.log(cnt)) * self.idf[t] for t, cnt in tf.items()}
+            norm = math.sqrt(sum(v * v for v in vec.values())) or 1.0
+            self.doc_vecs.append({t: v / norm for t, v in vec.items()})
+
+    def _load_or_build_neural_embeddings(self) -> None:
+        corpus_hash = hashlib.sha256(
+            "".join(ch["chunk_id"] + ch["text"] for ch in self.chunks).encode("utf-8")
+        ).hexdigest()[:12]
+        safe_name = f"{self.embedding_backend}_{self.embedding_provider.model_name.replace('/', '_')}"
+        cache_path = CHUNKS_DIR / f"emb_cache_{safe_name}_{corpus_hash}.json"
+        if cache_path.exists():
+            self.dense_doc_vecs = json.loads(cache_path.read_text(encoding="utf-8"))
+            return
+        texts = [ch["text"] for ch in self.chunks]
+        self.dense_doc_vecs = self.embedding_provider.encode_texts(texts)
+        cache_path.write_text(json.dumps(self.dense_doc_vecs), encoding="utf-8")
+
+    def _bm25_score(self, q_tokens: list[str], doc_idx: int, k1: float = 1.5, b: float = 0.75) -> float:
+        tf = self.doc_tfs[doc_idx]
+        dl = len(self.doc_tokens[doc_idx])
+        score = 0.0
+        for t in q_tokens:
+            if t not in tf:
+                continue
+            df = self.df[t]
+            idf = math.log((self.n_docs - df + 0.5) / (df + 0.5) + 1.0)
+            freq = tf[t]
+            denom = freq + k1 * (1.0 - b + b * dl / max(self.avg_dl, 1.0))
+            score += idf * (freq * (k1 + 1.0) / denom)
+        return score
+
+    def _tfidf_cosine_score(self, q_tokens: list[str], doc_idx: int) -> float:
+        q_tf = Counter(q_tokens)
+        q_vec = {
+            t: (1.0 + math.log(cnt)) * self.idf.get(t, 1.0)
+            for t, cnt in q_tf.items()
+            if t in self.idf
+        }
+        if not q_vec:
+            return 0.0
+        q_norm = math.sqrt(sum(v * v for v in q_vec.values())) or 1.0
+        d_vec = self.doc_vecs[doc_idx]
+        return sum((v / q_norm) * d_vec.get(t, 0.0) for t, v in q_vec.items())
+
+    def _match_filters(
+        self,
+        chunk: dict,
+        dynasty: Optional[str] = None,
+        museum: Optional[str] = None,
+        artifact_id: Optional[str] = None,
+        chunk_type: Optional[str] = None,
+    ) -> bool:
+        m = chunk["metadata"]
+        if dynasty and dynasty not in m["dynasty"]:
+            return False
+        if museum and museum not in m["museum"]:
+            return False
+        if artifact_id and m["artifact_id"] != artifact_id:
+            return False
+        if chunk_type and not chunk["chunk_type"].startswith(chunk_type):
+            return False
+        return True
+
+    def search(
+        self,
+        query: str,
+        top_k: int = 5,
+        mode: str = "hybrid",
+        dynasty: Optional[str] = None,
+        museum: Optional[str] = None,
+        artifact_id: Optional[str] = None,
+        chunk_type: Optional[str] = None,
+        rrf_k: int = 60,
+    ) -> list[dict]:
+        """Search KB using mode in {'bm25', 'dense', 'hybrid'}."""
+        q_tokens = tokenize_multilingual(query)
+        candidates = [
+            i
+            for i, ch in enumerate(self.chunks)
+            if self._match_filters(ch, dynasty, museum, artifact_id, chunk_type)
+        ]
+        if not candidates:
+            return []
+
+        bm25_scores = {i: self._bm25_score(q_tokens, i) for i in candidates}
+
+        if self.dense_doc_vecs is not None:
+            q_dense = self.embedding_provider.encode_texts([query])[0]
+            vec_scores = {i: _cosine_dense(q_dense, self.dense_doc_vecs[i]) for i in candidates}
+        else:
+            vec_scores = {i: self._tfidf_cosine_score(q_tokens, i) for i in candidates}
+
+        bm25_ranked = sorted(candidates, key=lambda i: bm25_scores[i], reverse=True)
+        vec_ranked = sorted(candidates, key=lambda i: vec_scores[i], reverse=True)
+
+        bm25_rank_map = {idx: r + 1 for r, idx in enumerate(bm25_ranked)}
+        vec_rank_map = {idx: r + 1 for r, idx in enumerate(vec_ranked)}
+
+        results = []
+        for idx in candidates:
+            if mode == "bm25":
+                if bm25_scores[idx] <= 0:
+                    continue
+                final_score = bm25_scores[idx]
+            elif mode == "dense":
+                if vec_scores[idx] <= 0:
+                    continue
+                final_score = vec_scores[idx]
+            else:
+                if bm25_scores[idx] <= 0 and vec_scores[idx] <= 0:
+                    continue
+                final_score = 1.0 / (rrf_k + bm25_rank_map[idx]) + 1.0 / (rrf_k + vec_rank_map[idx])
+
+            ch = self.chunks[idx]
+            results.append(
+                {
+                    "chunk_id": ch["chunk_id"],
+                    "artifact_id": ch["metadata"]["artifact_id"],
+                    "name_zh": ch["metadata"]["name_zh"],
+                    "chunk_type": ch["chunk_type"],
+                    "fact_level": ch["fact_level"],
+                    "source_ids": ch["source_ids"],
+                    "score": round(final_score, 6),
+                    "rrf_score": round(
+                        1.0 / (rrf_k + bm25_rank_map[idx]) + 1.0 / (rrf_k + vec_rank_map[idx]), 6
+                    ),
+                    "bm25_score": round(bm25_scores[idx], 4),
+                    "vector_score": round(vec_scores[idx], 4),
+                    "text": ch["text"],
+                }
+            )
+
+        results.sort(key=lambda x: (x["score"], x["bm25_score"]), reverse=True)
+        return results[:top_k]
+
+    def get_knowledge_pack(
+        self,
+        query: str,
+        top_k: int = 5,
+        mode: str = "hybrid",
+        dynasty: Optional[str] = None,
+        museum: Optional[str] = None,
+    ) -> dict:
+        """Assemble a video-generation-ready knowledge pack from retrieved chunks."""
+        hits = self.search(query=query, top_k=top_k, mode=mode, dynasty=dynasty, museum=museum)
+        if not hits:
+            return {"query": query, "primary_artifact": None, "evidence_chunks": []}
+
+        votes: dict[str, float] = {}
+        for h in hits:
+            votes[h["artifact_id"]] = votes.get(h["artifact_id"], 0.0) + h["score"]
+        primary_id = max(votes, key=votes.get)
+        rec = self.artifacts[primary_id]
+
+        return {
+            "query": query,
+            "primary_artifact": {
+                "artifact_id": primary_id,
+                "name_zh": rec["metadata"]["name_zh"],
+                "name_en": rec["metadata"]["name_en"],
+                "dynasty": rec["metadata"]["dynasty"],
+                "museum": rec["metadata"]["collection_museum"],
+                "visual_prompt_en": rec["visual_spec"]["visual_prompt_en"],
+                "negative_constraints": rec["visual_spec"]["negative_constraints"],
+                "anachronism_warnings": rec["historical_context"]["anachronism_warnings"],
+                "fact_vs_inference_boundary": rec["narrative_cues"]["fact_vs_inference_boundary"],
+                "suggested_shots": rec["narrative_cues"]["suggested_shots"],
+                "sources": rec["metadata"]["sources"],
+            },
+            "evidence_chunks": hits,
+        }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Query the Cultural Artifact RAG KB")
+    parser.add_argument("query", type=str, help="Natural language query in Chinese or English")
+    parser.add_argument("--top-k", type=int, default=4)
+    parser.add_argument("--mode", type=str, default="hybrid", choices=["bm25", "dense", "hybrid"])
+    parser.add_argument("--backend", type=str, default="tfidf", choices=["tfidf", "bge-m3", "openai"])
+    parser.add_argument("--dynasty", type=str, default=None)
+    parser.add_argument("--museum", type=str, default=None)
+    parser.add_argument("--pack", action="store_true", help="Output full video-ready knowledge pack JSON")
+    args = parser.parse_args()
+
+    retriever = ArtifactHybridRetriever(embedding_backend=args.backend)
+    if args.pack:
+        result = retriever.get_knowledge_pack(
+            args.query, top_k=args.top_k, mode=args.mode, dynasty=args.dynasty, museum=args.museum
+        )
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        hits = retriever.search(
+            args.query, top_k=args.top_k, mode=args.mode, dynasty=args.dynasty, museum=args.museum
+        )
+        for rank, h in enumerate(hits, 1):
+            print(
+                f"[{rank}] {h['chunk_id']} ({h['name_zh']} | {h['chunk_type']} | "
+                f"score={h['score']}, bm25={h['bm25_score']}, vec={h['vector_score']})"
+            )
+            preview = h["text"].replace("\n", " ")[:140]
+            print(f"    {preview}...")
+
+
+if __name__ == "__main__":
+    main()

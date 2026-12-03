@@ -1,0 +1,115 @@
+{
+  "artifact_id": "spring_autumn_lotus_crane_fanghu",
+  "metadata": {
+    "name_zh": "莲鹤方壶",
+    "name_en": "Bronze Square Hu Vessel with Lotus Petals and Crane",
+    "aliases": ["春秋莲鹤方壶", "郑公大墓莲鹤方壶"],
+    "dynasty": "春秋中期",
+    "date_range": "约公元前7世纪—公元前6世纪",
+    "excavation_site": "河南省新郑市李家楼郑公大墓",
+    "excavation_year": "1923年",
+    "collection_museum": "河南博物院",
+    "collection_grade": "国家一级文物（首批禁止出国（境）展览文物）",
+    "category": "青铜器 / 礼器酒器",
+    "sources": [
+      {
+        "source_id": "chnmus_fanghu",
+        "title": "莲鹤方壶馆藏档案",
+        "institution_or_author": "河南博物院",
+        "type": "museum_official",
+        "url": "https://www.chnmus.net/"
+      },
+      {
+        "source_id": "guo_moruo_fanghu",
+        "title": "青铜时代美学评价与新郑彝器考",
+        "institution_or_author": "郭沫若 / 河南博物院学术研究",
+        "type": "academic_paper"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高约117—122厘米，口纵约25厘米、口横约31厘米，重约64千克",
+    "material_and_craft": "春秋青铜分铸焊接与失蜡/精密陶范结合工艺，集圆雕、透雕与浅浮雕于一身，造型打破商周沉重神秘感，转向轻盈灵动",
+    "shape_structure": "修长方体长颈鼓腹大壶：壶顶为双层镂空盛开莲瓣形盖，莲瓣中央矗立一只引颈展翅、欲腾空高飞的圆雕仙鹤；颈部两侧饰一对回首卷尾镂空夔龙耳，腹部四角攀附四条立体小龙，壶身满布细密蟠螭纹，底部由两只吐舌伏卧的怪兽承托",
+    "key_motifs": [
+      "盖顶双层镂空盛开莲瓣与中央展翅欲飞的圆雕仙鹤（灵魂核心）",
+      "颈侧一对镂空卷尾夔龙耳与腹部四条立体小龙",
+      "器身满布春秋典型细密蟠螭纹",
+      "壶底承托的伏卧吐舌双兽足"
+    ],
+    "color_palette": "典雅深青铜绿与灰青古锈色，镂空莲瓣与仙鹤羽翼在侧光下轮廓通透锐利",
+    "visual_prompt_en": "Middle Spring and Autumn period bronze Lotus and Crane Fanghu square vessel, monumental 1.17m tall dark patinated bronze, rectangular elongated body covered in intricate interlaced dragon (panchi) patterns, two openwork dragon handles on the neck, supported by two crouching mythical beasts at the base, topped with a double-tier openwork blooming lotus-petal crown centering a sculpted crane spreading its wings ready to take flight",
+    "negative_constraints": [
+      "禁止丢失盖顶双层镂空莲瓣与展翅仙鹤结构",
+      "禁止生成为圆形瓶身或瓷器质感（必须为青铜方形大壶）",
+      "禁止将仙鹤画成静态蹲伏家禽或现代折纸风格"
+    ]
+  },
+  "historical_context": {
+    "era_background": "春秋时期周王室衰微、诸侯争霸、礼崩乐坏与思想解放并起，青铜艺术告别商周森严神秘的饕餮威慑，转向清新自由、富于生命力的新时代风貌。莲鹤方壶原为一对（另一件藏故宫博物院）。",
+    "typical_setting": "春秋郑国国君宗庙礼宴厅堂，青铜钟磬与方壶陈列，门外秋水芦苇间白鹤振翅飞向长空。",
+    "associated_figures_and_attire": "春秋时期身着深衣礼服的诸侯贵族与司礼乐官。",
+    "anachronism_warnings": [
+      "禁止出现佛教莲花禅意符号（此莲瓣为先秦自然写实植物装饰，早于佛教传入中国）",
+      "禁止出现唐宋以后亭台楼阁或纸灯笼"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "1923年出土于河南新郑郑公大墓，郭沫若盛赞其为“时代精神之象征”——在礼制松动、百家争鸣前夜，立于青铜莲瓣之上的展翅仙鹤象征着冲破旧礼束缚、渴望自由翱翔的时代精神。",
+    "visualizable_action_chain": [
+      "仰拍镜头沿1.17米修长青铜方壶自底座双兽、蟠螭纹腹部与镂空龙耳缓推向上",
+      "焦点定格于双层镂空青铜莲瓣中央展翅欲飞的仙鹤圆雕",
+      "光影流转中，青铜仙鹤振翅苏醒，化作一只真实白鹤掠过春秋郑国宫廷飞向辽阔秋空"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1923年出土于河南新郑李家楼郑公大墓，原为一对，分藏河南博物院与故宫博物院",
+        "河南博物院藏本通高约117—122厘米、重约64千克，属首批禁止出国（境）展览文物",
+        "造型融合双兽底座、蟠螭纹方腹、镂空龙耳、双层莲瓣盖与中央展翅仙鹤圆雕，标志春秋青铜艺术革新"
+      ],
+      "reasonable_dramatization": [
+        "青铜仙鹤幻化为真实白鹤展翅冲破殿宇飞向云天的意象化转场",
+        "春秋宫廷秋风落叶与晨光氛围营造"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "vertical_craft_ascent",
+        "scene_summary": "侧逆光下镜头自伏卧双兽底座沿蟠螭纹方腹、镂空双龙耳缓步攀升，最终聚焦双层青铜莲瓣中央展翅欲飞的仙鹤。",
+        "key_entities": ["lotus_crane_fanghu"],
+        "primary_motion": "smooth vertical pedestal-up camera movement culminating in a close-up of the bronze crane atop the openwork lotus petals",
+        "evidence_source_ids": ["chnmus_fanghu"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "spirit_of_era_flight",
+        "scene_summary": "一缕晨光穿透春秋古殿，莲瓣上的青铜仙鹤舒展双翼化作真实白鹤腾空而起，振翅飞向苍茫云天，象征春秋时代精神的觉醒。",
+        "key_entities": ["bronze_crane", "white_crane"],
+        "primary_motion": "the bronze crane transforms seamlessly into a living white crane flapping its wings and soaring out into the morning sky",
+        "evidence_source_ids": ["chnmus_fanghu", "guo_moruo_fanghu"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "fanghu_p1",
+      "source_id": "chnmus_fanghu",
+      "topic": "craft_and_appearance",
+      "content": "莲鹤方壶1923年出土于河南新郑李家楼郑公大墓，通高约117厘米（含座约122厘米），重约64千克，原为一对分藏河南博物院与故宫博物院。壶身饰细密蟠螭纹与双龙耳，底座为两只伏兽，盖顶由双层镂空莲瓣簇拥一只引颈展翅欲飞的圆雕仙鹤。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "fanghu_p2",
+      "source_id": "guo_moruo_fanghu",
+      "topic": "excavation_and_value",
+      "content": "莲鹤方壶打破了商周青铜器沉闷威严的传统格调，以清新灵动的莲瓣与展翅仙鹤展现出春秋时期社会变革与思想解放的蓬勃生机，被誉为“青铜时代的绝唱”与“时代精神之象征”。",
+      "fact_level": "academic_consensus"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

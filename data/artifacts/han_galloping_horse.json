@@ -1,0 +1,115 @@
+{
+  "artifact_id": "han_galloping_horse",
+  "metadata": {
+    "name_zh": "东汉铜奔马",
+    "name_en": "Eastern Han Bronze Galloping Horse Treading on a Flying Swallow",
+    "aliases": ["马踏飞燕", "马超龙雀", "铜奔马"],
+    "dynasty": "东汉",
+    "date_range": "公元25年—公元220年",
+    "excavation_site": "甘肃省武威市雷台汉墓",
+    "excavation_year": "1969年10月",
+    "collection_museum": "甘肃省博物馆",
+    "collection_grade": "国家一级文物（首批禁止出国（境）展览文物，中国旅游标志原型）",
+    "category": "青铜器 / 雕塑",
+    "sources": [
+      {
+        "source_id": "gansumuseum_horse",
+        "title": "铜奔马馆藏档案",
+        "institution_or_author": "甘肃省博物馆",
+        "type": "museum_official",
+        "url": "https://www.gansumuseum.com/"
+      },
+      {
+        "source_id": "leitai_report",
+        "title": "武威雷台汉墓发掘报告",
+        "institution_or_author": "甘肃省博物馆（《考古学报》1974年第2期）",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "高34.5厘米，长45厘米，宽13.1厘米，重7.3千克",
+    "material_and_craft": "青铜分铸合铸成型，运用精密力学重心平衡原理将整匹铜马重量集中于右后足所踏飞鸟之上",
+    "shape_structure": "骏马体态矫健匀称，昂首嘶鸣、鬃尾飞扬，呈“对侧步”（同侧前后蹄同起同落）疾驰姿态：三足腾空，仅右后蹄轻踏于一只展翅回首的飞鸟背上",
+    "key_motifs": [
+      "三足腾空、右后蹄踏飞鸟的极致平衡造型",
+      "昂首张口、长尾打结飞扬的东汉骏马轮廓",
+      "展翅疾飞并惊愕回望的青铜飞鸟底座"
+    ],
+    "color_palette": "沉稳深青铜色附自然古铜绿锈（patina），金属边缘具柔和反光",
+    "visual_prompt_en": "Eastern Han Dynasty bronze galloping horse sculpture (Bronze Running Horse), 34.5cm high, dark patinated bronze with subtle verdigris, muscular horse neighing with head raised and knotted tail streaming back, three hooves airborne in mid-stride and only the right hind hoof delicately balanced on the back of a flying bird with outstretched wings looking back",
+    "negative_constraints": [
+      "禁止生成为四足着地或普通奔马雕像（必须突出三足腾空、一足踏飞鸟的核心结构）",
+      "禁止给铜奔马添加马鞍或马镫（原器为裸马造型）",
+      "禁止将青铜材质变成亮金色塑料感或现代抛光不锈钢"
+    ]
+  },
+  "historical_context": {
+    "era_background": "两汉时期河西走廊为丝绸之路咽喉，武威（凉州）乃汉朝经营西域、引进天马（大宛良马）的军事与交通重镇。雷台汉墓同时出土了规模宏大的铜车马仪仗俑队。",
+    "typical_setting": "河西走廊苍茫大漠、祁连雪山远景与汉代烽燧驿道，或汉代铜车马仪仗行进场景。",
+    "associated_figures_and_attire": "汉代河西边塞骑兵（着汉代短袍皮甲、帻）、仪仗武士与车马队列（铜奔马本体为无鞍骏马）。",
+    "anachronism_warnings": [
+      "禁止出现现代沙漠公路或高压电线",
+      "不可混入唐代三彩装饰或宋元马具"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "铜奔马出土于东汉武威雷台汉墓铜车马仪仗队前方，象征着汉代追求的日行千里“天马”速度与浪漫想象，体现东汉工匠对马匹对侧步高速奔跑姿态与力学重心平衡的精准把握。",
+    "visualizable_action_chain": [
+      "暗调博物馆光束中，低角度仰拍东汉铜奔马，突出右后蹄轻点飞鸟的悬空平衡奇迹",
+      "青铜骏马在风沙光影中化为河西走廊上疾驰的真实天马，鬃毛与长尾随风翻卷",
+      "高速跟拍骏马“对侧步”凌空跃过戈壁驿道，身旁掠过低飞的飞鸟，呼应“马踏飞燕”意象",
+      "镜头慢放定格骏马腾空一跃的瞬间，凝结回深青铜色古器"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1969年出土于甘肃武威雷台汉墓，现藏甘肃省博物馆，高34.5厘米、长45厘米、宽13.1厘米、重7.3千克",
+        "为东汉青铜器，呈三足腾空、右后蹄踏飞鸟的力学平衡姿态，属中国首批禁止出国（境）展览文物",
+        "俗称“马踏飞燕”，学界对足下飞鸟具体物种有飞燕、龙雀、隼等不同考证，均属疾飞之鸟"
+      ],
+      "reasonable_dramatization": [
+        "铜奔马化为实景骏马驰骋河西走廊戈壁与烽燧的动态叙事",
+        "鸟群伴飞与慢镜头定格转场的视听设计"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "sculptural_balance_showcase",
+        "scene_summary": "低角度侧面特写东汉铜奔马，逆光勾勒青铜古锈与三足腾空、右后蹄轻踏飞鸟的经典剪影。",
+        "key_entities": ["bronze_galloping_horse", "flying_bird_base"],
+        "primary_motion": "slow dramatic arc shot from low angle emphasizing the single-hoof balance on the bird",
+        "evidence_source_ids": ["gansumuseum_horse"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "hexi_corridor_gallop",
+        "scene_summary": "苍茫河西走廊戈壁与远方汉代烽燧背景下，一匹矫健骏马高速疾驰跃起，飞鸟自蹄下惊掠而过。",
+        "key_entities": ["galloping_horse", "flying_bird"],
+        "primary_motion": "high-speed tracking shot of the horse galloping across the Gobi desert, leaping past a swooping bird in slow motion",
+        "evidence_source_ids": ["gansumuseum_horse", "leitai_report"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "horse_p1",
+      "source_id": "gansumuseum_horse",
+      "topic": "craft_and_appearance",
+      "content": "东汉铜奔马1969年出土于甘肃省武威市雷台汉墓，高34.5厘米，长45厘米，宽13.1厘米，重7.3千克，现藏甘肃省博物馆。奔马昂首嘶鸣、躯干壮实、四肢修长，三足腾空，仅右后蹄踏于一只展翅回首的飞鸟之上，精确运用了力学重心平衡原理。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "horse_p2",
+      "source_id": "leitai_report",
+      "topic": "excavation_and_value",
+      "content": "武威雷台汉墓出土了包括铜奔马在内的铜车马仪仗俑99件，反映东汉时期河西走廊的军事力量、良马文化与高超青铜铸造工艺。铜奔马于1983年被确定为中国旅游标志。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

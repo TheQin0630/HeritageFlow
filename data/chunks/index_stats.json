@@ -1,0 +1,25 @@
+{
+  "num_artifacts": 12,
+  "num_chunks": 61,
+  "vocab_size": 8758,
+  "chunk_types": {
+    "visual_spec": 12,
+    "historical_context": 12,
+    "narrative_cues": 12,
+    "source_passage": 25
+  },
+  "artifacts": [
+    "han_galloping_horse",
+    "northern_song_thousand_li_rivers",
+    "qin_kneeling_archer",
+    "shang_fuhao_owl_zun",
+    "shang_sanxingdui_standing_figure",
+    "spring_autumn_goujian_sword",
+    "spring_autumn_lotus_crane_fanghu",
+    "tang_gilt_silver_ewer",
+    "tang_sancai_camel_musicians",
+    "warring_states_zenghouyi_bells",
+    "western_han_changxin_palace_lamp",
+    "western_han_plain_gauze_gown"
+  ]
+}

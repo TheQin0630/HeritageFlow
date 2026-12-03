@@ -1,0 +1,151 @@
+{
+  "artifact_id": "tang_gilt_silver_ewer",
+  "metadata": {
+    "name_zh": "鎏金舞马衔杯纹银壶",
+    "name_en": "Gilt Silver Ewer with Dancing Horse Holding a Cup",
+    "aliases": ["唐代舞马衔杯仿皮囊式银壶", "舞马衔杯纹银壶"],
+    "dynasty": "唐代（盛唐）",
+    "date_range": "约8世纪前半叶（开元、天宝时期）",
+    "excavation_site": "陕西省西安市南郊何家村唐代窖藏",
+    "excavation_year": "1970年10月",
+    "collection_museum": "陕西历史博物馆",
+    "collection_grade": "国家一级文物（首批禁止出国（境）展览文物）",
+    "category": "金银器 / 酒器",
+    "sources": [
+      {
+        "source_id": "sxhm_ewer",
+        "title": "鎏金舞马衔杯纹银壶馆藏档案",
+        "institution_or_author": "陕西历史博物馆",
+        "type": "museum_official",
+        "url": "https://www.sxhm.com/"
+      },
+      {
+        "source_id": "hejiacun_report",
+        "title": "西安南郊何家村发现唐代窖藏文物",
+        "institution_or_author": "陕西省博物馆、文管会写作小组（《文物》1972年第1期）",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "minghuang_zalu",
+        "title": "《明皇杂录》与张说《舞马词》",
+        "institution_or_author": "（唐）郑处诲 / 张说",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "壶高14.8厘米（通提梁约18.5厘米），口径2.3厘米，重549克",
+    "material_and_craft": "纯银胎体锤揲成型，局部鎏金（仅舞马纹饰、壶盖、弓形提梁与圈足边缘施鎏金），采用模压捶揲与焊接工艺",
+    "shape_structure": "仿北方游牧民族皮囊壶形制：扁圆形扁腹壶身、竖筒状小口、覆莲瓣形壶盖，盖顶有环并以约14厘米细银链与上方弓形提梁相连，下承浅圈足",
+    "key_motifs": [
+      "壶腹两侧各模压一匹奋首鼓尾、屈膝起舞、口衔酒杯的健硕骏马（鎏金）",
+      "舞马颈系飘带，马尾扬起，动感十足",
+      "覆莲瓣式鎏金壶盖与细银链"
+    ],
+    "color_palette": "主体为温润哑光纯银白灰色，仅局部浮雕舞马、提梁与盖沿呈暖金色鎏金，银金对比鲜明",
+    "visual_prompt_en": "Tang Dynasty gilt silver leather-pouch-shaped ewer (pinanghu), pure matte silver flat-oval body with minimal warm gold gilt accents strictly on the embossed dancing horse relief holding a wine cup, lotus-petal lid connected by a delicate silver chain to an arched handle, authentic museum artifact proportions",
+    "negative_constraints": [
+      "禁止将整个银壶生成为全金色或黄铜材质（必须保持纯银胎体为主、局部鎏金）",
+      "禁止改变皮囊壶的扁圆竖口器型为现代水壶或细长青花瓶",
+      "禁止丢失壶盖与提梁之间的细银链结构",
+      "禁止背景出现过度饱和的金黄色灯海掩盖银胎质感"
+    ]
+  },
+  "historical_context": {
+    "era_background": "盛唐开元、天宝年间，长安作为国际大都会，游牧文化与中原宫廷礼乐深度交融。何家村窖藏共出土金银器、宝玉珍玩千余件，推测与安史之乱时期皇室或高级贵族紧急埋藏相关。",
+    "typical_setting": "长安兴庆宫勤政务本楼前广场或宫廷寿宴大殿，唐代斗拱木构建筑、宫廷乐队演奏《倾杯乐》、三层木质板床。",
+    "associated_figures_and_attire": "唐代宫廷乐师（圆领窄袖袍服、幞头）、驯马侍从、盛唐宫廷宾客，舞马身披锦绣鞍鞯、额饰金银流苏、颈系飘带。",
+    "anachronism_warnings": [
+      "禁止出现明清风格的红墙黄瓦琉璃宫殿或清代服饰",
+      "禁止出现现代玻璃酒杯或西式马术装备",
+      "舞马衔杯场景不可混入战马铠甲"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "据唐代郑处诲《明皇杂录》记载，唐玄宗李隆基驯养舞马数百匹。每逢八月初五“千秋节”寿诞，于勤政务本楼下设宴，舞马随《倾杯乐》节拍跃上三层板床旋转起舞，高潮时屈膝下跪、口衔酒杯祝寿。安史之乱后舞马流散至田承嗣军中，闻乐起舞反被误作妖孽鞭杀，银壶成为这一宫廷绝艺的唯一实物见证。",
+    "visualizable_action_chain": [
+      "特写展示纯银皮囊壶静置案台，光线掠过壶腹鎏金舞马浮雕与细银链",
+      "光影流转中，壶身鎏金舞马纹饰视觉化过渡至盛唐兴庆宫千秋节宴场景",
+      "披锦绣鞍鞯的白色骏马随唐代乐师奏响《倾杯乐》踏节起舞",
+      "舞马屈膝蹲踞，低首衔起金酒杯向宴席致意，呼应“屈膝衔杯赴节”史料",
+      "镜头回归静止的银壶特写，定格大唐历史记忆"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "银壶为1970年西安何家村唐代窖藏出土，现藏陕西历史博物馆，通高14.8厘米、重549克",
+        "造型仿游牧民族皮囊壶，纯银胎体，舞马纹饰局部鎏金",
+        "《明皇杂录》与张说《舞马词》明确记载唐玄宗千秋节舞马随《倾杯乐》屈膝衔杯祝寿的史实"
+      ],
+      "reasonable_dramatization": [
+        "从银壶浮雕过渡到实景舞马表演的时空转场镜头",
+        "兴庆宫宴席内的暖色灯火氛围与具体的镜头推拉运镜节奏",
+        "舞马毛色设定为白马以强化画面对比度（史料仅载披锦绣衣饰，未限定单一毛色）"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "artifact_introduction",
+        "scene_summary": "古朴木案上静置唐代鎏金舞马衔杯纹银壶，侧逆光突出哑光纯银壶身、细银链与壶腹局部鎏金舞马浮雕。",
+        "key_entities": ["gilt_silver_ewer"],
+        "primary_motion": "slow dolly-in around the silver ewer highlighting the embossed gilt dancing horse",
+        "evidence_source_ids": ["sxhm_ewer", "hejiacun_report"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "historical_context_transition",
+        "scene_summary": "盛唐兴庆宫寿宴厅内，唐代乐师演奏《倾杯乐》，一匹披挂锦绣鞍鞯与飘带的唐代白马踏节步入殿中起舞。",
+        "key_entities": ["dancing_horse", "tang_musicians"],
+        "primary_motion": "the decorated white horse prances and sways rhythmically to court music",
+        "evidence_source_ids": ["minghuang_zalu"]
+      },
+      {
+        "shot_id": 3,
+        "shot_role": "climax_ritual_action",
+        "scene_summary": "舞马前膝弯曲蹲踞，低头稳稳衔起金杯致意祝寿，随后画面渐变为银壶壶腹上凝固的鎏金舞马纹饰。",
+        "key_entities": ["dancing_horse", "gilt_silver_ewer"],
+        "primary_motion": "horse kneels smoothly and lifts a wine cup in its mouth, cross-fading back to the relief on the silver ewer",
+        "evidence_source_ids": ["minghuang_zalu", "sxhm_ewer"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "ewer_p1",
+      "source_id": "sxhm_ewer",
+      "topic": "craft_and_appearance",
+      "content": "鎏金舞马衔杯纹银壶高14.8厘米，口径2.3厘米，重549克。壶身呈扁圆形，仿游牧民族皮囊壶造型，上方为覆莲瓣形壶盖，盖顶有银链与弓形提梁相连。壶腹两面各捶揲出一匹口衔酒杯、奋首鼓尾的舞马形象，舞马、提梁及盖沿施鎏金，其余保持银白色本胎。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "ewer_p2",
+      "source_id": "minghuang_zalu",
+      "topic": "historical_record",
+      "content": "《明皇杂录》记载，唐玄宗尝命教舞马四百蹄，衣以文绣，络以金银，饰其鬃鬣，杂以珠玉。每千秋节，命舞于勤政楼下，奋首鼓尾，纵横应节。张说《舞马词》亦云：“屈膝衔杯赴节，倾心献寿无疆。”",
+      "fact_level": "primary_historical_text"
+    },
+    {
+      "passage_id": "ewer_p3",
+      "source_id": "hejiacun_report",
+      "topic": "excavation_and_value",
+      "content": "1970年10月出土于西安南郊何家村唐代窖藏，是迄今发现规模最大、等级最高的唐代金银器窖藏代表作之一，被列入中国首批禁止出国（境）展览文物，兼具胡汉融合器型与唐代宫廷礼乐实证价值。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [
+      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_1.jpg",
+      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_2.jpg",
+      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_3.jpg",
+      "/Users/theqin/GitHub_code/DreamRunner/data/spatial_ewer/ewer_4.jpg"
+    ],
+    "motion_reference_videos": [
+      "/Users/theqin/XDU/毕业设计/code_outputs/DreamRunner_outputs/artifact_dancing_horse_generated.mp4"
+    ],
+    "lora_weights": {
+      "spatial_ewer": "/home/lijingqin/projects/DreamRunner/outputs_custom/train_spatial_ewer/checkpoints/checkpoint-120/spatial/lora/120_transformer.pt",
+      "spatial_horse": "/home/lijingqin/projects/DreamRunner/outputs_custom/train_spatial_horse/checkpoints/checkpoint-120/spatial/lora/120_transformer.pt",
+      "temporal_dancing": "/home/lijingqin/projects/DreamRunner/outputs_custom/train_temporal_dancing/checkpoints/checkpoint-150/temporal/lora/150_transformer.pt"
+    }
+  }
+}

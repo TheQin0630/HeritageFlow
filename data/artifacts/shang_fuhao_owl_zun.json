@@ -1,0 +1,115 @@
+{
+  "artifact_id": "shang_fuhao_owl_zun",
+  "metadata": {
+    "name_zh": "妇好鸮尊",
+    "name_en": "Bronze Owl-Shaped Zun Vessel of Fu Hao",
+    "aliases": ["商妇好青铜鸮尊", "殷墟妇好鸮尊"],
+    "dynasty": "商代晚期",
+    "date_range": "约公元前1250年—公元前1192年（商王武丁时期）",
+    "excavation_site": "河南省安阳市殷墟小屯村西南妇好墓",
+    "excavation_year": "1976年",
+    "collection_museum": "河南博物院",
+    "collection_grade": "国家一级文物（镇馆之宝）",
+    "category": "青铜器 / 礼器酒器",
+    "sources": [
+      {
+        "source_id": "chnmus_fuhao",
+        "title": "妇好鸮尊馆藏档案",
+        "institution_or_author": "河南博物院",
+        "type": "museum_official",
+        "url": "https://www.chnmus.net/"
+      },
+      {
+        "source_id": "yinxu_fuhao_report",
+        "title": "殷墟妇好墓",
+        "institution_or_author": "中国社会科学院考古研究所（文物出版社，1980年）",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高46.3厘米，口长16.4厘米，足高13.2厘米，盖高13.4厘米，重16千克",
+    "material_and_craft": "商代晚期高超青铜分范合铸工艺，器表融合高浮雕、浅浮雕与阴线雕刻，工艺繁缛凝重",
+    "shape_structure": "昂首挺胸、双翅并拢的站立猫头鹰（鸮）造型，以粗壮双足与垂地宽尾构成稳固三点支撑；头部后方设半圆形器盖（盖钮立一小鸟与龙首），器口内壁铸“妇好”二字铭文，背面设鋬手",
+    "key_motifs": [
+      "生动的猫头鹰圆目宽喙、双耳高耸神态",
+      "器身满布云雷纹、蝉纹、饕餮纹、夔龙纹、盘蛇纹等八种商代青铜纹饰",
+      "双翅各盘绕一条昂首长蛇与羽翎纹",
+      "器口内壁铸“妇好”二字铭文"
+    ],
+    "color_palette": "庄重深古青铜绿与灰褐铜锈色，局部高浮雕棱线呈暗铜光泽",
+    "visual_prompt_en": "Late Shang Dynasty bronze owl-shaped zun wine vessel of Fu Hao, 46.3cm tall, dark verdigris patinated bronze, proud standing owl form supported solidly by two sturdy legs and a broad tail, intricate high-relief taotie, kui-dragon, coiled serpent, cicada, and cloud-thunder patterns covering the body and folded wings, lid atop the head crowned with a small standing bird",
+    "negative_constraints": [
+      "禁止生成为现代卡通猫头鹰摆件或光面无纹饰金属鸟",
+      "禁止改变双足加宽尾的三点站立结构为展翅飞翔姿态",
+      "禁止使用亮金色或青花瓷色彩"
+    ]
+  },
+  "historical_context": {
+    "era_background": "商王武丁中兴时期，妇好是武丁配偶，也是中国历史上有甲骨文与考古双重印证的第一位女将军、高级祭司与政治家。商代视鸮为勇武与战神象征。",
+    "typical_setting": "殷墟商王室宗庙祭祀大殿或商军出征前的誓师礼仪现场，青铜礼器陈列、甲骨占卜与火光映照。",
+    "associated_figures_and_attire": "身着商代交领右衽华服、佩玉器或持青铜大钺的商代贵族女将妇好，以及商代祭司与武士。",
+    "anachronism_warnings": [
+      "禁止出现秦汉以后铠甲、马鞍或纸质书卷（商代使用甲骨与青铜铭文）",
+      "禁止将商代宗庙建筑画成明清琉璃宫殿"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "妇好鸮尊共出土一对（分藏河南博物院与国家博物馆），为妇好生前御用或随葬青铜盛酒礼器，以“战神之鸟”猫头鹰造型呼应妇好统兵征战四方的赫赫战功。",
+    "visualizable_action_chain": [
+      "暗调聚光下微距扫过妇好鸮尊满身八种繁复青铜纹饰与器口内壁“妇好”铭文",
+      "火光跃动间，青铜鸮尊化作商代宗庙誓师场景中的庄严礼器，酒液倾注青铜爵中",
+      "镜头上移呈现妇好披挂商代礼服、手持青铜大钺肃立殿前的英武剪影，随后定格回厚重青铜鸮尊"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1976年出土于河南安阳殷墟妇好墓（殷墟唯一未被盗掘的商王室墓），河南博物院藏本通高46.3厘米、重16千克",
+        "器口内壁铸“妇好”铭文，器身饰雷纹、蝉纹、饕餮纹、夔龙纹、盘蛇纹等八种纹饰",
+        "甲骨文与墓葬随葬青铜大钺证实妇好为商王武丁配偶、军事统帅与祭司"
+      ],
+      "reasonable_dramatization": [
+        "商代宗庙出征誓师仪式的火光氛围与人物举爵动作演绎",
+        "从鸮尊青铜纹饰过渡到商代宗庙场景的镜头转场"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "artifact_relief_showcase",
+        "scene_summary": "深色背景侧光下，镜头环绕妇好鸮尊，突出猫头鹰威严圆目、双翅盘蛇与饕餮云雷纹高浮雕，最后略微俯拍器口内壁“妇好”铭文。",
+        "key_entities": ["fuhao_owl_zun"],
+        "primary_motion": "slow orbital close-up highlighting the coiled serpent wing reliefs and interior inscription",
+        "evidence_source_ids": ["chnmus_fuhao"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "shang_ritual_oath",
+        "scene_summary": "商代宗庙祭坛火光摇曳，妇好鸮尊立于礼案之上，祭司倾酒入爵，女将妇好肃立于商军仪仗前方。",
+        "key_entities": ["fuhao_owl_zun", "fu_hao_general"],
+        "primary_motion": "ceremonial wine pouring beside the owl zun, slow push-in toward Fu Hao standing solemnly by torchlight",
+        "evidence_source_ids": ["chnmus_fuhao", "yinxu_fuhao_report"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "fuhao_p1",
+      "source_id": "chnmus_fuhao",
+      "topic": "craft_and_appearance",
+      "content": "妇好鸮尊1976年出土于安阳殷墟妇好墓，河南博物院藏品通高46.3厘米，口长16.4厘米，重16千克。造型为昂首站立的猫头鹰，双足与宽尾形成三点支撑，器身满饰云雷纹、蝉纹、饕餮纹、夔龙纹、盘蛇纹等八种纹饰，器口内壁铸“妇好”铭文。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "fuhao_p2",
+      "source_id": "yinxu_fuhao_report",
+      "topic": "historical_record",
+      "content": "妇好为商王武丁配偶，甲骨卜辞记载其多次主持祭祀并率军征伐土方、羌方、巴方等方国。鸮在商代被视为勇武与战神象征，鸮尊造型与妇好女将身份高度契合。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

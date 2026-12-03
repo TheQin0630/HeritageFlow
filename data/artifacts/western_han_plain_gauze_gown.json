@@ -1,0 +1,114 @@
+{
+  "artifact_id": "western_han_plain_gauze_gown",
+  "metadata": {
+    "name_zh": "直裾素纱襌衣",
+    "name_en": "Western Han Plain Unlined Silk Gauze Gown (Susha Danyi)",
+    "aliases": ["素纱单衣", "素纱襌衣", "马王堆素纱襌衣"],
+    "dynasty": "西汉",
+    "date_range": "约公元前168年以前（西汉初期）",
+    "excavation_site": "湖南省长沙市马王堆一号汉墓（轪侯利苍妻辛追墓）",
+    "excavation_year": "1972年",
+    "collection_museum": "湖南博物院",
+    "collection_grade": "国家一级文物（首批禁止出国（境）展览文物）",
+    "category": "丝织品 / 服饰",
+    "sources": [
+      {
+        "source_id": "hnmuseum_gauze",
+        "title": "直裾素纱襌衣馆藏档案",
+        "institution_or_author": "湖南博物院",
+        "type": "museum_official",
+        "url": "https://www.hnmuseum.com/"
+      },
+      {
+        "source_id": "mawangdui_report",
+        "title": "长沙马王堆一号汉墓",
+        "institution_or_author": "湖南省博物馆、中国科学院考古研究所（文物出版社，1973年）",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "衣长约128—132厘米，通袖长约181.5—195厘米，总重仅49克（去除领袖锦缘后素纱主体仅约20余克；同墓另藏曲裾款重48克）",
+    "material_and_craft": "未经染色的天然桑蚕平纹方孔素纱（以极细“三眠蚕”丝织就，纤度仅10.2—11.3旦尼尔），领口与袖口饰朱红/褐底绒圈锦缘边；薄如蝉翼、轻若烟雾",
+    "shape_structure": "西汉交领右衽直裾宽袖长袍造型，单层无里衬（“襌”即无里单衣），微距可见均匀细密透光的方孔纱眼，整体呈半透明轻盈雾感",
+    "key_motifs": [
+      "极致半透明、轻若烟雾的未染色平纹方孔素纱质感",
+      "交领右衽直裾宽袖的典雅西汉袍服廓形",
+      "衣领与袖口处精致的西汉几何纹绒圈锦缘边"
+    ],
+    "color_palette": "温润米白/浅象牙素丝半透明色（岁月微泛淡茶褐），领袖缘边点缀沉稳深褐与暗红锦纹",
+    "visual_prompt_en": "Western Han Dynasty plain unlined silk gauze gown (Susha Danyi) from Mawangdui Tomb No. 1, weighing only 49 grams, cross-collar right-lapel straight-hem wide-sleeve Han robe made of ultra-sheer, gossamer-thin undyed ivory-white square-mesh silk gauze so translucent it resembles morning mist, delicately trimmed along the collar and cuffs with dark patterned woven brocade",
+    "negative_constraints": [
+      "禁止生成为厚重不透明棉麻或亮面化纤雪纺",
+      "禁止添加大面积艳丽现代印花或刺绣（主体必须为未染色素纱，仅领袖有锦缘）",
+      "禁止做成左衽或唐宋齐胸襦裙形制"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西汉初年长沙国经济富庶，养蚕缫丝与织造技术达到古代巅峰。马王堆一号汉墓出土大量保存完好的精美丝织品、漆器与帛画，素纱襌衣常作为罩衣穿于华丽锦袍之外，营造朦胧飘逸的贵族美感。",
+    "typical_setting": "西汉长沙国轪侯府丝织工坊（木质斜织机、细如游丝的蚕丝）或春风轻拂的汉代庭院回廊。",
+    "associated_figures_and_attire": "西汉贵族女子（内穿彩绘印花或织锦汉袍，外罩半透明素纱襌衣）与巧手织娘。",
+    "anachronism_warnings": [
+      "禁止将素纱襌衣误作贴身单穿（历史多作外罩礼衣，透过薄纱隐现内袍锦纹）",
+      "禁止出现现代工业纺织机或明清刺绣盘扣"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "重仅49克的直裾素纱襌衣用料约2.6平方米，折叠后可轻松收入火柴盒，印证了两千一百年前中国古代“三眠蚕”极细缫丝与织造工艺的惊世高度，生动诠释《诗经》“衣锦褧衣”的朦胧审美观。",
+    "visualizable_action_chain": [
+      "逆光微距透视展开的素纱襌衣，光线穿透均匀细密的方孔纱眼，呈现“薄如蝉翼、轻若烟雾”的震撼透明感",
+      "画面转入西汉织坊，一缕极细蚕丝在日光下闪耀银辉，木梭轻盈穿梭织出透明素纱",
+      "清风拂过西汉庭院，贵族女子内着华锦长袍、外罩素纱襌衣缓步穿行，薄纱随微风轻扬如烟"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1972年出土于长沙马王堆一号汉墓（辛追墓），现藏湖南博物院，直裾常展款重49克、衣长约128—132厘米",
+        "采用极细三眠蚕丝织成未染色平纹方孔素纱，无里衬，领袖饰绒圈锦缘，属首批禁止出国（境）展览文物",
+        "同墓另出土一件48克曲裾素纱襌衣，现珍藏库房"
+      ],
+      "reasonable_dramatization": [
+        "西汉织娘穿梭织纱与庭院清风拂动素纱罩衣的诗意动态演绎",
+        "微距光线穿透纱眼的视觉化镜头设计"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "gossamer_texture_macro",
+        "scene_summary": "柔和逆光下，微距镜头掠过直裾素纱襌衣近乎透明的方孔素纱肌理与领口绒圈锦缘，呈现49克“轻若烟雾”的惊人轻薄感。",
+        "key_entities": ["plain_gauze_gown"],
+        "primary_motion": "ultra-slow backlit macro glide across the gossamer translucent silk mesh and brocade collar trim",
+        "evidence_source_ids": ["hnmuseum_gauze"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "han_silk_craft_and_wear",
+        "scene_summary": "微风轻拂西汉庭院回廊，女子内着织锦汉袍、外罩半透明素纱襌衣缓步前行，宽大轻纱袖裾如晨雾般随风飘举。",
+        "key_entities": ["han_noblewoman", "plain_gauze_gown"],
+        "primary_motion": "gentle breeze lifts the translucent outer silk gauze sleeves as the Han woman walks gracefully along a wooden corridor",
+        "evidence_source_ids": ["hnmuseum_gauze", "mawangdui_report"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "gauze_p1",
+      "source_id": "hnmuseum_gauze",
+      "topic": "craft_and_appearance",
+      "content": "直裾素纱襌衣1972年出土于长沙马王堆一号汉墓，现藏湖南博物院，衣长约128—132厘米，重仅49克（去除领袖绒圈锦缘后素纱主体仅20余克）。采用未染色极细三眠蚕丝织成平纹方孔素纱，薄如蝉翼、轻若烟雾。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "gauze_p2",
+      "source_id": "mawangdui_report",
+      "topic": "usage_and_ritual",
+      "content": "马王堆一号汉墓共出土直裾（49克）与曲裾（48克）两件素纱襌衣。“襌”指无里单衣，常作为外罩礼衣穿于华丽锦袍之外，使锦纹透过薄纱隐约可见，体现西汉高超缫丝技艺与含蓄典雅的服饰审美。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

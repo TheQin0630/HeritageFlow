@@ -1,0 +1,117 @@
+{
+  "artifact_id": "western_han_changxin_palace_lamp",
+  "metadata": {
+    "name_zh": "长信宫灯",
+    "name_en": "Changxin Palace Gilt Bronze Lamp",
+    "aliases": ["西汉长信宫灯", "中华第一灯"],
+    "dynasty": "西汉",
+    "date_range": "约公元前2世纪（西汉前期）",
+    "excavation_site": "河北省保定市满城区满城汉墓（中山靖王刘胜妻窦绾墓）",
+    "excavation_year": "1968年",
+    "collection_museum": "河北博物院",
+    "collection_grade": "国家一级文物（首批禁止出国（境）展览文物）",
+    "category": "青铜器 / 实用科技器物",
+    "sources": [
+      {
+        "source_id": "hebeimuseum_lamp",
+        "title": "长信宫灯馆藏档案",
+        "institution_or_author": "河北博物院",
+        "type": "museum_official",
+        "url": "https://www.hebeimuseum.org.cn/"
+      },
+      {
+        "source_id": "mancheng_report",
+        "title": "满城汉墓发掘报告",
+        "institution_or_author": "中国社会科学院考古研究所、河北省文物管理处（文物出版社，1980年）",
+        "type": "archaeological_report"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通高48厘米，重15.85千克",
+    "material_and_craft": "通体青铜鎏金，采用分体铸造组装工艺（头、身、右臂、灯盘、灯罩、灯座共6个可拆卸部件）；灯罩由两块可滑动弧形瓦状铜板构成，可调光强与照射方向；宽大右袖与中空躯干连通构成环保导烟管",
+    "shape_structure": "一名身着西汉宽袖曲裾深衣、梳髻戴巾帼的跪坐宫女形象：宫女面容恬静低垂，左手托举圆形带柄灯盘，右臂上举、宽大垂袖自然形成灯顶烟罩，灯火烟气沿空心右臂吸入盛水的空心腹腔内过滤",
+    "key_motifs": [
+      "通体灿烂温润的西汉鎏金青铜跪坐宫女雕像",
+      "左手执灯盘、右宽袖自然上举作导烟罩的精妙结构",
+      "可开合旋转的两片弧形铜板灯罩",
+      "灯身9处共65字西汉刻铭（含“阳信家”“长信尚浴”等）"
+    ],
+    "color_palette": "典雅温润的古鎏金暖金色，随曲裾衣褶呈现柔和金属高光与岁月包浆",
+    "visual_prompt_en": "Western Han Dynasty Changxin Palace gilt bronze lamp, 48cm tall, gleaming warm antique gold-plated bronze sculpture of a serene kneeling palace maid wearing a wide-sleeved Han quju robe and headscarf, left hand holding a circular oil lamp dish with two sliding curved bronze shade plates, right arm gracefully raised so the hollow wide sleeve arches over the flame as an internal smoke-channeling chimney connected to her hollow body",
+    "negative_constraints": [
+      "禁止生成为站立人物或现代台灯电灯泡样式",
+      "禁止丢失右袖自然拱起罩在灯火上方的导烟结构",
+      "禁止将宫女服饰变为唐代齐胸襦裙或清代旗装"
+    ]
+  },
+  "historical_context": {
+    "era_background": "西汉文景至武帝初期国力鼎盛，工艺美术与科学设计高度结合。灯身9处铭文印证其“三易其主”流转史：原属“阳信家”，后入窦太后所居“长信宫”，最终由窦太后赏赐给中山靖王刘胜之妻窦绾随葬。",
+    "typical_setting": "西汉皇室长信宫或中山王府幽静暖阁，漆案竹简陈列，夜幕中长信宫灯柔和烛火照亮室宇而室内无烟。",
+    "associated_figures_and_attire": "西汉宫廷侍女与贵族（着曲裾深衣、束发插笄），使用漆器案几与简牍。",
+    "anachronism_warnings": [
+      "禁止出现明清家具、纸质线装书或电光LED质感",
+      "灯火应为真实油脂灯芯微火，不可做成现代蜡烛或煤油灯玻璃罩"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "长信宫灯将汉代宫女跪坐执灯的优美雕塑形态与超前的“可拆卸清洗、可调节光照、袖管导烟入水净化”环保机械设计融为一体，被誉为“中华第一灯”。",
+    "visualizable_action_chain": [
+      "静谧西汉暖阁夜色中，手执火引点亮长信宫灯灯盘油脂灯芯，柔和暖光照亮鎏金宫女恬静面庞",
+      "手指轻拨两片弧形铜板灯罩，光束方向与明暗随开合角度平滑变化",
+      "微距视觉化展示一缕细微青烟顺着上扬的宽大右袖吸入中空腹腔，展现两千年前的无烟环保巧思",
+      "镜头拉远掠过“长信尚浴”铭文，定格暖阁中静谧燃烧的鎏金宫灯"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1968年出土于河北满城汉墓（窦绾墓），现藏河北博物院，通高48厘米、重15.85千克",
+        "通体青铜鎏金，由头、身、右臂、灯盘、灯罩、灯座6个可拆卸部件组成",
+        "两块弧形铜板灯罩可开合调光，中空右袖与腹腔相连构成导烟排烟结构",
+        "灯身刻有9处65字铭文，记录“阳信家”“长信尚浴”等流转信息"
+      ],
+      "reasonable_dramatization": [
+        "夜晚西汉暖阁内侍女拨动铜板灯罩调节光线的互动镜头",
+        "青烟缓缓被吸入袖管的微距可视化光影表现"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "lighting_and_craft",
+        "scene_summary": "西汉幽静漆案之上，灯芯燃起温暖火光，柔和照亮通体鎏金的跪坐宫女与可调节弧形铜板灯罩。",
+        "key_entities": ["changxin_palace_lamp"],
+        "primary_motion": "warm oil flame flickers to life as the camera slowly orbits the gilt bronze kneeling maid",
+        "evidence_source_ids": ["hebeimuseum_lamp"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "eco_engineering_demo",
+        "scene_summary": "一双古装素手轻轻转动弧形灯罩改变光照角度，微距镜头清晰捕捉到一缕轻烟顺着上扬的宽大右袖徐徐吸入宫女体内，室内空气澄澈无烟。",
+        "key_entities": ["changxin_palace_lamp", "lamp_smoke_flow"],
+        "primary_motion": "curved bronze shade slides smoothly to redirect light while a delicate wisp of smoke drifts upward into the hollow bronze sleeve",
+        "evidence_source_ids": ["hebeimuseum_lamp", "mancheng_report"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "lamp_p1",
+      "source_id": "hebeimuseum_lamp",
+      "topic": "craft_and_appearance",
+      "content": "长信宫灯1968年出土于河北满城窦绾墓，通高48厘米，重15.85千克，通体鎏金。全器由头、身、右臂、灯盘、灯罩、灯座6个可拆卸部件铸造组合。弧形双片灯罩可自由转动调光，右臂宽袖与中空躯干相连形成导烟管，可将油烟导入体内吸收。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "lamp_p2",
+      "source_id": "mancheng_report",
+      "topic": "historical_record",
+      "content": "灯身多处刻有铭文9处共65字，含“阳信家”“长信尚浴”等字样，证明该灯原属阳信家，后归汉景帝之母窦太后居所长信宫使用，最终赐予中山靖王妻窦绾随葬。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

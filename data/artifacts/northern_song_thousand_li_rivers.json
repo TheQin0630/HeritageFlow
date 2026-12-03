@@ -1,0 +1,116 @@
+{
+  "artifact_id": "northern_song_thousand_li_rivers",
+  "metadata": {
+    "name_zh": "王希孟《千里江山图》",
+    "name_en": "A Panorama of Rivers and Mountains (Qianli Jiangshan Tu) by Wang Ximeng",
+    "aliases": ["千里江山图", "北宋千里江山图卷"],
+    "dynasty": "北宋",
+    "date_range": "北宋政和三年（1113年）",
+    "excavation_site": "传世珍品（历代皇室与名家递藏，清宫旧藏）",
+    "excavation_year": "传世文物",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "国家一级文物（镇馆之宝，国宝级传世名画）",
+    "category": "书画 / 青绿山水长卷",
+    "sources": [
+      {
+        "source_id": "dpm_qljst",
+        "title": "王希孟《千里江山图》卷馆藏档案",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://www.dpm.org.cn/"
+      },
+      {
+        "source_id": "caijing_colophon",
+        "title": "《千里江山图》卷后蔡京行书题跋",
+        "institution_or_author": "（北宋）蔡京（政和三年，1113年）",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "绢本设色，纵51.5厘米，横1191.5厘米（近12米长卷）",
+    "material_and_craft": "北宋大青绿设色山水技法：先以水墨皴染勾勒，再以天然孔雀石（石绿）、蓝铜矿（石青）及赭石反复叠加设色于丝绢之上，历经九百余年仍具宝石般明丽色泽",
+    "shape_structure": "近十二米宏大横幅手卷，采取高远、深远、平远兼备的散点透视构图：连绵起伏的青绿重峦叠嶂与浩渺烟波江面交替延展，山间点缀长桥水榭、竹篱茅舍、渔舟行旅与水磨坊",
+    "key_motifs": [
+      "青绿叠翠、峰峦起伏的宝石矿彩（石青、石绿、赭石）连绵山脉",
+      "浩渺平静的古绢底色江水与横跨江面的木结构长桥",
+      "隐现于山谷水滨的亭台水榭、茅屋村落与微缩渔舟行旅",
+      "卷尾蔡京行书题跋与历代鉴藏印章"
+    ],
+    "color_palette": "沉静古绢暖米黄为底，主色为浓郁明丽的宝石蓝（石青）与孔雀绿（石绿），山脚与坡岸辅以温润赭石过渡",
+    "visual_prompt_en": "Northern Song Dynasty monumental blue-and-green landscape handscroll 'A Panorama of Rivers and Mountains' (Qianli Jiangshan Tu) painted on aged warm silk, sweeping layered mountain ranges rendered in rich mineral azurite blue, malachite green, and ochre pigments, vast tranquil rivers spanned by intricate wooden bridges, tiny traditional pavilions, thatched cottages, and fishing boats nestled in mist-shrouded valleys",
+    "negative_constraints": [
+      "禁止生成为纯黑白水墨画（必须呈现标志性石青、石绿、赭石大青绿矿彩设色）",
+      "禁止生成为西方油画厚涂笔触或现代霓虹赛博色调",
+      "禁止出现现代高楼、钢筋混凝土大桥或现代机动船"
+    ]
+  },
+  "historical_context": {
+    "era_background": "北宋徽宗时期（政和年间）翰林图画院极盛，崇尚精细写实与古典青绿复兴。据卷后蔡京题跋，18岁画院生徒王希孟经宋徽宗亲授画法，不到半年即绘就这幅传世唯一孤品。",
+    "typical_setting": "北宋汴京翰林图画院画案（研钵研磨石青石绿矿彩、长绢铺展）以及画卷中烟波浩渺的理想江南山河胜景。",
+    "associated_figures_and_attire": "18岁北宋青年画师王希孟（着宋代素色圆领衫/直裰、束发），以及画中微缩渔夫、过桥旅人。",
+    "anachronism_warnings": [
+      "禁止出现明清瓜皮帽或清代马褂",
+      "关于王希孟18岁之后早逝的说法属后世推演（蔡京跋仅载其18岁献画并称“希孟年十八岁，昔在画学为生徒”），不可将未经正史证实的生平细节当作定论"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "北宋政和三年（1113年），年仅18岁的王希孟以近12米长绢、天然宝石矿物颜料绘就气势恢宏的《千里江山图》，成为中国青绿山水画的巅峰绝唱，也是王希孟唯一传世之作。",
+    "visualizable_action_chain": [
+      "北宋画案上，研钵中细腻的石青、石绿矿物颜料蘸水调和，毛笔落于古绢之上晕开一抹青绿",
+      "11.9米《千里江山图》长卷自右向左徐徐展开，镜头如飞鸟般滑过连绵青绿群峰、烟波江面与木构长桥",
+      "微距深入山谷水滨，静谧画境泛起微澜：江面渔舟轻摇、薄雾在石青峰峦间缓缓流动",
+      "镜头拉远回落于古绢长卷与卷尾蔡京题跋，定格九百年不褪的北宋山河绝色"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "现藏故宫博物院，绢本设色，纵51.5厘米、横1191.5厘米",
+        "卷后蔡京行书题跋确证作者为北宋政和三年（1113年）18岁画院生徒王希孟，经宋徽宗亲授画法耗时不到半年完成",
+        "采用石青、石绿、赭石等天然矿物颜料绘制，是王希孟唯一传世作品"
+      ],
+      "reasonable_dramatization": [
+        "青年王希孟在画院研彩落笔的具体创作过程画面",
+        "静态青绿山水长卷中云雾流动、江水泛波、渔舟缓行的动态化演绎"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "mineral_pigment_creation",
+        "scene_summary": "北宋画院明窗之下，细研的石青与石绿宝石矿彩在瓷碟中化开，一只执笔素手轻落古绢，勾勒出第一道青绿山脊。",
+        "key_entities": ["mineral_pigments", "silk_handscroll"],
+        "primary_motion": "close-up of a calligraphy brush dipping into vibrant azurite blue and malachite green mineral pigments and sweeping smoothly across warm silk",
+        "evidence_source_ids": ["dpm_qljst", "caijing_colophon"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "living_scroll_flythrough",
+        "scene_summary": "《千里江山图》长卷缓缓展开并幻化为立体流动的青绿山河：镜头穿行于石青石绿叠翠峰峦、木构长桥与薄雾江面之间，孤舟轻荡。",
+        "key_entities": ["blue_green_mountains", "wooden_bridge", "fishing_boat"],
+        "primary_motion": "slow sweeping horizontal pan and gentle fly-through across layered mineral-green mountains, drifting mist, and a tiny boat gliding on the tranquil river",
+        "evidence_source_ids": ["dpm_qljst"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "qljst_p1",
+      "source_id": "dpm_qljst",
+      "topic": "craft_and_appearance",
+      "content": "王希孟《千里江山图》卷现藏故宫博物院，绢本设色，纵51.5厘米、横1191.5厘米。全卷以天然石青、石绿、赭石等矿物颜料层层敷染，描绘连绵起伏的群山冈峦与浩渺烟波江河，其间亭台楼阁、茅居村舍、水磨长桥与渔舟行旅刻画入微。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "qljst_p2",
+      "source_id": "caijing_colophon",
+      "topic": "historical_record",
+      "content": "卷后北宋蔡京行书题跋记载：“政和三年闰四月八日赐。希孟年十八岁，昔在画学为生徒，召入禁中文书库，数以画献，未甚工。上知其性可教，遂诲谕之，亲授其法，不逾半岁，乃以此图进。”这是考证作者与创作年代的核心一手文献。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "artifact_id": "spring_autumn_goujian_sword",
+  "metadata": {
+    "name_zh": "越王勾践剑",
+    "name_en": "Sword of Goujian, King of Yue",
+    "aliases": ["天下第一剑"],
+    "dynasty": "春秋晚期",
+    "date_range": "公元前496年—公元前465年（越王勾践在位时期）",
+    "excavation_site": "湖北省江陵县（今荆州市荆州区）望山一号楚墓",
+    "excavation_year": "1965年12月",
+    "collection_museum": "湖北省博物馆",
+    "collection_grade": "国家一级文物（首批禁止出国（境）展览文物）",
+    "category": "青铜器 / 兵器",
+    "sources": [
+      {
+        "source_id": "hbmu_sword",
+        "title": "越王勾践剑馆藏介绍",
+        "institution_or_author": "湖北省博物馆",
+        "type": "museum_official",
+        "url": "https://www.hbww.org.cn/"
+      },
+      {
+        "source_id": "wangshan_report",
+        "title": "江陵望山沙冢楚墓",
+        "institution_or_author": "湖北省文物考古研究所（文物出版社，1996年）",
+        "type": "archaeological_report"
+      },
+      {
+        "source_id": "shiji_yue",
+        "title": "《史记·越王勾践世家》",
+        "institution_or_author": "（西汉）司马迁",
+        "type": "historical_text"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通长55.7厘米，剑宽4.6厘米，柄长8.4厘米，重875克",
+    "material_and_craft": "高锡低铅优质青铜复合铸造（剑脊含铜高韧性好、剑刃含锡高硬度大），表面经特殊金属防锈处理并饰黑色菱形暗格纹，历经两千五百余年寒光不锈",
+    "shape_structure": "直刃中起脊、双面满饰黑色菱形暗格纹；近剑格处铸两行八字错金鸟篆铭文“越王鸠浅自作用剑”；剑格正面镶蓝色琉璃、反面镶绿松石；圆茎配两道箍，剑首外翻呈圆盘状并铸11道精细同心圆",
+    "key_motifs": [
+      "剑身规整细密的黑色菱形几何暗格纹",
+      "近剑格处两行八字鸟篆铭文“越王鸠浅自作用剑”",
+      "剑格镶嵌蓝色琉璃与绿松石几何纹",
+      "剑首内铸11道间距约0.2毫米的同心圆"
+    ],
+    "color_palette": "剑身呈温润耀眼的青铜金黄色与深黑菱形暗格交织，剑格点缀幽蓝琉璃与青翠绿松石",
+    "visual_prompt_en": "Late Spring and Autumn period bronze Sword of Goujian, 55.7cm long, gleaming golden-bronze blade covered in crisp dark diamond-shaped geometric patterns, two vertical lines of archaic bird-worm seal script near the guard, bronze guard inlaid with blue glass and turquoise, flanged disc pommel with fine concentric rings, razor-sharp uncorroded edge",
+    "negative_constraints": [
+      "禁止生成为铁剑、银白色现代钢剑或宋明长剑比例（青铜剑通长55.7厘米，剑身较短而宽厚）",
+      "禁止缺失标志性的黑色菱形暗格纹与蓝色琉璃/绿松石剑格镶嵌",
+      "禁止出现现代简化字或楷书铭文"
+    ]
+  },
+  "historical_context": {
+    "era_background": "春秋晚期吴越争霸，越国虽曾败于夫椒、屈身事吴，但越王勾践卧薪尝胆、十年生聚十年教训，终成春秋霸主；吴越地区青铜铸剑工艺冠绝天下。",
+    "typical_setting": "春秋越国宫殿军帐或吴越水乡古铸剑坊（炭火炉膛、陶范铸剑），战国楚地木椁墓葬出土场景。",
+    "associated_figures_and_attire": "身着春秋深衣曲裾或皮甲的越国君臣武士、古代铸剑工匠，配漆木剑鞘。",
+    "anachronism_warnings": [
+      "禁止出现铁制铠甲或后世唐刀/明清佩剑形制",
+      "不可将越王勾践剑为何出土于楚墓的两种学界推测（嫁妆或战利品）表述为唯一确定事实"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "该剑为越王勾践（铭文“鸠浅”）自用御剑，见证了春秋晚期吴越争霸与越国高超的复合青铜冶铸技术。1965年出土于湖北江陵望山一号楚墓漆木鞘内，出鞘寒光闪烁，至今保持锋利。",
+    "visualizable_action_chain": [
+      "微距推轨沿青铜剑身缓慢移动，展示黑色菱形暗格纹、鸟篆铭文“越王鸠浅自作用剑”与蓝琉璃剑格",
+      "火光映照剑刃，过渡至春秋越国铸剑坊中青铜熔液浇注陶范、淬火打磨的冶铸场景",
+      "战帐烛火下，越王拔剑出鞘审视寒光，体现卧薪尝胆、图强复国的历史意境",
+      "剑光收束，回归博物馆展柜中千年不锈的越王勾践剑全景"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1965年12月出土于湖北江陵望山一号楚墓，现藏湖北省博物馆，通长55.7厘米、宽4.6厘米、重875克",
+        "剑身饰黑色菱形暗格纹，剑格嵌蓝色琉璃与绿松石，铸两行八字鸟篆铭文“越王鸠浅自作用剑”",
+        "《史记·越王勾践世家》记载勾践“苦身焦思，置胆于坐，坐卧即仰胆”的史实"
+      ],
+      "reasonable_dramatization": [
+        "铸剑坊浇铸打磨的具体人物动作与光影氛围",
+        "越王在营帐内拔剑观刃的象征性叙事镜头",
+        "关于宝剑流入楚墓的原因（陪嫁或战利品）仅作背景留白，不下定论"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "macro_craft_reveal",
+        "scene_summary": "微距镜头沿越王勾践剑剑身匀速推移，清冷光线扫过黑色菱形暗格纹、鸟篆八字铭文与蓝色琉璃剑格。",
+        "key_entities": ["goujian_sword"],
+        "primary_motion": "slow macro tracking shot gliding along the diamond-patterned bronze blade to the inlaid guard",
+        "evidence_source_ids": ["hbmu_sword"]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "ancient_bronze_forging",
+        "scene_summary": "春秋铸剑坊炉火通明，炽热青铜熔液缓缓注入陶范，随后寒光闪耀的青铜剑自漆木鞘中缓缓抽出。",
+        "key_entities": ["bronze_foundry", "goujian_sword"],
+        "primary_motion": "molten bronze poured into clay molds, transitioning to a slow unsheathing of the gleaming sword",
+        "evidence_source_ids": ["hbmu_sword", "wangshan_report", "shiji_yue"]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "sword_p1",
+      "source_id": "hbmu_sword",
+      "topic": "craft_and_appearance",
+      "content": "越王勾践剑1965年出土于湖北江陵望山一号楚墓，通长55.7厘米，宽4.6厘米，柄长8.4厘米，重875克。剑身满饰黑色菱形几何暗格纹，正面近格处铸两行八字鸟篆铭文“越王鸠浅自作用剑”，剑格两面分别镶嵌蓝色琉璃与绿松石，剑首内铸11道精细同心圆。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "sword_p2",
+      "source_id": "shiji_yue",
+      "topic": "historical_record",
+      "content": "《史记·越王勾践世家》载：越王勾践返国，乃苦身焦思，置胆于坐，坐卧即仰胆，饮食亦尝胆也。历经二十年聚蓄图强，终灭吴称霸。",
+      "fact_level": "primary_historical_text"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}
