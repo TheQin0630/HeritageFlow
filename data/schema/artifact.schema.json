@@ -26,12 +26,29 @@
         "name_en": { "type": "string" },
         "aliases": { "type": "array", "items": { "type": "string" } },
         "dynasty": { "type": "string" },
+        "dynasty_norm": {
+          "type": "string",
+          "enum": [
+            "新石器时代", "夏代", "商代", "西周", "春秋", "战国", "秦代",
+            "西汉", "东汉", "魏晋南北朝", "隋代", "唐代", "五代十国",
+            "北宋", "南宋", "辽代", "金代", "元代", "明代", "清代", "近现代"
+          ],
+          "description": "Normalized canonical Chinese dynasty label for exact metadata filtering"
+        },
         "date_range": { "type": "string" },
         "excavation_site": { "type": "string" },
         "excavation_year": { "type": "string" },
         "collection_museum": { "type": "string" },
         "collection_grade": { "type": "string" },
         "category": { "type": "string" },
+        "category_norm": {
+          "type": "string",
+          "enum": [
+            "青铜器", "陶瓷器", "金银器", "玉器",
+            "陶俑雕塑", "书画法帖", "漆木纺织", "石刻杂项"
+          ],
+          "description": "Normalized canonical artifact category for balanced corpus analytics"
+        },
         "sources": {
           "type": "array",
           "items": {
@@ -122,6 +139,38 @@
         "reference_images": { "type": "array", "items": { "type": "string" } },
         "motion_reference_videos": { "type": "array", "items": { "type": "string" } },
         "lora_weights": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "kb_tier": {
+      "type": "string",
+      "enum": ["gold", "silver", "bronze"],
+      "description": "Tiered KB quality level: gold (video benchmark), silver (full planning schema), bronze (large-scale retrieval corpus)"
+    },
+    "kg_triples": {
+      "type": "array",
+      "description": "Lightweight entity-relation triples supporting narrative planning and graph analytics without requiring Neo4j",
+      "items": {
+        "type": "object",
+        "required": ["subject", "relation", "object"],
+        "properties": {
+          "subject": { "type": "string" },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "belongs_to_dynasty",
+              "excavated_at",
+              "housed_in",
+              "crafted_with",
+              "depicts_motif",
+              "associated_with_person",
+              "associated_with_event",
+              "set_in_scene",
+              "similar_to"
+            ]
+          },
+          "object": { "type": "string" },
+          "evidence_source_id": { "type": "string" }
+        }
       }
     }
   }

@@ -1,0 +1,47 @@
+{
+  "core_artifacts": 12,
+  "extended_artifacts": 0,
+  "total_artifacts": 12,
+  "core_chunks": 61,
+  "extended_chunks": 0,
+  "kg_triples": 107,
+  "tiers": {
+    "silver": 11,
+    "gold": 1
+  },
+  "dynasties": {
+    "东汉": 1,
+    "北宋": 1,
+    "秦代": 1,
+    "商代": 2,
+    "春秋": 2,
+    "唐代": 2,
+    "战国": 1,
+    "西汉": 2
+  },
+  "categories": {
+    "青铜器": 7,
+    "书画法帖": 1,
+    "陶俑雕塑": 2,
+    "金银器": 1,
+    "漆木纺织": 1
+  },
+  "top_museums": {
+    "河南博物院": 2,
+    "湖北省博物馆": 2,
+    "陕西历史博物馆": 2,
+    "甘肃省博物馆": 1,
+    "故宫博物院": 1,
+    "秦始皇帝陵博物院": 1,
+    "三星堆博物馆": 1,
+    "河北博物院": 1,
+    "湖南博物院": 1
+  },
+  "sqlite": {
+    "sqlite_path": "/Users/theqin/XDU/毕业设计/HeritageFlow/outputs/index/kb_catalog.sqlite",
+    "fts5_enabled": true,
+    "total_artifacts": 12,
+    "total_chunks": 61,
+    "total_triples": 107
+  }
+}
