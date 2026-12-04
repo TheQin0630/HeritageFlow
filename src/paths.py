@@ -43,6 +43,7 @@ INDEX_STATS_PATH: Path = INDEX_DIR / "index_stats.json"
 MANIFESTS_DIR: Path = OUTPUTS_DIR / "manifests"
 PLAN_COMPARISONS_DIR: Path = OUTPUTS_DIR / "plan_comparisons"
 VIDEOS_DIR: Path = OUTPUTS_DIR / "videos"
+TASK_QUEUE_DIR: Path = OUTPUTS_DIR / "task_queue"
 
 
 def default_video_output_base() -> Path:

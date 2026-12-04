@@ -10,5 +10,6 @@ data/ingest/raw_public/
 data/reference_images/_quarantine_ai/
 outputs/videos/*
 !outputs/videos/.gitkeep
+outputs/task_queue/
 web/node_modules/
 web/dist/

@@ -84,9 +84,11 @@ function transitionLabel(t: string): string {
 export function StudioView({
   overview,
   onNavigateIngest,
+  onTaskSubmitted,
 }: {
   overview: OverviewData | null;
   onNavigateIngest: (prefillName: string) => void;
+  onTaskSubmitted?: (task: BackgroundTask) => void;
 }) {
   const [query, setQuery] = useState(SAMPLE_QUERIES[0].query);
   const [retrievalMode, setRetrievalMode] = useState<"hybrid" | "bm25" | "dense">("hybrid");
@@ -176,6 +178,7 @@ export function StudioView({
         dry_run: dryRun,
       });
       setDemoTask(task);
+      onTaskSubmitted?.(task);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {

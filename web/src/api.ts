@@ -7,6 +7,7 @@ import type {
   PlanResponse,
   PromoteResponse,
   StagingItem,
+  TaskListResponse,
   Tier3Detail,
   Tier3ListResponse,
   VideoExperiment,
@@ -127,7 +128,22 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  listTasks: (limit = 50) =>
+    requestJson<TaskListResponse>(`/api/tasks?limit=${encodeURIComponent(String(limit))}`),
+
   getTask: (taskId: string) => requestJson<BackgroundTask>(`/api/tasks/${encodeURIComponent(taskId)}`),
+
+  cancelTask: (taskId: string) =>
+    requestJson<BackgroundTask>(`/api/tasks/${encodeURIComponent(taskId)}/cancel`, {
+      method: "POST",
+      body: JSON.stringify({}),
+    }),
+
+  retryTask: (taskId: string) =>
+    requestJson<BackgroundTask>(`/api/tasks/${encodeURIComponent(taskId)}/retry`, {
+      method: "POST",
+      body: JSON.stringify({}),
+    }),
 
   getEvalSummary: (refresh = false) =>
     requestJson<EvalSummary>(`/api/eval/summary${refresh ? "?refresh=1" : ""}`),

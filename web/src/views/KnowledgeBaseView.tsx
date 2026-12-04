@@ -57,11 +57,13 @@ export function KnowledgeBaseView({
   prefillIngestName,
   onClearPrefill,
   onKbMutated,
+  onTaskSubmitted,
 }: {
   overview: OverviewData | null;
   prefillIngestName: string;
   onClearPrefill: () => void;
   onKbMutated: () => void;
+  onTaskSubmitted?: (task: BackgroundTask) => void;
 }) {
   const [subTab, setSubTab] = useState<SubTab>("browse");
   const [items, setItems] = useState<ArtifactSummary[]>([]);
@@ -368,6 +370,7 @@ export function KnowledgeBaseView({
         only_ids: selectedBatchIds.length > 0 ? selectedBatchIds : undefined,
       });
       setBatchTask(task);
+      onTaskSubmitted?.(task);
     } finally {
       setBatchBusy(false);
     }

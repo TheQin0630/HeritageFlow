@@ -127,22 +127,48 @@ export function TaskLogCard({
   onPoll: (taskId: string) => void;
 }) {
   useEffect(() => {
-    if (task.status !== "running") return;
+    if (task.status !== "running" && task.status !== "queued") return;
     const timer = window.setInterval(() => onPoll(task.task_id), 1500);
     return () => window.clearInterval(timer);
   }, [task.task_id, task.status, onPoll]);
+
+  const statusTone =
+    task.status === "running"
+      ? "blue"
+      : task.status === "queued"
+      ? "amber"
+      : task.status === "succeeded"
+      ? "green"
+      : task.status === "cancelled"
+      ? "neutral"
+      : "red";
+
+  const statusLabel =
+    task.status === "running"
+      ? "运行中"
+      : task.status === "queued"
+      ? `排队中${task.queue_position ? ` #${task.queue_position}` : ""}`
+      : task.status === "succeeded"
+      ? "已完成"
+      : task.status === "cancelled"
+      ? "已取消"
+      : task.status === "interrupted"
+      ? "已中断"
+      : `失败 (code=${task.return_code})`;
 
   return (
     <div className="animate-panel-enter rounded-[12px] border border-[#D2D2D7] bg-[#FBFBFD] overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E5EA] bg-white px-4 py-3">
         <div className="flex items-center gap-2 min-w-0">
-          {task.status === "running" && <Loader2 className="h-4 w-4 animate-spin text-[#0071E3] shrink-0" />}
+          {(task.status === "running" || task.status === "queued") && (
+            <Loader2 className="h-4 w-4 animate-spin text-[#0071E3] shrink-0" />
+          )}
           {task.status === "succeeded" && <CheckCircle2 className="h-4 w-4 text-[#146C3B] shrink-0" />}
-          {task.status === "failed" && <XCircle className="h-4 w-4 text-[#B42318] shrink-0" />}
+          {(task.status === "failed" || task.status === "interrupted" || task.status === "cancelled") && (
+            <XCircle className="h-4 w-4 text-[#B42318] shrink-0" />
+          )}
           <span className="truncate text-[14px] font-medium text-[#1D1D1F]">{task.title}</span>
-          <Badge tone={task.status === "running" ? "blue" : task.status === "succeeded" ? "green" : "red"}>
-            {task.status === "running" ? "运行中" : task.status === "succeeded" ? "已完成" : `失败 (code=${task.return_code})`}
-          </Badge>
+          <Badge tone={statusTone}>{statusLabel}</Badge>
         </div>
         <span className="tabular-nums text-[12px] text-[#86868B]">{task.created_at}</span>
       </div>
@@ -151,7 +177,7 @@ export function TaskLogCard({
         <code className="whitespace-nowrap">{task.cmd}</code>
       </div>
       <pre className="soft-scroll max-h-64 overflow-auto bg-[#1C1C1E] px-4 py-3.5 font-mono text-[12.5px] leading-relaxed text-[#E5E5EA]">
-        {task.logs.length > 0 ? task.logs.join("\n") : "正在等待子进程输出..."}
+        {task.logs.length > 0 ? task.logs.join("\n") : "正在等待任务队列调度与日志输出..."}
       </pre>
     </div>
   );

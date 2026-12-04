@@ -18,13 +18,14 @@ import json
 import mimetypes
 import os
 import re
+import shlex
 import subprocess
 import sys
 import threading
 import time
 import urllib.parse
 import uuid
-from collections import Counter
+from collections import Counter, deque
 from datetime import datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -62,6 +63,7 @@ from src.paths import (
     REFERENCE_IMAGES_DIR,
     ROOT,
     SCHEMA_PATH,
+    TASK_QUEUE_DIR,
     default_video_output_base,
 )
 from src.planner.planner import (
@@ -75,30 +77,243 @@ WEB_DIST_DIR = ROOT / "web" / "dist"
 
 
 class TaskManager:
-    """In-memory subprocess runner for long-running CLI tasks (batch_ingest / run_demo)."""
+    """Persistent FIFO subprocess task queue & audit log for long-running CLI tasks.
 
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
+    - Persists task metadata atomically to `outputs/task_queue/tasks.json`.
+    - Streams complete stdout/stderr logs to `outputs/task_queue/logs/<task_id>.log`.
+    - Executes queued tasks sequentially via a dedicated worker thread so video generation
+      jobs never collide on the remote GPU and never get lost on browser refresh or network hiccups.
+    """
+
+    MAX_STORED_TASKS = 120
+    MEMORY_LOG_TAIL = 400
+
+    def __init__(self, storage_dir: Path | None = None) -> None:
+        self._lock = threading.RLock()
+        self._cond = threading.Condition(self._lock)
+        self._storage_dir = storage_dir or TASK_QUEUE_DIR
+        self._logs_dir = self._storage_dir / "logs"
+        self._store_path = self._storage_dir / "tasks.json"
         self._tasks: dict[str, dict[str, Any]] = {}
+        self._queue: deque[str] = deque()
+        self._callbacks: dict[str, Any] = {}
+        self._active_procs: dict[str, subprocess.Popen[str]] = {}
 
-    def start_subprocess(self, kind: str, title: str, cmd: list[str], on_success=None) -> dict[str, Any]:
+        self._storage_dir.mkdir(parents=True, exist_ok=True)
+        self._logs_dir.mkdir(parents=True, exist_ok=True)
+        self._load_persisted()
+
+        self._dispatcher = threading.Thread(target=self._dispatch_loop, name="heritageflow-task-worker", daemon=True)
+        self._dispatcher.start()
+
+    def _log_path(self, task_id: str) -> Path:
+        return self._logs_dir / f"{task_id}.log"
+
+    def _load_persisted(self) -> None:
+        if not self._store_path.exists():
+            return
+        try:
+            raw = json.loads(self._store_path.read_text(encoding="utf-8"))
+            items = raw.get("tasks", []) if isinstance(raw, dict) else raw
+            now = datetime.now().isoformat(timespec="seconds")
+            mutated = False
+            for item in items:
+                tid = item.get("task_id")
+                if not tid:
+                    continue
+                if item.get("status") in {"running", "queued"}:
+                    item["status"] = "interrupted"
+                    item["finished_at"] = item.get("finished_at") or now
+                    item["pid"] = None
+                    lp = self._log_path(tid)
+                    with lp.open("a", encoding="utf-8") as lf:
+                        lf.write(f"\n[{now}] [SYSTEM] 后端服务重启，任务已标记为中断（可点击「重新入队」继续执行）。\n")
+                    mutated = True
+                item.setdefault("logs", [])
+                self._tasks[tid] = item
+            if mutated:
+                self._persist_locked()
+        except Exception:
+            pass
+
+    def _persist_locked(self) -> None:
+        ordered = sorted(self._tasks.values(), key=lambda x: x.get("created_at", ""), reverse=True)
+        if len(ordered) > self.MAX_STORED_TASKS:
+            keep_ids = {t["task_id"] for t in ordered[: self.MAX_STORED_TASKS]}
+            for tid in list(self._tasks.keys()):
+                if tid not in keep_ids and self._tasks[tid].get("status") not in {"running", "queued"}:
+                    self._tasks.pop(tid, None)
+            ordered = sorted(self._tasks.values(), key=lambda x: x.get("created_at", ""), reverse=True)
+
+        serializable = []
+        for t in ordered:
+            copy_t = {k: v for k, v in t.items() if k != "logs"}
+            copy_t["logs_tail"] = (t.get("logs") or [])[-20:]
+            serializable.append(copy_t)
+
+        payload = {"updated_at": datetime.now().isoformat(timespec="seconds"), "tasks": serializable}
+        tmp = self._store_path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp, self._store_path)
+
+    def _read_disk_logs(self, task_id: str, max_lines: int = 400) -> tuple[list[str], int]:
+        lp = self._log_path(task_id)
+        if not lp.exists():
+            return [], 0
+        try:
+            lines = lp.read_text(encoding="utf-8", errors="replace").splitlines()
+            return lines[-max_lines:], len(lines)
+        except Exception:
+            return [], 0
+
+    def _compute_duration(self, t: dict[str, Any]) -> float | None:
+        started = t.get("started_at")
+        if not started:
+            return None
+        try:
+            t0 = datetime.fromisoformat(started)
+            end_str = t.get("finished_at")
+            t1 = datetime.fromisoformat(end_str) if end_str else datetime.now()
+            return round(max(0.0, (t1 - t0).total_seconds()), 1)
+        except Exception:
+            return None
+
+    def _queue_position_locked(self, task_id: str) -> int | None:
+        t = self._tasks.get(task_id)
+        if not t:
+            return None
+        if t.get("status") == "running":
+            return 0
+        if t.get("status") == "queued":
+            try:
+                return list(self._queue).index(task_id) + 1
+            except ValueError:
+                return None
+        return None
+
+    def _format_task_locked(self, t: dict[str, Any], include_full_logs: bool = False) -> dict[str, Any]:
+        tid = t["task_id"]
+        mem_logs = t.get("logs") or []
+        if include_full_logs:
+            if mem_logs:
+                logs = list(mem_logs)
+                log_count = max(len(logs), int(t.get("log_count") or 0))
+            else:
+                logs, log_count = self._read_disk_logs(tid, max_lines=self.MEMORY_LOG_TAIL)
+        else:
+            logs = list(mem_logs[-12:]) if mem_logs else list((t.get("logs_tail") or [])[-12:])
+            log_count = max(len(mem_logs), int(t.get("log_count") or len(logs)))
+
+        return {
+            "task_id": tid,
+            "kind": t.get("kind", "task"),
+            "title": t.get("title", ""),
+            "query": t.get("query", ""),
+            "params": t.get("params") or {},
+            "cmd": t.get("cmd", ""),
+            "cmd_args": t.get("cmd_args") or [],
+            "status": t.get("status", "queued"),
+            "queue_position": self._queue_position_locked(tid),
+            "created_at": t.get("created_at"),
+            "started_at": t.get("started_at"),
+            "finished_at": t.get("finished_at"),
+            "duration_sec": self._compute_duration(t),
+            "return_code": t.get("return_code"),
+            "pid": t.get("pid"),
+            "retried_from": t.get("retried_from"),
+            "log_file": t.get("log_file"),
+            "log_count": log_count,
+            "logs": logs,
+        }
+
+    def enqueue_subprocess(
+        self,
+        kind: str,
+        title: str,
+        cmd: list[str],
+        on_success=None,
+        query: str = "",
+        params: dict[str, Any] | None = None,
+        retried_from: str | None = None,
+    ) -> dict[str, Any]:
         task_id = uuid.uuid4().hex[:10]
+        now = datetime.now().isoformat(timespec="seconds")
+        lp = self._log_path(task_id)
+        try:
+            rel_log = str(lp.relative_to(ROOT))
+        except ValueError:
+            rel_log = str(lp)
+
         task = {
             "task_id": task_id,
             "kind": kind,
             "title": title,
-            "cmd": " ".join(cmd),
-            "status": "running",
-            "created_at": datetime.now().isoformat(timespec="seconds"),
+            "query": query,
+            "params": params or {},
+            "cmd": " ".join(shlex.quote(c) for c in cmd),
+            "cmd_args": list(cmd),
+            "status": "queued",
+            "created_at": now,
+            "started_at": None,
             "finished_at": None,
             "return_code": None,
-            "logs": [],
+            "pid": None,
+            "retried_from": retried_from,
+            "log_file": rel_log,
+            "log_count": 0,
+            "logs": [f"[{now}] [QUEUE] 任务已进入队列：{title}"],
         }
-        with self._lock:
-            self._tasks[task_id] = task
+        lp.write_text(f"[{now}] [QUEUE] 任务已进入队列：{title}\n[{now}] [CMD] {task['cmd']}\n", encoding="utf-8")
+        task["log_count"] = 2
 
-        def _worker() -> None:
-            try:
+        with self._cond:
+            self._tasks[task_id] = task
+            self._queue.append(task_id)
+            if on_success is not None:
+                self._callbacks[task_id] = on_success
+            self._persist_locked()
+            self._cond.notify_all()
+            return self._format_task_locked(task, include_full_logs=True)
+
+    # Backward-compatible alias
+    start_subprocess = enqueue_subprocess
+
+    def _dispatch_loop(self) -> None:
+        while True:
+            with self._cond:
+                while not self._queue:
+                    self._cond.wait()
+                task_id = self._queue.popleft()
+                task = self._tasks.get(task_id)
+                if not task or task.get("status") != "queued":
+                    continue
+                now = datetime.now().isoformat(timespec="seconds")
+                task["status"] = "running"
+                task["started_at"] = now
+                cmd = list(task.get("cmd_args") or [])
+                on_success = self._callbacks.pop(task_id, None)
+                self._persist_locked()
+
+            self._run_single_task(task_id, cmd, on_success)
+
+    def _append_log(self, task_id: str, line: str, log_file_obj) -> None:
+        log_file_obj.write(line + "\n")
+        log_file_obj.flush()
+        with self._lock:
+            task = self._tasks.get(task_id)
+            if not task:
+                return
+            task["logs"].append(line)
+            task["log_count"] = int(task.get("log_count") or 0) + 1
+            if len(task["logs"]) > self.MEMORY_LOG_TAIL:
+                task["logs"] = task["logs"][-self.MEMORY_LOG_TAIL :]
+
+    def _run_single_task(self, task_id: str, cmd: list[str], on_success=None) -> None:
+        lp = self._log_path(task_id)
+        try:
+            with lp.open("a", encoding="utf-8") as lf:
+                start_ts = datetime.now().isoformat(timespec="seconds")
+                self._append_log(task_id, f"[{start_ts}] [START] 开始执行进程...", lf)
                 proc = subprocess.Popen(
                     cmd,
                     cwd=str(ROOT),
@@ -107,43 +322,166 @@ class TaskManager:
                     text=True,
                     bufsize=1,
                 )
-                assert proc.stdout is not None
-                for line in proc.stdout:
-                    clean = line.rstrip("\r\n")
-                    with self._lock:
-                        task["logs"].append(clean)
-                        if len(task["logs"]) > 400:
-                            task["logs"] = task["logs"][-400:]
-                rc = proc.wait()
                 with self._lock:
-                    task["return_code"] = rc
-                    task["status"] = "succeeded" if rc == 0 else "failed"
-                    task["finished_at"] = datetime.now().isoformat(timespec="seconds")
-                if rc == 0 and on_success:
+                    self._active_procs[task_id] = proc
+                    if task_id in self._tasks:
+                        self._tasks[task_id]["pid"] = proc.pid
+                        self._persist_locked()
+
+                assert proc.stdout is not None
+                for raw_line in proc.stdout:
+                    self._append_log(task_id, raw_line.rstrip("\r\n"), lf)
+
+                rc = proc.wait()
+                end_ts = datetime.now().isoformat(timespec="seconds")
+                with self._lock:
+                    self._active_procs.pop(task_id, None)
+                    task = self._tasks.get(task_id)
+                    was_cancelled = bool(task and task.get("status") == "cancelled")
+                    if task:
+                        task["pid"] = None
+                        task["return_code"] = rc
+                        task["finished_at"] = end_ts
+                        if not was_cancelled:
+                            task["status"] = "succeeded" if rc == 0 else "failed"
+                        self._persist_locked()
+
+                if not was_cancelled and rc == 0 and on_success:
                     try:
                         on_success()
                     except Exception as exc:
-                        with self._lock:
-                            task["logs"].append(f"[POST-HOOK WARN] {exc}")
-            except Exception as exc:
+                        self._append_log(task_id, f"[POST-HOOK WARN] {exc}", lf)
+
+                self._append_log(
+                    task_id,
+                    f"[{end_ts}] [DONE] 状态={self._tasks.get(task_id, {}).get('status')} (exit={rc})",
+                    lf,
+                )
                 with self._lock:
-                    task["logs"].append(f"[ERROR] {exc}")
+                    self._persist_locked()
+        except Exception as exc:
+            end_ts = datetime.now().isoformat(timespec="seconds")
+            with lp.open("a", encoding="utf-8") as lf:
+                self._append_log(task_id, f"[{end_ts}] [ERROR] {exc}", lf)
+            with self._lock:
+                self._active_procs.pop(task_id, None)
+                task = self._tasks.get(task_id)
+                if task:
+                    task["pid"] = None
                     task["return_code"] = -1
                     task["status"] = "failed"
-                    task["finished_at"] = datetime.now().isoformat(timespec="seconds")
+                    task["finished_at"] = end_ts
+                    self._persist_locked()
 
-        threading.Thread(target=_worker, daemon=True).start()
-        return self.get_task(task_id)  # type: ignore[return-value]
+    def cancel_task(self, task_id: str) -> tuple[dict[str, Any], int]:
+        with self._lock:
+            task = self._tasks.get(task_id)
+            if not task:
+                return {"error": f"Task not found: {task_id}"}, 404
+            status = task.get("status")
+            now = datetime.now().isoformat(timespec="seconds")
+            if status == "queued":
+                task["status"] = "cancelled"
+                task["finished_at"] = now
+                self._callbacks.pop(task_id, None)
+                try:
+                    self._queue.remove(task_id)
+                except ValueError:
+                    pass
+                lp = self._log_path(task_id)
+                with lp.open("a", encoding="utf-8") as lf:
+                    lf.write(f"[{now}] [CANCEL] 用户在排队阶段取消了该任务。\n")
+                task["logs"].append(f"[{now}] [CANCEL] 用户在排队阶段取消了该任务。")
+                self._persist_locked()
+                return self._format_task_locked(task, include_full_logs=True), 200
+
+            if status == "running":
+                task["status"] = "cancelled"
+                task["finished_at"] = now
+                proc = self._active_procs.get(task_id)
+                lp = self._log_path(task_id)
+                with lp.open("a", encoding="utf-8") as lf:
+                    lf.write(f"[{now}] [CANCEL] 用户请求终止运行中的进程...\n")
+                task["logs"].append(f"[{now}] [CANCEL] 用户请求终止运行中的进程...")
+                self._persist_locked()
+                if proc is not None and proc.poll() is None:
+                    try:
+                        proc.terminate()
+                    except Exception:
+                        pass
+                return self._format_task_locked(task, include_full_logs=True), 200
+
+            return {"error": f"任务当前状态为 {status}，无法取消"}, 400
+
+    def retry_task(self, task_id: str, on_success=None) -> tuple[dict[str, Any], int]:
+        with self._lock:
+            old = self._tasks.get(task_id)
+            if not old:
+                return {"error": f"Task not found: {task_id}"}, 404
+            cmd_args = old.get("cmd_args") or []
+            if not cmd_args:
+                return {"error": "该历史任务缺少可执行命令参数，无法重新入队"}, 400
+            kind = old.get("kind", "task")
+            title = old.get("title", "重试任务")
+            if not title.startswith("[重试] "):
+                title = f"[重试] {title}"
+            query = old.get("query", "")
+            params = dict(old.get("params") or {})
+
+        new_task = self.enqueue_subprocess(
+            kind=kind,
+            title=title,
+            cmd=cmd_args,
+            on_success=on_success,
+            query=query,
+            params=params,
+            retried_from=task_id,
+        )
+        return new_task, 202
 
     def get_task(self, task_id: str) -> dict[str, Any] | None:
         with self._lock:
             t = self._tasks.get(task_id)
-            return dict(t, logs=list(t["logs"])) if t else None
+            if not t:
+                return None
+            return self._format_task_locked(t, include_full_logs=True)
 
-    def list_tasks(self) -> list[dict[str, Any]]:
+    def list_tasks(self, limit: int = 50) -> dict[str, Any]:
         with self._lock:
-            items = sorted(self._tasks.values(), key=lambda x: x["created_at"], reverse=True)
-            return [dict(t, logs=t["logs"][-30:]) for t in items[:20]]
+            # Sort: running first, then queued (FIFO), then finished newest-first
+            def _sort_key(t: dict[str, Any]) -> tuple[int, str]:
+                st = t.get("status")
+                if st == "running":
+                    return (0, "")
+                if st == "queued":
+                    return (1, t.get("created_at", ""))
+                # Invert created_at lexicographically for newest-first
+                return (2, "")
+
+            active = [t for t in self._tasks.values() if t.get("status") == "running"]
+            queued = sorted(
+                [t for t in self._tasks.values() if t.get("status") == "queued"],
+                key=lambda x: x.get("created_at", ""),
+            )
+            history = sorted(
+                [t for t in self._tasks.values() if t.get("status") not in {"running", "queued"}],
+                key=lambda x: x.get("created_at", ""),
+                reverse=True,
+            )
+            ordered = (active + queued + history)[: max(1, min(limit, 120))]
+            counts = Counter(t.get("status", "unknown") for t in self._tasks.values())
+            return {
+                "tasks": [self._format_task_locked(t, include_full_logs=False) for t in ordered],
+                "summary": {
+                    "running": counts.get("running", 0),
+                    "queued": counts.get("queued", 0),
+                    "succeeded": counts.get("succeeded", 0),
+                    "failed": counts.get("failed", 0),
+                    "cancelled": counts.get("cancelled", 0),
+                    "interrupted": counts.get("interrupted", 0),
+                    "total": len(self._tasks),
+                },
+            }
 
 
 class WorkbenchState:
@@ -977,7 +1315,8 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/tasks":
-                self._send_json({"tasks": STATE.tasks.list_tasks()})
+                limit = int(qs.get("limit", ["50"])[0] or "50")
+                self._send_json(STATE.tasks.list_tasks(limit=limit))
                 return
 
             if path.startswith("/api/tasks/"):
@@ -1192,10 +1531,12 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     cmd.append("--dry-run")
 
                 title = f"批量入库 Tier-2 ({'Dry-Run ' if dry_run else ''}{len(only_ids) if only_ids else f'limit={limit}'})"
-                task = STATE.tasks.start_subprocess(
+                task = STATE.tasks.enqueue_subprocess(
                     kind="batch_ingest",
                     title=title,
                     cmd=cmd,
+                    query=f"only_ids={len(only_ids)}" if only_ids else f"limit={limit}",
+                    params={"limit": limit, "workers": workers, "dry_run": dry_run, "only_ids": only_ids},
                     on_success=(lambda: STATE.reload_kb(rebuild=False)) if not dry_run else None,
                 )
                 self._send_json(task, status=202)
@@ -1277,12 +1618,37 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     cmd.append("--save-shot-clips")
                 if dry_run:
                     cmd.append("--dry-run")
-                task = STATE.tasks.start_subprocess(
+                task = STATE.tasks.enqueue_subprocess(
                     kind="run_demo",
-                    title=f"run_demo ({exec_target}/{run_mode}{', dry-run' if dry_run else ''}): {query[:24]}",
+                    title=f"视频生成 ({run_mode}{' · Dry-Run' if dry_run else ''})：{query[:26]}",
                     cmd=cmd,
+                    query=query,
+                    params={
+                        "mode": exec_target,
+                        "run_mode": run_mode,
+                        "planner_mode": planner_mode,
+                        "dry_run": dry_run,
+                        "num_shots": body.get("num_shots"),
+                        "shot_latent_frames": body.get("shot_latent_frames"),
+                    },
                 )
                 self._send_json(task, status=202)
+                return
+
+            if path.startswith("/api/tasks/") and path.endswith("/cancel"):
+                tid = path[len("/api/tasks/") : -len("/cancel")].strip("/")
+                res, status_code = STATE.tasks.cancel_task(tid)
+                self._send_json(res, status=status_code)
+                return
+
+            if path.startswith("/api/tasks/") and path.endswith("/retry"):
+                tid = path[len("/api/tasks/") : -len("/retry")].strip("/")
+                existing = STATE.tasks.get_task(tid)
+                cb = None
+                if existing and existing.get("kind") == "batch_ingest" and not (existing.get("params") or {}).get("dry_run"):
+                    cb = lambda: STATE.reload_kb(rebuild=False)
+                res, status_code = STATE.tasks.retry_task(tid, on_success=cb)
+                self._send_json(res, status=status_code)
                 return
 
             self._send_json({"error": f"Unknown endpoint: {path}"}, status=404)

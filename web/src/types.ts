@@ -287,16 +287,48 @@ export interface StagingItem {
   ingested: boolean;
 }
 
+export type TaskStatus =
+  | "queued"
+  | "running"
+  | "succeeded"
+  | "failed"
+  | "cancelled"
+  | "interrupted";
+
 export interface BackgroundTask {
   task_id: string;
   kind: string;
   title: string;
+  query?: string;
+  params?: Record<string, unknown>;
   cmd: string;
-  status: "running" | "succeeded" | "failed";
+  status: TaskStatus;
+  queue_position?: number | null;
   created_at: string;
+  started_at?: string | null;
   finished_at: string | null;
+  duration_sec?: number | null;
   return_code: number | null;
+  pid?: number | null;
+  retried_from?: string | null;
+  log_file?: string | null;
+  log_count?: number;
   logs: string[];
+}
+
+export interface TaskQueueSummary {
+  running: number;
+  queued: number;
+  succeeded: number;
+  failed: number;
+  cancelled: number;
+  interrupted: number;
+  total: number;
+}
+
+export interface TaskListResponse {
+  tasks: BackgroundTask[];
+  summary: TaskQueueSummary;
 }
 
 export interface EvalSummary {

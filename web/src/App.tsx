@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BarChart3, Database, Film, RefreshCw, Sparkles } from "lucide-react";
 import { api } from "./api";
+import { TaskQueueBar } from "./components/TaskQueueBar";
 import { Badge } from "./components/UiPrimitives";
-import type { OverviewData } from "./types";
+import type { BackgroundTask, OverviewData, TaskQueueSummary } from "./types";
 import { EvaluationView } from "./views/EvaluationView";
 import { KnowledgeBaseView } from "./views/KnowledgeBaseView";
 import { StudioView } from "./views/StudioView";
@@ -74,12 +75,30 @@ const NAV_ITEMS: Array<{
   },
 ];
 
+const EMPTY_TASK_SUMMARY: TaskQueueSummary = {
+  running: 0,
+  queued: 0,
+  succeeded: 0,
+  failed: 0,
+  cancelled: 0,
+  interrupted: 0,
+  total: 0,
+};
+
 export default function App() {
   const [activeNav, setActiveNav] = useState<NavKey>("studio");
   const [overview, setOverview] = useState<OverviewData | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
   const [prefillIngestName, setPrefillIngestName] = useState("");
   const [syncing, setSyncing] = useState(false);
+
+  // Global persistent task queue state (survives tab switches, refreshes & transient network errors)
+  const [tasks, setTasks] = useState<BackgroundTask[]>([]);
+  const [taskSummary, setTaskSummary] = useState<TaskQueueSummary>(EMPTY_TASK_SUMMARY);
+  const [queueReconnecting, setQueueReconnecting] = useState(false);
+  const [queueExpanded, setQueueExpanded] = useState(false);
+  const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
+  const prevRunningRef = useRef<number>(0);
 
   const fetchOverview = useCallback(async () => {
     setSyncing(true);
@@ -94,9 +113,53 @@ export default function App() {
     }
   }, []);
 
+  const fetchTasks = useCallback(async () => {
+    try {
+      const res = await api.listTasks(60);
+      setTasks(res.tasks);
+      setTaskSummary(res.summary);
+      setQueueReconnecting(false);
+      // If a running task just completed, refresh overview metrics automatically
+      if (prevRunningRef.current > 0 && res.summary.running < prevRunningRef.current) {
+        fetchOverview();
+      }
+      prevRunningRef.current = res.summary.running;
+    } catch {
+      setQueueReconnecting(true);
+    }
+  }, [fetchOverview]);
+
   useEffect(() => {
     fetchOverview();
-  }, [fetchOverview]);
+    fetchTasks();
+  }, [fetchOverview, fetchTasks]);
+
+  // Adaptive background polling: 2.5s when tasks are running/queued, 12s when idle
+  useEffect(() => {
+    const hasActive = taskSummary.running > 0 || taskSummary.queued > 0;
+    const intervalMs = hasActive ? 2500 : 12000;
+    const timer = window.setInterval(() => {
+      fetchTasks();
+    }, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [taskSummary.running, taskSummary.queued, fetchTasks]);
+
+  const handleTaskSubmitted = useCallback(
+    (task: BackgroundTask) => {
+      setSelectedTaskId(task.task_id);
+      setQueueExpanded(true);
+      fetchTasks();
+    },
+    [fetchTasks]
+  );
+
+  const handleTasksChanged = useCallback(
+    (focusTaskId?: string) => {
+      if (focusTaskId) setSelectedTaskId(focusTaskId);
+      fetchTasks();
+    },
+    [fetchTasks]
+  );
 
   const handleNavigateIngest = (queryText: string) => {
     setPrefillIngestName(queryText);
@@ -206,31 +269,49 @@ export default function App() {
 
       {/* Main Content Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5EA] bg-white/90 px-6 py-3.5 backdrop-blur-md">
-          <div>
-            <div className="text-[17px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
-              {NAV_ITEMS.find((n) => n.key === activeNav)?.label}
+        <div className="sticky top-0 z-10">
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5EA] bg-white/95 px-6 py-3.5 backdrop-blur-md">
+            <div>
+              <div className="text-[17px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
+                {NAV_ITEMS.find((n) => n.key === activeNav)?.label}
+              </div>
+              <div className="text-[12.5px] text-[#6E6E73]">
+                知识增强的文物叙事视频生成算法设计与实现 · Thin API Adapter over HeritageFlow/src
+              </div>
             </div>
-            <div className="text-[12.5px] text-[#6E6E73]">
-              知识增强的文物叙事视频生成算法设计与实现 · Thin API Adapter over HeritageFlow/src
+            <div className="flex items-center gap-2.5">
+              {overview && (
+                <Badge tone="neutral">
+                  {overview.num_artifacts} 文物 · {overview.num_chunks} Chunks
+                </Badge>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  fetchOverview();
+                  fetchTasks();
+                }}
+                className="hidden lg:inline-flex items-center gap-1.5 rounded-[8px] border border-[#D2D2D7] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7] active:scale-[0.98]"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
+                同步状态
+              </button>
             </div>
-          </div>
-          <div className="flex items-center gap-2.5">
-            {overview && (
-              <Badge tone="neutral">
-                {overview.num_artifacts} 文物 · {overview.num_chunks} Chunks
-              </Badge>
-            )}
-            <button
-              type="button"
-              onClick={fetchOverview}
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-[8px] border border-[#D2D2D7] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7] active:scale-[0.98]"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`} />
-              同步状态
-            </button>
-          </div>
-        </header>
+          </header>
+
+          {/* Persistent Global Top Task Queue & Traceable Audit Bar */}
+          <TaskQueueBar
+            tasks={tasks}
+            summary={taskSummary}
+            reconnecting={queueReconnecting}
+            expanded={queueExpanded}
+            onToggleExpanded={() => setQueueExpanded((v) => !v)}
+            selectedTaskId={selectedTaskId}
+            onSelectTaskId={setSelectedTaskId}
+            onRefresh={fetchTasks}
+            onTasksChanged={handleTasksChanged}
+          />
+        </div>
 
         <main className="mx-auto w-full max-w-[1460px] flex-1 p-5 lg:p-6">
           {apiError && (
@@ -245,7 +326,11 @@ export default function App() {
           <div key={activeNav} className="animate-view-enter">
             <ViewErrorBoundary resetKey={activeNav}>
               {activeNav === "studio" && (
-                <StudioView overview={overview} onNavigateIngest={handleNavigateIngest} />
+                <StudioView
+                  overview={overview}
+                  onNavigateIngest={handleNavigateIngest}
+                  onTaskSubmitted={handleTaskSubmitted}
+                />
               )}
               {activeNav === "kb" && (
                 <KnowledgeBaseView
@@ -253,6 +338,7 @@ export default function App() {
                   prefillIngestName={prefillIngestName}
                   onClearPrefill={() => setPrefillIngestName("")}
                   onKbMutated={fetchOverview}
+                  onTaskSubmitted={handleTaskSubmitted}
                 />
               )}
               {activeNav === "eval" && <EvaluationView />}
