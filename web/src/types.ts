@@ -108,6 +108,8 @@ export interface SourceItem {
   institution_or_author: string;
   type: string;
   url?: string;
+  resolved_url?: string | null;
+  url_kind?: "detail_page" | "museum_search" | "none";
 }
 
 export interface KgTriple {

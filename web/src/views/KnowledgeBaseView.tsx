@@ -46,6 +46,12 @@ const DATASET_LABELS: Record<string, string> = {
   ciqi_vqa: "CiQi-VQA 陶瓷库",
 };
 
+function formatTierLabel(tier: string): string {
+  if (tier === "gold") return "Tier-1 · Gold";
+  if (tier === "silver") return "Tier-2 · Silver";
+  return "Tier-3 · Bronze";
+}
+
 export function KnowledgeBaseView({
   overview,
   prefillIngestName,
@@ -551,7 +557,7 @@ export function KnowledgeBaseView({
                           {item.name_zh}
                         </span>
                         <Badge tone={item.kb_tier === "gold" ? "green" : "neutral"}>
-                          {item.kb_tier === "gold" ? "TIER-1 GOLD" : "TIER-2 SILVER"}
+                          {formatTierLabel(item.kb_tier)}
                         </Badge>
                       </div>
                       <div className="mt-1 truncate text-[12.5px] text-[#515154]">
@@ -598,7 +604,7 @@ export function KnowledgeBaseView({
                     action={
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge tone={detail.kb_tier === "gold" ? "green" : "blue"}>
-                          {detail.kb_tier === "gold" ? "TIER-1 GOLD" : "TIER-2 SILVER"}
+                          {formatTierLabel(detail.kb_tier)}
                         </Badge>
                         {detail.kb_tier === "silver" && (
                           <button
@@ -709,28 +715,33 @@ export function KnowledgeBaseView({
                     <div className="border-t border-[#EFEFF4] pt-4">
                       <div className="text-[13px] font-semibold text-[#48484A] mb-2">权威出处溯源</div>
                       <div className="flex flex-wrap gap-2">
-                        {detail.record.metadata.sources.map((s) => (
-                          <div
-                            key={s.source_id}
-                            className="inline-flex items-center gap-2 rounded-[8px] border border-[#E5E5EA] bg-[#FBFBFD] px-3 py-1.5 text-[12.5px]"
-                          >
-                            <code className="font-medium text-[#005BB5]">{s.source_id}</code>
-                            <span className="text-[#1D1D1F]">
-                              {s.institution_or_author}《{s.title}》
-                            </span>
-                            {s.url && (
-                              <a
-                                href={s.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-[#0071E3] hover:underline"
-                                title={s.url}
-                              >
-                                <ExternalLink className="h-3.5 w-3.5" />
-                              </a>
-                            )}
-                          </div>
-                        ))}
+                        {detail.record.metadata.sources.map((s) => {
+                          const targetUrl = s.resolved_url || s.url || "";
+                          const isSearch = s.url_kind === "museum_search";
+                          return (
+                            <div
+                              key={s.source_id}
+                              className="inline-flex items-center gap-2 rounded-[8px] border border-[#E5E5EA] bg-[#FBFBFD] px-3 py-1.5 text-[12.5px]"
+                            >
+                              <code className="font-medium text-[#005BB5]">{s.source_id}</code>
+                              <span className="text-[#1D1D1F]">
+                                {s.institution_or_author}《{s.title}》
+                              </span>
+                              {targetUrl && (
+                                <a
+                                  href={targetUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-[#EBF4FF] px-2 py-0.5 text-[11.5px] font-medium text-[#0060C2] transition hover:bg-[#DCEBFF]"
+                                  title={targetUrl}
+                                >
+                                  {isSearch ? "馆内检索" : "详情页"}
+                                  <ExternalLink className="h-3 w-3" />
+                                </a>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -879,7 +890,7 @@ export function KnowledgeBaseView({
                           {item.promoted ? (
                             <Badge tone="green">已升 Tier-2</Badge>
                           ) : (
-                            <Badge tone="amber">TIER-3</Badge>
+                            <Badge tone="amber">Tier-3</Badge>
                           )}
                         </div>
                         <div className="mt-1 truncate text-[12px] text-[#515154]">
@@ -1059,25 +1070,31 @@ export function KnowledgeBaseView({
                       <div className="border-t border-[#EFEFF4] pt-3">
                         <div className="text-[13px] font-semibold text-[#48484A] mb-2">数据来源</div>
                         <div className="flex flex-wrap gap-2">
-                          {t3Detail.record.metadata.sources.map((s) => (
-                            <div
-                              key={s.source_id}
-                              className="inline-flex items-center gap-2 rounded-[8px] border border-[#E5E5EA] bg-[#FBFBFD] px-3 py-1.5 text-[12.5px]"
-                            >
-                              <code className="font-medium text-[#005BB5]">{s.source_id}</code>
-                              <span className="text-[#1D1D1F]">{s.institution_or_author}</span>
-                              {s.url && (
-                                <a
-                                  href={s.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="text-[#0071E3] hover:underline"
-                                >
-                                  <ExternalLink className="h-3.5 w-3.5" />
-                                </a>
-                              )}
-                            </div>
-                          ))}
+                          {t3Detail.record.metadata.sources.map((s) => {
+                            const targetUrl = s.resolved_url || s.url || "";
+                            const isSearch = s.url_kind === "museum_search";
+                            return (
+                              <div
+                                key={s.source_id}
+                                className="inline-flex items-center gap-2 rounded-[8px] border border-[#E5E5EA] bg-[#FBFBFD] px-3 py-1.5 text-[12.5px]"
+                              >
+                                <code className="font-medium text-[#005BB5]">{s.source_id}</code>
+                                <span className="text-[#1D1D1F]">{s.institution_or_author}</span>
+                                {targetUrl && (
+                                  <a
+                                    href={targetUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-[#EBF4FF] px-2 py-0.5 text-[11.5px] font-medium text-[#0060C2] transition hover:bg-[#DCEBFF]"
+                                    title={targetUrl}
+                                  >
+                                    {isSearch ? "馆内检索" : "详情页"}
+                                    <ExternalLink className="h-3 w-3" />
+                                  </a>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     )}

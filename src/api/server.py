@@ -42,6 +42,7 @@ from src.evaluation.evaluator import (
 from src.kb.batch_ingest import DEFAULT_MANIFEST_PATH, ingest_single_item, load_manifest
 from src.kb.build_index import KB_OVERVIEW_PATH, build_index
 from src.kb.retriever import ArtifactHybridRetriever
+from src.kb.source_urls import enrich_record_sources
 from src.kb.taxonomy import (
     CANONICAL_CATEGORIES,
     CANONICAL_DYNASTIES,
@@ -232,7 +233,7 @@ class WorkbenchState:
             summary = self.get_artifact_summary(rec)
             return {
                 **summary,
-                "record": rec,
+                "record": enrich_record_sources(rec),
                 "kg_triples": extract_kg_triples(rec),
             }
 
@@ -489,7 +490,7 @@ class WorkbenchState:
             "promoted": artifact_id in promoted_map,
             "promoted_artifact_id": promoted_map.get(artifact_id),
             "ook_collisions": check_ook_collision(m.get("name_zh", ""), m.get("aliases") or []),
-            "record": clean_rec,
+            "record": enrich_record_sources(clean_rec),
         }
 
     def promote_tier3_to_tier2(

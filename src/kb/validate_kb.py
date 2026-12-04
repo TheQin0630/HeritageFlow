@@ -65,9 +65,11 @@ def basic_validate(record: dict, schema: dict) -> list[str]:
 
 
 def _has_specific_url(sources: list[dict]) -> bool:
+    from src.kb.source_urls import is_generic_root_url
+
     for s in sources:
         url = (s.get("url") or "").strip()
-        if url.startswith("http") and url.rstrip("/").count("/") >= 3:
+        if url.startswith("http") and not is_generic_root_url(url):
             return True
     return False
 

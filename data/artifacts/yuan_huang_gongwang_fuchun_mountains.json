@@ -28,7 +28,8 @@
         "source_id": "taipei_palace",
         "title": "台北故宫博物院学术资料",
         "institution_or_author": "台北故宫博物院",
-        "type": "museum_official"
+        "type": "museum_official",
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Integrate/IIIFViewer?id=1194&dep=P&imageName="
       },
       {
         "source_id": "academic_paper_1",
