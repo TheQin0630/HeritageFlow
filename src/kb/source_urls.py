@@ -52,16 +52,24 @@ def is_generic_root_url(url: str | None) -> bool:
     return path in _GENERIC_ROOT_PATHS
 
 
+_DYNASTY_PREFIX_RE = re.compile(
+    r"^(?:新石器时代|仰韶文化|红山文化|良渚文化|二里头|商周|商代|西周|东周|春秋|战国|秦代|西汉|东汉|汉代|魏晋南北朝|北魏|东晋|隋代|唐代|五代十国|五代|北宋|南宋|宋辽|宋代|辽代|金代|元代|明代|清代|商|唐|宋|元|明|清)(?:前期|中期|晚期)?[·\s]*"
+)
+
+
 def _clean_search_keyword(name_zh: str) -> str:
-    """Extract a clean museum-search keyword from an artifact's full Chinese name."""
+    """Extract a clean, high-recall artifact keyword from its full Chinese name."""
     text = (name_zh or "").strip()
     # Prefer title inside 《...》 for paintings/calligraphy (e.g., 五代顾闳中《韩熙载夜宴图》 -> 韩熙载夜宴图)
     m = re.search(r"《([^》]+)》", text)
     if m:
         return m.group(1).strip()
-    # Strip parenthetical notes like （宋摹本）
+    # Strip parenthetical notes like （宋摹本） and quotes
     text = re.sub(r"[（(][^）)]*[）)]", "", text).strip()
-    return text or (name_zh or "").strip()
+    text = re.sub(r"[“”\"「」]", "", text).strip()
+    # Strip leading dynasty/culture prefixes so museum searches match reliably
+    stripped = _DYNASTY_PREFIX_RE.sub("", text).strip()
+    return stripped if len(stripped) >= 2 else (text or (name_zh or "").strip())
 
 
 # Museum-specific native collection search / deep-link templates when only a root URL is present
@@ -77,12 +85,13 @@ _MUSEUM_SEARCH_BUILDERS: dict[str, str] = {
 def resolve_source_link(
     source: dict[str, Any],
     artifact_name_zh: str = "",
+    museum_name: str = "",
 ) -> dict[str, Any]:
     """Return a copy of `source` enriched with `resolved_url` and `url_kind`.
 
     `url_kind` values:
       - `"detail_page"`: Direct verified sub-page URL pointing to the artifact/archive.
-      - `"museum_search"`: Site-scoped search URL targeting the artifact on that museum domain.
+      - `"museum_search"`: Native museum search or `<museum> <artifact>` authoritative search URL.
       - `"none"`: No external URL available (e.g., offline monograph / ancient text citation).
     """
     enriched = dict(source)
@@ -97,7 +106,7 @@ def resolve_source_link(
         enriched["url_kind"] = "detail_page"
         return enriched
 
-    # Generic homepage URL detected -> upgrade to museum-native search or domain-scoped query
+    # Generic homepage URL detected -> upgrade to museum-native search or `<museum> <artifact>` query
     parsed = urllib.parse.urlsplit(raw_url)
     host = parsed.netloc.lower()
     kw = _clean_search_keyword(artifact_name_zh or source.get("title", ""))
@@ -107,9 +116,12 @@ def resolve_source_link(
             enriched["resolved_url"] = _MUSEUM_SEARCH_BUILDERS[host].format(q=q_enc)
             enriched["url_kind"] = "museum_search"
             return enriched
-        # Domain-scoped search on the exact museum host so clicking lands directly on that artifact's sub-pages
-        site_q = urllib.parse.quote(f"site:{host} {kw}")
-        enriched["resolved_url"] = f"https://www.baidu.com/s?wd={site_q}"
+        # Avoid `site:` on JS-SPA provincial museum websites (Baidu rarely indexes their sub-pages);
+        # search `<museum_name> <artifact_keyword>` so results always hit official museum entries.
+        inst = (source.get("institution_or_author") or museum_name or "").strip()
+        inst = re.sub(r"[（(][^）)]*[）)]", "", inst).strip()
+        query_text = f"{inst} {kw}".strip() if inst and inst not in kw else kw
+        enriched["resolved_url"] = f"https://www.baidu.com/s?wd={urllib.parse.quote(query_text)}"
         enriched["url_kind"] = "museum_search"
         return enriched
 
@@ -125,6 +137,7 @@ def enrich_record_sources(record: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(sources, list):
         return record
     name_zh = meta.get("name_zh", "")
-    new_sources = [resolve_source_link(s, artifact_name_zh=name_zh) for s in sources]
+    museum = meta.get("collection_museum", "")
+    new_sources = [resolve_source_link(s, artifact_name_zh=name_zh, museum_name=museum) for s in sources]
     new_meta = {**meta, "sources": new_sources}
     return {**record, "metadata": new_meta}

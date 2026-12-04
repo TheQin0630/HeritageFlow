@@ -735,7 +735,7 @@ export function KnowledgeBaseView({
                                   className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-[#EBF4FF] px-2 py-0.5 text-[11.5px] font-medium text-[#0060C2] transition hover:bg-[#DCEBFF]"
                                   title={targetUrl}
                                 >
-                                  {isSearch ? "馆内检索" : "详情页"}
+                                  {isSearch ? "权威检索" : "详情页"}
                                   <ExternalLink className="h-3 w-3" />
                                 </a>
                               )}
@@ -1088,7 +1088,7 @@ export function KnowledgeBaseView({
                                     className="inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-[#EBF4FF] px-2 py-0.5 text-[11.5px] font-medium text-[#0060C2] transition hover:bg-[#DCEBFF]"
                                     title={targetUrl}
                                   >
-                                    {isSearch ? "馆内检索" : "详情页"}
+                                    {isSearch ? "权威检索" : "详情页"}
                                     <ExternalLink className="h-3 w-3" />
                                   </a>
                                 )}
