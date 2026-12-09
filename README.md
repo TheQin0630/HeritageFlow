@@ -2,7 +2,7 @@
   <img src="docs/images/heritageflow_banner.jpg" width="100%" alt="HeritageFlow: Knowledge-Enhanced Narrative Video Generation for Cultural Artifacts" />
 </p>
 
-<h1 align="center">HeritageFlow：知识增强的文物叙事视频生成核心框架</h1>
+<h1 align="center">HeritageFlow：知识增强的文物叙事视频生成研究框架</h1>
 
 <p align="center">
   <em>Design and Implementation of a Knowledge-Enhanced Narrative Video Generation Algorithm for Cultural Artifacts</em>
@@ -10,143 +10,119 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-1E40AF?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Web_Workbench-React_19_%2B_TS-0F766E?style=flat-square&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Knowledge_Graph-Neo4j_%2B_Hybrid_RAG-0F766E?style=flat-square" alt="Neo4j" />
+  <img src="https://img.shields.io/badge/Multimodal_Grounding-Full_%2F_Part_%2F_Historical_Ref-9B2226?style=flat-square" alt="Multimodal" />
   <img src="https://img.shields.io/badge/Video_Engine-CausVid_(Wan2.1--1.3B)-B45309?style=flat-square" alt="CausVid" />
-  <img src="https://img.shields.io/badge/Artifact_KB-60_Core_%2B_3%2C000_Tier3-9B2226?style=flat-square" alt="KB" />
-  <img src="https://img.shields.io/badge/Hybrid_RAG-Recall%401_100%25_%7C_OOK_100%25-15803D?style=flat-square" alt="RAG" />
+  <img src="https://img.shields.io/badge/Verification-VLM--as--a--Judge-15803D?style=flat-square" alt="VLM" />
 </p>
 
-> 本科毕业设计 **《知识增强的文物叙事视频生成算法设计与实现》** 核心算法框架与科研工作台。
-
-**HeritageFlow**（Heritage 文化遗产知识流 + Flow 扩散生成与 KV-Cache 调度流）面向历史文物多镜头叙事视频生成任务，构建了从**权威博物馆知识库与混合检索（RAG）**、**纯正向多镜头叙事协议编译**、**CausVid 内核级 KV-Cache 场景路由与 3D VAE 真品图锚定渲染**，到**持久化任务队列与四路受控消融评测**的完整端到端闭环。
+> 本科毕业设计 **《知识增强的文物叙事视频生成算法设计与实现》** 核心研究代码与实验平台。
 
 ---
 
-## 为什么需要 HeritageFlow？（核心痛点与解法）
+## 核心研究问题
 
-通用文生视频模型直接生成中国历史文物叙事视频时，存在三大结构性难题：
+> **如何将文物的历史知识与多视角、局部视觉证据关联起来，使生成视频既保持文物身份与关键细节，又准确表达这些细节承载的文化含义？**
 
-| 痛点 | 传统方法表现 | HeritageFlow 解决方案 |
-| :--- | :--- | :--- |
-| **1. 史实与器型幻觉** | 材质张冠李戴（如把纯银局部鎏金银壶生成全黄铜水壶）、跨朝代服饰建筑穿帮、对未收录文物硬编细节 | **三层权威知识库（60 核心 + 3,000 扩展）** + **BM25/Dense RRF 混合检索** + **Out-of-KB 置信度硬拦截门控（100% 拒识）** + **史实/推演边界分离** |
-| **2. 蒸馏模型否定词反向激活** | 少步蒸馏视频模型（无 CFG）看到 `"no gold / without modern kettle"` 反而把否定对象画出来 | **V4 两层继承镜头规格（8 大品类原型 + 单件精调）** + **纯正向提示词编译与自动剥离否定子句**（100% 正向合规） |
-| **3. 多镜头切景重影与长链漂移** | 长视频跨场景强行延续 KV-Cache 导致残影/过爆；独立生成又导致文物外观首尾漂移 | **CausVid 内核级 KV-Cache 场景边界路由**（同景连续保留、跨景硬切重置、长链截断）+ **3D VAE 真品参考图首尾/任意镜潜空间重锚定** |
-
----
-
-## 系统总体架构与核心机制
-
-<p align="center">
-  <img src="docs/images/heritageflow_architecture.png" width="100%" alt="HeritageFlow Architecture, Tiered KB Flow, and CausVid KV-Cache Routing" />
-</p>
+以**唐代鎏金舞马衔杯纹银壶**为例，目标不只是“生成一个银色水壶”，而是：
+- 准确呈现皮囊式壶身、提梁与壶腹**鎏金舞马衔杯纹**等关键器型与纹饰；
+- 当旁白讲解“舞马衔杯”的工艺与唐代千秋节典故时，画面能真正呈现对应部位与文化语境；
+- 跨镜头（全貌 → 局部特写 → 历史情境 → 回归本体）仍保持同一件文物的视觉身份；
+- 明确区分**馆藏实证（直接证据）**与**历史情境复原（依据同朝代文献/壁画的推演边界）**。
 
 ---
 
-## 视频生成与消融成果展示（Visual Showcase）
+## 三条研究主线与拟主要贡献
 
-<p align="center">
-  <img src="docs/images/heritageflow_results_showcase.jpg" width="100%" alt="HeritageFlow 4-Way Controlled Ablation and Cross-Dynasty Generalization Showcase" />
-</p>
+全框架围绕 **“知识库 → 多模态 → 多镜头”** 三条主线展开，**VLM 细粒度核验与人工校准**贯穿全链路，作为客观验证与反馈修正手段：
 
----
+**知识库提供可信依据 → 多模态让依据进入画面 → 多镜头把画面组织成准确、连贯的故事。**
 
-## 核心特性一览
-
-1. **权威可溯源知识库与轻量知识图谱（`src/kb/`）**
-   - 60 件核心文物覆盖 **16 个朝代**（新石器时代至清代）与 **8 大博物馆器物门类**，产出 **351 个多维度检索块** 与 **416 条 Entity-Relation 三元组**（JSON + SQLite 零运维，无需 Neo4j）。
-   - **博物馆真品图防伪核验**：内置 AI 水印签名检测（SynthID / C2PA / Midjourney / SD 等），`validate_kb.py --strict-authentic-images` 实现 `60/60` 通过、`ai_flagged_images = 0`（58/60 具备人工目检确认的博物馆真品实拍图）。
-   - **权威出处具体子链接**：通过 `src/kb/source_urls.py` 拦截裸官网首页，核心库 59/60 具备具体详情子页链接（故宫博物院 17/17、中国国家博物馆 7/7、河南博物院 2/2、陕历博、台北故宫等均直达藏品详情页）。
-
-2. **统一叙事规划与 V4 纯正向协议编译（`src/planner/`）**
-   - 支持 **DeepSeek LLM 动态规划** 与 **零延迟离线确定性编译** 双引擎无缝切换。
-   - **V4 两层继承规格**（`configs/shot_specs/`）：8 大品类通用模板 `_archetypes/category_archetypes.json` + 跨朝代单件精调规格，并支持 `--save-shot-spec` 一键固化闭环。
-   - **No-RAG vs RAG 同场对比**：内置 `--compare-no-rag` 自动生成结构化对比报告，以及 `--show-diff` 零消耗终端逐镜差距速览。
-
-3. **CausVid 内核级多镜头路由与参考图重锚引擎（`src/engine/`）**
-   - 单卡 **RTX 3090 (24GB)** 即可端到端跑通 `Wan2.1-1.3B` 少步流式自回归多镜头生成。
-   - 支持任意镜号挂载/禁用真品参考图（`--shot-ref 1=full.jpg:pad --shot-ref last=detail.jpg:crop`），自动按场景边界决定 `init_from_reference` / `keep_kv_cache` / `reset_kv_cache` / `reanchor_reference`。
-
-4. **全链路 Web 科研工作台与持久化任务队列（`src/api/` + `web/`）**
-   - 三大视图：**叙事规划工作台**、**文物知识库与轻图谱**（含 Tier-3 3,000 条分页检索与一键晋升）、**评测与四路视频同步对比剧场**。
-   - **全局顶部持久化 FIFO 任务队列**：所有视频生成与批量入库任务落盘至 `outputs/task_queue/tasks.json` 与 `logs/<id>.log`，支持刷新恢复、断网自动重连、排队防 GPU 冲突、随时取消与一键重新入队，全程时间线与命令行可溯源。
+| 主线 | 核心问题 | 拟主要贡献 | 核心验证目标 |
+| :--- | :--- | :--- | :--- |
+| **1. 知识库**<br>知识如何组织与获取 | 文物资料分散，器物、部位、纹饰、工艺与历史背景缺乏细粒度关联，难以为叙事提供完整、可追溯且带证据边界的依据。 | **面向文物叙事的知识图谱与证据检索方法**：基于 **Neo4j** 组织“文物—部位—纹饰—文化含义—图像区域—音频—来源”的多模态关联，按叙事需求检索带出处与适用边界的结构化证据包。 | 能否按镜头需求精准查出对应的部位知识、视觉区域与证据边界 |
+| **2. 多模态**<br>知识如何落实到画面 | 即使文本知识正确，生成画面仍可能出现器型失真、纹饰糊化与跨朝代穿帮，存在显著的知识到视觉转化断层。 | **知识—视觉协同的文物视频生成约束方法**：建立知识条目与全貌图、局部特写区域图、历史参考图的显式绑定，通过分通道条件注入（文本语义 + 视觉锚点/经核验情境关键帧 + 音频节奏）约束单镜头生成。 | **单镜头是否画对**（器型保真、局部纹饰、消除跨朝代穿帮） |
+| **3. 多镜头**<br>如何形成连贯叙事 | 全貌、特写与情境镜头之间容易发生主体漂移、画面重复与讲画失配，难以兼顾文物身份一致与叙事推进。 | **身份一致与讲画对齐的多镜头叙事生成方法**：依据叙事结构调度各镜头的视觉锚点与讲解时间段，结合 **VLM 跨镜头核验与反馈修正**定位失配镜头，支持定向调整锚点或重生成。 | **多个镜头能否连贯地讲对**（跨镜头身份一致、讲画声同步） |
 
 ---
 
-## 定量评测基准（实测结果）
+## 端到端数据流（两阶段检索 + 分通道多模态注入）
 
-### 1. 混合检索与库外拒识门控（`python3 -m src.evaluation.evaluator`）
+```mermaid
+flowchart LR
+    Q["用户查询 / 文物入口"] --> S1["1. 文物知识子图检索<br/>Neo4j + 混合检索"]
+    S1 --> P["2. 细粒度叙事规划<br/>拆镜 + 分配知识条目与证据边界"]
+    P --> S2["3. 镜头级多模态证据绑定<br/>Neo4j 多跳查询 + 跨模态匹配"]
+    S2 --> T["文本通道<br/>语义/动作提示词 + 旁白脚本"]
+    S2 --> V["视觉通道<br/>全貌图 / 局部特写图 / 史实对齐关键帧"]
+    S2 --> A["音频通道<br/>讲解人声时长 + 朝代器乐/音效"]
+    T --> G["4. 多镜头视频生成引擎<br/>CausVid (Wan2.1-1.3B) / I2V 锚定"]
+    V --> G
+    A --> M["视听对齐合成"]
+    G --> M
+    G --> J["5. VLM 核验与人工校准<br/>器型 / 纹饰 / 防穿帮 / 讲画对齐"]
+    J -. "失配镜头定向修正 / 换锚点" .-> S2
+```
 
-| 检索模式（`N=15` 中英双语评测） | Recall@1 | Recall@3 | Aspect-Hit@3 | MRR@5 |
-| :--- | :---: | :---: | :---: | :---: |
-| `bm25`（词法检索） | 100.00% | 100.00% | 86.67% | 1.0000 |
-| `dense`（语义向量） | 100.00% | 100.00% | 86.67% | 1.0000 |
-| **`hybrid`（BM25 + Dense + RRF）** | **100.00%** | **100.00%** | **93.33%** | **1.0000** |
-
-- **Out-of-KB 防幻觉拒识率（`N=8` 库外与比较型干扰查询）**：**`100.00%` (8/8 True Negative)**
-- **单元测试覆盖（`python3 -m unittest discover -s tests`）**：**`13/13` 全部通过**
-
-### 2. 规划层同场消融对比（DeepSeek 同模型 `No-RAG` vs `HeritageFlow RAG`）
-
-| 评测文物 | 镜头数 | No-RAG 可验证溯源率 | RAG 可验证溯源率 | 纯正向合规率 | 史实 / 推演分离 |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| 唐代鎏金舞马衔杯纹银壶 (`tang_gilt_silver_ewer`) | 4 | 0% | **100%** | **100%** | 是 |
-| 秦始皇陵跪射武士俑 (`qin_kneeling_archer`) | 3 | 0% | **100%** | **100%** | 是 |
-| 唐三彩载乐骆驼俑 (`tang_sancai_camel_musicians`) | 3 | 0% | **100%** | **100%** | 是 |
-| 战国曾侯乙编钟 (`warring_states_zenghouyi_bells`) | 3 | 0% | **100%** | **100%** | 是 |
-
-### 3. 视频层四路受控消融设计（固定 Seed、同总帧数）
-
-| 实验组 | 知识库 RAG 提示词 | 场景边界 KV-Cache 路由 | 3D VAE 真品图锚定 | 验证目标 |
-| :--- | :---: | :---: | :---: | :--- |
-| `01_baseline_no_rag` | ✗ | ✗（独立镜头） | ✗ | 纯基线（展示幻觉与一致性缺失） |
-| `02_rag_ref_no_routing` | ✓ | ✗（朴素连续流） | ✓（首帧） | 消融 KV 路由（验证跨景重影与长链漂移） |
-| `03_rag_routed_no_ref` | ✓ | ✓ | ✗（纯 T2V） | 消融真品参考图（验证外观保真增益） |
-| **`04_ours_rag_routed_ref`** | **✓** | **✓** | **✓（首尾/任意镜）** | **HeritageFlow 完整主方案** |
+> **说明**：系统并非将文本、图片、音频无差别拼接后直接输入视频模型，而是先通过**文物子图检索 → 细粒度叙事规划**确定每镜的叙事目标，再由图谱按镜头分别检索对应的**视觉区域证据与音频素材**，分通道注入生成引擎与视听合成管线；早期工程阶段处理的底座适配细节（如无 CFG 蒸馏模型的纯正向提示词编译、KV-Cache 场景边界路由）保留为底层引擎实现基础，不作为核心学术贡献。
 
 ---
 
-## 仓库目录结构（五层分离 + Web 工作台）
+## 当前进展与诚实基线诊断
+
+本项目正在从**早期工程原型（V3/V4：文本 RAG + 整图锚定 + 科研工作台）**向**上述三条主线（V5：Neo4j 细粒度多模态图谱 + 区域/关键帧视觉约束 + VLM 单变量评测）**收敛：
+
+### 1. 已建成的基础设施（复用底座）
+- **结构化文物源数据（`data/`）**：60 件核心文物档案（12 Gold + 48 Silver）与 3,000 条公开编目语料，具备真品图防伪校验（`validate_kb.py --strict-authentic-images`）与博物馆馆藏详情子页溯源（`source_urls.py`）。
+- **检索与规划基础（`src/kb/`, `src/planner/`）**：BM25 + Dense + RRF 混合检索、库外拒识门控、DeepSeek 动态规划与离线确定性规划双模式、No-RAG vs RAG 同场规划对比工具。
+- **视频渲染与工作台（`src/engine/`, `src/api/`, `web/`）**：单卡 RTX 3090 (24GB) 可运行的 `CausVid (Wan2.1-1.3B)` 多镜头 I2V/路由引擎、任意镜挂载参考图 CLI（`--shot-ref`）、本地 Web 工作台与持久化 FIFO 任务队列。
+
+### 2. 早期基线成片暴露的真实问题（V5 重点攻关）
+通过对 V3/V4 阶段实测成片（如 `outputs/videos/tang_gilt_silver_ewer_ours_20261204_010128/`、`qin_kneeling_archer_ours_20261203_185318/`）的逐帧核验，仅靠文本 RAG + 单张整图锚定存在明显短板，检索指标高并不能等同于视频画质与史实准确：
+1. **历史情境跨朝代穿帮**：银壶 Shot 2 文本写明唐代舞马祝寿，画面人物却生成清代官帽服饰，说明纯文本条件无法锁住 1.3B 模型的历史视觉先验。
+2. **局部纹饰缺失与整图复用白边**：缺少绑定到“舞马衔杯纹”节点的局部特写图，导致特写镜只能复用白底全貌图，出现明显白边且“衔杯”细部糊化。
+3. **无视觉锚定时主体严重漂移**：跪射武士俑在缺少对应视角参考图时，出现现代人偶化、服饰错色与雕塑退化。
+
+### 3. 当前聚焦的最小验证闭环（进行中）
+暂缓扩库与前端新功能，集中以**唐代鎏金舞马衔杯纹银壶**等少量核心文物推进：
+- [ ] **Neo4j 细粒度多模态图谱**：建模 `Artifact / Part / Motif / Craft / HistoricalEvent / VisualAsset / AudioAsset / Source` 并导入，验证多跳 Cypher 能否精准按镜头返回结构化证据包。
+- [ ] **多视角与局部视觉/音频资产**：清洗水印与白边，补齐全貌图、局部纹饰特写图、同朝代服饰/壁画参考图及配套讲解/器乐音频。
+- [ ] **单变量受控消融与 VLM 核验**：固定底座、种子与生成参数，分别验证文本知识、全貌图锚定、图谱驱动局部特写与历史关键帧约束的真实增益，并如实评估 1.3B 底座对细微纹饰的能力上限。
+
+---
+
+## 仓库目录结构
 
 ```text
 HeritageFlow/
 ├── README.md
-├── run_demo.py                         # 一键端到端 CLI（检索规划 -> 远程/本机 GPU 渲染 -> 回传成片与实验报告）
-├── requirements.txt                    # 可选扩展依赖（BGE-M3 / ChromaDB 等）
+├── run_demo.py                         # 端到端 CLI（规划 -> 远程/本机 GPU 渲染 -> 回传成片与报告）
+├── requirements.txt                    # 可选扩展依赖
 ├── .env.example                        # DeepSeek / OpenAI 兼容 API 配置模板
 │
-├── configs/                            # 【1. 配置层】环境与镜头控制规格
+├── configs/                            # 【配置层】GPU 节点配置与分镜控制规格
 │   ├── servers.json                    # 远程 SSH / 本机 GPU 节点配置
-│   └── shot_specs/                     # V4 两层继承镜头规格（_archetypes/ 8 大品类 + 单件精调 JSON）
+│   └── shot_specs/                     # 品类原型与单件分镜规格
 │
-├── data/                               # 【2. 只读源数据层】权威真值资产
-│   ├── schema/artifact.schema.json     # 6 模块文物知识库 JSON Schema
-│   ├── artifacts/                      # 60 件核心文物源档案（12 Gold + 48 Silver）
-│   ├── corpus_extended/                # 3,000 条 Tier-3 公开编目语料（NPM Open Data + CiQi-VQA）
-│   ├── reference_images/               # 博物馆真品参考图库与人工核验 provenance.json
-│   ├── ingest/manifests/               # 批量扩建候选清单
-│   └── eval/                           # 中英检索评测集（15 条）与 OOK 保留测试集（8 条）
+├── data/                               # 【只读源数据层】文物档案、参考图与评测集
+│   ├── schema/artifact.schema.json     # 文物档案 JSON Schema
+│   ├── artifacts/                      # 60 件核心文物档案（12 Gold + 48 Silver）
+│   ├── corpus_extended/                # 3,000 条公开编目扩展语料
+│   ├── reference_images/               # 博物馆真品参考图库与核验 provenance.json
+│   └── eval/                           # 检索评测集与 OOK 测试集
 │
-├── src/                                # 【3. 核心源码层】模块化 Python 包
+├── src/                                # 【核心源码层】模块化 Python 包
 │   ├── paths.py                        # 全仓统一路径常量中心
-│   ├── kb/                             # 知识库校验、索引构建、混合检索、单件/批量入库、子链接规范化
-│   ├── planner/                        # 统一叙事规划器、V4 纯正向协议编译、No-RAG 对比与 --show-diff
-│   ├── engine/                         # CausVid 内核级多镜头 KV 路由引擎与关键帧拼图工具
-│   ├── evaluation/                     # 检索/OOK/规划综合定量评测与多规模 RAG 压力消融
-│   └── api/                            # 零依赖 Thin HTTP API、Range 视频流、持久化 FIFO 任务队列
+│   ├── kb/                             # 知识库校验、索引构建、混合检索、溯源规范化（后续对接 Neo4j）
+│   ├── planner/                        # 叙事规划器、分镜协议编译、No-RAG 对比与 --show-diff
+│   ├── engine/                         # CausVid 多镜头生成与任意镜参考图锚定引擎
+│   ├── evaluation/                     # 检索/规划评测（后续扩展 VLM 视频层核验）
+│   └── api/                            # 本地 Thin HTTP API 与持久化任务队列
 │
-├── web/                                # 【4. 科研工作台前端】React 19 + TypeScript + Tailwind + Vite
-│   └── src/
-│       ├── components/                 # 全局顶部 TaskQueueBar、轻 KG 图谱可视化、基础 UI 组件
-│       └── views/                      # StudioView（规划）、KnowledgeBaseView（馆藏/Tier-3）、EvaluationView（四路剧场）
-│
-├── scripts/                            # 【5. 运维部署脚本层】GPU 节点环境与权重初始化
-├── tests/                              # 自动化单元测试（13/13）
-└── outputs/                            # 【6. 派生输出层】索引、编译清单、规划对比、任务队列日志、视频成片
-    ├── index/                          # chunks.jsonl（351 块）、extended_chunks.jsonl、kg.sqlite
-    ├── manifests/                      # 下游 CausVid 多镜头路由协议包（*_manifest.json + *_prompts.txt）
-    ├── plan_comparisons/               # No-RAG vs RAG 同场规划对比报告（.json + .md）
-    ├── task_queue/                     # 持久化任务队列 tasks.json 与审计日志 logs/<id>.log（默认忽略）
-    └── videos/                         # 渲染成片、关键帧拼图与自动生成的实验对照 README（默认忽略大视频）
+├── web/                                # 【科研工作台前端】React 19 + TypeScript + Tailwind + Vite
+├── scripts/                            # GPU 节点环境与模型权重初始化脚本
+├── tests/                              # 自动化单元测试
+└── outputs/                            # 【派生输出层】索引、编译清单、对比报告与视频成片
 ```
 
 ---
@@ -158,64 +134,45 @@ HeritageFlow/
 ```bash
 cd HeritageFlow
 cp .env.example .env
-# 如需启用 DeepSeek 动态规划与单件 LLM 入库，在 .env 中填入 DEEPSEEK_API_KEY
-# 未配置 API Key 时，离线确定性规划、混合检索、知识库浏览与评测均可零依赖运行
+# 如需启用 DeepSeek 动态规划，在 .env 中填入 DEEPSEEK_API_KEY
+# 未配置 API Key 时，离线确定性规划、混合检索与基础校验均可零依赖运行
 ```
 
-### 2. 启动 Web 科研工作台（推荐）
+### 2. 常用 CLI 命令
 
 ```bash
-# 首次或修改前端后打包静态资源
-cd web && npm install && npm run build && cd ..
+# ① 运行基础校验与单元测试
+python3 -m unittest discover -s tests
+python3 -m src.kb.validate_kb --strict-authentic-images
+python3 -m src.evaluation.evaluator
 
-# 启动零依赖后端 API + 托管静态前端 + 持久化任务队列
-python3 -m src.api.server --host 127.0.0.1 --port 8000
-# 浏览器打开 http://127.0.0.1:8000
-```
+# ② Dry-Run 演练（仅走检索、规划与分镜协议编译，不占用 GPU）
+python3 run_demo.py --query "唐代鎏金舞马衔杯纹银壶" --mode ours --dry-run
 
-### 3. 高频 CLI 命令
-
-```bash
-# ① 一键端到端多镜头视频生成（自动规划 -> SSH 调度空闲 3090 -> 拉回成片与关键帧拼图）
-python3 run_demo.py --query "唐代鎏金舞马衔杯纹银壶" --mode ours
-
-# ② 跑完整四路受控消融（01_no_rag / 02_no_routing / 03_no_ref / 04_ours）
-python3 run_demo.py --query "唐代鎏金舞马衔杯纹银壶" --mode ablation
-
-# ③ Dry-Run 演练（仅走检索、规划与协议编译，不占用 GPU）
-python3 run_demo.py --query "秦始皇陵跪射武士俑" --mode ours --dry-run
-
-# ④ 零消耗直接查看两套提示词（No-RAG vs RAG）的逐镜差距
-python3 -m src.planner --show-diff
+# ③ 查看 No-RAG vs RAG 规划对比
 python3 -m src.planner "唐代鎏金舞马衔杯纹银壶" --show-diff
 
-# ⑤ 同场生成新文物的 No-RAG vs RAG 规划对比报告
-python3 -m src.planner "北宋汝窑天青釉弦纹樽" --compare-no-rag
-
-# ⑥ 知识库严格真品图校验、重建索引、定量评测与单元测试
-python3 -m src.kb.validate_kb --strict-authentic-images
-python3 -m src.kb.build_index
-python3 -m src.evaluation.evaluator
-python3 -m unittest discover -s tests
+# ④ 任意镜绑定多视角/局部参考图生成（支持 1..N / first / last / :pad / :crop）
+python3 run_demo.py \
+  --query "唐代鎏金舞马衔杯纹银壶" \
+  --shot-ref 1=/path/to/ewer_full_clean.jpg:pad \
+  --shot-ref 4=/path/to/ewer_dancing_horse_detail.jpg:crop \
+  --save-shot-clips
 ```
 
-### 4. 任意镜挂载参考图与长视频扩展
+### 3. 启动本地 Web 工作台（可选）
 
 ```bash
-# 为任意镜号绑定/禁用本地参考图（支持 1..N / first / last / :pad / :crop），支持 --num-shots 生成 6~8 镜长视频
-python3 run_demo.py \
-  --query "请为唐三彩载乐骆驼俑设计6镜头丝路音乐纪录片" \
-  --num-shots 6 \
-  --shot-ref 1=/path/to/camel_full.jpg:pad \
-  --shot-ref 3=/path/to/camel_detail.jpg:crop \
-  --shot-ref last=none \
-  --save-shot-clips
+cd web && npm install && npm run build && cd ..
+python3 -m src.api.server --host 127.0.0.1 --port 8000
+# 浏览器打开 http://127.0.0.1:8000
 ```
 
 ---
 
 ## 迭代里程碑（Changelog）
 
-- **2026-12-04（V4.2）**：新增**持久化 FIFO 任务队列与落盘审计日志**（全局顶部 `TaskQueueBar`，抗刷新/断网、支持取消与重试）；新增 **Tier-3 3,000 条资料库前端浏览与 Tier-3 → Tier-2 → Tier-1 逐级晋升**；升级权威出处跳转至真实馆藏详情子页（`source_urls.py`）；新增 `python3 -m src.planner --show-diff` 提示词差距终端速览。
-- **2026-12-03（V4.0）**：核心知识库扩建至 **60 件（12 Gold + 48 Silver）**，并引入 **3,000 条 Tier-3 公开语料**完成四档规模 RAG 压力消融；上线 **V4 两层继承 `configs/shot_specs/`**（8 大品类原型 + 4 件核心精调）；推出零依赖 Thin HTTP API 与 React 科研工作台。
-- **2026-12-01（V3.0）**：确立 `HeritageFlow` 五层架构，打通 `CausVid (Wan2.1-1.3B)` 内核级 KV-Cache 场景边界路由与 3D VAE 真品图首尾重锚定，完成鎏金舞马衔杯纹银壶四路受控消融成片验证。
+- **2026-12-09（V5 方向重构）**：明确研究主线收拢为**“知识库（Neo4j 多模态证据图谱）→ 多模态（分镜视觉/音频约束）→ 多镜头（身份一致与讲画对齐 + VLM 核验）”**；将底座否定词/KV-Cache 适配降级为工程实现基础；完成早期基线成片逐帧问题定位，进入银壶最小单变量验证闭环。
+- **2026-12-04（V4.2）**：完善本地工作台持久化 FIFO 任务队列、权威馆藏详情子页规范化与 `--show-diff` 对比工具。
+- **2026-12-03（V4.0）**：完成 60 件核心文物档案真品图核验、混合检索与规划层基础评测、Web 工作台原型。
+- **2026-12-01（V3.0）**：打通单卡 3090 `CausVid (Wan2.1-1.3B)` 多镜头生成与任意镜参考图潜空间锚定基础引擎。
