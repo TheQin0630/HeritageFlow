@@ -1,6 +1,22 @@
-# HeritageFlow：知识增强的文物叙事视频生成核心框架
+<p align="center">
+  <img src="docs/images/heritageflow_banner.jpg" width="100%" alt="HeritageFlow: Knowledge-Enhanced Narrative Video Generation for Cultural Artifacts" />
+</p>
 
-> 本科毕业设计 **《知识增强的文物叙事视频生成算法设计与实现》**（*Design and Implementation of a Knowledge-Enhanced Narrative Video Generation Algorithm for Cultural Artifacts*）核心算法框架与科研工作台。
+<h1 align="center">HeritageFlow：知识增强的文物叙事视频生成核心框架</h1>
+
+<p align="center">
+  <em>Design and Implementation of a Knowledge-Enhanced Narrative Video Generation Algorithm for Cultural Artifacts</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-1E40AF?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Web_Workbench-React_19_%2B_TS-0F766E?style=flat-square&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Video_Engine-CausVid_(Wan2.1--1.3B)-B45309?style=flat-square" alt="CausVid" />
+  <img src="https://img.shields.io/badge/Artifact_KB-60_Core_%2B_3%2C000_Tier3-9B2226?style=flat-square" alt="KB" />
+  <img src="https://img.shields.io/badge/Hybrid_RAG-Recall%401_100%25_%7C_OOK_100%25-15803D?style=flat-square" alt="RAG" />
+</p>
+
+> 本科毕业设计 **《知识增强的文物叙事视频生成算法设计与实现》** 核心算法框架与科研工作台。
 
 **HeritageFlow**（Heritage 文化遗产知识流 + Flow 扩散生成与 KV-Cache 调度流）面向历史文物多镜头叙事视频生成任务，构建了从**权威博物馆知识库与混合检索（RAG）**、**纯正向多镜头叙事协议编译**、**CausVid 内核级 KV-Cache 场景路由与 3D VAE 真品图锚定渲染**，到**持久化任务队列与四路受控消融评测**的完整端到端闭环。
 
@@ -18,79 +34,19 @@
 
 ---
 
-## 系统总体架构图
+## 系统总体架构与核心机制
 
-```mermaid
-flowchart TB
-    subgraph L1["1. 交互与持久调度层 (Web Workbench & CLI)"]
-        direction LR
-        UI["React + TS 科研工作台\n(规划台 · 知识库图谱 · 消融剧场)"]
-        CLI["统一 CLI 入口\nrun_demo.py / src.planner"]
-        API["Zero-Dep Thin HTTP API\nsrc/api/server.py"]
-        Q["持久化 FIFO 任务队列与审计日志\noutputs/task_queue/ (防刷新/防断网/防GPU冲突)"]
-        UI <--> API
-        API <--> Q
-        CLI --> Q
-    end
-
-    subgraph L2["2. 分层知识库与混合检索层 (src/kb)"]
-        direction LR
-        KB["核心知识库 60 件\n(Tier-1 Gold 12 · Tier-2 Silver 48)\n58/60 博物馆真品图 · 416 条轻 KG 三元组"]
-        T3["Tier-3 扩展资料库 3,000 条\n(台北故宫 Open Data + CiQi-VQA)\n仅检索参考与消融 · 支持逐级晋升"]
-        RET["Hybrid Retriever (BM25 + Dense + RRF)\n+ Out-of-KB 拒识防幻觉门控"]
-        KB --> RET
-        T3 -. "多规模消融 / 晋升入库" .-> KB
-    end
-
-    subgraph L3["3. 知识增强叙事规划与 V4 协议编译层 (src/planner)"]
-        direction LR
-        SPEC["V4 两层继承镜头规格\n8 大器物原型 + 单件精调 Spec"]
-        PLAN["统一叙事规划器\nDeepSeek 动态规划 / 离线确定性编译"]
-        COMP["纯正向提示词与路由协议编译器\n剥离否定词 · 绑定真品参考图 · 溯源 citation"]
-        SPEC --> PLAN --> COMP
-    end
-
-    subgraph L4["4. CausVid 内核级多镜头生成引擎 (src/engine · RTX 3090)"]
-        direction LR
-        VAE["3D VAE 真品参考图编码\ninit_from_reference / reanchor_reference"]
-        KV["KV-Cache 场景边界路由器\nkeep_kv_cache (同景) / reset_kv_cache (硬切)"]
-        DIT["CausVid Wan2.1-1.3B 流式自回归 DiT\n多镜头无缝合成 + 关键帧拼图"]
-        VAE --> DIT
-        KV --> DIT
-    end
-
-    subgraph L5["5. 自动化消融与定量评测层 (src/evaluation)"]
-        direction LR
-        EVAL1["检索与 OOK 门控基准\nRecall@1 · Aspect-Hit@3 · MRR@5"]
-        EVAL2["规划层同场消融\nNo-RAG vs RAG (--compare-no-rag / --show-diff)"]
-        EVAL3["视频层四路受控消融对比\n01_no_rag · 02_no_routing · 03_no_ref · 04_ours"]
-    end
-
-    Q --> RET
-    RET --> PLAN
-    COMP -->|"outputs/manifests/*_causvid_manifest.json"| KV
-    COMP -->|"data/reference_images/<id>/"| VAE
-    DIT -->|"outputs/videos/*.mp4 + *_sheet.jpg"| EVAL3
-    RET --> EVAL1
-    COMP --> EVAL2
-    EVAL3 -->|"HTTP Range 同步四路对比播放"| UI
-```
+<p align="center">
+  <img src="docs/images/heritageflow_architecture.png" width="100%" alt="HeritageFlow Architecture, Tiered KB Flow, and CausVid KV-Cache Routing" />
+</p>
 
 ---
 
-## 三层知识库定位与逐级晋升流
+## 视频生成与消融成果展示（Visual Showcase）
 
-系统将文物资料按精编程度划分为三层，严格隔离 **“大语料检索参考”** 与 **“视频生成真值库”**，并内置 **OOK（Out-of-KB）保留评测集防污染守卫**：
-
-```mermaid
-flowchart LR
-    T3["Tier-3 · Bronze 扩展资料库\n(3,000 条公开编目语料)\n仅用于大语料检索与消融，不直接生成视频"]
-    T2["Tier-2 · Silver 核心馆藏\n(48 件结构化文物档案)\n含英文视觉锚点、防穿帮红线、分镜与轻图谱"]
-    T1["Tier-1 · Gold 精编标杆\n(12 件核心国宝)\n博物馆真品参考图 + 精调 V4 镜头规格"]
-
-    T3 -->|"OOK 防污染校验 + LLM 精编 / 结构化升级\nPOST /api/kb/promote (tier3_to_tier2)"| T2
-    T2 -->|"真品图与分镜就绪校验 + 人工确认晋升\nPOST /api/kb/promote (tier2_to_tier1)"| T1
-```
+<p align="center">
+  <img src="docs/images/heritageflow_results_showcase.jpg" width="100%" alt="HeritageFlow 4-Way Controlled Ablation and Cross-Dynasty Generalization Showcase" />
+</p>
 
 ---
 
