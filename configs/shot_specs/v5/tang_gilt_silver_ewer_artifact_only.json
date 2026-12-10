@@ -1,0 +1,147 @@
+{
+  "contract_version": "v5_artifact_only_3shot",
+  "artifact_id": "tang_gilt_silver_ewer",
+  "description": "银壶实物三镜头最小契约：仅介绍器型全貌、壶腹鎏金舞马衔杯纹饰与整体工艺回顾，禁用历史情境复原，且不含 CausVid/KV-Cache 等引擎私有字段。",
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "artifact_overview",
+      "narrative_goal_zh": "建立银壶整体器型与材质认知：仿游牧民族皮囊壶扁圆竖口造型、纯银胎体与局部鎏金结构。",
+      "target_part_or_motif": "full_leather_pouch_body_and_handle",
+      "target_region_id": "ewer_full_clean",
+      "requires_local_region_evidence": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "medium_full",
+      "camera_motion_en": "slow steady dolly-in toward the upright silver ewer on a dark museum pedestal",
+      "narration_zh": "这件唐代鎏金舞马衔杯纹银壶出土于西安何家村窖藏，通高约十四点八厘米，仿北方游牧民族皮囊壶造型，以纯银锤揲成型，仅在提梁、莲瓣盖与壶腹纹饰处施以鎏金。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "保持仿皮囊式扁圆竖口轮廓与浅圈足比例",
+        "保持主体为哑光纯银胎体，仅提梁、盖沿与舞马局部鎏金",
+        "保留盖顶细银链连接弓形提梁的结构"
+      ],
+      "verification_checks": [
+        "器型是否为皮囊壶扁圆竖口而非现代茶壶/花瓶",
+        "银胎与局部鎏金材质对比是否准确",
+        "画面是否无博物馆水印与异常白边"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "ewer_claim_shape_material",
+          "claim_text_zh": "高14.8厘米、重549克，仿游牧民族皮囊壶造型，纯银锤揲成型，提梁、覆莲瓣壶盖及舞马纹饰局部鎏金，盖顶以细银链连于提梁。",
+          "source_id": "sxhm_ewer",
+          "passage_id": "ewer_p1",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "full_leather_pouch_body_and_handle",
+          "region_id": "ewer_full_clean",
+          "graph_path": [
+            "Artifact:tang_gilt_silver_ewer",
+            "HAS_PART->Part:leather_pouch_body",
+            "SUPPORTED_BY->Source:sxhm_ewer#ewer_p1"
+          ]
+        },
+        {
+          "claim_id": "ewer_claim_excavation",
+          "claim_text_zh": "1970年10月出土于西安南郊何家村唐代窖藏，现藏陕西历史博物馆。",
+          "source_id": "hejiacun_report",
+          "passage_id": "ewer_p3",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "full_leather_pouch_body_and_handle",
+          "graph_path": [
+            "Artifact:tang_gilt_silver_ewer",
+            "SUPPORTED_BY->Source:hejiacun_report#ewer_p3"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "motif_detail_closeup",
+      "narrative_goal_zh": "聚焦壶腹模压捶揲的鎏金舞马衔杯纹饰，清晰呈现骏马奋首鼓尾、颈系飘带、屈膝口衔酒杯的细部形态与唐代千秋节典故关联。",
+      "target_part_or_motif": "gilt_dancing_horse_cup_relief",
+      "target_region_id": "ewer_belly_dancing_horse_crop",
+      "requires_local_region_evidence": true,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "macro_closeup",
+      "camera_motion_en": "very gentle micro-pan across the embossed gilded dancing horse relief under soft side lighting",
+      "narration_zh": "视线拉近壶腹中央，工匠以模压捶揲技法浮雕出一匹鎏金舞马：骏马奋首鼓尾、颈系飘带、屈膝起舞，口中稳稳衔着一只酒杯，印证了文献中盛唐千秋节舞马衔杯祝寿的宫廷绝艺。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "画面中心必须清晰可见鎏金舞马浮雕与口衔酒杯结构",
+        "浮雕底面仍保持哑光纯银质感，不可整面镀金",
+        "严禁将整壶白底图直接冒充局部纹饰特写"
+      ],
+      "verification_checks": [
+        "非参考前缀帧中舞马轮廓与衔杯动作是否仍可辨识",
+        "特写镜头是否对应舞马讲解时段（讲画一致）",
+        "是否存在因整图复用导致的白边或纹饰糊化"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "ewer_claim_dancing_horse_relief",
+          "claim_text_zh": "壶腹两面各捶揲出一匹奋首鼓尾、屈膝起舞、口衔酒杯的鎏金舞马，颈系飘带。",
+          "source_id": "sxhm_ewer",
+          "passage_id": "ewer_p1",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "gilt_dancing_horse_cup_relief",
+          "region_id": "ewer_belly_dancing_horse_crop",
+          "graph_path": [
+            "Artifact:tang_gilt_silver_ewer",
+            "HAS_MOTIF->Motif:gilt_dancing_horse_cup_relief",
+            "DEPICTED_IN->Region:ewer_belly_dancing_horse_crop",
+            "SUPPORTED_BY->Source:sxhm_ewer#ewer_p1"
+          ]
+        },
+        {
+          "claim_id": "ewer_claim_qianqiu_text_reference",
+          "claim_text_zh": "《明皇杂录》与张说《舞马词》记载唐玄宗千秋节舞马“屈膝衔杯赴节”，作为该纹饰文化含义的文献依据（仅作旁白解说，不做画面复原）。",
+          "source_id": "minghuang_zalu",
+          "passage_id": "ewer_p2",
+          "evidence_boundary": "historical_context_record",
+          "target_part_or_motif": "gilt_dancing_horse_cup_relief",
+          "graph_path": [
+            "Motif:gilt_dancing_horse_cup_relief",
+            "SUPPORTED_BY->Source:minghuang_zalu#ewer_p2"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "artifact_holistic_recap",
+      "narrative_goal_zh": "从局部纹饰回到银壶完整器身，总结其胡汉融合形制与唐代金银器工艺价值，并验证与第一镜的跨镜头身份一致性。",
+      "target_part_or_motif": "full_ewer_identity_recap",
+      "target_region_id": "ewer_full_clean",
+      "requires_local_region_evidence": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "medium_full",
+      "camera_motion_en": "slow steady pull-back revealing the full upright gilt silver ewer in consistent dark museum lighting",
+      "narration_zh": "回到整器观之，北方皮囊壶的游牧形制与中原锤揲鎏金工艺融为一体，使这件银壶成为盛唐多元文化交融与宫廷礼乐文明的珍贵实物见证。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "跨镜头身份须与 Shot 1 保持同一件银壶的器型、比例、提梁与舞马位置",
+        "保持与 Shot 1 一致的暗底展柜光影，避免跳变白底"
+      ],
+      "verification_checks": [
+        "Shot 3 与 Shot 1 是否保持同一件银壶的身份一致性",
+        "整体比例、提梁与细银链是否未发生漂移",
+        "画面是否保持实物记录边界、未混入历史情境人物"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "ewer_claim_cultural_value",
+          "claim_text_zh": "兼具胡汉融合皮囊壶形制与唐代宫廷礼乐实证价值，被列入中国首批禁止出国（境）展览文物。",
+          "source_id": "hejiacun_report",
+          "passage_id": "ewer_p3",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "full_ewer_identity_recap",
+          "region_id": "ewer_full_clean",
+          "graph_path": [
+            "Artifact:tang_gilt_silver_ewer",
+            "SUPPORTED_BY->Source:hejiacun_report#ewer_p3"
+          ]
+        }
+      ]
+    }
+  ]
+}

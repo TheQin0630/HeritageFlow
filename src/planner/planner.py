@@ -759,8 +759,7 @@ def compile_raw_shots(
 ) -> list[dict[str, Any]]:
     """Compile raw shot dicts (from LLM or offline spec/KB) into routed CausVid-ready shot records."""
     negative_prompt_en = build_audit_negative_tags(artifact)
-    valid_source_ids = {s["source_id"] for s in artifact.get("sources", [])}
-    default_source_id = next(iter(valid_source_ids), "kb_record")
+    valid_source_ids = {s["source_id"] for s in artifact.get("sources", []) if s.get("source_id")}
     ref_pool = discover_reference_images(artifact["artifact_id"], spec=spec)
     shot_named_refs = _index_shot_named_refs(ref_pool)
     archetype = load_category_archetype(
@@ -884,10 +883,38 @@ def compile_raw_shots(
             artifact, shot_copy, idx, transition_type, reference_anchor_required=ref_anchor
         )
 
-        raw_cites = shot_copy.get("evidence_source_ids") or shot_copy.get("evidence_citation") or []
-        if isinstance(raw_cites, str):
-            raw_cites = [raw_cites]
-        clean_cites = [cid for cid in raw_cites if cid in valid_source_ids] or [default_source_id]
+        raw_cites_input = shot_copy.get("evidence_source_ids")
+        if raw_cites_input is None:
+            raw_cites_input = shot_copy.get("evidence_citation")
+        if isinstance(raw_cites_input, str):
+            raw_cites = [raw_cites_input.strip()] if raw_cites_input.strip() else []
+        elif isinstance(raw_cites_input, list):
+            raw_cites = [str(cid).strip() for cid in raw_cites_input if str(cid).strip()]
+        else:
+            raw_cites = []
+
+        # Deduplicate while preserving order; NEVER backfill missing/invalid citations with a default source.
+        seen_raw: set[str] = set()
+        dedup_raw_cites: list[str] = []
+        for cid in raw_cites:
+            if cid not in seen_raw:
+                seen_raw.add(cid)
+                dedup_raw_cites.append(cid)
+
+        resolved_cites = [cid for cid in dedup_raw_cites if cid in valid_source_ids]
+        invalid_cites = [cid for cid in dedup_raw_cites if cid not in valid_source_ids]
+        if not dedup_raw_cites:
+            citation_status = "missing"
+            citation_issue: str | None = "No evidence_source_ids provided for this shot."
+        elif resolved_cites and not invalid_cites:
+            citation_status = "resolved"
+            citation_issue = None
+        elif resolved_cites and invalid_cites:
+            citation_status = "partial"
+            citation_issue = f"Unresolved source IDs: {', '.join(invalid_cites)}"
+        else:
+            citation_status = "invalid"
+            citation_issue = f"All provided source IDs are invalid: {', '.join(invalid_cites)}"
 
         compiled.append(
             {
@@ -901,7 +928,11 @@ def compile_raw_shots(
                 "primary_motion_en": shot_copy.get("primary_motion") or shot_copy.get("motion_en", ""),
                 "visual_anchor_en": artifact["visual_prompt_en"],
                 "negative_constraints": artifact["negative_constraints"],
-                "evidence_source_ids": clean_cites,
+                "evidence_source_ids": resolved_cites,
+                "raw_evidence_source_ids": dedup_raw_cites,
+                "invalid_evidence_source_ids": invalid_cites,
+                "citation_status": citation_status,
+                "citation_issue": citation_issue,
                 "transition_type": transition_type,
                 "kv_cache_policy": kv_cache_policy,
                 "routing_reason": routing_reason,

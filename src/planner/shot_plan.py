@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Engine-agnostic ShotPlan contract and deterministic 3-shot silver ewer planner (T2)."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
+
+from src.kb.evidence import (
+    EvidenceBundle,
+    load_valid_passage_ids,
+    load_valid_source_ids,
+)
+from src.paths import ARTIFACTS_DIR, SHOT_SPECS_DIR
+
+ENGINE_PRIVATE_FIELDS = frozenset(
+    {"kv_cache_policy", "kv_carry_policy_override", "num_latent_frames", "chunk_count"}
+)
+
+SILVER_EWER_V5_SPEC_PATH = SHOT_SPECS_DIR / "v5" / "tang_gilt_silver_ewer_artifact_only.json"
+
+
+@dataclass(frozen=True)
+class PlanningConstraints:
+    """Explicit user constraints parsed or passed to the V5 narrative planner."""
+
+    num_shots: int = 3
+    allow_historical_reconstruction: bool = False
+    focus_motifs: list[str] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class ShotPlan:
+    """Engine-agnostic semantic shot specification (free of CausVid/KV-cache parameters)."""
+
+    shot_id: int
+    shot_role: str
+    narrative_goal_zh: str
+    target_part_or_motif: str
+    target_claim_ids: list[str]
+    evidence_bundles: list[EvidenceBundle]
+    shot_scale: str
+    camera_motion_en: str
+    narration_zh: str
+    duration_sec: float
+    identity_constraints: list[str]
+    verification_checks: list[str]
+    target_region_id: str | None = None
+    requires_local_region_evidence: bool = False
+    evidence_status: str = "ready"
+    missing_evidence_reason: str | None = None
+    evidence_boundary: str = "direct_artifact_fact"
+
+    def to_dict(self) -> dict[str, Any]:
+        data = asdict(self)
+        data["evidence_bundles"] = [eb.to_dict() for eb in self.evidence_bundles]
+        return data
+
+
+@dataclass(frozen=True)
+class NarrativePlanV5:
+    """Top-level V5 engine-agnostic narrative plan."""
+
+    contract_version: str
+    artifact_id: str
+    user_request: str
+    constraints: PlanningConstraints
+    shots: list[ShotPlan]
+    unresolved_requirements: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "contract_version": self.contract_version,
+            "artifact_id": self.artifact_id,
+            "user_request": self.user_request,
+            "constraints": asdict(self.constraints),
+            "shots": [s.to_dict() for s in self.shots],
+            "unresolved_requirements": list(self.unresolved_requirements),
+        }
+
+
+def parse_planning_constraints(
+    user_request: str,
+    num_shots: int | None = None,
+    allow_historical_reconstruction: bool | None = None,
+) -> PlanningConstraints:
+    """Parse explicit shot count and historical-reconstruction constraints from user text."""
+    text = user_request.strip()
+    parsed_shots = num_shots
+    if parsed_shots is None:
+        m = re.search(r"(\d+)\s*(?:个)?镜(?:头)?", text)
+        if m:
+            parsed_shots = int(m.group(1))
+        elif "三镜" in text or "三个镜头" in text:
+            parsed_shots = 3
+        elif "四镜" in text or "四个镜头" in text:
+            parsed_shots = 4
+        else:
+            parsed_shots = 3
+
+    if allow_historical_reconstruction is None:
+        forbid_markers = (
+            "不要历史复原",
+            "不做历史复原",
+            "只介绍实物",
+            "仅介绍实物",
+            "不要宫廷",
+            "no historical reconstruction",
+            "artifact only",
+        )
+        allow_hist = not any(marker in text.lower() or marker in text for marker in forbid_markers)
+    else:
+        allow_hist = bool(allow_historical_reconstruction)
+
+    motifs: list[str] = []
+    if "舞马" in text or "dancing horse" in text.lower():
+        motifs.append("gilt_dancing_horse_cup_relief")
+    if "提梁" in text or "银链" in text:
+        motifs.append("arched_handle_and_silver_chain")
+
+    return PlanningConstraints(
+        num_shots=parsed_shots,
+        allow_historical_reconstruction=allow_hist,
+        focus_motifs=motifs,
+    )
+
+
+def build_artifact_only_three_shot_plan(
+    user_request: str,
+    artifact_id: str = "tang_gilt_silver_ewer",
+    constraints: PlanningConstraints | None = None,
+    available_region_ids: set[str] | None = None,
+    spec_path: Path | None = None,
+) -> NarrativePlanV5:
+    """Build a strict, offline, engine-agnostic 3-shot artifact-only plan for the Tang silver ewer.
+
+    Raises ValueError if the requested constraints cannot be satisfied by this contract
+    (never silently falls back to the legacy 4-shot palace reconstruction template).
+    """
+    eff_constraints = constraints or parse_planning_constraints(user_request)
+    if artifact_id != "tang_gilt_silver_ewer":
+        raise ValueError(
+            f"V5 artifact-only 3-shot contract currently supports 'tang_gilt_silver_ewer', got '{artifact_id}'."
+        )
+    if eff_constraints.num_shots != 3:
+        raise ValueError(
+            f"Requested num_shots={eff_constraints.num_shots}, but V5 silver ewer contract strictly requires 3 shots."
+        )
+    if eff_constraints.allow_historical_reconstruction:
+        raise ValueError(
+            "V5 silver ewer minimal contract forbids historical reconstruction; set allow_historical_reconstruction=False."
+        )
+
+    art_path = ARTIFACTS_DIR / f"{artifact_id}.json"
+    if not art_path.exists():
+        raise FileNotFoundError(f"Artifact JSON not found: {art_path}")
+    artifact = json.loads(art_path.read_text(encoding="utf-8"))
+    valid_source_ids = load_valid_source_ids(artifact)
+    valid_passage_ids = load_valid_passage_ids(artifact)
+
+    cfg_path = spec_path or SILVER_EWER_V5_SPEC_PATH
+    if not cfg_path.exists():
+        raise FileNotFoundError(f"V5 shot spec contract not found: {cfg_path}")
+    spec = json.loads(cfg_path.read_text(encoding="utf-8"))
+    raw_shots = spec.get("shots") or []
+    if len(raw_shots) != 3:
+        raise ValueError(f"Spec {cfg_path.name} must define exactly 3 shots, found {len(raw_shots)}.")
+
+    region_set = set(available_region_ids or set())
+    shots: list[ShotPlan] = []
+    unresolved_requirements: list[str] = []
+
+    for raw in raw_shots:
+        leaked = ENGINE_PRIVATE_FIELDS.intersection(raw.keys())
+        if leaked:
+            raise ValueError(f"Engine-private fields must not appear in V5 ShotPlan spec: {sorted(leaked)}")
+        if raw.get("evidence_boundary") == "speculative_reconstruction":
+            raise ValueError("Historical/speculative reconstruction shot is forbidden in artifact-only mode.")
+
+        bundles: list[EvidenceBundle] = []
+        for eb_raw in raw.get("evidence_bundles", []):
+            eb = EvidenceBundle(
+                artifact_id=artifact_id,
+                claim_id=str(eb_raw["claim_id"]),
+                claim_text_zh=str(eb_raw["claim_text_zh"]),
+                source_id=str(eb_raw["source_id"]),
+                passage_id=eb_raw.get("passage_id"),
+                evidence_boundary=str(eb_raw.get("evidence_boundary", "direct_artifact_fact")),
+                target_part_or_motif=eb_raw.get("target_part_or_motif"),
+                visual_asset_id=eb_raw.get("visual_asset_id"),
+                region_id=eb_raw.get("region_id"),
+                graph_path=list(eb_raw.get("graph_path") or []),
+                missing_evidence_reason=eb_raw.get("missing_evidence_reason"),
+            )
+            errs = eb.validate(valid_source_ids=valid_source_ids)
+            if eb.passage_id and valid_passage_ids and eb.passage_id not in valid_passage_ids:
+                errs.append(f"passage_id '{eb.passage_id}' not found in artifact source_passages")
+            if errs:
+                raise ValueError(f"Invalid EvidenceBundle {eb.claim_id}: {'; '.join(errs)}")
+            bundles.append(eb)
+
+        target_region_id = raw.get("target_region_id")
+        requires_local = bool(raw.get("requires_local_region_evidence", False))
+        if requires_local and (not target_region_id or target_region_id not in region_set):
+            ev_status = "missing_visual_evidence"
+            miss_reason = (
+                f"Shot {raw['shot_id']} requires annotated local visual region '{target_region_id}', "
+                "which is not yet registered; do NOT silently substitute a full-body image."
+            )
+            unresolved_requirements.append(miss_reason)
+        else:
+            ev_status = "ready"
+            miss_reason = None
+
+        shots.append(
+            ShotPlan(
+                shot_id=int(raw["shot_id"]),
+                shot_role=str(raw["shot_role"]),
+                narrative_goal_zh=str(raw["narrative_goal_zh"]),
+                target_part_or_motif=str(raw["target_part_or_motif"]),
+                target_claim_ids=[eb.claim_id for eb in bundles],
+                evidence_bundles=bundles,
+                target_region_id=target_region_id,
+                requires_local_region_evidence=requires_local,
+                shot_scale=str(raw["shot_scale"]),
+                camera_motion_en=str(raw["camera_motion_en"]),
+                narration_zh=str(raw["narration_zh"]),
+                duration_sec=float(raw["duration_sec"]),
+                identity_constraints=list(raw.get("identity_constraints") or []),
+                verification_checks=list(raw.get("verification_checks") or []),
+                evidence_status=ev_status,
+                missing_evidence_reason=miss_reason,
+                evidence_boundary=str(raw.get("evidence_boundary", "direct_artifact_fact")),
+            )
+        )
+
+    return NarrativePlanV5(
+        contract_version=str(spec.get("contract_version", "v5_artifact_only_3shot")),
+        artifact_id=artifact_id,
+        user_request=user_request,
+        constraints=eff_constraints,
+        shots=shots,
+        unresolved_requirements=unresolved_requirements,
+    )

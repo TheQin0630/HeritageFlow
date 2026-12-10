@@ -12,7 +12,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.kb.retriever import ArtifactHybridRetriever
-from src.paths import EVAL_QUERIES_PATH, OUT_OF_KB_EVAL_QUERIES_PATH, PLAN_COMPARISONS_DIR
+from src.paths import ARTIFACTS_DIR, EVAL_QUERIES_PATH, OUT_OF_KB_EVAL_QUERIES_PATH, PLAN_COMPARISONS_DIR
 from src.planner.planner import strip_negations
 
 
@@ -119,11 +119,44 @@ def audit_plan_comparisons() -> list[dict]:
         no_rag_shots = rec.get("no_rag", {}).get("shots", [])
         rag_shots = rec.get("rag", {}).get("shots", [])
 
-        def verified_citation_rate(shots: list[dict], key: str) -> float:
+        def _load_valid_source_ids(artifact_id: str, record: dict) -> set[str]:
+            sources = record.get("rag", {}).get("sources") or record.get("sources") or []
+            valid_ids = {s.get("source_id") for s in sources if isinstance(s, dict) and s.get("source_id")}
+            if not valid_ids:
+                ap = ARTIFACTS_DIR / f"{artifact_id}.json"
+                if ap.exists():
+                    art = json.loads(ap.read_text(encoding="utf-8"))
+                    valid_ids = {
+                        s.get("source_id")
+                        for s in art.get("metadata", {}).get("sources", [])
+                        if isinstance(s, dict) and s.get("source_id")
+                    }
+            return valid_ids
+
+        artifact_id = rec.get("artifact_id", jp.stem)
+        valid_source_ids = _load_valid_source_ids(artifact_id, rec)
+
+        def resolvable_citation_field_rate(shots: list[dict], key: str, check_valid: bool = False) -> tuple[float, int]:
             if not shots:
-                return 0.0
-            cited = sum(1 for s in shots if s.get(key))
-            return round(cited / len(shots), 4)
+                return 0.0, 0
+            resolved_cnt = 0
+            unresolved_cnt = 0
+            for s in shots:
+                raw_ids = s.get(key) or []
+                if isinstance(raw_ids, str):
+                    raw_ids = [raw_ids]
+                invalid_ids = s.get("invalid_evidence_source_ids") or []
+                if check_valid and valid_source_ids:
+                    valid_hits = [cid for cid in raw_ids if cid in valid_source_ids]
+                    has_bad = bool(invalid_ids) or any(cid not in valid_source_ids for cid in raw_ids)
+                else:
+                    valid_hits = [cid for cid in raw_ids if cid]
+                    has_bad = bool(invalid_ids)
+                if valid_hits and not has_bad:
+                    resolved_cnt += 1
+                else:
+                    unresolved_cnt += 1
+            return round(resolved_cnt / len(shots), 4), unresolved_cnt
 
         def avg_words(shots: list[dict]) -> float:
             if not shots:
@@ -139,13 +172,21 @@ def audit_plan_comparisons() -> list[dict]:
         fvi = rec.get("rag", {}).get("fact_vs_inference") or {}
         has_fact_split = bool(fvi.get("verified_facts") and fvi.get("reasonable_dramatization"))
         neg_tags = rec.get("rag", {}).get("audit_negative_tags_en", "")
+        no_rag_cite_rate, _ = resolvable_citation_field_rate(no_rag_shots, "verified_source_ids", check_valid=False)
+        rag_cite_rate, rag_unresolved_shots = resolvable_citation_field_rate(
+            rag_shots, "evidence_source_ids", check_valid=True
+        )
 
         rows.append(
             {
-                "artifact_id": rec.get("artifact_id", jp.stem),
+                "artifact_id": artifact_id,
                 "num_shots": len(rag_shots),
-                "no_rag_verified_cite": verified_citation_rate(no_rag_shots, "verified_source_ids"),
-                "rag_verified_cite": verified_citation_rate(rag_shots, "evidence_source_ids"),
+                "no_rag_verified_cite": no_rag_cite_rate,
+                "rag_verified_cite": rag_cite_rate,
+                "rag_resolved_citation_field_rate": rag_cite_rate,
+                "rag_unresolved_or_invalid_shots": rag_unresolved_shots,
+                "semantic_fact_verified": False,
+                "audit_note": "Checks source ID field presence/resolvability only; does NOT verify semantic entailment or video fidelity.",
                 "no_rag_avg_words": avg_words(no_rag_shots),
                 "rag_avg_words": avg_words(rag_shots),
                 "rag_positive_only": positive_only_rate(rag_shots),
@@ -201,13 +242,14 @@ def main() -> None:
 
     plan_audit = audit_plan_comparisons()
     if plan_audit:
-        print("\n=== Unified V3 Narrative Plan Comparison Audit (No-RAG vs RAG) ===")
-        print("| Artifact | Shots | No-RAG Verified Cite | RAG Verified Cite | No-RAG Words | RAG Words | Positive-Only | Fact Split | Neg Tags |")
-        print("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+        print("\n=== Plan Comparison Field Audit (Source-ID Resolvability Only; Not Semantic/Video Factuality) ===")
+        print("| Artifact | Shots | No-RAG Cite Field | RAG Resolved Source-ID | Unresolved Shots | No-RAG Words | RAG Words | Positive-Only | Fact Split | Neg Tags |")
+        print("| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for r in plan_audit:
             print(
                 f"| `{r['artifact_id']}` | {r['num_shots']} | {r['no_rag_verified_cite']:.0%} | "
-                f"{r['rag_verified_cite']:.0%} | {r['no_rag_avg_words']} | {r['rag_avg_words']} | "
+                f"{r['rag_resolved_citation_field_rate']:.0%} | {r['rag_unresolved_or_invalid_shots']} | "
+                f"{r['no_rag_avg_words']} | {r['rag_avg_words']} | "
                 f"{r['rag_positive_only']:.0%} | {'Yes' if r['fact_split'] else 'No'} | "
                 f"{'OK' if r['neg_tag_ok'] else 'Fail'} |"
             )
