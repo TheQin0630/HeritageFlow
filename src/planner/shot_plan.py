@@ -245,3 +245,93 @@ def build_artifact_only_three_shot_plan(
         shots=shots,
         unresolved_requirements=unresolved_requirements,
     )
+
+
+def build_silver_ewer_plan_from_neo4j(
+    user_request: str,
+    store: Any,
+    constraints: PlanningConstraints | None = None,
+    spec_path: Path | None = None,
+) -> NarrativePlanV5:
+    """T6: Build the 3-shot silver ewer ShotPlan by querying Neo4j for per-shot claims & visual regions.
+
+    Does NOT fall back to local JSON if Neo4j is unreachable (connection errors propagate explicitly).
+    Engine-private fields (e.g. kv_cache_policy) never enter the returned ShotPlan.
+    """
+    eff_constraints = constraints or parse_planning_constraints(user_request)
+    if eff_constraints.num_shots != 3:
+        raise ValueError(
+            f"Requested num_shots={eff_constraints.num_shots}, but V5 silver ewer contract strictly requires 3 shots."
+        )
+    if eff_constraints.allow_historical_reconstruction:
+        raise ValueError(
+            "V5 silver ewer minimal contract forbids historical reconstruction; set allow_historical_reconstruction=False."
+        )
+
+    cfg_path = spec_path or SILVER_EWER_V5_SPEC_PATH
+    spec = json.loads(cfg_path.read_text(encoding="utf-8"))
+    artifact_id = "tang_gilt_silver_ewer"
+    shots: list[ShotPlan] = []
+    unresolved_requirements: list[str] = []
+
+    for raw in spec.get("shots", []):
+        target_id = str(raw["target_part_or_motif"])
+        qres = store.query_evidence_for_target(artifact_id, target_id)
+
+        bundles: list[EvidenceBundle] = []
+        regions = qres.get("regions") or []
+        chosen_region_id = regions[0]["region_id"] if regions else None
+        chosen_asset_id = regions[0]["asset_id"] if regions else None
+
+        for c in qres.get("claims") or []:
+            bundles.append(
+                EvidenceBundle(
+                    artifact_id=artifact_id,
+                    claim_id=str(c["claim_id"]),
+                    claim_text_zh=str(c["claim_text_zh"]),
+                    source_id=str(c["source_id"]),
+                    passage_id=c.get("passage_id"),
+                    evidence_boundary=str(c.get("evidence_boundary", "direct_artifact_fact")),
+                    target_part_or_motif=target_id,
+                    visual_asset_id=chosen_asset_id,
+                    region_id=chosen_region_id,
+                    graph_path=list(qres.get("evidence_paths") or []),
+                )
+            )
+
+        ev_status = str(qres.get("evidence_status", "missing_evidence"))
+        miss_reason = qres.get("missing_evidence_reason")
+        if ev_status != "ready" and miss_reason:
+            unresolved_requirements.append(miss_reason)
+
+        shots.append(
+            ShotPlan(
+                shot_id=int(raw["shot_id"]),
+                shot_role=str(raw["shot_role"]),
+                narrative_goal_zh=str(raw["narrative_goal_zh"]),
+                target_part_or_motif=target_id,
+                target_claim_ids=[eb.claim_id for eb in bundles],
+                evidence_bundles=bundles,
+                target_region_id=chosen_region_id,
+                requires_local_region_evidence=bool(raw.get("requires_local_region_evidence", False)),
+                shot_scale=str(raw["shot_scale"]),
+                camera_motion_en=str(raw["camera_motion_en"]),
+                narration_zh=str(raw["narration_zh"]),
+                duration_sec=float(raw["duration_sec"]),
+                identity_constraints=list(raw.get("identity_constraints") or []),
+                verification_checks=list(raw.get("verification_checks") or []),
+                evidence_status=ev_status,
+                missing_evidence_reason=miss_reason,
+                evidence_boundary=str(raw.get("evidence_boundary", "direct_artifact_fact")),
+            )
+        )
+
+    return NarrativePlanV5(
+        contract_version="v5_neo4j_grounded_3shot",
+        artifact_id=artifact_id,
+        user_request=user_request,
+        constraints=eff_constraints,
+        shots=shots,
+        unresolved_requirements=unresolved_requirements,
+    )
+
