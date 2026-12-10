@@ -1,0 +1,19 @@
+{
+  "schema_version": "historical_context_provenance_v1",
+  "updated_at": "2026-12-10",
+  "assets": [
+    {
+      "asset_id": "context_tang_yongtai_court_ladies",
+      "filename": "tang_yongtai_court_ladies_pd.jpg",
+      "rel_path": "data/historical_context/tang_yongtai_court_ladies_pd.jpg",
+      "evidence_boundary": "historical_context_reference",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Court%20Ladies%20of%20the%20Tang.jpg",
+      "license": "Public domain / PD-Art",
+      "width": 1181,
+      "height": 1298,
+      "size_bytes": 1936520,
+      "sha256": "962cf89877b64ee213220696298b7156d5f34190b12e7acab3637a5d66014c31",
+      "scope_note": "永泰公主墓壁画《唐代宫女图》（706年），仅作唐代宫廷服饰与发型历史语境参考，非银壶本体或宴乐现场证据。"
+    }
+  ]
+}

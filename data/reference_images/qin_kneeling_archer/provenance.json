@@ -1,7 +1,7 @@
 {
   "artifact_id": "qin_kneeling_archer",
   "name_zh": "秦始皇陵跪射武士俑",
-  "updated_at": "2026-12-03T19:14:20",
+  "updated_at": "2026-12-10T16:42:00",
   "images": [
     {
       "filename": "authentic_01_wikimedia_commons.jpg",
@@ -36,6 +36,24 @@
       "sha256": "bed0588a02c2885bb56e1f29b193e9c5c15e2af2b3b2eed2947b00dad20f2770",
       "ai_marker_check": "passed",
       "fetched_at": "2026-12-03T19:14:20"
+    },
+    {
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Kneeling%20archer%20of%20the%20Terracotta%20Army.jpg",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kneeling%20archer%20of%20the%20Terracotta%20Army.jpg",
+      "title": "Kneeling archer of the Terracotta Army (Field Museum exhibition)",
+      "artist_or_institution": "Difference engine / Emperor Qinshihuang's Mausoleum Site Museum",
+      "license": "CC-BY-SA-4.0",
+      "width": 2000,
+      "height": 3000,
+      "visual_verification_note": "2026-12-10目视核验通过：正面身甲、肩甲、甲片连缀红彩残留与发髻清晰；背景有展厅观众，且个体编号待与既有两图进一步区分。",
+      "filename": "authentic_03_wikimedia_ccbysa_field_museum.jpg",
+      "rel_path": "data/reference_images/qin_kneeling_archer/authentic_03_wikimedia_ccbysa_field_museum.jpg",
+      "original_image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kneeling%20archer%20of%20the%20Terracotta%20Army.jpg",
+      "size_bytes": 1502395,
+      "sha256": "4636a30c28efe3673c037a9bc30449137743ecc3467e5a36095f146048b5982e",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-10T16:42:00"
     }
   ],
   "quarantined_ai_files": [],

@@ -1,0 +1,122 @@
+[
+  {
+    "artifact_id": "qin_kneeling_archer",
+    "part_or_motif_id": "body_armour",
+    "part_name_zh": "身甲与肩甲",
+    "claim_text_zh": "图录97号跪射俑有身甲和肩甲。",
+    "cultural_meaning_zh": "展示秦俑军事装备的雕塑细节。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "Te Papa — Terracotta Warriors，图录97号，印刷页114 / PDF第8页",
+    "source_url": "https://www.tepapa.govt.nz/assets/76067/1693184967-terracotta_warriors_look_inside.pdf",
+    "scope_note": "跪射俑事实优先绑定图录97号个体（馆藏002812）；不得自动套用到所有同型俑。"
+  },
+  {
+    "artifact_id": "qin_kneeling_archer",
+    "part_or_motif_id": "shoe_tread",
+    "part_name_zh": "鞋底纹路",
+    "claim_text_zh": "图录说明该俑鞋底刻画了细密纹路。",
+    "cultural_meaning_zh": "体现对日常服饰细节的写实表现；不把纹路直接解释为确定的缝制工法。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "Te Papa — Terracotta Warriors，图录97号，印刷页114 / PDF第8页",
+    "source_url": "https://www.tepapa.govt.nz/assets/76067/1693184967-terracotta_warriors_look_inside.pdf",
+    "scope_note": "跪射俑事实优先绑定图录97号个体（馆藏002812）；不得自动套用到所有同型俑。"
+  },
+  {
+    "artifact_id": "qin_kneeling_archer",
+    "part_or_motif_id": "hair_plaits",
+    "part_name_zh": "编发",
+    "claim_text_zh": "图录说明该俑具有独特的编辫发式。",
+    "cultural_meaning_zh": "可用于发髻局部叙事；不得推断所有跪射俑发型完全一致。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "Te Papa — Terracotta Warriors，图录97号，印刷页114 / PDF第8页",
+    "source_url": "https://www.tepapa.govt.nz/assets/76067/1693184967-terracotta_warriors_look_inside.pdf",
+    "scope_note": "跪射俑事实优先绑定图录97号个体（馆藏002812）；不得自动套用到所有同型俑。"
+  },
+  {
+    "artifact_id": "qin_kneeling_archer",
+    "part_or_motif_id": "armour_ribbons",
+    "part_name_zh": "甲片连缀带",
+    "claim_text_zh": "图录提及连接铠甲的带状细节。",
+    "cultural_meaning_zh": "把甲片与连接结构分别作为视觉核验对象。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "Te Papa — Terracotta Warriors，图录97号，印刷页114 / PDF第8页",
+    "source_url": "https://www.tepapa.govt.nz/assets/76067/1693184967-terracotta_warriors_look_inside.pdf",
+    "scope_note": "跪射俑事实优先绑定图录97号个体（馆藏002812）；不得自动套用到所有同型俑。"
+  },
+  {
+    "artifact_id": "qin_kneeling_archer",
+    "part_or_motif_id": "surviving_pigment",
+    "part_name_zh": "残留彩绘",
+    "claim_text_zh": "图录记录跪射俑保留彩绘，秦俑原有鲜明色彩。",
+    "cultural_meaning_zh": "说明灰陶现状不等于原始外观；具体色块须绑定该个体图像。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "Te Papa — Terracotta Warriors，图录97号，印刷页114 / PDF第8页",
+    "source_url": "https://www.tepapa.govt.nz/assets/76067/1693184967-terracotta_warriors_look_inside.pdf",
+    "scope_note": "跪射俑事实优先绑定图录97号个体（馆藏002812）；不得自动套用到所有同型俑。"
+  },
+  {
+    "artifact_id": "tang_sancai_camel_musicians",
+    "part_or_motif_id": "camel_base",
+    "part_name_zh": "骆驼与底座",
+    "claim_text_zh": "骆驼立于长方形底座，呈引颈长嘶形态。",
+    "cultural_meaning_zh": "为全貌镜头设定可核验的构图特征。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "陕西历史博物馆 — 唐三彩载乐骆驼俑",
+    "source_url": "https://www.sxhm.com/collections/detail/509.html",
+    "scope_note": "仅陕历博8人版。"
+  },
+  {
+    "artifact_id": "tang_sancai_camel_musicians",
+    "part_or_motif_id": "back_platform",
+    "part_name_zh": "驼背平台",
+    "claim_text_zh": "驼背驮架构成平台，其上铺有彩色毛毯。",
+    "cultural_meaning_zh": "区别器物本体形象与后续真人演绎。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "陕西历史博物馆 — 唐三彩载乐骆驼俑",
+    "source_url": "https://www.sxhm.com/collections/detail/509.html",
+    "scope_note": "仅陕历博8人版。"
+  },
+  {
+    "artifact_id": "tang_sancai_camel_musicians",
+    "part_or_motif_id": "seven_seated_men",
+    "part_name_zh": "七名男乐手",
+    "claim_text_zh": "七名男乐手面朝外盘腿坐，穿汉服并持不同乐器。",
+    "cultural_meaning_zh": "馆方据汉服与胡乐器讨论文化交流；不能由此证明某次真实巡演。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "陕西历史博物馆 — 唐三彩载乐骆驼俑",
+    "source_url": "https://www.sxhm.com/collections/detail/509.html",
+    "scope_note": "仅陕历博8人版。"
+  },
+  {
+    "artifact_id": "tang_sancai_camel_musicians",
+    "part_or_motif_id": "standing_singer",
+    "part_name_zh": "中央女歌者",
+    "claim_text_zh": "中央站立一名女子，馆方解释为正在歌唱。",
+    "cultural_meaning_zh": "不能无依据改成国博五人版或男性主唱。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "陕西历史博物馆 — 唐三彩载乐骆驼俑",
+    "source_url": "https://www.sxhm.com/collections/detail/509.html",
+    "scope_note": "仅陕历博8人版。"
+  },
+  {
+    "artifact_id": "tang_sancai_camel_musicians",
+    "part_or_motif_id": "singer_dress",
+    "part_name_zh": "女歌者服饰",
+    "claim_text_zh": "女歌者穿高束腰长裙，头上扬、右臂抬起。",
+    "cultural_meaning_zh": "可用于服饰和姿态核验，不推断她的具体身份。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "陕西历史博物馆 — 唐三彩载乐骆驼俑",
+    "source_url": "https://www.sxhm.com/collections/detail/509.html",
+    "scope_note": "仅陕历博8人版。"
+  }
+]

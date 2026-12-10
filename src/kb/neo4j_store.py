@@ -27,7 +27,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.kb.region_evidence import load_region_registry
-from src.paths import ARTIFACTS_DIR, EVIDENCE_ASSETS_DIR, EVIDENCE_CONFIGS_DIR, SHOT_SPECS_DIR
+from src.paths import ARTIFACTS_DIR, AUDIO_REGISTRY_PATH, EVIDENCE_ASSETS_DIR, EVIDENCE_CONFIGS_DIR, SHOT_SPECS_DIR
 
 try:
     from neo4j import GraphDatabase  # type: ignore
@@ -150,6 +150,7 @@ class Neo4jEvidenceStore:
             "CREATE CONSTRAINT region_id_uniq IF NOT EXISTS FOR (r:Region) REQUIRE r.region_id IS UNIQUE",
             "CREATE CONSTRAINT source_id_uniq IF NOT EXISTS FOR (s:Source) REQUIRE s.source_id IS UNIQUE",
             "CREATE CONSTRAINT passage_id_uniq IF NOT EXISTS FOR (p:Passage) REQUIRE p.passage_id IS UNIQUE",
+            "CREATE CONSTRAINT audio_id_uniq IF NOT EXISTS FOR (au:AudioAsset) REQUIRE au.audio_id IS UNIQUE",
         ]
         for stmt in ddl:
             self.run_cypher(stmt)
@@ -537,10 +538,168 @@ class Neo4jEvidenceStore:
             "evidence_paths": evidence_paths,
         }
 
+    def import_audio_assets(self, registry_path: Path | None = None) -> dict[str, int]:
+        """Idempotently import verified AudioAsset nodes and HAS_AUDIO edges into Neo4j."""
+        self.ensure_constraints()
+        reg_path = registry_path or AUDIO_REGISTRY_PATH
+        reg = json.loads(reg_path.read_text(encoding="utf-8"))
+        assets = reg.get("assets", [])
+
+        for a in assets:
+            self.run_cypher(
+                """
+                MERGE (au:AudioAsset {audio_id: $audio_id})
+                SET au.role = $role,
+                    au.rel_path = $rel_path,
+                    au.duration_sec = $duration_sec,
+                    au.sha256 = $sha256,
+                    au.license = $license,
+                    au.title = $title,
+                    au.text_zh = $text_zh,
+                    au.shot_id = $shot_id,
+                    au.voice_source = $voice_source,
+                    au.is_official_museum_voice = $is_official_museum_voice,
+                    au.historical_boundary_note = $historical_boundary_note,
+                    au.source_url = $source_url
+                """,
+                {
+                    "audio_id": a["audio_id"],
+                    "role": a["role"],
+                    "rel_path": a["rel_path"],
+                    "duration_sec": float(a["duration_sec"]),
+                    "sha256": a["sha256"],
+                    "license": a.get("license", ""),
+                    "title": a.get("title", a["audio_id"]),
+                    "text_zh": a.get("text_zh", ""),
+                    "shot_id": a.get("shot_id"),
+                    "voice_source": a.get("voice_source", ""),
+                    "is_official_museum_voice": bool(a.get("is_official_museum_voice", False)),
+                    "historical_boundary_note": a.get("historical_boundary_note", ""),
+                    "source_url": a.get("source_url") or a.get("source_basis_url", ""),
+                },
+            )
+            linked_artifacts: list[str] = []
+            if a.get("artifact_id"):
+                linked_artifacts.append(str(a["artifact_id"]))
+            for aid in a.get("suitable_artifacts") or []:
+                if str(aid) not in linked_artifacts:
+                    linked_artifacts.append(str(aid))
+            for aid in linked_artifacts:
+                self.run_cypher(
+                    """
+                    MERGE (art:Artifact {artifact_id: $artifact_id})
+                    WITH art
+                    MATCH (au:AudioAsset {audio_id: $audio_id})
+                    MERGE (art)-[:HAS_AUDIO]->(au)
+                    """,
+                    {"artifact_id": aid, "audio_id": a["audio_id"]},
+                )
+
+        rows = self.run_cypher(
+            """
+            MATCH (au:AudioAsset)
+            OPTIONAL MATCH (art:Artifact)-[r:HAS_AUDIO]->(au)
+            RETURN count(DISTINCT au) AS audio_assets, count(DISTINCT r) AS has_audio_edges
+            """
+        )
+        return {
+            "audio_assets": int(rows[0]["audio_assets"]),
+            "has_audio_edges": int(rows[0]["has_audio_edges"]),
+        }
+
+    def import_multimodal_part_claims(self, claims_path: Path | None = None) -> dict[str, int]:
+        """Idempotently import verified part-level claims for additional core artifacts (archer, camel)."""
+        self.ensure_constraints()
+        cpath = claims_path or (EVIDENCE_CONFIGS_DIR / "multimodal_part_claims.json")
+        claims = json.loads(cpath.read_text(encoding="utf-8"))
+
+        for idx, item in enumerate(claims, start=1):
+            aid = str(item["artifact_id"])
+            part_id = f"{aid}__{item['part_or_motif_id']}"
+            claim_id = f"{aid}__claim_{item['part_or_motif_id']}"
+            source_id = f"{aid}__src_{idx:02d}"
+            art_file = ARTIFACTS_DIR / f"{aid}.json"
+            art_name = aid
+            if art_file.exists():
+                art_name = json.loads(art_file.read_text(encoding="utf-8")).get("name_zh", aid)
+
+            self.run_cypher(
+                """
+                MERGE (a:Artifact {artifact_id: $artifact_id})
+                ON CREATE SET a.name_zh = $name_zh
+                MERGE (p:Part {part_id: $part_id})
+                SET p.name_zh = $part_name_zh,
+                    p.scope_note = $scope_note
+                MERGE (a)-[:HAS_PART]->(p)
+                MERGE (c:Claim {claim_id: $claim_id})
+                SET c.claim_text_zh = $claim_text_zh,
+                    c.cultural_meaning_zh = $cultural_meaning_zh,
+                    c.evidence_boundary = $evidence_boundary,
+                    c.cultural_meaning_boundary = $cultural_meaning_boundary,
+                    c.scope_note = $scope_note
+                MERGE (p)-[:HAS_CLAIM]->(c)
+                MERGE (s:Source {source_id: $source_id})
+                SET s.title = $source_title,
+                    s.url = $source_url
+                MERGE (c)-[:SUPPORTED_BY]->(s)
+                """,
+                {
+                    "artifact_id": aid,
+                    "name_zh": art_name,
+                    "part_id": part_id,
+                    "part_name_zh": item["part_name_zh"],
+                    "claim_id": claim_id,
+                    "claim_text_zh": item["claim_text_zh"],
+                    "cultural_meaning_zh": item["cultural_meaning_zh"],
+                    "evidence_boundary": item["evidence_boundary"],
+                    "cultural_meaning_boundary": item.get("cultural_meaning_boundary", ""),
+                    "scope_note": item.get("scope_note", ""),
+                    "source_id": source_id,
+                    "source_title": item["source_title"],
+                    "source_url": item["source_url"],
+                },
+            )
+
+        rows = self.run_cypher(
+            """
+            MATCH (a:Artifact)-[:HAS_PART]->(p:Part)-[:HAS_CLAIM]->(c:Claim)
+            WHERE a.artifact_id IN ['qin_kneeling_archer', 'tang_sancai_camel_musicians']
+            RETURN count(DISTINCT a) AS artifacts, count(DISTINCT p) AS parts, count(DISTINCT c) AS claims
+            """
+        )
+        return {
+            "artifacts": int(rows[0]["artifacts"]),
+            "parts": int(rows[0]["parts"]),
+            "claims": int(rows[0]["claims"]),
+        }
+
+    def query_audio_assets(self, artifact_id: str, role: str | None = None) -> list[dict[str, Any]]:
+        """Query AudioAssets bound to an artifact, optionally filtered by role ('narration' / 'bgm' / 'timbre_sample')."""
+        cypher = """
+            MATCH (a:Artifact {artifact_id: $artifact_id})-[:HAS_AUDIO]->(au:AudioAsset)
+            WHERE $role IS NULL OR au.role = $role
+            RETURN
+              au.audio_id AS audio_id,
+              au.role AS role,
+              au.shot_id AS shot_id,
+              au.rel_path AS rel_path,
+              au.duration_sec AS duration_sec,
+              au.license AS license,
+              au.text_zh AS text_zh,
+              au.voice_source AS voice_source,
+              au.is_official_museum_voice AS is_official_museum_voice,
+              au.historical_boundary_note AS historical_boundary_note,
+              au.sha256 AS sha256
+            ORDER BY coalesce(au.shot_id, 999), au.audio_id
+        """
+        return self.run_cypher(cypher, {"artifact_id": artifact_id, "role": role})
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="HeritageFlow V5 Neo4j evidence subgraph CLI")
     parser.add_argument("--import-silver-ewer", action="store_true", help="Idempotently import silver ewer subgraph")
+    parser.add_argument("--import-audio", action="store_true", help="Idempotently import verified AudioAssets")
+    parser.add_argument("--import-part-claims", action="store_true", help="Idempotently import archer/camel part claims")
     parser.add_argument("--query", type=str, default=None, help="Query evidence path for a part/motif")
     parser.add_argument("--artifact", type=str, default="tang_gilt_silver_ewer")
     args = parser.parse_args()
@@ -548,7 +707,13 @@ def main() -> None:
     with Neo4jEvidenceStore() as store:
         if args.import_silver_ewer:
             stats = store.import_silver_ewer_subgraph()
-            print(json.dumps({"imported": True, "stats": stats}, ensure_ascii=False, indent=2))
+            print(json.dumps({"imported_silver_ewer": True, "stats": stats}, ensure_ascii=False, indent=2))
+        if args.import_audio:
+            stats = store.import_audio_assets()
+            print(json.dumps({"imported_audio": True, "stats": stats}, ensure_ascii=False, indent=2))
+        if args.import_part_claims:
+            stats = store.import_multimodal_part_claims()
+            print(json.dumps({"imported_part_claims": True, "stats": stats}, ensure_ascii=False, indent=2))
         if args.query:
             res = store.query_evidence_for_target(args.artifact, args.query)
             print(json.dumps(res, ensure_ascii=False, indent=2))

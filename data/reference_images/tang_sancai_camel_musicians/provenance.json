@@ -1,7 +1,7 @@
 {
   "artifact_id": "tang_sancai_camel_musicians",
   "name_zh": "唐三彩载乐骆驼俑",
-  "updated_at": "2026-12-03T18:57:01",
+  "updated_at": "2026-12-10T16:42:00",
   "images": [
     {
       "filename": "authentic_01_sxhm_official.png",
@@ -19,6 +19,42 @@
       "sha256": "934e55673a7ae6fc2cf26cf02b0b5ca068e81a3dfc726ce3870c50e783b4ed25",
       "ai_marker_check": "passed",
       "fetched_at": "2026-12-03T18:57:01"
+    },
+    {
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Tang%20Sancai%20Camel%20%26%20Musicians%20%2847489638351%29.jpg",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tang%20Sancai%20Camel%20%26%20Musicians%20%2847489638351%29.jpg",
+      "title": "Tang Sancai Camel & Musicians (Shaanxi History Museum 8-person edition)",
+      "artist_or_institution": "Gary Todd / Shaanxi History Museum",
+      "license": "CC0-1.0",
+      "width": 6000,
+      "height": 4000,
+      "visual_verification_note": "2026-12-10目视核验通过：确认为陕历博8人版，含长方形底座、引颈长嘶骆驼、菱格彩毯平台、围坐男乐手与中央站立女歌者。",
+      "filename": "authentic_02_wikimedia_cc0_8person.jpg",
+      "rel_path": "data/reference_images/tang_sancai_camel_musicians/authentic_02_wikimedia_cc0_8person.jpg",
+      "original_image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tang%20Sancai%20Camel%20%26%20Musicians%20%2847489638351%29.jpg",
+      "size_bytes": 6834684,
+      "sha256": "b54ef2d76ce734852555cde997f7f7f03590b559ce62b7d26498f34486c9cbfa",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-10T16:42:00"
+    },
+    {
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:MusiciansOnCamelimShaanxi%20History%20MuseumgR%2BM.jpg",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/MusiciansOnCamelimShaanxi%20History%20MuseumgR%2BM.jpg",
+      "title": "Musicians on Camel Close-up (Shaanxi History Museum, HDR tone-mapped)",
+      "artist_or_institution": "ArishG / Shaanxi History Museum",
+      "license": "CC-BY-SA-3.0",
+      "width": 2268,
+      "height": 1512,
+      "visual_verification_note": "2026-12-10目视核验通过：驼头、菱格彩毯、乐手乐器与站立女歌者清晰；存在HDR色调映射，仅作结构与人物姿态参考，不作釉色定量真值。",
+      "filename": "authentic_03_wikimedia_ccbysa_closeup.jpg",
+      "rel_path": "data/reference_images/tang_sancai_camel_musicians/authentic_03_wikimedia_ccbysa_closeup.jpg",
+      "original_image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/MusiciansOnCamelimShaanxi%20History%20MuseumgR%2BM.jpg",
+      "size_bytes": 643139,
+      "sha256": "177244720a016d9729c016e1377efb62abe9dd2242063c4c15c220e3ad2f2307",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-10T16:42:00"
     }
   ],
   "quarantined_ai_files": [],

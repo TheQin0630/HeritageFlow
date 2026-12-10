@@ -1,0 +1,96 @@
+{
+  "schema_version": "heritageflow_audio_registry_v1",
+  "updated_at": "2026-12-10",
+  "notes": "All durations measured via macOS afinfo; TTS narration is explicitly marked non-museum-voice; modern guqin recordings are explicitly marked non-period-reconstruction.",
+  "assets": [
+    {
+      "audio_id": "ewer_narr_shot1_overview",
+      "artifact_id": "tang_gilt_silver_ewer",
+      "shot_id": 1,
+      "role": "narration",
+      "rel_path": "data/audio/narration/tang_gilt_silver_ewer/shot1_overview.wav",
+      "text_zh": "这件唐代银壶仿游牧皮囊壶造型，以纯银锤揲成型。",
+      "voice_source": "macos_tts_tingting_zh_CN_r225",
+      "is_official_museum_voice": false,
+      "license": "Local TTS synthesis from fact-rewritten script (not official museum audio)",
+      "source_basis_url": "https://en.sxhm.com/en/new/treasure/detail/18041.html",
+      "duration_sec": 4.403,
+      "sha256": "97a5a62fbf19c5ba8da6db3228aaa103f910b8934a0c207f1013421d6286b291"
+    },
+    {
+      "audio_id": "ewer_narr_shot2_dancing_horse",
+      "artifact_id": "tang_gilt_silver_ewer",
+      "shot_id": 2,
+      "role": "narration",
+      "rel_path": "data/audio/narration/tang_gilt_silver_ewer/shot2_dancing_horse.wav",
+      "text_zh": "壶腹鎏金舞马颈系飘带，屈膝起舞，口衔酒杯。",
+      "voice_source": "macos_tts_tingting_zh_CN_r225",
+      "is_official_museum_voice": false,
+      "license": "Local TTS synthesis from fact-rewritten script (not official museum audio)",
+      "source_basis_url": "https://en.sxhm.com/en/new/treasure/detail/18041.html",
+      "duration_sec": 4.0345,
+      "sha256": "fdec52b08515d16af35d370235eb5c7af021fd532680eb0d6b3e5f0ea34536e8"
+    },
+    {
+      "audio_id": "ewer_narr_shot3_recap",
+      "artifact_id": "tang_gilt_silver_ewer",
+      "shot_id": 3,
+      "role": "narration",
+      "rel_path": "data/audio/narration/tang_gilt_silver_ewer/shot3_recap.wav",
+      "text_zh": "提梁与莲瓣盖由细银链相连，见证盛唐文化交融。",
+      "voice_source": "macos_tts_tingting_zh_CN_r225",
+      "is_official_museum_voice": false,
+      "license": "Local TTS synthesis from fact-rewritten script (not official museum audio)",
+      "source_basis_url": "https://en.sxhm.com/en/new/treasure/detail/18041.html",
+      "duration_sec": 4.2569,
+      "sha256": "44a7a6240437b0a4e3d106f87cba3f1046eb81c5d822e4c17c16bbc4fa134628"
+    },
+    {
+      "audio_id": "bgm_guqin_yangguan_sandie",
+      "title": "Guqin - Yangguan Sandie (modern 2013 recording)",
+      "author": "Charlie Huang / Charles R Tsua",
+      "license": "CC-BY-SA-3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Guqin-Yangguan%20Sandie.ogg",
+      "historical_boundary_note": "2013年现代古琴演奏（据1867年《琴学入门》），仅作氛围配乐，非唐代原声复原",
+      "suitable_artifacts": [
+        "tang_gilt_silver_ewer",
+        "tang_sancai_camel_musicians"
+      ],
+      "role": "bgm",
+      "rel_path": "data/audio/bgm/music_01.ogg",
+      "duration_sec": 350.0931,
+      "sha256": "a8ba709b4f2642a9acb6db355896657bf03cbd441832828d84a8477198188d4d"
+    },
+    {
+      "audio_id": "bgm_guqin_jiu_kuang",
+      "title": "Guqin - Jiu Kuang (modern 2006 recording)",
+      "author": "Charlie Huang / Charles R Tsua",
+      "license": "CC-BY-2.5",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jiu%20Kuang.ogg",
+      "historical_boundary_note": "2006年现代古琴演奏（据1425年《神奇秘谱》），仅作氛围配乐，非秦汉原声",
+      "suitable_artifacts": [
+        "qin_kneeling_archer"
+      ],
+      "role": "bgm",
+      "rel_path": "data/audio/bgm/music_02.ogg",
+      "duration_sec": 155.0977,
+      "sha256": "deec3190afc86ff2098a7d5fce13e81785b325cbcd0920a25596cf9c79c08760"
+    },
+    {
+      "audio_id": "timbre_pipa_sample",
+      "title": "Pipa - sound (11s timbre sample)",
+      "author": "Francesc Fort",
+      "license": "CC-BY-SA-4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pipa%20-%20sound.ogg",
+      "historical_boundary_note": "仅11秒现代琵琶音色样本，不计作完整BGM",
+      "suitable_artifacts": [
+        "tang_gilt_silver_ewer",
+        "tang_sancai_camel_musicians"
+      ],
+      "role": "timbre_sample",
+      "rel_path": "data/audio/bgm/timbre_01.ogg",
+      "duration_sec": 11.4177,
+      "sha256": "284dd9cbf70a273ebab540fe8cf2a2893ab8ce33bc6844dc04c608349dff2b3c"
+    }
+  ]
+}

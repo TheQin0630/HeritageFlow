@@ -1,7 +1,7 @@
 {
   "artifact_id": "tang_gilt_silver_ewer",
   "name_zh": "鎏金舞马衔杯纹银壶",
-  "updated_at": "2026-12-03T18:56:46",
+  "updated_at": "2026-12-10T16:42:00",
   "images": [
     {
       "filename": "authentic_01_sxhm_official.jpg",
@@ -36,6 +36,42 @@
       "sha256": "26e4755d35129a69541cf0d89273811554d338e7512427ba6b14fc5aa4ed16c6",
       "ai_marker_check": "passed",
       "fetched_at": "2026-12-03T18:56:46"
+    },
+    {
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Tang%20Gold%20and%20Silver%20Flask%20with%20Dancing%20Horse%20%289949851325%29.jpg",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tang%20Gold%20and%20Silver%20Flask%20with%20Dancing%20Horse%20%289949851325%29.jpg",
+      "title": "Tang Gold and Silver Flask with Dancing Horse (Obverse, spout left, lid/chain clear)",
+      "artist_or_institution": "Gary Todd / Shaanxi History Museum",
+      "license": "CC0-1.0",
+      "width": 4752,
+      "height": 3168,
+      "visual_verification_note": "2026-12-10目视核验通过：暗底无水印，壶口在左，舞马向左，覆莲瓣壶盖、细银链与提梁极清晰。",
+      "filename": "authentic_03_wikimedia_cc0_obverse.jpg",
+      "rel_path": "data/reference_images/tang_gilt_silver_ewer/authentic_03_wikimedia_cc0_obverse.jpg",
+      "original_image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tang%20Gold%20and%20Silver%20Flask%20with%20Dancing%20Horse%20%289949851325%29.jpg",
+      "size_bytes": 1851462,
+      "sha256": "7880fcf8f67d54b7d29aecd70787bf0d014ff3c64b7e4c9fe8d662c1bfeb0386",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-10T16:42:00"
+    },
+    {
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Tang%20Silver%20Wine%20Flask%20with%20Dancing%20Horse%20%289948315274%29.jpg",
+      "image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tang%20Silver%20Wine%20Flask%20with%20Dancing%20Horse%20%289948315274%29.jpg",
+      "title": "Tang Silver Wine Flask with Dancing Horse (Reverse side, spout right, horse facing right)",
+      "artist_or_institution": "Gary Todd / Shaanxi History Museum",
+      "license": "CC0-1.0",
+      "width": 4752,
+      "height": 3168,
+      "visual_verification_note": "2026-12-10目视核验通过：确认为另一面（背面）真品视角，壶口在右，另一侧舞马向右，莲瓣盖与提梁清晰。",
+      "filename": "authentic_04_wikimedia_cc0_reverse.jpg",
+      "rel_path": "data/reference_images/tang_gilt_silver_ewer/authentic_04_wikimedia_cc0_reverse.jpg",
+      "original_image_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Tang%20Silver%20Wine%20Flask%20with%20Dancing%20Horse%20%289948315274%29.jpg",
+      "size_bytes": 5134528,
+      "sha256": "12d1629d85229fade3d6326cfc8909758eaae2cc82af1646da3f74786752b36e",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-10T16:42:00"
     }
   ],
   "quarantined_ai_files": [
