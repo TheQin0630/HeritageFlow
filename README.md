@@ -83,17 +83,22 @@ flowchart LR
 2. **局部纹饰缺失与整图复用白边**：缺少绑定到“舞马衔杯纹”节点的局部特写图，导致特写镜只能复用白底全貌图，出现明显白边且“衔杯”细部糊化。
 3. **无视觉锚定时主体严重漂移**：跪射武士俑在缺少对应视角参考图时，出现现代人偶化、服饰错色与雕塑退化。
 
-### 3. 银壶最小验证闭环（V5 单点实证已完成）
-以**唐代鎏金舞马衔杯纹银壶**为核心样本，已跑通 T1–T6 及 T9–T10 最小实证闭环（单元测试 **30/30 全部通过**，含实时 Neo4j 集成测试）：
-- [x] **Neo4j 细粒度多模态图谱（`src/kb/neo4j_store.py`）**：建立 8 类节点（`Artifact / Part / Motif / Claim / VisualAsset / Region / Source / Passage`）与 6 类关系，幂等 `MERGE` 导入；查询 `"舞马纹饰"` 返回完整多跳证据路径与 `ewer_belly_dancing_horse_crop`，未知部位显式返回 `missing_evidence`，断连显式报错不静默回退。
-- [x] **多视角与局部区域视觉资产（`configs/evidence/` + `src/kb/region_evidence.py`）**：原图只读校验 SHA-256 与 bbox，派生出无水印无白边 `832×480` 全貌图 `ewer_full_clean.jpg` 与从 `2592×3872` 真品图精准裁出的舞马局部特写 `ewer_belly_dancing_horse_crop.jpg`。
-- [x] **严格单变量受控消融与非参考帧核验（`src/engine/causvid_adapter.py` + `src/evaluation/video_audit.py`）**：固定底座（`CausVid / Wan2.1-1.3B`）、同一套 3 镜实物提示词、`seed=42` 与 `243` 帧（`15.19s`），仅改变视觉参考条件，在**非参考后续生成帧**上逐镜人工核验结果如下（个案结果，不据此宣称跨文物泛化）：
+### 3. 银壶最小验证闭环（V5 阶段性进展与边界说明）
+以**唐代鎏金舞马衔杯纹银壶**为核心样本，已建成 T1–T7 独立实验路径与 T9 人工核验记录（本地启用 Neo4j 时单元测试 **34/34 通过**；无 Neo4j 环境的离线沙箱中 2 条实时集成测试会自动跳过）：
+- [x] **Neo4j 细粒度多模态图谱与端到端接通（T5–T7：`src/kb/neo4j_store.py` + `src/engine/causvid_adapter.py` + `src/engine/run_v5_pipeline.py`）**：建立 8 类节点（`Artifact / Part / Motif / Claim / VisualAsset / Region / Source / Passage`）与 6 类关系，幂等 `MERGE` 导入；查询 `"舞马纹饰"` 返回多跳证据路径与 `ewer_belly_dancing_horse_crop`，未知部位显式返回 `missing_evidence`，断连显式报错不静默回退。`causvid_adapter.py` 与 `run_v5_pipeline.py` 已默认从 Neo4j 实时取证驱动 V2 分镜参考图绑定，并按 `run_id` 隔离输出快照与执行清单。
+- [x] **多视角与局部区域视觉资产（T3：`configs/evidence/` + `src/kb/region_evidence.py`）**：原图只读校验 SHA-256 与 bbox，派生出无水印无白边 `832×480` 全貌图 `ewer_full_clean.jpg` 与从 `2592×3872` 真品图裁出的舞马局部特写 `ewer_belly_dancing_horse_crop.jpg`。
+- [x] **T4 单变量视觉证据消融与人工核验（`src/evaluation/video_audit.py` + `human_video_audit.json`）**：固定底座（`CausVid / Wan2.1-1.3B`）、同一套 3 镜实物英文提示词、`seed=42` 与 `243` 帧（`15.19s`），仅改变视觉参考条件（验证**全貌图 vs 局部区域图**的视觉约束差异），在**非参考后续生成帧**上逐镜人工核验结果如下（单文物单种子个案，不据此宣称跨文物泛化或底座最终上限；其中 `narration_visual_alignment` 仅评价**旁白脚本文本与画面对应**，尚未接入真实音轨）：
 
-| 实验组 | 唯一变量（视觉参考条件） | 严格通过项 | Partial | Fail | 实测结论与底座上限 |
+| 实验组 | 唯一变量（视觉参考条件） | 严格通过项 | Partial | Fail | 实测观察与残留问题 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | `V0_text_only` | 无参考图（纯文本） | `0/15` (0.0%) | 5 | 10 | 严重器型/全金幻觉（茶壶/糖罐）与跨镜头身份断裂 |
 | `V1_full_ref_all` | 3 镜均用干净全貌真品图 | `8/15` (53.3%) | 3 | 4 | Shot 1/3 全貌与首尾身份保真；Shot 2 全貌图硬塞特写诱发巨马畸变 |
-| `V2_region_bound_ref` | 仅 Shot 2 替换为标注裁出的局部舞马特写图 | `11/15` (73.3%) | 4 | 0 | 彻底消除巨马畸变，舞马姿态/飘带/细银链稳定；诚实记录 1.3B 底座对极小酒杯高频衰减上限 |
+| `V2_region_bound_ref` | 仅 Shot 2 替换为标注裁出的局部舞马特写图 | `11/15` (73.3%) | 4 | 0 | 消除巨马畸变，舞马姿态/飘带/细银链明显改善；但仍有偶发盖钮、足部微变与极小酒杯细部模糊，尚未达到完全保真 |
+
+- [ ] **待完成项（明确边界，未宣称完成）**：
+  - **T8 旁白音轨与视听同步**：尚未接入真实讲解人声音轨与唐代器乐 BGM，当前无音轨时间轴同步验证。
+  - **T10 真实 VLM 核验校准**：`video_audit.py` 已实现 VLM 调用接口与一致率统计协议，但当前 `vlm_verdicts` 实测数为 **0**，待接入视觉模型 API 补齐实测校准。
+  - **旧入口/工作台合入与多文物扩展**：旧版 `generate_plan()` 与 `web/` 工作台仍走 4 镜链路，V5 当前为独立实验路径；且尚未扩展多种子与第 2–3 件文物验证。
 
 ---
 
