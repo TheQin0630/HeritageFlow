@@ -1,0 +1,88 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "qin_kneeling_archer",
+  "assets": [
+    {
+      "asset_id": "asset_wikimedia_archer_face_cc0",
+      "rel_path": "data/reference_images/qin_kneeling_archer/authentic_01_wikimedia_commons.jpg",
+      "source_id": "qin_museum_archer",
+      "width": 1920,
+      "height": 2880,
+      "sha256": "95954b18a7e29b664b6ec6319b0ce6f035bd684256dd8bbf7f312b5107f8fe1c",
+      "has_alpha": false,
+      "notes": "Gary Todd CC0 跪射武士俑面部与偏髻高清特写。"
+    },
+    {
+      "asset_id": "asset_wikimedia_archer_back_cc0",
+      "rel_path": "data/reference_images/qin_kneeling_archer/authentic_02_wikimedia_commons.jpg",
+      "source_id": "qin_museum_archer",
+      "width": 1920,
+      "height": 2880,
+      "sha256": "bed0588a02c2885bb56e1f29b193e9c5c15e2af2b3b2eed2947b00dad20f2770",
+      "has_alpha": false,
+      "notes": "Gary Todd CC0 跪射武士俑背面高清图，清晰展现脑后编发、身甲肩甲、朱红甲带彩绘残留与右鞋底密实针脚纹路。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "archer_back_full",
+      "asset_id": "asset_wikimedia_archer_back_cc0",
+      "part_or_motif": "body_armour",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "qin_kneeling_archer__claim_body_armour",
+        "qin_kneeling_archer__claim_hair_plaits"
+      ],
+      "bbox_norm": [0.16, 0.0, 0.88, 0.96],
+      "min_crop_width": 512,
+      "min_crop_height": 512,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "2B2C28",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "背面完整跪姿构图，同时呈现编发、铠甲层次、朱红甲带与右鞋底。"
+    },
+    {
+      "region_id": "archer_armor_pigment_shoe_crop",
+      "asset_id": "asset_wikimedia_archer_back_cc0",
+      "part_or_motif": "shoe_tread",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "qin_kneeling_archer__claim_shoe_tread",
+        "qin_kneeling_archer__claim_armour_ribbons",
+        "qin_kneeling_archer__claim_surviving_pigment"
+      ],
+      "bbox_norm": [0.22, 0.48, 0.82, 0.96],
+      "min_crop_width": 512,
+      "min_crop_height": 320,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "2B2C28",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "局部特写聚焦朱红彩绘甲片连缀带与右鞋底细密纹路。"
+    },
+    {
+      "region_id": "archer_face_bun_crop",
+      "asset_id": "asset_wikimedia_archer_face_cc0",
+      "part_or_motif": "hair_plaits",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "qin_kneeling_archer__claim_hair_plaits"
+      ],
+      "bbox_norm": [0.06, 0.08, 0.94, 0.86],
+      "min_crop_width": 512,
+      "min_crop_height": 512,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "2B2C28",
+      "inner_margin_ratio": 0.02,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "头部与偏髻局部高清特写。"
+    }
+  ]
+}

@@ -40,8 +40,10 @@ from src.evaluation.evaluator import (
     evaluate_out_of_kb_rejection,
     evaluate_retrieval,
 )
+from src.evaluation.video_audit import load_assessments, summarize_human_assessments
 from src.kb.batch_ingest import DEFAULT_MANIFEST_PATH, ingest_single_item, load_manifest
 from src.kb.build_index import KB_OVERVIEW_PATH, build_index
+from src.kb.neo4j_store import Neo4jConnectionError, Neo4jEvidenceStore
 from src.kb.retriever import ArtifactHybridRetriever
 from src.kb.source_urls import enrich_record_sources
 from src.kb.taxonomy import (
@@ -57,15 +59,20 @@ from src.kb.taxonomy import (
 from src.kb.validate_kb import basic_validate
 from src.paths import (
     ARTIFACTS_DIR,
+    AUDIO_REGISTRY_PATH,
     CHUNKS_PATH,
     CORPUS_EXTENDED_DIR,
+    EVIDENCE_ASSETS_DIR,
+    EVIDENCE_CONFIGS_DIR,
     PLAN_COMPARISONS_DIR,
     REFERENCE_IMAGES_DIR,
     ROOT,
     SCHEMA_PATH,
     TASK_QUEUE_DIR,
+    VIDEOS_DIR,
     default_video_output_base,
 )
+from src.planner.shot_plan import build_silver_ewer_plan_from_neo4j
 from src.planner.planner import (
     export_causvid_bundle,
     generate_plan,
@@ -1145,6 +1152,91 @@ class WorkbenchState:
         return experiments
 
 
+def _build_v5_overview() -> dict[str, Any]:
+    """Assemble live V5 Neo4j graph, region evidence assets, T8 AV timeline, and T9/T10 audit state."""
+    neo4j_info: dict[str, Any] = {"connected": False, "error": None, "counts": {}, "silver_ewer_plan": None}
+    try:
+        with Neo4jEvidenceStore() as store:
+            if store.ping():
+                rows = store.run_cypher(
+                    """
+                    CALL { MATCH (a:Artifact) RETURN count(a) AS artifacts }
+                    CALL { MATCH (p:Part) RETURN count(p) AS parts }
+                    CALL { MATCH (m:Motif) RETURN count(m) AS motifs }
+                    CALL { MATCH (c:Claim) RETURN count(c) AS claims }
+                    CALL { MATCH (r:Region) RETURN count(r) AS regions }
+                    CALL { MATCH (v:VisualAsset) RETURN count(v) AS visual_assets }
+                    CALL { MATCH (au:AudioAsset) RETURN count(au) AS audio_assets }
+                    CALL { MATCH (s:Source) RETURN count(s) AS sources }
+                    RETURN artifacts, parts, motifs, claims, regions, visual_assets, audio_assets, sources
+                    """
+                )
+                neo4j_info["connected"] = True
+                neo4j_info["counts"] = rows[0] if rows else {}
+                plan = build_silver_ewer_plan_from_neo4j(
+                    "请为唐代鎏金舞马衔杯纹银壶生成3个镜头，只介绍实物和舞马纹饰，不要历史复原",
+                    store=store,
+                )
+                neo4j_info["silver_ewer_plan"] = plan.to_dict()
+    except (Neo4jConnectionError, Exception) as exc:
+        neo4j_info["error"] = str(exc)
+
+    region_registries: list[dict[str, Any]] = []
+    if EVIDENCE_CONFIGS_DIR.exists():
+        for reg_fp in sorted(EVIDENCE_CONFIGS_DIR.glob("*_regions.json")):
+            reg = json.loads(reg_fp.read_text(encoding="utf-8"))
+            aid = reg.get("artifact_id", reg_fp.stem)
+            items = []
+            for r in reg.get("regions", []):
+                rid = r["region_id"]
+                crop_path = EVIDENCE_ASSETS_DIR / aid / f"{rid}.jpg"
+                items.append(
+                    {
+                        "region_id": rid,
+                        "part_or_motif": r.get("part_or_motif"),
+                        "view_type": r.get("view_type"),
+                        "human_verified": bool(r.get("human_verified", False)),
+                        "notes": r.get("notes", ""),
+                        "image_url": f"/media/evidence/{aid}/{rid}.jpg" if crop_path.exists() else None,
+                    }
+                )
+            region_registries.append({"artifact_id": aid, "regions": items})
+
+    av_report_path = VIDEOS_DIR / "silver_ewer_v5_single_var_20261210" / "av_t8" / "silver_ewer_v2_narrated_av_report.json"
+    av_demo: dict[str, Any] | None = None
+    if av_report_path.exists():
+        rep = json.loads(av_report_path.read_text(encoding="utf-8"))
+        mp4_exists = (av_report_path.parent / "silver_ewer_v2_narrated.mp4").exists()
+        av_demo = {
+            **rep,
+            "video_url": "/media/videos/silver_ewer_v5_single_var_20261210/av_t8/silver_ewer_v2_narrated.mp4"
+            if mp4_exists
+            else None,
+        }
+
+    audio_assets = []
+    if AUDIO_REGISTRY_PATH.exists():
+        audio_assets = json.loads(AUDIO_REGISTRY_PATH.read_text(encoding="utf-8")).get("assets", [])
+
+    audit_dir = VIDEOS_DIR / "silver_ewer_v5_single_var_20261210"
+    human_audit_path = audit_dir / "human_video_audit.json"
+    vlm_cal_path = audit_dir / "vlm_calibration_report.json"
+    video_audit: dict[str, Any] = {"human_summary": None, "vlm_calibration": None}
+    if human_audit_path.exists():
+        recs = load_assessments(human_audit_path)
+        video_audit["human_summary"] = summarize_human_assessments(recs)
+    if vlm_cal_path.exists():
+        video_audit["vlm_calibration"] = json.loads(vlm_cal_path.read_text(encoding="utf-8"))
+
+    return {
+        "neo4j": neo4j_info,
+        "region_registries": region_registries,
+        "audio_assets": audio_assets,
+        "av_demo": av_demo,
+        "video_audit": video_audit,
+    }
+
+
 STATE = WorkbenchState()
 
 
@@ -1328,6 +1420,18 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(t)
                 return
 
+            if path == "/api/v5/overview":
+                self._send_json(_build_v5_overview())
+                return
+
+            if path.startswith("/media/evidence/"):
+                target = self._safe_subpath(EVIDENCE_ASSETS_DIR, path[len("/media/evidence/") :])
+                if not target:
+                    self._send_json({"error": "Invalid evidence path"}, status=400)
+                    return
+                self._serve_file_with_range(target)
+                return
+
             if path.startswith("/media/videos/"):
                 target = self._safe_subpath(default_video_output_base(), path[len("/media/videos/") :])
                 if not target:
@@ -1406,9 +1510,9 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     self._send_json({"error": "query 不能为空"}, status=400)
                     return
                 retrieval_mode = body.get("retrieval_mode", "hybrid")
-                planner_mode = body.get("planner_mode", "offline")
+                planner_mode = body.get("planner_mode", "llm")
                 if planner_mode not in {"offline", "llm", "auto"}:
-                    planner_mode = "offline"
+                    planner_mode = "llm"
                 top_k = int(body.get("top_k", 5))
                 export_bundle = bool(body.get("export_bundle", True))
                 num_shots_raw = body.get("num_shots")
@@ -1580,9 +1684,9 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     self._send_json({"error": "query 不能为空"}, status=400)
                     return
                 exec_target = body.get("mode", "remote")
-                planner_mode = body.get("planner_mode", "offline")
+                planner_mode = body.get("planner_mode", "llm")
                 if planner_mode not in {"offline", "llm", "auto"}:
-                    planner_mode = "offline"
+                    planner_mode = "llm"
                 dry_run = bool(body.get("dry_run", True))
                 routing_mode = body.get("routing_mode", "routed")
                 run_mode_map = {

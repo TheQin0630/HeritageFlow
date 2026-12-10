@@ -1,0 +1,69 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_sancai_camel_musicians",
+  "assets": [
+    {
+      "asset_id": "asset_sxhm_camel_cutout_rgba",
+      "rel_path": "data/reference_images/tang_sancai_camel_musicians/authentic_01_sxhm_official.png",
+      "source_id": "sxhm_camel",
+      "width": 458,
+      "height": 467,
+      "sha256": "934e55673a7ae6fc2cf26cf02b0b5ca068e81a3dfc726ce3870c50e783b4ed25",
+      "has_alpha": true,
+      "notes": "陕西历史博物馆官方透明底8人版唐三彩载乐骆驼俑抠图；置于暗灰展柜底色居中合成。"
+    },
+    {
+      "asset_id": "asset_wikimedia_camel_8person_cc0",
+      "rel_path": "data/reference_images/tang_sancai_camel_musicians/authentic_02_wikimedia_cc0_8person.jpg",
+      "source_id": "sxhm_camel",
+      "width": 6000,
+      "height": 4000,
+      "sha256": "b54ef2d76ce734852555cde997f7f7f03590b559ce62b7d26498f34486c9cbfa",
+      "has_alpha": false,
+      "notes": "Gary Todd CC0 6000x4000 陕历博8人版实拍高清图，驼背菱格彩毯、围坐男乐手与中央站立女歌者清晰。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "camel_full_clean",
+      "asset_id": "asset_sxhm_camel_cutout_rgba",
+      "part_or_motif": "camel_base",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_sancai_camel_musicians__claim_camel_base",
+        "tang_sancai_camel_musicians__claim_back_platform"
+      ],
+      "bbox_norm": [0.0, 0.0, 1.0, 1.0],
+      "min_crop_width": 320,
+      "min_crop_height": 320,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "2B2C28",
+      "inner_margin_ratio": 0.08,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "陕历博8人版全貌透明抠图居中置入 #2B2C28 暗灰画布（832x480）。"
+    },
+    {
+      "region_id": "camel_musicians_platform_crop",
+      "asset_id": "asset_wikimedia_camel_8person_cc0",
+      "part_or_motif": "seven_seated_men",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_sancai_camel_musicians__claim_seven_seated_men",
+        "tang_sancai_camel_musicians__claim_standing_singer",
+        "tang_sancai_camel_musicians__claim_singer_dress"
+      ],
+      "bbox_norm": [0.27, 0.08, 0.65, 0.56],
+      "min_crop_width": 512,
+      "min_crop_height": 320,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "2B2C28",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "从 6000x4000 CC0 高清图裁出引颈驼头、菱格三彩毛毯平台、围坐男乐手与中央站立女歌者区域。"
+    }
+  ]
+}

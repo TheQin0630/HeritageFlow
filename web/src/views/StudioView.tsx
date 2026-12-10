@@ -92,7 +92,7 @@ export function StudioView({
 }) {
   const [query, setQuery] = useState(SAMPLE_QUERIES[0].query);
   const [retrievalMode, setRetrievalMode] = useState<"hybrid" | "bm25" | "dense">("hybrid");
-  const [plannerMode, setPlannerMode] = useState<"offline" | "llm">("offline");
+  const [plannerMode, setPlannerMode] = useState<"offline" | "llm">("llm");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<PlanResponse | null>(null);
@@ -275,10 +275,10 @@ export function StudioView({
                     onChange={(e) => setPlannerMode(e.target.value as "offline" | "llm")}
                     className="rounded-[8px] border border-[#D2D2D7] bg-white px-3 py-1.5 text-[13px] font-medium text-[#1D1D1F] transition hover:border-[#AEAEB2]"
                   >
-                    <option value="offline">离线确定性编译 (0 延迟)</option>
-                    <option value="llm" disabled={!overview?.llm_ready}>
-                      DeepSeek 实时动态规划 (LLM)
+                    <option value="llm" disabled={overview ? !overview.llm_ready : false}>
+                      DeepSeek 实时动态规划 (LLM · 默认)
                     </option>
+                    <option value="offline">离线确定性编译 (0 延迟)</option>
                   </select>
                 </label>
               </div>

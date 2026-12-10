@@ -27,6 +27,7 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   getOverview: () => requestJson<OverviewData>("/api/overview"),
+  getV5Overview: () => requestJson<Record<string, any>>("/api/v5/overview"),
 
   listArtifacts: (params?: { q?: string; dynasty?: string; category?: string; tier?: string }) => {
     const sp = new URLSearchParams();

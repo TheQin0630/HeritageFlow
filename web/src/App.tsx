@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { BarChart3, Database, Film, RefreshCw, Sparkles } from "lucide-react";
+import { BarChart3, Database, Film, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { api } from "./api";
 import { TaskQueueBar } from "./components/TaskQueueBar";
 import { Badge } from "./components/UiPrimitives";
@@ -7,8 +7,9 @@ import type { BackgroundTask, OverviewData, TaskQueueSummary } from "./types";
 import { EvaluationView } from "./views/EvaluationView";
 import { KnowledgeBaseView } from "./views/KnowledgeBaseView";
 import { StudioView } from "./views/StudioView";
+import { V5EvidenceView } from "./views/V5EvidenceView";
 
-type NavKey = "studio" | "kb" | "eval";
+type NavKey = "studio" | "v5" | "kb" | "eval";
 
 class ViewErrorBoundary extends React.Component<
   { children: React.ReactNode; resetKey: string },
@@ -58,8 +59,14 @@ const NAV_ITEMS: Array<{
   {
     key: "studio",
     label: "叙事规划工作台",
-    subtitle: "检索 · 路由 · 调度",
+    subtitle: "LLM 规划 · 检索 · 调度",
     icon: Sparkles,
+  },
+  {
+    key: "v5",
+    label: "V5 证据与核验",
+    subtitle: "Neo4j · 局部图 · 有声 · VLM",
+    icon: ShieldCheck,
   },
   {
     key: "kb",
@@ -332,6 +339,7 @@ export default function App() {
                   onTaskSubmitted={handleTaskSubmitted}
                 />
               )}
+              {activeNav === "v5" && <V5EvidenceView />}
               {activeNav === "kb" && (
                 <KnowledgeBaseView
                   overview={overview}

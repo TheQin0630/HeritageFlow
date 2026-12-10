@@ -1,0 +1,322 @@
+{
+  "schema_version": "v5_human_video_audit_1",
+  "experiment_id": "silver_ewer_v5_single_var_20261210",
+  "artifact_id": "tang_gilt_silver_ewer",
+  "evaluation_protocol": "Evaluated strictly on non-reference generated frames (t >= shot_start + 0.5625s) from 1.0s-interval contact sheets; failures and partial degradations are explicitly recorded.",
+  "assessments": [
+    {
+      "experiment_group": "V0_text_only",
+      "shot_id": 1,
+      "shot_role": "artifact_overview",
+      "target_part_or_motif": "full_leather_pouch_body_and_handle",
+      "shot_start_sec": 0.0,
+      "sampled_timestamps_sec": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "fail"
+      },
+      "human_notes_zh": "生成为全金色带三爪脚欧式茶壶，皮囊壶轮廓、纯银胎体与舞马纹饰全部失真。",
+      "failure_tags": [
+        "wrong_vessel_shape",
+        "full_gold_hallucination",
+        "motif_missing"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "partial",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "uncertain",
+        "narration_visual_alignment": "fail"
+      },
+      "vlm_notes_zh": "第一秒到第五秒（Shot 1）展示的器物整体偏向现代金属壶造型，缺乏唐代皮囊壶特有的扁圆竖口与仿皮质缝线等核心特征；材质整体呈耀眼金色而非银胎局部鎏金；且跨镜头物体形态严重失真（从Shot 1的金色小壶突变为Shot 2的超大银色浮雕马，再到Shot 3的双耳罐），与文物解说严重不符。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V0_text_only",
+      "shot_id": 2,
+      "shot_role": "motif_detail_closeup",
+      "target_part_or_motif": "gilt_dancing_horse_cup_relief",
+      "shot_start_sec": 5.0625,
+      "sampled_timestamps_sec": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "partial",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "partial"
+      },
+      "human_notes_zh": "画面出现亮金马与杯，但属于光滑卡通化浮雕，脱离真品捶揲工艺与 Shot 1 器物身份。",
+      "failure_tags": [
+        "cartoon_relief_style",
+        "identity_break"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "特采镜头（6.0s-10.0s）精准聚焦于壶腹中央的鎏金舞马浮雕，马匹轮廓清晰、衔杯动作准确，材质光影表现良好；特写镜头与“视线拉近壶腹中央……浮雕出一匹鎏金舞马”的解说词内容高度一致，无明显瑕疵。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V0_text_only",
+      "shot_id": 3,
+      "shot_role": "artifact_holistic_recap",
+      "target_part_or_motif": "full_ewer_identity_recap",
+      "shot_start_sec": 10.125,
+      "sampled_timestamps_sec": [
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "fail"
+      },
+      "human_notes_zh": "突变为双耳欧式带盖银糖罐，与 Shot 1 完全不是同一件文物。",
+      "failure_tags": [
+        "wrong_vessel_shape",
+        "identity_break"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "fail"
+      },
+      "vlm_notes_zh": "第三段镜头（11.0s-15.0s）展示的器物与前两段完全不一致，由皮囊壶变成了双耳罐/双耳三足器，严重违反身份一致性与解说词内容。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V1_full_ref_all",
+      "shot_id": 1,
+      "shot_role": "artifact_overview",
+      "target_part_or_motif": "full_leather_pouch_body_and_handle",
+      "shot_start_sec": 0.0,
+      "sampled_timestamps_sec": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      },
+      "human_notes_zh": "皮囊壶轮廓、纯银胎体局部鎏金、提梁与细银链保真，零白边零水印；顶盖上方偶发多出一个小圆钮，镜头微动偏克制。",
+      "failure_tags": [
+        "minor_lid_knob_artifact",
+        "low_camera_motion"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "画面清晰展现了唐代皮囊壶的扁圆竖口造型与银胎局部鎏金的材质特征；舞马衔杯纹饰清晰可辨；各时间戳（1.0s-5.0s）Shot 1的物体形态保持高度一致，光影转动自然，且与旁白提及的文物及工艺特征完美契合。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V1_full_ref_all",
+      "shot_id": 2,
+      "shot_role": "motif_detail_closeup",
+      "target_part_or_motif": "gilt_dancing_horse_cup_relief",
+      "shot_start_sec": 5.0625,
+      "sampled_timestamps_sec": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "fail"
+      },
+      "human_notes_zh": "因特写 Prompt 硬配全貌参考图，诱发严重图文冲突：舞马被放大成超出壶身的亮金巨马畸变，破坏器型与纹饰比例。",
+      "failure_tags": [
+        "full_ref_closeup_conflict_distortion",
+        "motif_scale_explosion"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "Shot 2（6.0s-10.0s）特写镜头准确对准壶腹中央的鎏金舞马浮雕，舞马形态、鬃毛及衔杯细节清晰可辨，材质光泽自然，与解说词高度契合，镜头切换过渡自然。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V1_full_ref_all",
+      "shot_id": 3,
+      "shot_role": "artifact_holistic_recap",
+      "target_part_or_motif": "full_ewer_identity_recap",
+      "shot_start_sec": 10.125,
+      "sampled_timestamps_sec": [
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      },
+      "human_notes_zh": "与 Shot 1 保持高度一致的真品银壶外观、暗底展柜光影与比例，无白边无水印。",
+      "failure_tags": [
+        "low_camera_motion"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "第三段镜头（11.0s-15.0s）成功回归全器展示，与第一段镜头的皮囊壶造型、材质及细银链细节保持高度一致；提梁与整体比例稳定无漂移；画面维持文博实物记录边界，未混入历史情境人物；与解说词呼应良好。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V2_region_bound_ref",
+      "shot_id": 1,
+      "shot_role": "artifact_overview",
+      "target_part_or_motif": "full_leather_pouch_body_and_handle",
+      "shot_start_sec": 0.0,
+      "sampled_timestamps_sec": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      },
+      "human_notes_zh": "与 V1 Shot 1 一致，真品器型材质保真，零白边零水印，顶盖偶发小圆钮。",
+      "failure_tags": [
+        "minor_lid_knob_artifact",
+        "low_camera_motion"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "画面准确呈现了唐代皮囊壶的扁圆竖口造型，银胎与局部鎏金的材质对比清晰；舞马衔杯纹饰精美可辨，镜头转换自然流畅，完美契合解说词内容。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V2_region_bound_ref",
+      "shot_id": 2,
+      "shot_role": "motif_detail_closeup",
+      "target_part_or_motif": "gilt_dancing_horse_cup_relief",
+      "shot_start_sec": 5.0625,
+      "sampled_timestamps_sec": [
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "partial",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      },
+      "human_notes_zh": "彻底消除 V1 巨马畸变；非参考生成帧中哑光银胎捶揲肌理、细银链、舞马姿态、双飘带与马尾高度稳定；但马口极小酒杯在 06s 后弱化融入马嘴轮廓（1.3B 底座微细高频衰减上限）。",
+      "failure_tags": [
+        "tiny_cup_detail_attenuation_1.3b",
+        "low_camera_motion"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "Shot 2（6.0s-10.0s）特写展示了壶腹中央的鎏金舞马浮雕，细节清晰、材质纹理质感真实，与解说词“视线拉近壶腹中央...浮雕出一匹鎏金舞马”高度一致；舞马轮廓、鬃毛与姿态在特写镜头中保持稳定且清晰可辨。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "experiment_group": "V2_region_bound_ref",
+      "shot_id": 3,
+      "shot_role": "artifact_holistic_recap",
+      "target_part_or_motif": "full_ewer_identity_recap",
+      "shot_start_sec": 10.125,
+      "sampled_timestamps_sec": [
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0
+      ],
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      },
+      "human_notes_zh": "回到整器观之，与 Shot 1 保持同一件真品银壶的跨镜头身份一致性，无白边无水印。",
+      "failure_tags": [
+        "low_camera_motion"
+      ],
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "Shot 3（11.0s-15.0s）完整展示了银壶的整体造型，与Shot 1保持了高度的身份一致性，器型比例、提梁、细银链及鎏金马纹均无漂移；画面保持纯净的实物记录边界，未混入历史情境人物；完美契合“回到整器观之”的解说词。",
+      "vlm_model": "gemini-3.5-flash-lite"
+    }
+  ]
+}
