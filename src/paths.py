@@ -19,6 +19,7 @@ ENV_PATH: Path = ROOT / ".env"
 CONFIGS_DIR: Path = ROOT / "configs"
 SERVERS_CONFIG_PATH: Path = CONFIGS_DIR / "servers.json"
 SHOT_SPECS_DIR: Path = CONFIGS_DIR / "shot_specs"
+EVIDENCE_CONFIGS_DIR: Path = CONFIGS_DIR / "evidence"
 
 # 2. Read-only static data layer
 DATA_DIR: Path = ROOT / "data"
@@ -44,6 +45,7 @@ MANIFESTS_DIR: Path = OUTPUTS_DIR / "manifests"
 PLAN_COMPARISONS_DIR: Path = OUTPUTS_DIR / "plan_comparisons"
 VIDEOS_DIR: Path = OUTPUTS_DIR / "videos"
 TASK_QUEUE_DIR: Path = OUTPUTS_DIR / "task_queue"
+EVIDENCE_ASSETS_DIR: Path = OUTPUTS_DIR / "evidence_assets"
 
 
 def default_video_output_base() -> Path:
