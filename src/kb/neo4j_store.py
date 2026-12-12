@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,6 +27,7 @@ from typing import Any
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+from src.kb.taxonomy import normalize_dynasty
 from src.kb.region_evidence import load_region_registry
 from src.paths import ARTIFACTS_DIR, AUDIO_REGISTRY_PATH, EVIDENCE_ASSETS_DIR, EVIDENCE_CONFIGS_DIR, SHOT_SPECS_DIR
 
@@ -113,7 +115,10 @@ class Neo4jEvidenceStore:
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=self.config.timeout_sec) as resp:
+            open_request = urllib.request.urlopen
+            if urllib.parse.urlsplit(endpoint).hostname in {"localhost", "127.0.0.1", "::1"}:
+                open_request = urllib.request.build_opener(urllib.request.ProxyHandler({})).open
+            with open_request(req, timeout=self.config.timeout_sec) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:300]
@@ -142,6 +147,8 @@ class Neo4jEvidenceStore:
 
     def ensure_constraints(self) -> None:
         ddl = [
+            "CREATE CONSTRAINT dynasty_name_unique IF NOT EXISTS FOR (d:Dynasty) REQUIRE d.name IS UNIQUE",
+            "CREATE CONSTRAINT museum_name_unique IF NOT EXISTS FOR (m:Museum) REQUIRE m.name IS UNIQUE",
             "CREATE CONSTRAINT artifact_id_uniq IF NOT EXISTS FOR (a:Artifact) REQUIRE a.artifact_id IS UNIQUE",
             "CREATE CONSTRAINT part_id_uniq IF NOT EXISTS FOR (p:Part) REQUIRE p.part_id IS UNIQUE",
             "CREATE CONSTRAINT motif_id_uniq IF NOT EXISTS FOR (m:Motif) REQUIRE m.motif_id IS UNIQUE",
@@ -154,6 +161,66 @@ class Neo4jEvidenceStore:
         ]
         for stmt in ddl:
             self.run_cypher(stmt)
+
+    def import_catalog(self) -> dict[str, int]:
+        """Synchronize catalog relationships in one transaction, retaining evidence edges."""
+        rows = []
+        for path in sorted(ARTIFACTS_DIR.glob("*.json")):
+            record = json.loads(path.read_text(encoding="utf-8"))
+            meta = record["metadata"]
+            raw = meta["dynasty"].strip()
+            dynasty = meta.get("dynasty_norm") or normalize_dynasty(raw)
+            if any(marker in raw for marker in ("；", "/", "商周", "汉晋")) or dynasty == "其他":
+                dynasty = raw
+            rows.append({
+                "id": record["artifact_id"], "name": meta["name_zh"], "raw": raw,
+                "dynasty": dynasty, "museum": meta["collection_museum"].strip(),
+            })
+        self.ensure_constraints()
+        return self.run_cypher(
+            """
+            UNWIND $rows AS row
+            MERGE (a:Artifact {artifact_id: row.id})
+            SET a.name_zh = row.name, a.dynasty = row.raw, a.museum = row.museum
+            MERGE (d:Dynasty {name: row.dynasty})
+            MERGE (m:Museum {name: row.museum})
+            MERGE (a)-[:BELONGS_TO_DYNASTY]->(d)
+            MERGE (a)-[:HOUSED_IN]->(m)
+            WITH a, d, m
+            OPTIONAL MATCH (a)-[old:BELONGS_TO_DYNASTY|HOUSED_IN]->(previous)
+            WHERE previous <> d AND previous <> m
+            DELETE old
+            RETURN count(DISTINCT a) AS artifacts, count(DISTINCT d) AS dynasties,
+                   count(DISTINCT m) AS museums
+            """, {"rows": rows},
+        )[0]
+
+    def catalog_graph(self, artifact_id: str) -> dict[str, Any] | None:
+        rows = self.run_cypher(
+            """
+            MATCH (d:Dynasty)<-[:BELONGS_TO_DYNASTY]-(a:Artifact {artifact_id:$id})
+                  -[:HOUSED_IN]->(m:Museum)
+            RETURN d.name AS dynasty, m.name AS museum,
+                [(d)<-[:BELONGS_TO_DYNASTY]-(b:Artifact) WHERE b <> a |
+                    b{.artifact_id, .name_zh}] AS same_dynasty,
+                [(m)<-[:HOUSED_IN]-(b:Artifact) WHERE b <> a |
+                    b{.artifact_id, .name_zh}] AS same_museum
+            """, {"id": artifact_id},
+        )
+        if not rows:
+            return None
+        evidence = self.run_cypher(
+            """
+            MATCH (:Artifact {artifact_id:$id})-[:HAS_PART|HAS_MOTIF]->(t)
+            OPTIONAL MATCH (t)-[:HAS_CLAIM]->(c:Claim)-[:SUPPORTED_BY]->(ref)
+            OPTIONAL MATCH (ref)-[:FROM_SOURCE]->(s:Source)
+            WITH t, c, coalesce(s, ref) AS source
+            RETURN coalesce(t.part_id, t.motif_id) AS target, t.name_zh AS name,
+                   collect(DISTINCT c{.claim_text_zh, title:source.title, url:source.url}) AS claims
+            ORDER BY target
+            """, {"id": artifact_id},
+        )
+        return {**rows[0], "evidence": evidence}
 
     def import_silver_ewer_subgraph(
         self,
@@ -697,6 +764,7 @@ class Neo4jEvidenceStore:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="HeritageFlow V5 Neo4j evidence subgraph CLI")
+    parser.add_argument("--import-catalog", action="store_true", help="Sync shared dynasty and museum nodes")
     parser.add_argument("--import-silver-ewer", action="store_true", help="Idempotently import silver ewer subgraph")
     parser.add_argument("--import-audio", action="store_true", help="Idempotently import verified AudioAssets")
     parser.add_argument("--import-part-claims", action="store_true", help="Idempotently import archer/camel part claims")
@@ -705,6 +773,8 @@ def main() -> None:
     args = parser.parse_args()
 
     with Neo4jEvidenceStore() as store:
+        if args.import_catalog:
+            print(store.import_catalog())
         if args.import_silver_ewer:
             stats = store.import_silver_ewer_subgraph()
             print(json.dumps({"imported_silver_ewer": True, "stats": stats}, ensure_ascii=False, indent=2))

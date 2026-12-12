@@ -25,7 +25,23 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
+type Peer = Pick<ArtifactSummary, "artifact_id" | "name_zh">;
+
+export interface CatalogGraph {
+  dynasty: string;
+  museum: string;
+  same_dynasty: Peer[];
+  same_museum: Peer[];
+  evidence: {
+    target: string;
+    name: string;
+    images: string[];
+    claims: { claim_text_zh: string; title: string; url?: string }[];
+  }[];
+}
+
 export const api = {
+  getGraph: (id: string) => requestJson<CatalogGraph>(`/api/v5/graph?artifact_id=${encodeURIComponent(id)}`),
   getOverview: () => requestJson<OverviewData>("/api/overview"),
   getV5Overview: () => requestJson<Record<string, any>>("/api/v5/overview"),
 

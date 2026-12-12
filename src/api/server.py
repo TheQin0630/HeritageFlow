@@ -43,6 +43,7 @@ from src.evaluation.evaluator import (
 from src.evaluation.video_audit import load_assessments, summarize_human_assessments
 from src.kb.batch_ingest import DEFAULT_MANIFEST_PATH, ingest_single_item, load_manifest
 from src.kb.build_index import KB_OVERVIEW_PATH, build_index
+from src.kb.region_evidence import load_region_registry
 from src.kb.neo4j_store import Neo4jConnectionError, Neo4jEvidenceStore
 from src.kb.retriever import ArtifactHybridRetriever
 from src.kb.source_urls import enrich_record_sources
@@ -1418,6 +1419,34 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     self._send_json({"error": f"Task not found: {tid}"}, status=404)
                     return
                 self._send_json(t)
+                return
+
+            if path == "/api/v5/graph":
+                aid = qs.get("artifact_id", [""])[0]
+                if not STATE.get_artifact_detail(aid):
+                    self._send_json({"error": "未找到文物档案"}, status=404)
+                    return
+                try:
+                    with Neo4jEvidenceStore() as store:
+                        graph = store.catalog_graph(aid)
+                except Neo4jConnectionError:
+                    self._send_json({"error": "Neo4j 查询失败，请检查本地服务。"}, status=503)
+                    return
+                if not graph:
+                    self._send_json({"error": "尚未同步该文物，请运行 python3 -m src.kb.neo4j_store --import-catalog"}, status=404)
+                    return
+                try:
+                    regions = load_region_registry(aid)["regions"]
+                except FileNotFoundError:
+                    regions = []
+                for item in graph["evidence"]:
+                    item["images"] = [
+                        f"/media/evidence/{aid}/{region['region_id']}.jpg"
+                        for region in regions
+                        if region["part_or_motif"] == item["target"]
+                        and (EVIDENCE_ASSETS_DIR / aid / f"{region['region_id']}.jpg").is_file()
+                    ]
+                self._send_json(graph)
                 return
 
             if path == "/api/v5/overview":

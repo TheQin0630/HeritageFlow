@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { api } from "../api";
+import { CatalogGraphView } from "../components/CatalogGraphView";
 import { KgGraphView } from "../components/KgGraphView";
 import {
   Badge,
@@ -653,6 +654,8 @@ export function KnowledgeBaseView({
                         </div>
                       </div>
                     )}
+
+                    <CatalogGraphView detail={detail} onSelect={jumpToCoreArtifact} />
 
                     {detail.reference_image_urls.length > 0 && (
                       <div>
