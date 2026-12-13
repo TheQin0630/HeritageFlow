@@ -35,6 +35,10 @@ const RUN_LABELS: Record<string, { title: string; subtitle: string; highlight?: 
   },
 };
 
+function experimentLabel(id: string) {
+  return id.replace(/(?:^|[_-])v\d+(?=[_-]|$)/gi, "").replaceAll("_", " ");
+}
+
 export function EvaluationView() {
   const [evalData, setEvalData] = useState<EvalSummary | null>(null);
   const [experiments, setExperiments] = useState<VideoExperiment[]>([]);
@@ -164,7 +168,7 @@ export function EvaluationView() {
           title="CausVid 四路消融成片同步对比剧场"
           subtitle={
             activeExp
-              ? `实验批次：${activeExp.experiment_id} · Engine ${activeExp.engine_version} · Seed=${activeExp.seed} · max_carry_chain=${activeExp.max_carry_chain}`
+              ? `实验批次：${experimentLabel(activeExp.experiment_id)} · Seed=${activeExp.seed} · max_carry_chain=${activeExp.max_carry_chain}`
               : "读取 outputs/videos/ 真实渲染成片"
           }
           action={
@@ -181,7 +185,7 @@ export function EvaluationView() {
                 >
                   {experiments.map((ex) => (
                     <option key={ex.experiment_id} value={ex.experiment_id}>
-                      {ex.experiment_id}
+                      {experimentLabel(ex.experiment_id)}
                     </option>
                   ))}
                 </select>
@@ -246,7 +250,7 @@ export function EvaluationView() {
             <div key={`${activeExp.experiment_id}-${viewMode}`} className="animate-panel-enter grid grid-cols-1 gap-4 lg:grid-cols-2">
               {activeExp.runs.map((run) => {
                 const meta = RUN_LABELS[run.run_id] || {
-                  title: run.run_id,
+                  title: experimentLabel(run.run_id),
                   subtitle: `${run.prompts_type} · ${run.routing_mode}`,
                 };
                 return (
@@ -296,7 +300,7 @@ export function EvaluationView() {
                         <a href={run.sheet_url} target="_blank" rel="noreferrer" className="block h-full w-full">
                           <img
                             src={run.sheet_url}
-                            alt={`${run.run_id} contact sheet`}
+                            alt={`${meta.title} 抽帧图`}
                             className="h-full w-full object-contain bg-white"
                           />
                         </a>

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { BarChart3, Database, Film, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { BarChart3, Database, Film, RefreshCw, Network, Sparkles } from "lucide-react";
 import { api } from "./api";
 import { TaskQueueBar } from "./components/TaskQueueBar";
 import { Badge } from "./components/UiPrimitives";
@@ -64,14 +64,14 @@ const NAV_ITEMS: Array<{
   },
   {
     key: "v5",
-    label: "V5 证据与核验",
-    subtitle: "Neo4j · 局部图 · 有声 · VLM",
-    icon: ShieldCheck,
+    label: "Neo4j 知识图谱",
+    subtitle: "文物关系 · 区域证据 · 视频核验",
+    icon: Network,
   },
   {
     key: "kb",
-    label: "文物知识库与图谱",
-    subtitle: "馆藏 · 入库 · 扩建",
+    label: "文物档案与入库",
+    subtitle: "档案检索 · 资料扩建",
     icon: Database,
   },
   {
@@ -241,7 +241,7 @@ export default function App() {
         <div className="hidden lg:block border-t border-[#EFEFF4] p-4 space-y-3 bg-[#FBFBFD]/70">
           <div className="flex items-center justify-between text-[12.5px]">
             <span className="font-medium text-[#6E6E73]">后端直连状态</span>
-            <Badge tone={apiError ? "red" : "green"}>{apiError ? "离线" : "src/ 实时同步"}</Badge>
+            <Badge tone={apiError ? "red" : "green"}>{apiError ? "离线" : "已连接"}</Badge>
           </div>
           {overview && (
             <div className="grid grid-cols-2 gap-2 rounded-[10px] border border-[#E5E5EA] bg-white p-3 text-[12px] tabular-nums">
@@ -283,13 +283,13 @@ export default function App() {
                 {NAV_ITEMS.find((n) => n.key === activeNav)?.label}
               </div>
               <div className="text-[12.5px] text-[#6E6E73]">
-                知识增强的文物叙事视频生成算法设计与实现 · Thin API Adapter over HeritageFlow/src
+                知识增强的文物叙事视频生成算法设计与实现
               </div>
             </div>
             <div className="flex items-center gap-2.5">
               {overview && (
                 <Badge tone="neutral">
-                  {overview.num_artifacts} 文物 · {overview.num_chunks} Chunks
+                  {overview.num_artifacts} 件文物 · {overview.num_chunks} 条知识片段
                 </Badge>
               )}
               <button

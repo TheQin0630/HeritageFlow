@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, Network } from "lucide-react";
 import { api, type CatalogGraph } from "../api";
-import type { ArtifactDetail } from "../types";
+import type { ArtifactSummary } from "../types";
 
-type Props = { detail: ArtifactDetail; onSelect: (id: string) => void };
+type Props = { detail: ArtifactSummary; expanded?: boolean; onSelect: (id: string) => void };
 
-export function CatalogGraphView({ detail, onSelect }: Props) {
+export function CatalogGraphView({ detail, onSelect, expanded = false }: Props) {
   const [graph, setGraph] = useState<CatalogGraph>();
   const [error, setError] = useState("");
   const [retry, setRetry] = useState(0);
-  const [dynasty, showDynasty] = useState(false);
-  const [museum, showMuseum] = useState(false);
+  const [dynasty, showDynasty] = useState(expanded);
+  const [museum, showMuseum] = useState(expanded);
 
   useEffect(() => {
     let active = true;

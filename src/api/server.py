@@ -1162,6 +1162,8 @@ def _build_v5_overview() -> dict[str, Any]:
                 rows = store.run_cypher(
                     """
                     CALL { MATCH (a:Artifact) RETURN count(a) AS artifacts }
+                    CALL { MATCH (d:Dynasty)<-[:BELONGS_TO_DYNASTY]-(:Artifact) RETURN count(DISTINCT d) AS dynasties }
+                    CALL { MATCH (m:Museum)<-[:HOUSED_IN]-(:Artifact) RETURN count(DISTINCT m) AS museums }
                     CALL { MATCH (p:Part) RETURN count(p) AS parts }
                     CALL { MATCH (m:Motif) RETURN count(m) AS motifs }
                     CALL { MATCH (c:Claim) RETURN count(c) AS claims }
@@ -1169,7 +1171,7 @@ def _build_v5_overview() -> dict[str, Any]:
                     CALL { MATCH (v:VisualAsset) RETURN count(v) AS visual_assets }
                     CALL { MATCH (au:AudioAsset) RETURN count(au) AS audio_assets }
                     CALL { MATCH (s:Source) RETURN count(s) AS sources }
-                    RETURN artifacts, parts, motifs, claims, regions, visual_assets, audio_assets, sources
+                    RETURN artifacts, dynasties, museums, parts, motifs, claims, regions, visual_assets, audio_assets, sources
                     """
                 )
                 neo4j_info["connected"] = True

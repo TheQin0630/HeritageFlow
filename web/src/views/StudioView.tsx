@@ -566,7 +566,7 @@ export function StudioView({
             <PanelHeader
               title="多镜头分镜时间轴与 KV-Cache 路由策略"
               subtitle="每镜均经过 Positive-Only 编译净化与跨场景 KV-Cache 边界判定"
-              action={<Badge tone="blue">CausVid v2 Manifest · {result.plan.shots.length} Shots</Badge>}
+              action={<Badge tone="blue">CausVid 生成清单 · {result.plan.shots.length} 镜</Badge>}
             />
             <div className="divide-y divide-[#EFEFF4]">
               {result.plan.shots.map((shot) => {
