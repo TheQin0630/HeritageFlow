@@ -218,7 +218,7 @@ def build_execution_plan(
         )
         render_cmd = (
             f"cd {_shell_quote_path(causvid_dir)} && "
-            f"CUDA_VISIBLE_DEVICES={shlex.quote(resolved_gpu)} {shlex.quote(python_bin)} "
+            f"PYTHONPATH=. CUDA_VISIBLE_DEVICES={shlex.quote(resolved_gpu)} {shlex.quote(python_bin)} "
             f"{_shell_quote_path(engine_arg)} {quoted_engine_args}"
         )
 
@@ -277,11 +277,12 @@ def build_execution_plan(
 def run_v5_pipeline(
     *,
     run_id: str | None = None,
+    artifact_id: str = "tang_gilt_silver_ewer",
     variant: str = "V2_region_bound_ref",
     evidence_source: str = "neo4j",
     sync_neo4j: bool = True,
     seed: int = DEFAULT_V5_SEED,
-    user_request: str = DEFAULT_SILVER_EWER_QUERY,
+    user_request: str | None = None,
     server: str | None = None,
     gpu: str | None = None,
     out_dir: Path | None = None,
@@ -290,7 +291,7 @@ def run_v5_pipeline(
     neo4j_store: Any = None,
 ) -> dict[str, Any]:
     """Execute the full T7 isolated V5 pipeline (or dry-run with real Neo4j query & snapshot)."""
-    eff_run_id = run_id or _generate_unique_run_id()
+    eff_run_id = run_id or _generate_unique_run_id(prefix=f"v5_{artifact_id}")
     selected_variants = list(ALL_VARIANTS) if variant == "all" else [variant]
     for v in selected_variants:
         if v not in ALL_VARIANTS:
@@ -300,6 +301,7 @@ def run_v5_pipeline(
         run_id=eff_run_id,
         out_dir=out_dir or (OUTPUTS_DIR / "experiments" / eff_run_id),
         seed=seed,
+        artifact_id=artifact_id,
         user_request=user_request,
         evidence_source=evidence_source,
         sync_neo4j=sync_neo4j,
@@ -443,6 +445,12 @@ def main() -> None:
     )
     parser.add_argument("--run-id", type=str, default=None, help="Isolated run ID (auto-generated with UUID if omitted)")
     parser.add_argument(
+        "--artifact",
+        type=str,
+        default="tang_gilt_silver_ewer",
+        help="Target V5 artifact ID (tang_gilt_silver_ewer / tang_sancai_camel_musicians / qin_kneeling_archer)",
+    )
+    parser.add_argument(
         "--variant",
         type=str,
         choices=[*ALL_VARIANTS, "all"],
@@ -458,7 +466,7 @@ def main() -> None:
     )
     parser.add_argument("--no-sync-neo4j", action="store_true", help="Skip idempotent Neo4j MERGE before query")
     parser.add_argument("--seed", type=int, default=DEFAULT_V5_SEED)
-    parser.add_argument("--query", type=str, default=DEFAULT_SILVER_EWER_QUERY)
+    parser.add_argument("--query", type=str, default=None)
     parser.add_argument("--server", type=str, default=None, help="Server profile name from configs/servers.json")
     parser.add_argument("--gpu", type=str, default=None, help="GPU index override (e.g. 5)")
     parser.add_argument("--out-dir", type=Path, default=None)
@@ -468,6 +476,7 @@ def main() -> None:
 
     res = run_v5_pipeline(
         run_id=args.run_id,
+        artifact_id=args.artifact,
         variant=args.variant,
         evidence_source=args.evidence_source,
         sync_neo4j=not args.no_sync_neo4j,

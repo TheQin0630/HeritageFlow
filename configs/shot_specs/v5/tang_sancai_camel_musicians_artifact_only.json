@@ -1,0 +1,120 @@
+{
+  "contract_version": "v5_artifact_only_3shot",
+  "artifact_id": "tang_sancai_camel_musicians",
+  "description": "唐三彩载乐骆驼俑（陕历博8人版）实物三镜头最小契约：仅展示骆驼整体器型与釉色、驼背彩毯平台七男一女乐舞群像特写、以及整体工艺回顾，禁用真人历史场景复原，不含引擎私有字段。",
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "artifact_overview",
+      "narrative_goal_zh": "建立陕历博8人版唐三彩载乐骆驼俑的整体轮廓、长方形底座、引颈长嘶姿态与三彩釉色认知。",
+      "target_part_or_motif": "camel_base",
+      "target_region_id": "camel_full_clean",
+      "requires_local_region_evidence": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "medium_full",
+      "camera_motion_en": "slow steady dolly-in toward the upright Tang Sancai camel figurine on a dark museum pedestal",
+      "narration_zh": "这件唐三彩载乐骆驼俑藏于陕西历史博物馆，骆驼立于长方形底座之上，引颈长嘶，背负彩毯平台与八人乐舞群像。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "严格保持陕历博8人版构型（七坐男乐手+中央站立女歌者），不可退化为5人版",
+        "保持长方形底座、白黄褐绿三彩釉色与引颈张口骆驼轮廓"
+      ],
+      "verification_checks": [
+        "骆驼轮廓、底座与三彩釉色是否与真品一致",
+        "驼背平台与乐舞人物群像是否完整存在",
+        "画面是否无水印与异常白边"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "tang_sancai_camel_musicians__claim_camel_base",
+          "claim_text_zh": "骆驼立于长方形底座，呈引颈长嘶形态（仅陕历博8人版）。",
+          "source_id": "sxhm_camel",
+          "passage_id": "camel_p1",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "camel_base",
+          "region_id": "camel_full_clean",
+          "graph_path": [
+            "Artifact:tang_sancai_camel_musicians",
+            "HAS_PART->Part:tang_sancai_camel_musicians__camel_base",
+            "SUPPORTED_BY->Source:sxhm_camel#camel_p1"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "motif_detail_closeup",
+      "narrative_goal_zh": "聚焦驼背菱格三彩彩毯平台上的七名盘坐男乐手与中央站立女歌者细节。",
+      "target_part_or_motif": "seven_seated_men",
+      "target_region_id": "camel_musicians_platform_crop",
+      "requires_local_region_evidence": true,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "macro_closeup",
+      "camera_motion_en": "very gentle micro-pan across the colorful diamond-patterned rug and ceramic musicians on the camel back",
+      "narration_zh": "镜头拉近驼背彩毯平台，七名男乐手身着汉服盘腿外向奏乐，中央一名高束腰长裙女歌者仰首歌唱，生动呈现唐代音乐文化交融。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "清晰呈现菱格黄绿白三彩毛毯、盘坐乐手与中央站立女歌者",
+        "保持低温铅釉陶俑质感，不可变为真人演艺画面"
+      ],
+      "verification_checks": [
+        "非参考生成帧中乐手群像与站立女歌者是否仍清晰可辨",
+        "菱格彩毯釉色与陶俑材质是否未漂移"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "tang_sancai_camel_musicians__claim_seven_seated_men",
+          "claim_text_zh": "七名男乐手面朝外盘腿坐，穿汉服并持不同乐器；中央站立一名女子正在歌唱。",
+          "source_id": "sxhm_camel",
+          "passage_id": "camel_p2",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "seven_seated_men",
+          "region_id": "camel_musicians_platform_crop",
+          "graph_path": [
+            "Artifact:tang_sancai_camel_musicians",
+            "HAS_PART->Part:tang_sancai_camel_musicians__seven_seated_men",
+            "DEPICTED_IN->Region:camel_musicians_platform_crop",
+            "SUPPORTED_BY->Source:sxhm_camel#camel_p2"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "artifact_holistic_recap",
+      "narrative_goal_zh": "从驼背群像退回全貌，展示三彩釉色与丝路乐舞题材的整体艺术价值并检验跨镜身份一致。",
+      "target_part_or_motif": "back_platform",
+      "target_region_id": "camel_full_clean",
+      "requires_local_region_evidence": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "medium_full",
+      "camera_motion_en": "slow steady pull-back revealing the complete Tang Sancai camel with musicians in consistent dark museum lighting",
+      "narration_zh": "退回整器观之，骆驼驮架构成的彩毯舞台与三彩流釉浑然一体，成为盛唐丝绸之路多元乐舞交流的珍贵实物见证。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "与 Shot 1 保持同一件陕历博8人版唐三彩载乐骆驼俑身份一致",
+        "保持统一暗灰展柜光影"
+      ],
+      "verification_checks": [
+        "Shot 3 与 Shot 1 是否为同一件文物",
+        "画面是否保持实物边界、未混入历史真人场景"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "tang_sancai_camel_musicians__claim_back_platform",
+          "claim_text_zh": "驼背驮架构成平台，其上铺有彩色毛毯（仅陕历博8人版）。",
+          "source_id": "sxhm_camel",
+          "passage_id": "camel_p1",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "back_platform",
+          "region_id": "camel_full_clean",
+          "graph_path": [
+            "Artifact:tang_sancai_camel_musicians",
+            "HAS_PART->Part:tang_sancai_camel_musicians__back_platform",
+            "SUPPORTED_BY->Source:sxhm_camel#camel_p1"
+          ]
+        }
+      ]
+    }
+  ]
+}

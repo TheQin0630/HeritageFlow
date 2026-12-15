@@ -1,0 +1,119 @@
+{
+  "contract_version": "v5_artifact_only_3shot",
+  "artifact_id": "qin_kneeling_archer",
+  "description": "秦始皇陵跪射武士俑实物三镜头最小契约：仅展示跪姿铠甲背面全貌、朱红彩绘甲带与右鞋底密实针脚纹路特写、以及整器回顾，禁用战场历史复原，不含引擎私有字段。",
+  "shots": [
+    {
+      "shot_id": 1,
+      "shot_role": "artifact_overview",
+      "narrative_goal_zh": "建立秦始皇陵跪射武士俑的稳定跪射重心、身甲肩甲层次与灰陶雕塑质感认知。",
+      "target_part_or_motif": "body_armour",
+      "target_region_id": "archer_back_full",
+      "requires_local_region_evidence": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "medium_full",
+      "camera_motion_en": "slow steady dolly-in toward the terracotta kneeling archer sculpture on a museum pedestal",
+      "narration_zh": "这尊秦始皇陵跪射武士俑身披层叠身甲与肩甲，采取右膝跪地、左足蹲立的稳定重心，发辫与甲片细节清晰写实。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "保持秦代灰陶雕塑质感、编发发髻与层叠甲片结构",
+        "保持右膝跪地、右鞋底朝后的稳定跪姿"
+      ],
+      "verification_checks": [
+        "雕塑比例与跪姿重心是否准确",
+        "铠甲甲片层次与灰陶质感是否未人偶化"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "qin_kneeling_archer__claim_body_armour",
+          "claim_text_zh": "跪射俑披有身甲和肩甲，展示秦俑军事装备的写实雕塑细节。",
+          "source_id": "bmy_archer",
+          "passage_id": "archer_p1",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "body_armour",
+          "region_id": "archer_back_full",
+          "graph_path": [
+            "Artifact:qin_kneeling_archer",
+            "HAS_PART->Part:qin_kneeling_archer__body_armour",
+            "SUPPORTED_BY->Source:bmy_archer#archer_p1"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": 2,
+      "shot_role": "motif_detail_closeup",
+      "narrative_goal_zh": "聚焦背部下摆朱红彩绘甲片连缀带与右鞋底细密针脚纹路细节。",
+      "target_part_or_motif": "shoe_tread",
+      "target_region_id": "archer_armor_pigment_shoe_crop",
+      "requires_local_region_evidence": true,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "macro_closeup",
+      "camera_motion_en": "very gentle micro-pan across the red-pigment armor cords and finely textured right shoe sole of the terracotta archer",
+      "narration_zh": "视线移至铠甲下摆与右足，甲片间仍可见鲜明的朱红连缀带彩绘残留，翘起的右鞋底更刻画出前密后疏的细密纹路。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "清晰保留下摆朱红彩绘甲带与右鞋底细密点状纹路",
+        "保持出土陶俑斑驳质感，不可平滑卡通化"
+      ],
+      "verification_checks": [
+        "非参考生成帧中朱红甲带与鞋底纹路是否仍可辨识",
+        "陶土颗粒与甲片铆钉细节是否稳定"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "qin_kneeling_archer__claim_shoe_tread",
+          "claim_text_zh": "跪射俑鞋底刻画细密纹路，且甲片连缀带保留明显朱红彩绘残留。",
+          "source_id": "pit2_report",
+          "passage_id": "archer_p2",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "shoe_tread",
+          "region_id": "archer_armor_pigment_shoe_crop",
+          "graph_path": [
+            "Artifact:qin_kneeling_archer",
+            "HAS_PART->Part:qin_kneeling_archer__shoe_tread",
+            "DEPICTED_IN->Region:archer_armor_pigment_shoe_crop",
+            "SUPPORTED_BY->Source:pit2_report#archer_p2"
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": 3,
+      "shot_role": "artifact_holistic_recap",
+      "narrative_goal_zh": "退回整尊跪射武士俑全貌，展现其保存完整度与秦代写实雕塑工艺，检验跨镜身份一致。",
+      "target_part_or_motif": "hair_plaits",
+      "target_region_id": "archer_back_full",
+      "requires_local_region_evidence": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "shot_scale": "medium_full",
+      "camera_motion_en": "slow steady pull-back revealing the full terracotta kneeling archer sculpture in consistent museum lighting",
+      "narration_zh": "退回整体观之，脑后编发、层叠甲片与彩绘痕迹共同见证了秦代陶塑高超的写实技艺与军阵风貌。",
+      "duration_sec": 5.0,
+      "identity_constraints": [
+        "与 Shot 1 保持同一尊跪射武士俑的比例、铠甲与发髻一致",
+        "严禁混入现代人物或虚构古代战场画面"
+      ],
+      "verification_checks": [
+        "Shot 3 与 Shot 1 是否保持同一尊陶俑身份一致",
+        "画面是否保持展馆实物记录边界"
+      ],
+      "evidence_bundles": [
+        {
+          "claim_id": "qin_kneeling_archer__claim_hair_plaits",
+          "claim_text_zh": "跪射俑具有独特的脑后编辫发式，整体保存完整。",
+          "source_id": "bmy_archer",
+          "passage_id": "archer_p1",
+          "evidence_boundary": "direct_artifact_fact",
+          "target_part_or_motif": "hair_plaits",
+          "region_id": "archer_back_full",
+          "graph_path": [
+            "Artifact:qin_kneeling_archer",
+            "HAS_PART->Part:qin_kneeling_archer__hair_plaits",
+            "SUPPORTED_BY->Source:bmy_archer#archer_p1"
+          ]
+        }
+      ]
+    }
+  ]
+}

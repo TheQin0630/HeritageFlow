@@ -33,43 +33,86 @@ from src.planner.shot_plan import (
     ShotPlan,
     build_artifact_only_three_shot_plan,
     build_silver_ewer_plan_from_neo4j,
+    build_v5_plan_from_neo4j,
 )
 
 DEFAULT_V5_LATENT_FRAMES = 21  # 81 pixel frames (~5.06s @ 16 fps; first 9 frames = reference prefix)
 DEFAULT_V5_SEED = 42
 
-# Clean positive-only English prompts for the 3-shot silver ewer artifact-only contract.
-# Kept IDENTICAL across V0, V1, and V2 so visual conditioning is the sole independent variable.
-SILVER_EWER_V5_SHOT_PROMPTS_EN: dict[str, str] = {
-    "artifact_overview": (
-        "Museum documentary shot of an authentic Tang Dynasty gilt silver leather-pouch-shaped ewer "
-        "standing upright on a dark matte pedestal: flat-oval brushed pure silver body on a short ring foot, "
-        "small vertical spout with a gilded lotus-petal lid, a delicate silver chain linking the lid to a gilded "
-        "arched handle, and a gilded embossed relief of a dancing horse holding a wine cup on the belly. "
-        "Dark grey museum background, soft even side lighting, slow steady dolly-in while the ewer remains upright and still."
-    ),
-    "motif_detail_closeup": (
-        "Macro museum close-up of the embossed gilded dancing horse relief on the matte pure silver belly "
-        "of a Tang Dynasty silver ewer: the muscular gilded horse prances with streaming neck ribbons, raised tail, "
-        "bent forelegs, and a small wine cup held firmly in its mouth, fine hammered silver texture and delicate "
-        "silver chain visible beside the relief. Soft directional museum side light, very gentle micro-pan across the relief."
-    ),
-    "artifact_holistic_recap": (
-        "Museum documentary medium shot slowly pulling back from the authentic Tang Dynasty gilt silver "
-        "leather-pouch-shaped ewer standing upright in dark grey museum lighting: matte pure silver body, "
-        "gilded arched handle, lotus-petal lid with fine silver chain, and embossed gilded dancing horse relief "
-        "centered on the belly. Steady slow pull-back revealing the complete silhouette."
-    ),
+# Clean positive-only English prompts for the 3-shot artifact-only V5 contracts.
+# Kept IDENTICAL across V0, V1, and V2 for each artifact so visual conditioning is the sole independent variable.
+V5_SHOT_PROMPTS_EN: dict[str, dict[str, str]] = {
+    "tang_gilt_silver_ewer": {
+        "artifact_overview": (
+            "Museum documentary shot of an authentic Tang Dynasty gilt silver leather-pouch-shaped ewer "
+            "standing upright on a dark matte pedestal: flat-oval brushed pure silver body on a short ring foot, "
+            "small vertical spout with a gilded lotus-petal lid, a delicate silver chain linking the lid to a gilded "
+            "arched handle, and a gilded embossed relief of a dancing horse holding a wine cup on the belly. "
+            "Dark grey museum background, soft even side lighting, slow steady dolly-in while the ewer remains upright and still."
+        ),
+        "motif_detail_closeup": (
+            "Macro museum close-up of the embossed gilded dancing horse relief on the matte pure silver belly "
+            "of a Tang Dynasty silver ewer: the muscular gilded horse prances with streaming neck ribbons, raised tail, "
+            "bent forelegs, and a small wine cup held firmly in its mouth, fine hammered silver texture and delicate "
+            "silver chain visible beside the relief. Soft directional museum side light, very gentle micro-pan across the relief."
+        ),
+        "artifact_holistic_recap": (
+            "Museum documentary medium shot slowly pulling back from the authentic Tang Dynasty gilt silver "
+            "leather-pouch-shaped ewer standing upright in dark grey museum lighting: matte pure silver body, "
+            "gilded arched handle, lotus-petal lid with fine silver chain, and embossed gilded dancing horse relief "
+            "centered on the belly. Steady slow pull-back revealing the complete silhouette."
+        ),
+    },
+    "tang_sancai_camel_musicians": {
+        "artifact_overview": (
+            "Museum documentary shot of an authentic Tang Dynasty tri-color glazed ceramic camel carrying a band of "
+            "eight musicians standing on a rectangular ceramic base in dark grey museum lighting: creamy-white and amber "
+            "glazed camel with head raised and mouth open, colorful diamond-patterned rug draped over its back platform, "
+            "seven seated male musicians facing outward and one standing female singer in the center. Slow steady dolly-in."
+        ),
+        "motif_detail_closeup": (
+            "Macro museum close-up of the glazed ceramic musicians on the Tang Sancai camel back platform: "
+            "colorful green, amber, and cream diamond-patterned ceramic rug draped over the saddle, seven seated male "
+            "musicians in glazed robes playing ancient instruments and a standing female singer centered behind them, "
+            "beside the roaring camel head. Soft museum side lighting, very gentle micro-pan across the glazed figurines."
+        ),
+        "artifact_holistic_recap": (
+            "Museum documentary medium shot slowly pulling back from the authentic Tang Sancai tri-color glazed "
+            "ceramic camel with eight musicians standing upright on its rectangular base in dark grey museum lighting: "
+            "glaze sheen across the camel neck, diamond-patterned rug platform, and ceramic troupe. Steady slow pull-back."
+        ),
+    },
+    "qin_kneeling_archer": {
+        "artifact_overview": (
+            "Museum documentary shot of an authentic Qin Dynasty terracotta kneeling archer sculpture seen from the rear "
+            "on a museum pedestal: grey earthenware armored torso and shoulder plates, finely braided hair bun at the back "
+            "of the head, traces of vermilion red pigment on the lower armor cords, and the raised right shoe sole with dense "
+            "textured tread. Soft even museum lighting, slow steady dolly-in while the sculpture remains completely still."
+        ),
+        "motif_detail_closeup": (
+            "Macro museum close-up of the lower back armor and raised right shoe sole of the Qin Dynasty terracotta "
+            "kneeling archer: layered grey terracotta armor plates studded with rivets, vertical vermilion red pigment traces "
+            "on the connecting armor cords, and densely textured dotted tread pattern across the bottom of the right shoe. "
+            "Soft museum lighting, very gentle micro-pan across the terracotta surface."
+        ),
+        "artifact_holistic_recap": (
+            "Museum documentary medium shot slowly pulling back from the authentic Qin Dynasty terracotta kneeling archer "
+            "sculpture in soft museum lighting: complete kneeling posture, layered terracotta armor plates, braided hair bun, "
+            "red pigment traces on armor cords, and textured right shoe sole. Steady slow pull-back."
+        ),
+    },
 }
+
+SILVER_EWER_V5_SHOT_PROMPTS_EN: dict[str, str] = V5_SHOT_PROMPTS_EN["tang_gilt_silver_ewer"]
 
 
 def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def compile_v5_shot_prompt_en(shot: ShotPlan) -> tuple[str, list[str]]:
+def compile_v5_shot_prompt_en(shot: ShotPlan, artifact_id: str = "tang_gilt_silver_ewer") -> tuple[str, list[str]]:
     """Compile a positive-only English prompt for CausVid without mutating the semantic ShotPlan."""
-    raw = SILVER_EWER_V5_SHOT_PROMPTS_EN.get(shot.shot_role)
+    raw = V5_SHOT_PROMPTS_EN.get(artifact_id, {}).get(shot.shot_role)
     if not raw:
         raw = f"Museum documentary shot of cultural artifact, {shot.camera_motion_en}."
     return strip_negations(raw)
@@ -91,10 +134,14 @@ def build_single_variable_manifests(
     strictly from `shot.target_region_id` (populated by Neo4j or local spec) without silent
     fallback to a full-body image when local evidence is missing.
     """
-    regions_by_id = {r["region_id"]: r for r in derived_manifest.get("regions", [])}
-    full_region = regions_by_id.get("ewer_full_clean")
+    regions_list = derived_manifest.get("regions", [])
+    regions_by_id = {r["region_id"]: r for r in regions_list}
+    full_candidates = [r for r in regions_list if r.get("view_type") == "full_artifact"]
+    full_region = full_candidates[0] if full_candidates else regions_by_id.get("ewer_full_clean")
     if not full_region:
-        raise ValueError("Derived manifest must include 'ewer_full_clean' for V1 full-reference baseline.")
+        raise ValueError(
+            f"Derived manifest for '{plan.artifact_id}' must include a 'full_artifact' region for V1 full-reference baseline."
+        )
 
     v2_shot_ref_map: dict[int, dict[str, Any]] = {}
     for shot in plan.shots:
@@ -120,7 +167,7 @@ def build_single_variable_manifests(
     for var_name, shot_ref_map in variants.items():
         compiled_shots: list[dict[str, Any]] = []
         for shot in plan.shots:
-            prompt_en, removed_neg = compile_v5_shot_prompt_en(shot)
+            prompt_en, removed_neg = compile_v5_shot_prompt_en(shot, artifact_id=plan.artifact_id)
             reg = shot_ref_map.get(shot.shot_id)
             if reg is not None:
                 ref_path = reg["derived_path"]
@@ -215,18 +262,26 @@ def verify_single_variable_ablation(manifests: dict[str, dict[str, Any]]) -> Non
 DEFAULT_SILVER_EWER_QUERY = "请为唐代鎏金舞马衔杯纹银壶生成3个镜头，只介绍实物和舞马纹饰，不要历史复原"
 
 
+DEFAULT_V5_QUERIES: dict[str, str] = {
+    "tang_gilt_silver_ewer": DEFAULT_SILVER_EWER_QUERY,
+    "tang_sancai_camel_musicians": "请为唐三彩载乐骆驼俑生成3个镜头，只介绍实物和驼背乐队平台，不要历史复原",
+    "qin_kneeling_archer": "请为秦始皇陵跪射武士俑生成3个镜头，只介绍实物、铠甲彩绘和右鞋底纹路，不要历史复原",
+}
+
+
 def export_v5_experiment_bundle(
     run_id: str,
     out_dir: Path | None = None,
     seed: int = DEFAULT_V5_SEED,
     *,
-    user_request: str = DEFAULT_SILVER_EWER_QUERY,
+    artifact_id: str = "tang_gilt_silver_ewer",
+    user_request: str | None = None,
     evidence_source: str = "neo4j",
     sync_neo4j: bool = True,
     neo4j_store: Any = None,
     overwrite: bool = False,
 ) -> Path:
-    """Materialize silver ewer region assets and write V0/V1/V2 manifests to an isolated run directory.
+    """Materialize artifact region assets and write V0/V1/V2 manifests to an isolated run directory.
 
     When `evidence_source='neo4j'` (default for T7), per-shot claims and target visual regions are
     queried live from Neo4j without any silent fallback to local JSON specs.
@@ -235,6 +290,9 @@ def export_v5_experiment_bundle(
     if evidence_source not in ("neo4j", "local"):
         raise ValueError(f"Unsupported evidence_source '{evidence_source}'; expected 'neo4j' or 'local'.")
 
+    eff_query = user_request or DEFAULT_V5_QUERIES.get(
+        artifact_id, f"请为{artifact_id}生成3个镜头，只介绍实物，不要历史复原"
+    )
     target_dir = out_dir or (OUTPUTS_DIR / "experiments" / run_id)
     if not overwrite and target_dir.exists() and any(target_dir.iterdir()):
         raise FileExistsError(
@@ -242,24 +300,33 @@ def export_v5_experiment_bundle(
             "Use a unique --run-id or pass overwrite=True explicitly to avoid mixing artifacts."
         )
 
-    derived = materialize_region_assets("tang_gilt_silver_ewer")
-    neo4j_import_stats: dict[str, int] | None = None
+    derived = materialize_region_assets(artifact_id)
+    neo4j_import_stats: dict[str, Any] | None = None
 
     if evidence_source == "neo4j":
         if neo4j_store is not None:
             if sync_neo4j:
-                neo4j_import_stats = neo4j_store.import_silver_ewer_subgraph()
-            plan = build_silver_ewer_plan_from_neo4j(user_request, store=neo4j_store)
+                if artifact_id == "tang_gilt_silver_ewer":
+                    neo4j_import_stats = neo4j_store.import_silver_ewer_subgraph()
+                else:
+                    neo4j_store.import_multimodal_part_claims()
+                    neo4j_import_stats = neo4j_store.import_artifact_v5_regions(artifact_id)
+            plan = build_v5_plan_from_neo4j(eff_query, store=neo4j_store, artifact_id=artifact_id)
         else:
             with Neo4jEvidenceStore() as store:
                 if sync_neo4j:
-                    neo4j_import_stats = store.import_silver_ewer_subgraph()
-                plan = build_silver_ewer_plan_from_neo4j(user_request, store=store)
+                    if artifact_id == "tang_gilt_silver_ewer":
+                        neo4j_import_stats = store.import_silver_ewer_subgraph()
+                    else:
+                        store.import_multimodal_part_claims()
+                        neo4j_import_stats = store.import_artifact_v5_regions(artifact_id)
+                plan = build_v5_plan_from_neo4j(eff_query, store=store, artifact_id=artifact_id)
         backend_label = "neo4j"
     else:
-        region_ids = list_registered_region_ids("tang_gilt_silver_ewer")
+        region_ids = list_registered_region_ids(artifact_id)
         plan = build_artifact_only_three_shot_plan(
-            user_request,
+            eff_query,
+            artifact_id=artifact_id,
             available_region_ids=region_ids,
         )
         backend_label = "local_spec"
@@ -286,7 +353,7 @@ def export_v5_experiment_bundle(
         "run_id": run_id,
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "artifact_id": plan.artifact_id,
-        "user_request": user_request,
+        "user_request": eff_query,
         "evidence_source": evidence_source,
         "evidence_backend": backend_label,
         "neo4j_import_stats": neo4j_import_stats,

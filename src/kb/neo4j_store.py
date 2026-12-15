@@ -740,6 +740,91 @@ class Neo4jEvidenceStore:
             "claims": int(rows[0]["claims"]),
         }
 
+    def import_artifact_v5_regions(self, artifact_id: str) -> dict[str, int]:
+        """Idempotently import VisualAsset, Region, and Part-[:DEPICTED_IN]->Region for any V5 artifact."""
+        self.ensure_constraints()
+        reg_path = EVIDENCE_CONFIGS_DIR / f"{artifact_id}_regions.json"
+        if not reg_path.exists():
+            raise FileNotFoundError(f"V5 region evidence registry not found: {reg_path}")
+        reg = load_region_registry(artifact_id)
+
+        derived_by_id: dict[str, dict[str, Any]] = {}
+        derived_manifest_path = EVIDENCE_ASSETS_DIR / artifact_id / "derived_manifest.json"
+        if derived_manifest_path.exists():
+            dm = json.loads(derived_manifest_path.read_text(encoding="utf-8"))
+            derived_by_id = {r["region_id"]: r for r in dm.get("regions", [])}
+
+        for asset in reg.get("assets", []):
+            self.run_cypher(
+                """
+                MERGE (a:Artifact {artifact_id: $artifact_id})
+                MERGE (v:VisualAsset {asset_id: $asset_id})
+                SET v.rel_path = $rel_path,
+                    v.width = $width,
+                    v.height = $height,
+                    v.sha256 = $sha256,
+                    v.notes = $notes
+                MERGE (a)-[:HAS_VISUAL_ASSET]->(v)
+                MERGE (s:Source {source_id: $source_id})
+                MERGE (v)-[:FROM_SOURCE]->(s)
+                """,
+                {
+                    "artifact_id": artifact_id,
+                    "asset_id": asset["asset_id"],
+                    "rel_path": asset["rel_path"],
+                    "width": int(asset["width"]),
+                    "height": int(asset["height"]),
+                    "sha256": asset["sha256"],
+                    "notes": asset.get("notes", ""),
+                    "source_id": asset["source_id"],
+                },
+            )
+
+        for r in reg.get("regions", []):
+            rid = r["region_id"]
+            dinfo = derived_by_id.get(rid, {})
+            part_id = f"{artifact_id}__{r['part_or_motif']}"
+            self.run_cypher(
+                """
+                MERGE (reg:Region {region_id: $region_id})
+                SET reg.view_type = $view_type,
+                    reg.bbox_norm = $bbox_norm,
+                    reg.derived_path = $derived_path,
+                    reg.derived_sha256 = $derived_sha256,
+                    reg.human_verified = $human_verified,
+                    reg.notes = $notes
+                WITH reg
+                MATCH (v:VisualAsset {asset_id: $asset_id})
+                MERGE (reg)-[:DERIVED_FROM]->(v)
+                WITH reg
+                MATCH (a:Artifact {artifact_id: $artifact_id})
+                MERGE (p:Part {part_id: $part_id})
+                MERGE (a)-[:HAS_PART]->(p)
+                MERGE (p)-[:DEPICTED_IN]->(reg)
+                """,
+                {
+                    "artifact_id": artifact_id,
+                    "region_id": rid,
+                    "view_type": r["view_type"],
+                    "bbox_norm": [float(x) for x in r["bbox_norm"]],
+                    "derived_path": dinfo.get("derived_path", ""),
+                    "derived_sha256": dinfo.get("derived_sha256", ""),
+                    "human_verified": bool(r.get("human_verified", False)),
+                    "notes": r.get("notes", ""),
+                    "asset_id": r["asset_id"],
+                    "part_id": part_id,
+                },
+            )
+
+        rows = self.run_cypher(
+            """
+            MATCH (a:Artifact {artifact_id: $artifact_id})-[:HAS_PART|HAS_MOTIF]->(t)-[:DEPICTED_IN]->(r:Region)
+            RETURN count(DISTINCT r) AS regions
+            """,
+            {"artifact_id": artifact_id},
+        )
+        return {"artifact_id": artifact_id, "regions": int(rows[0]["regions"])}
+
     def query_audio_assets(self, artifact_id: str, role: str | None = None) -> list[dict[str, Any]]:
         """Query AudioAssets bound to an artifact, optionally filtered by role ('narration' / 'bgm' / 'timbre_sample')."""
         cypher = """

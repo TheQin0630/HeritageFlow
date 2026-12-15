@@ -141,17 +141,18 @@ def build_artifact_only_three_shot_plan(
     (never silently falls back to the legacy 4-shot palace reconstruction template).
     """
     eff_constraints = constraints or parse_planning_constraints(user_request)
-    if artifact_id != "tang_gilt_silver_ewer":
+    cfg_path = spec_path or (SHOT_SPECS_DIR / "v5" / f"{artifact_id}_artifact_only.json")
+    if not cfg_path.exists():
         raise ValueError(
-            f"V5 artifact-only 3-shot contract currently supports 'tang_gilt_silver_ewer', got '{artifact_id}'."
+            f"V5 artifact-only 3-shot contract not found for '{artifact_id}' at {cfg_path}."
         )
     if eff_constraints.num_shots != 3:
         raise ValueError(
-            f"Requested num_shots={eff_constraints.num_shots}, but V5 silver ewer contract strictly requires 3 shots."
+            f"Requested num_shots={eff_constraints.num_shots}, but V5 artifact-only contract strictly requires 3 shots."
         )
     if eff_constraints.allow_historical_reconstruction:
         raise ValueError(
-            "V5 silver ewer minimal contract forbids historical reconstruction; set allow_historical_reconstruction=False."
+            "V5 artifact-only minimal contract forbids historical reconstruction; set allow_historical_reconstruction=False."
         )
 
     art_path = ARTIFACTS_DIR / f"{artifact_id}.json"
@@ -161,9 +162,6 @@ def build_artifact_only_three_shot_plan(
     valid_source_ids = load_valid_source_ids(artifact)
     valid_passage_ids = load_valid_passage_ids(artifact)
 
-    cfg_path = spec_path or SILVER_EWER_V5_SPEC_PATH
-    if not cfg_path.exists():
-        raise FileNotFoundError(f"V5 shot spec contract not found: {cfg_path}")
     spec = json.loads(cfg_path.read_text(encoding="utf-8"))
     raw_shots = spec.get("shots") or []
     if len(raw_shots) != 3:
@@ -289,30 +287,28 @@ def select_best_region(
     return best, reason
 
 
-def build_silver_ewer_plan_from_neo4j(
+def build_v5_plan_from_neo4j(
     user_request: str,
     store: Any,
+    artifact_id: str = "tang_gilt_silver_ewer",
     constraints: PlanningConstraints | None = None,
     spec_path: Path | None = None,
 ) -> NarrativePlanV5:
-    """T6: Build the 3-shot silver ewer ShotPlan by querying Neo4j for per-shot claims & visual regions.
-
-    Does NOT fall back to local JSON if Neo4j is unreachable (connection errors propagate explicitly).
-    Engine-private fields (e.g. kv_cache_policy) never enter the returned ShotPlan.
-    """
+    """Build a 3-shot V5 ShotPlan for any supported V5 artifact by querying Neo4j per shot."""
     eff_constraints = constraints or parse_planning_constraints(user_request)
     if eff_constraints.num_shots != 3:
         raise ValueError(
-            f"Requested num_shots={eff_constraints.num_shots}, but V5 silver ewer contract strictly requires 3 shots."
+            f"Requested num_shots={eff_constraints.num_shots}, but V5 artifact-only contract strictly requires 3 shots."
         )
     if eff_constraints.allow_historical_reconstruction:
         raise ValueError(
-            "V5 silver ewer minimal contract forbids historical reconstruction; set allow_historical_reconstruction=False."
+            "V5 artifact-only minimal contract forbids historical reconstruction; set allow_historical_reconstruction=False."
         )
 
-    cfg_path = spec_path or SILVER_EWER_V5_SPEC_PATH
+    cfg_path = spec_path or (SHOT_SPECS_DIR / "v5" / f"{artifact_id}_artifact_only.json")
+    if not cfg_path.exists():
+        raise ValueError(f"V5 shot spec not found for '{artifact_id}': {cfg_path}")
     spec = json.loads(cfg_path.read_text(encoding="utf-8"))
-    artifact_id = "tang_gilt_silver_ewer"
     shots: list[ShotPlan] = []
     unresolved_requirements: list[str] = []
 
@@ -383,5 +379,21 @@ def build_silver_ewer_plan_from_neo4j(
         constraints=eff_constraints,
         shots=shots,
         unresolved_requirements=unresolved_requirements,
+    )
+
+
+def build_silver_ewer_plan_from_neo4j(
+    user_request: str,
+    store: Any,
+    constraints: PlanningConstraints | None = None,
+    spec_path: Path | None = None,
+) -> NarrativePlanV5:
+    """Backward-compatible wrapper for silver ewer Neo4j-backed V5 planning."""
+    return build_v5_plan_from_neo4j(
+        user_request=user_request,
+        store=store,
+        artifact_id="tang_gilt_silver_ewer",
+        constraints=constraints,
+        spec_path=spec_path,
     )
 

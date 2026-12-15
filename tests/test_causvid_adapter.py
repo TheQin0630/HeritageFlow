@@ -264,6 +264,27 @@ class TestCausVidV5Adapter(unittest.TestCase):
         self.assertIsNone(none_unv)
         self.assertIn("no_human_verified", reason2)
 
+    def test_p1_generalized_v5_pipeline_supports_all_three_core_artifacts(self) -> None:
+        expected_shot2_regions = {
+            "tang_gilt_silver_ewer": "ewer_belly_dancing_horse_crop",
+            "tang_sancai_camel_musicians": "camel_musicians_platform_crop",
+            "qin_kneeling_archer": "archer_armor_pigment_shoe_crop",
+        }
+        for aid, shot2_reg in expected_shot2_regions.items():
+            with tempfile.TemporaryDirectory() as tmpdir:
+                res = run_v5_pipeline(
+                    run_id=f"gen_{aid}",
+                    artifact_id=aid,
+                    variant="all",
+                    evidence_source="local",
+                    out_dir=Path(tmpdir) / aid,
+                    dry_run=True,
+                )
+                self.assertEqual(res["status"], "dry_run_ready")
+                v2 = [v for v in res["execution_plan"]["variants"] if v["variant"] == "V2_region_bound_ref"][0]
+                self.assertEqual(v2["frame_accounting"]["per_shot"][1]["reference_region_id"], shot2_reg)
+                self.assertEqual(v2["frame_accounting"]["total_expected_pixel_frames"], 243)
+
 
 if __name__ == "__main__":
     unittest.main()
