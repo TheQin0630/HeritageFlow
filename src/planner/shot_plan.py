@@ -247,6 +247,48 @@ def build_artifact_only_three_shot_plan(
     )
 
 
+def select_best_region(
+    regions: list[dict[str, Any]],
+    *,
+    requires_local_region_evidence: bool,
+    preferred_view_type: str | None = None,
+) -> tuple[dict[str, Any] | None, str]:
+    """Deterministically filter & rank Neo4j candidate regions by verification, view match, and provenance.
+
+    Never blindly takes `regions[0]`, never accepts unverified regions, and never silently substitutes
+    a `full_artifact` region when `requires_local_region_evidence=True`.
+    """
+    if not regions:
+        return None, "no_candidate_regions"
+
+    verified = [r for r in regions if bool(r.get("human_verified", False))]
+    if not verified:
+        return None, "no_human_verified_region"
+
+    if requires_local_region_evidence:
+        local_only = [r for r in verified if str(r.get("view_type", "")) != "full_artifact"]
+        if not local_only:
+            return None, "missing_local_closeup_region_only_full_artifact_found"
+        pool = local_only
+        desired_view = preferred_view_type or "motif_detail_closeup"
+    else:
+        pool = verified
+        desired_view = preferred_view_type or "full_artifact"
+
+    def _rank_key(r: dict[str, Any]) -> tuple[int, int, int, str]:
+        view_match = 0 if str(r.get("view_type", "")) == desired_view else 1
+        has_sha = 0 if r.get("derived_sha256") else 1
+        has_src = 0 if r.get("source_id") else 1
+        return (view_match, has_sha, has_src, str(r.get("region_id", "")))
+
+    best = sorted(pool, key=_rank_key)[0]
+    reason = (
+        f"selected={best.get('region_id')} "
+        f"(human_verified=True, view_type={best.get('view_type')}, desired={desired_view}, candidates={len(regions)})"
+    )
+    return best, reason
+
+
 def build_silver_ewer_plan_from_neo4j(
     user_request: str,
     store: Any,
@@ -276,12 +318,17 @@ def build_silver_ewer_plan_from_neo4j(
 
     for raw in spec.get("shots", []):
         target_id = str(raw["target_part_or_motif"])
+        requires_local = bool(raw.get("requires_local_region_evidence", False))
         qres = store.query_evidence_for_target(artifact_id, target_id)
 
         bundles: list[EvidenceBundle] = []
         regions = qres.get("regions") or []
-        chosen_region_id = regions[0]["region_id"] if regions else None
-        chosen_asset_id = regions[0]["asset_id"] if regions else None
+        chosen_region, sel_reason = select_best_region(
+            regions,
+            requires_local_region_evidence=requires_local,
+        )
+        chosen_region_id = chosen_region["region_id"] if chosen_region else None
+        chosen_asset_id = chosen_region.get("asset_id") if chosen_region else None
 
         for c in qres.get("claims") or []:
             bundles.append(
@@ -301,6 +348,9 @@ def build_silver_ewer_plan_from_neo4j(
 
         ev_status = str(qres.get("evidence_status", "missing_evidence"))
         miss_reason = qres.get("missing_evidence_reason")
+        if chosen_region is None:
+            ev_status = "missing_visual_evidence"
+            miss_reason = miss_reason or f"Shot {raw['shot_id']} ({target_id}) region selection failed: {sel_reason}"
         if ev_status != "ready" and miss_reason:
             unresolved_requirements.append(miss_reason)
 
@@ -313,7 +363,7 @@ def build_silver_ewer_plan_from_neo4j(
                 target_claim_ids=[eb.claim_id for eb in bundles],
                 evidence_bundles=bundles,
                 target_region_id=chosen_region_id,
-                requires_local_region_evidence=bool(raw.get("requires_local_region_evidence", False)),
+                requires_local_region_evidence=requires_local,
                 shot_scale=str(raw["shot_scale"]),
                 camera_motion_en=str(raw["camera_motion_en"]),
                 narration_zh=str(raw["narration_zh"]),

@@ -55,8 +55,22 @@ def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+class AudioToolingError(RuntimeError):
+    """Raised when no installed audio probe/decode tool can process the requested media file."""
+
+
+def check_audio_tooling() -> dict[str, str | None]:
+    """Report available external audio/video CLI tools on the current host."""
+    return {
+        "afinfo": shutil.which("afinfo"),
+        "afconvert": shutil.which("afconvert"),
+        "ffprobe": shutil.which("ffprobe"),
+        "ffmpeg": _find_ffmpeg(),
+    }
+
+
 def probe_audio_duration_sec(path: Path) -> float:
-    """Measure exact audio duration in seconds using wave / afinfo / ffprobe."""
+    """Measure exact audio duration in seconds using wave -> afinfo -> ffprobe with full diagnostics."""
     if not path.exists():
         raise FileNotFoundError(f"Audio file not found: {path}")
 
@@ -65,32 +79,54 @@ def probe_audio_duration_sec(path: Path) -> float:
             frames = wf.getnframes()
             rate = wf.getframerate()
             if rate <= 0:
-                raise RuntimeError(f"Invalid sample rate in WAV: {path}")
+                raise AudioToolingError(f"Invalid sample rate in WAV: {path}")
             return round(frames / float(rate), 4)
 
+    diagnostics: list[str] = []
+
     if shutil.which("afinfo"):
-        out = subprocess.check_output(["afinfo", str(path)], text=True)
-        m = re.search(r"estimated duration:\s*([0-9.]+)\s*sec", out)
-        if m:
-            return round(float(m.group(1)), 4)
+        try:
+            proc = subprocess.run(["afinfo", str(path)], check=True, text=True, capture_output=True)
+            m = re.search(r"estimated duration:\s*([0-9.]+)\s*sec", proc.stdout)
+            if m:
+                return round(float(m.group(1)), 4)
+            diagnostics.append("afinfo succeeded but output lacked 'estimated duration'")
+        except (subprocess.CalledProcessError, OSError) as exc:
+            err_tail = getattr(exc, "stderr", "") or str(exc)
+            diagnostics.append(f"afinfo failed: {err_tail.strip()[:200]}")
+    else:
+        diagnostics.append("afinfo not installed")
 
     if shutil.which("ffprobe"):
-        out = subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "default=noprint_wrappers=1:nokey=1",
-                str(path),
-            ],
-            text=True,
-        ).strip()
-        return round(float(out), 4)
+        try:
+            proc = subprocess.run(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-show_entries",
+                    "format=duration",
+                    "-of",
+                    "default=noprint_wrappers=1:nokey=1",
+                    str(path),
+                ],
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            val = proc.stdout.strip()
+            if val:
+                return round(float(val), 4)
+            diagnostics.append("ffprobe returned empty duration")
+        except (subprocess.CalledProcessError, OSError, ValueError) as exc:
+            err_tail = getattr(exc, "stderr", "") or str(exc)
+            diagnostics.append(f"ffprobe failed: {err_tail.strip()[:200]}")
+    else:
+        diagnostics.append("ffprobe not installed")
 
-    raise RuntimeError(f"Unable to probe duration for {path}: neither WAV nor afinfo/ffprobe available.")
+    raise AudioToolingError(
+        f"Unable to probe duration for '{path.name}' ({path.suffix}): " + "; ".join(diagnostics)
+    )
 
 
 def _find_ffmpeg() -> str | None:
@@ -106,60 +142,79 @@ def _find_ffmpeg() -> str | None:
 
 
 def _decode_to_pcm_stereo_44k(src: Path, dst_wav: Path) -> None:
-    """Decode any supported audio (wav/ogg/m4a/mp3) to 16-bit signed LE stereo 44.1kHz WAV."""
+    """Decode any supported audio (wav/ogg/m4a/mp3) to 16-bit signed LE stereo 44.1kHz WAV with fallback."""
+    diagnostics: list[str] = []
+
+    # Fast pure-Python path for already-44.1kHz 16-bit mono/stereo WAV (zero external tool dependency)
+    if src.suffix.lower() == ".wav":
+        try:
+            with wave.open(str(src), "rb") as wf:
+                if wf.getframerate() == SAMPLE_RATE and wf.getsampwidth() == 2 and wf.getnchannels() in (1, 2):
+                    raw = wf.readframes(wf.getnframes())
+                    if wf.getnchannels() == 2:
+                        shutil.copy2(src, dst_wav)
+                    else:
+                        mono = array.array("h")
+                        mono.frombytes(raw)
+                        stereo = array.array("h", [0] * (len(mono) * 2))
+                        for i, s in enumerate(mono):
+                            stereo[2 * i] = s
+                            stereo[2 * i + 1] = s
+                        with wave.open(str(dst_wav), "wb") as out_wf:
+                            out_wf.setnchannels(2)
+                            out_wf.setsampwidth(2)
+                            out_wf.setframerate(SAMPLE_RATE)
+                            out_wf.writeframes(stereo.tobytes())
+                    return
+        except Exception as exc:
+            diagnostics.append(f"stdlib wave fast-path skipped: {exc}")
+
     if shutil.which("afconvert"):
-        subprocess.run(
-            ["afconvert", "-f", "WAVE", "-d", f"LEI16@{SAMPLE_RATE}", "-c", str(CHANNELS), str(src), str(dst_wav)],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        return
+        try:
+            subprocess.run(
+                ["afconvert", "-f", "WAVE", "-d", f"LEI16@{SAMPLE_RATE}", "-c", str(CHANNELS), str(src), str(dst_wav)],
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            return
+        except (subprocess.CalledProcessError, OSError) as exc:
+            err_tail = getattr(exc, "stderr", "") or str(exc)
+            diagnostics.append(f"afconvert failed: {err_tail.strip()[:200]}")
+    else:
+        diagnostics.append("afconvert not installed")
 
     ffmpeg_exe = _find_ffmpeg()
     if ffmpeg_exe:
-        subprocess.run(
-            [
-                ffmpeg_exe,
-                "-y",
-                "-i",
-                str(src),
-                "-ar",
-                str(SAMPLE_RATE),
-                "-ac",
-                str(CHANNELS),
-                "-sample_fmt",
-                "s16",
-                str(dst_wav),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        return
+        try:
+            subprocess.run(
+                [
+                    ffmpeg_exe,
+                    "-y",
+                    "-i",
+                    str(src),
+                    "-ar",
+                    str(SAMPLE_RATE),
+                    "-ac",
+                    str(CHANNELS),
+                    "-sample_fmt",
+                    "s16",
+                    str(dst_wav),
+                ],
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+            return
+        except (subprocess.CalledProcessError, OSError) as exc:
+            err_tail = getattr(exc, "stderr", "") or str(exc)
+            diagnostics.append(f"ffmpeg failed: {err_tail.strip()[:200]}")
+    else:
+        diagnostics.append("ffmpeg not installed")
 
-    # Pure-Python fallback for already-44.1kHz 16-bit mono/stereo WAV
-    if src.suffix.lower() == ".wav":
-        with wave.open(str(src), "rb") as wf:
-            if wf.getframerate() == SAMPLE_RATE and wf.getsampwidth() == 2 and wf.getnchannels() in (1, 2):
-                raw = wf.readframes(wf.getnframes())
-                if wf.getnchannels() == 2:
-                    shutil.copy2(src, dst_wav)
-                else:
-                    mono = array.array("h")
-                    mono.frombytes(raw)
-                    stereo = array.array("h", [0] * (len(mono) * 2))
-                    for i, s in enumerate(mono):
-                        stereo[2 * i] = s
-                        stereo[2 * i + 1] = s
-                    with wave.open(str(dst_wav), "wb") as out_wf:
-                        out_wf.setnchannels(2)
-                        out_wf.setsampwidth(2)
-                        out_wf.setframerate(SAMPLE_RATE)
-                        out_wf.writeframes(stereo.tobytes())
-                return
-
-    raise RuntimeError(f"Cannot decode {src}: neither afconvert nor ffmpeg available.")
+    raise AudioToolingError(
+        f"Cannot decode audio '{src.name}' to 44.1kHz stereo WAV: " + "; ".join(diagnostics)
+    )
 
 
 def _read_stereo_samples(wav_path: Path) -> array.array:

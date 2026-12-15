@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -19,10 +20,12 @@ from src.engine.causvid_adapter import (
     export_v5_experiment_bundle,
     verify_single_variable_ablation,
 )
+from src.engine.engine_cli import V5_ENGINE_RUN_GROUP, validate_engine_argv, verify_variant_outputs
 from src.engine.run_v5_pipeline import run_v5_pipeline
 from src.kb.neo4j_store import Neo4jConfig, Neo4jConnectionError, Neo4jEvidenceStore
 from src.kb.region_evidence import list_registered_region_ids, materialize_region_assets
-from src.planner.shot_plan import build_artifact_only_three_shot_plan
+from src.paths import ENGINE_SCRIPT_PATH
+from src.planner.shot_plan import build_artifact_only_three_shot_plan, select_best_region
 
 
 def _live_neo4j_available() -> bool:
@@ -158,6 +161,108 @@ class TestCausVidV5Adapter(unittest.TestCase):
             snapshot = json.loads((run_dir / "run_snapshot.json").read_text(encoding="utf-8"))
             self.assertEqual(snapshot["evidence_backend"], "neo4j")
             self.assertIsNotNone(snapshot["neo4j_import_stats"])
+
+    def test_p0_engine_cli_flags_match_real_causvid_engine_in_both_ssh_and_local_modes(self) -> None:
+        engine_src = ENGINE_SCRIPT_PATH.read_text(encoding="utf-8")
+        defined_flags = set(re.findall(r'add_argument\(\s*"(--[a-z0-9-]+)"', engine_src))
+        self.assertIn("--config-path", defined_flags)
+        self.assertIn("--output-dir", defined_flags)
+        self.assertIn("--runs", defined_flags)
+        self.assertIn("--save-shot-clips", defined_flags)
+
+        for server_profile in ("server3090-6", "local_gpu"):
+            with tempfile.TemporaryDirectory() as tmpdir:
+                run_dir = Path(tmpdir) / f"cli_check_{server_profile}"
+                res = run_v5_pipeline(
+                    run_id=f"cli_check_{server_profile}",
+                    variant="all",
+                    evidence_source="local",
+                    server=server_profile,
+                    out_dir=run_dir,
+                    dry_run=True,
+                )
+                for vp in res["execution_plan"]["variants"]:
+                    argv = vp["engine_argv"]
+                    # Every flag token must exist in real causvid_multishot_engine.py source
+                    used_flags = {tok for tok in argv if tok.startswith("--")}
+                    self.assertTrue(
+                        used_flags.issubset(defined_flags),
+                        f"Unknown flags for {server_profile}/{vp['variant']}: {used_flags - defined_flags}",
+                    )
+                    ns = validate_engine_argv(argv)
+                    self.assertEqual(ns.runs, [V5_ENGINE_RUN_GROUP])
+                    self.assertTrue(ns.save_shot_clips)
+
+                    # In local_gpu mode, every staged reference_image must be an existing absolute path
+                    if server_profile == "local_gpu":
+                        staged = json.loads(Path(vp["staged_manifest"]).read_text(encoding="utf-8"))
+                        for shot in staged["shots"]:
+                            if shot["reference_image"]:
+                                p = Path(shot["reference_image"])
+                                self.assertTrue(p.is_absolute(), f"Expected absolute path in local_gpu mode: {p}")
+                                self.assertTrue(p.exists(), f"Staged local reference image missing: {p}")
+
+    def test_p1_overwrite_protection_and_output_verification(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            run_dir = Path(tmpdir) / "no_overwrite_run"
+            run_v5_pipeline(
+                run_id="no_overwrite_run",
+                variant="V2_region_bound_ref",
+                evidence_source="local",
+                out_dir=run_dir,
+                dry_run=True,
+            )
+            with self.assertRaises(FileExistsError):
+                run_v5_pipeline(
+                    run_id="no_overwrite_run",
+                    variant="V2_region_bound_ref",
+                    evidence_source="local",
+                    out_dir=run_dir,
+                    dry_run=True,
+                )
+
+            # Empty video dir must be rejected by verify_variant_outputs
+            empty_vid_dir = Path(tmpdir) / "empty_vid"
+            empty_vid_dir.mkdir()
+            with self.assertRaises(RuntimeError):
+                verify_variant_outputs(empty_vid_dir)
+
+            # Populated video dir with MP4, 3 shot clips, and sheet passes
+            (empty_vid_dir / f"{V5_ENGINE_RUN_GROUP}.mp4").write_bytes(b"fake-mp4")
+            clips_dir = empty_vid_dir / f"{V5_ENGINE_RUN_GROUP}_shots"
+            clips_dir.mkdir()
+            for i in range(1, 4):
+                (clips_dir / f"shot_{i:02d}.mp4").write_bytes(b"fake-clip")
+            (empty_vid_dir / f"{V5_ENGINE_RUN_GROUP}_sheet.jpg").write_bytes(b"fake-jpg")
+            info = verify_variant_outputs(empty_vid_dir, expected_shots=3, require_contact_sheet=True)
+            self.assertEqual(info["shot_clip_count"], 3)
+
+    def test_p1_deterministic_region_selection_filters_unverified_and_wrong_view(self) -> None:
+        candidates = [
+            {"region_id": "a_unverified_crop", "view_type": "motif_detail_closeup", "human_verified": False},
+            {"region_id": "b_full_view", "view_type": "full_artifact", "human_verified": True, "derived_sha256": "abc"},
+            {
+                "region_id": "z_verified_crop",
+                "view_type": "motif_detail_closeup",
+                "human_verified": True,
+                "derived_sha256": "def",
+                "source_id": "sxhm_ewer",
+            },
+        ]
+        # Shuffled order must still deterministically pick verified closeup for local shot
+        best, _ = select_best_region(candidates, requires_local_region_evidence=True)
+        self.assertIsNotNone(best)
+        self.assertEqual(best["region_id"], "z_verified_crop")
+
+        # Full-only candidate list must be rejected when local closeup is required
+        none_reg, reason = select_best_region([candidates[1]], requires_local_region_evidence=True)
+        self.assertIsNone(none_reg)
+        self.assertIn("only_full_artifact", reason)
+
+        # Unverified-only list must be rejected
+        none_unv, reason2 = select_best_region([candidates[0]], requires_local_region_evidence=False)
+        self.assertIsNone(none_unv)
+        self.assertIn("no_human_verified", reason2)
 
 
 if __name__ == "__main__":

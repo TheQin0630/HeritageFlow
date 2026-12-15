@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -15,9 +16,11 @@ if str(ROOT) not in sys.path:
 
 from src.engine.av_composer import (
     AudioTimelineOverflowError,
+    AudioToolingError,
     ShotAudioSpec,
     compose_av_timeline,
     load_silver_ewer_default_audio_specs,
+    probe_audio_duration_sec,
     validate_shot_audio_timeline,
 )
 from src.kb.neo4j_store import Neo4jConnectionError, Neo4jEvidenceStore
@@ -84,6 +87,31 @@ class TestT8AudioVisualComposer(unittest.TestCase):
             self.assertEqual(c1["artifacts"], 2)
             self.assertEqual(c1["parts"], 10)
             self.assertEqual(c1["claims"], 10)
+
+    def test_wav_only_composition_works_without_external_afconvert_or_ffmpeg(self) -> None:
+        specs, _ = load_silver_ewer_default_audio_specs()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with mock.patch("src.engine.av_composer.shutil.which", return_value=None), mock.patch(
+                "src.engine.av_composer._find_ffmpeg", return_value=None
+            ):
+                report = compose_av_timeline(
+                    specs,
+                    total_video_duration_sec=round(3 * (81 / 16.0), 4),
+                    out_dir=Path(tmpdir),
+                    bgm_path=None,
+                    output_stem="pure_wav_test",
+                )
+                self.assertAlmostEqual(report["mixed_audio_duration_sec"], 15.1875, places=2)
+                self.assertTrue(Path(report["mixed_audio_path"]).exists())
+
+    def test_missing_ogg_tooling_raises_clear_diagnostic_error(self) -> None:
+        _, bgm_path = load_silver_ewer_default_audio_specs()
+        self.assertIsNotNone(bgm_path)
+        with mock.patch("src.engine.av_composer.shutil.which", return_value=None):
+            with self.assertRaises(AudioToolingError) as ctx:
+                probe_audio_duration_sec(bgm_path)
+            self.assertIn("afinfo not installed", str(ctx.exception))
+            self.assertIn("ffprobe not installed", str(ctx.exception))
 
 
 if __name__ == "__main__":

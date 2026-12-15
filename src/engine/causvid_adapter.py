@@ -224,14 +224,23 @@ def export_v5_experiment_bundle(
     evidence_source: str = "neo4j",
     sync_neo4j: bool = True,
     neo4j_store: Any = None,
+    overwrite: bool = False,
 ) -> Path:
     """Materialize silver ewer region assets and write V0/V1/V2 manifests to an isolated run directory.
 
     When `evidence_source='neo4j'` (default for T7), per-shot claims and target visual regions are
     queried live from Neo4j without any silent fallback to local JSON specs.
+    Refuses to overwrite an already-populated run directory unless `overwrite=True`.
     """
     if evidence_source not in ("neo4j", "local"):
         raise ValueError(f"Unsupported evidence_source '{evidence_source}'; expected 'neo4j' or 'local'.")
+
+    target_dir = out_dir or (OUTPUTS_DIR / "experiments" / run_id)
+    if not overwrite and target_dir.exists() and any(target_dir.iterdir()):
+        raise FileExistsError(
+            f"Run directory already exists and is non-empty: {target_dir}. "
+            "Use a unique --run-id or pass overwrite=True explicitly to avoid mixing artifacts."
+        )
 
     derived = materialize_region_assets("tang_gilt_silver_ewer")
     neo4j_import_stats: dict[str, int] | None = None
@@ -263,7 +272,6 @@ def export_v5_experiment_bundle(
         evidence_backend=backend_label,
     )
 
-    target_dir = out_dir or (OUTPUTS_DIR / "experiments" / run_id)
     target_dir.mkdir(parents=True, exist_ok=True)
     (target_dir / "shot_plan_v5.json").write_text(
         json.dumps(plan.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8"
