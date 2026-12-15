@@ -506,14 +506,22 @@ class Neo4jEvidenceStore:
             """
             MATCH (a:Artifact {artifact_id: $artifact_id})-[rel:HAS_PART|HAS_MOTIF]->(t)
             WHERE coalesce(t.part_id, t.motif_id) = $q
+               OR coalesce(t.part_id, t.motif_id) = ($artifact_id + '__' + $q)
                OR toLower(coalesce(t.name_zh, '')) CONTAINS toLower($q)
+               OR (size(coalesce(t.name_zh, '')) >= 2 AND toLower($q) CONTAINS toLower(coalesce(t.name_zh, '')))
                OR any(kw IN coalesce(t.keywords, []) WHERE toLower($q) CONTAINS toLower(kw) OR toLower(kw) CONTAINS toLower($q))
             RETURN
               type(rel) AS rel_type,
               labels(t)[0] AS node_label,
               coalesce(t.part_id, t.motif_id) AS target_id,
               t.name_zh AS name_zh
-            ORDER BY CASE WHEN coalesce(t.part_id, t.motif_id) = $q THEN 0 ELSE 1 END, target_id
+            ORDER BY
+              CASE
+                WHEN coalesce(t.part_id, t.motif_id) = $q THEN 0
+                WHEN coalesce(t.part_id, t.motif_id) = ($artifact_id + '__' + $q) THEN 0
+                ELSE 1
+              END,
+              target_id
             LIMIT 1
             """,
             {"artifact_id": artifact_id, "q": q},
@@ -543,7 +551,11 @@ class Neo4jEvidenceStore:
             """
             MATCH (a:Artifact {artifact_id: $artifact_id})-[:HAS_PART|HAS_MOTIF]->(t)
             WHERE coalesce(t.part_id, t.motif_id) = $target_id
-            MATCH (t)-[:HAS_CLAIM]->(c:Claim)-[:SUPPORTED_BY]->(p:Passage)-[:FROM_SOURCE]->(s:Source)
+            MATCH (t)-[:HAS_CLAIM]->(c:Claim)
+            OPTIONAL MATCH (c)-[:SUPPORTED_BY]->(p:Passage)-[:FROM_SOURCE]->(s1:Source)
+            OPTIONAL MATCH (c)-[:SUPPORTED_BY]->(s2:Source)
+            WITH c, p, coalesce(s1, s2) AS s
+            WHERE s IS NOT NULL
             RETURN
               c.claim_id AS claim_id,
               c.claim_text_zh AS claim_text_zh,
@@ -680,11 +692,26 @@ class Neo4jEvidenceStore:
         cpath = claims_path or (EVIDENCE_CONFIGS_DIR / "multimodal_part_claims.json")
         claims = json.loads(cpath.read_text(encoding="utf-8"))
 
+        part_keywords_map: dict[str, list[str]] = {
+            "body_armour": ["身甲", "肩甲", "铠甲", "甲片", "全貌", "跪姿", "跪射"],
+            "shoe_tread": ["鞋底", "鞋纹", "针脚", "右鞋底", "鞋底纹路"],
+            "hair_plaits": ["编发", "发髻", "偏髻", "发辫", "头饰"],
+            "armour_ribbons": ["甲带", "连缀带", "甲片连缀带", "红带"],
+            "surviving_pigment": ["彩绘", "朱红", "颜料", "残留彩绘"],
+            "camel_base": ["骆驼", "底座", "全貌", "引颈长嘶", "三彩骆驼"],
+            "back_platform": ["平台", "驼背平台", "毛毯", "彩毯", "菱格毯"],
+            "seven_seated_men": ["乐手", "七名男乐手", "乐队", "奏乐", "汉服乐手", "乐器"],
+            "standing_singer": ["女歌者", "中央女歌者", "歌唱", "站立女子"],
+            "singer_dress": ["女歌者服饰", "高束腰长裙", "长裙"],
+        }
+
         for idx, item in enumerate(claims, start=1):
             aid = str(item["artifact_id"])
-            part_id = f"{aid}__{item['part_or_motif_id']}"
-            claim_id = f"{aid}__claim_{item['part_or_motif_id']}"
+            raw_part = str(item["part_or_motif_id"])
+            part_id = f"{aid}__{raw_part}"
+            claim_id = f"{aid}__claim_{raw_part}"
             source_id = f"{aid}__src_{idx:02d}"
+            kws = part_keywords_map.get(raw_part, [str(item["part_name_zh"])])
             art_file = ARTIFACTS_DIR / f"{aid}.json"
             art_name = aid
             if art_file.exists():
@@ -696,7 +723,8 @@ class Neo4jEvidenceStore:
                 ON CREATE SET a.name_zh = $name_zh
                 MERGE (p:Part {part_id: $part_id})
                 SET p.name_zh = $part_name_zh,
-                    p.scope_note = $scope_note
+                    p.scope_note = $scope_note,
+                    p.keywords = $keywords
                 MERGE (a)-[:HAS_PART]->(p)
                 MERGE (c:Claim {claim_id: $claim_id})
                 SET c.claim_text_zh = $claim_text_zh,
@@ -715,6 +743,7 @@ class Neo4jEvidenceStore:
                     "name_zh": art_name,
                     "part_id": part_id,
                     "part_name_zh": item["part_name_zh"],
+                    "keywords": kws,
                     "claim_id": claim_id,
                     "claim_text_zh": item["claim_text_zh"],
                     "cultural_meaning_zh": item["cultural_meaning_zh"],

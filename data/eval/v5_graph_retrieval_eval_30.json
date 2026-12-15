@@ -1,0 +1,38 @@
+{
+  "schema_version": "v5_graph_retrieval_eval_30_v1",
+  "description": "30-query frozen benchmark comparing flat text RAG vs Neo4j graph-constrained evidence retrieval across 3 core artifacts (5 categories x 2 queries per artifact).",
+  "queries": [
+    {"qid": "ewer_ov_1", "artifact_id": "tang_gilt_silver_ewer", "category": "overview", "query": "全貌", "target_query": "皮囊壶", "requires_local": false, "acceptable_regions": ["ewer_full_clean"], "expect_missing": false},
+    {"qid": "ewer_ov_2", "artifact_id": "tang_gilt_silver_ewer", "category": "overview", "query": "银壶整体器型与提梁", "target_query": "提梁", "requires_local": false, "acceptable_regions": ["ewer_full_clean"], "expect_missing": false},
+    {"qid": "ewer_loc_1", "artifact_id": "tang_gilt_silver_ewer", "category": "local_detail", "query": "壶腹鎏金舞马衔杯纹饰特写", "target_query": "舞马纹饰", "requires_local": true, "acceptable_regions": ["ewer_belly_dancing_horse_crop"], "expect_missing": false},
+    {"qid": "ewer_loc_2", "artifact_id": "tang_gilt_silver_ewer", "category": "local_detail", "query": "鎏金舞马口衔酒杯细部", "target_query": "衔杯", "requires_local": true, "acceptable_regions": ["ewer_belly_dancing_horse_crop"], "expect_missing": false},
+    {"qid": "ewer_ali_1", "artifact_id": "tang_gilt_silver_ewer", "category": "alias", "query": "何家村皮囊式银壶整器", "target_query": "full_leather_pouch_body_and_handle", "requires_local": false, "acceptable_regions": ["ewer_full_clean"], "expect_missing": false},
+    {"qid": "ewer_ali_2", "artifact_id": "tang_gilt_silver_ewer", "category": "alias", "query": "千秋节舞马浮雕纹", "target_query": "gilt_dancing_horse_cup_relief", "requires_local": true, "acceptable_regions": ["ewer_belly_dancing_horse_crop"], "expect_missing": false},
+    {"qid": "ewer_amb_1", "artifact_id": "tang_gilt_silver_ewer", "category": "ambiguous", "query": "银壶整体工艺回顾", "target_query": "full_ewer_identity_recap", "requires_local": false, "acceptable_regions": ["ewer_full_clean"], "expect_missing": false},
+    {"qid": "ewer_amb_2", "artifact_id": "tang_gilt_silver_ewer", "category": "ambiguous", "query": "壶身舞马浮雕", "target_query": "舞马", "requires_local": true, "acceptable_regions": ["ewer_belly_dancing_horse_crop"], "expect_missing": false},
+    {"qid": "ewer_mis_1", "artifact_id": "tang_gilt_silver_ewer", "category": "missing_evidence", "query": "银壶上的凤鸟纹饰特写", "target_query": "凤鸟纹饰", "requires_local": true, "acceptable_regions": [], "expect_missing": true},
+    {"qid": "ewer_mis_2", "artifact_id": "tang_gilt_silver_ewer", "category": "missing_evidence", "query": "银壶底部唐代款识铭文特写", "target_query": "底部款识铭文", "requires_local": true, "acceptable_regions": [], "expect_missing": true},
+
+    {"qid": "camel_ov_1", "artifact_id": "tang_sancai_camel_musicians", "category": "overview", "query": "唐三彩载乐骆驼俑整体与底座", "target_query": "骆驼", "requires_local": false, "acceptable_regions": ["camel_full_clean"], "expect_missing": false},
+    {"qid": "camel_ov_2", "artifact_id": "tang_sancai_camel_musicians", "category": "overview", "query": "引颈长嘶骆驼全貌", "target_query": "引颈长嘶", "requires_local": false, "acceptable_regions": ["camel_full_clean"], "expect_missing": false},
+    {"qid": "camel_loc_1", "artifact_id": "tang_sancai_camel_musicians", "category": "local_detail", "query": "驼背七名男乐手奏乐特写", "target_query": "七名男乐手", "requires_local": true, "acceptable_regions": ["camel_musicians_platform_crop"], "expect_missing": false},
+    {"qid": "camel_loc_2", "artifact_id": "tang_sancai_camel_musicians", "category": "local_detail", "query": "驼背乐队人物与乐器近景", "target_query": "乐队", "requires_local": true, "acceptable_regions": ["camel_musicians_platform_crop"], "expect_missing": false},
+    {"qid": "camel_ali_1", "artifact_id": "tang_sancai_camel_musicians", "category": "alias", "query": "陕历博八人版三彩骆驼底座", "target_query": "camel_base", "requires_local": false, "acceptable_regions": ["camel_full_clean"], "expect_missing": false},
+    {"qid": "camel_ali_2", "artifact_id": "tang_sancai_camel_musicians", "category": "alias", "query": "驼背汉服乐手群体", "target_query": "seven_seated_men", "requires_local": true, "acceptable_regions": ["camel_musicians_platform_crop"], "expect_missing": false},
+    {"qid": "camel_amb_1", "artifact_id": "tang_sancai_camel_musicians", "category": "ambiguous", "query": "三彩骆驼全貌", "target_query": "三彩骆驼", "requires_local": false, "acceptable_regions": ["camel_full_clean"], "expect_missing": false},
+    {"qid": "camel_amb_2", "artifact_id": "tang_sancai_camel_musicians", "category": "ambiguous", "query": "奏乐人物细节", "target_query": "奏乐", "requires_local": true, "acceptable_regions": ["camel_musicians_platform_crop"], "expect_missing": false},
+    {"qid": "camel_mis_1", "artifact_id": "tang_sancai_camel_musicians", "category": "missing_evidence", "query": "国博五人版胡人乐手特写", "target_query": "国博五人版", "requires_local": true, "acceptable_regions": [], "expect_missing": true},
+    {"qid": "camel_mis_2", "artifact_id": "tang_sancai_camel_musicians", "category": "missing_evidence", "query": "骆驼腹底烧造窑口款识", "target_query": "窑口款识", "requires_local": true, "acceptable_regions": [], "expect_missing": true},
+
+    {"qid": "archer_ov_1", "artifact_id": "qin_kneeling_archer", "category": "overview", "query": "跪射武士俑身甲与肩甲全貌", "target_query": "身甲", "requires_local": false, "acceptable_regions": ["archer_back_full"], "expect_missing": false},
+    {"qid": "archer_ov_2", "artifact_id": "qin_kneeling_archer", "category": "overview", "query": "跪射俑背面铠甲整体", "target_query": "铠甲", "requires_local": false, "acceptable_regions": ["archer_back_full"], "expect_missing": false},
+    {"qid": "archer_loc_1", "artifact_id": "qin_kneeling_archer", "category": "local_detail", "query": "右鞋底细密针脚纹路特写", "target_query": "鞋底纹路", "requires_local": true, "acceptable_regions": ["archer_armor_pigment_shoe_crop"], "expect_missing": false},
+    {"qid": "archer_loc_2", "artifact_id": "qin_kneeling_archer", "category": "local_detail", "query": "跪射俑头部偏髻与编发特写", "target_query": "编发", "requires_local": true, "acceptable_regions": ["archer_face_bun_crop"], "expect_missing": false},
+    {"qid": "archer_ali_1", "artifact_id": "qin_kneeling_archer", "category": "alias", "query": "秦俑跪姿身甲", "target_query": "body_armour", "requires_local": false, "acceptable_regions": ["archer_back_full"], "expect_missing": false},
+    {"qid": "archer_ali_2", "artifact_id": "qin_kneeling_archer", "category": "alias", "query": "右鞋底针脚", "target_query": "shoe_tread", "requires_local": true, "acceptable_regions": ["archer_armor_pigment_shoe_crop"], "expect_missing": false},
+    {"qid": "archer_amb_1", "artifact_id": "qin_kneeling_archer", "category": "ambiguous", "query": "跪射俑发髻细节", "target_query": "发髻", "requires_local": true, "acceptable_regions": ["archer_face_bun_crop"], "expect_missing": false},
+    {"qid": "archer_amb_2", "artifact_id": "qin_kneeling_archer", "category": "ambiguous", "query": "甲片整体形态", "target_query": "甲片", "requires_local": false, "acceptable_regions": ["archer_back_full"], "expect_missing": false},
+    {"qid": "archer_mis_1", "artifact_id": "qin_kneeling_archer", "category": "missing_evidence", "query": "跪射俑手持青铜弩机实物特写", "target_query": "青铜弩机实物", "requires_local": true, "acceptable_regions": [], "expect_missing": true},
+    {"qid": "archer_mis_2", "artifact_id": "qin_kneeling_archer", "category": "missing_evidence", "query": "跪射俑面部眼睫毛彩绘微距", "target_query": "眼睫毛彩绘", "requires_local": true, "acceptable_regions": [], "expect_missing": true}
+  ]
+}

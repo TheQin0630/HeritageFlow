@@ -1,0 +1,261 @@
+{
+  "schema_version": "v5_vlm_calibration_ref_anchored_1",
+  "experiment_id": "silver_ewer_v5_single_var_20261210",
+  "mode": "reference_anchored_dual_image",
+  "model": "gemini-3.5-flash-lite",
+  "comparison": {
+    "compared_items": 45,
+    "exact_match": 29,
+    "agreement_rate": 0.6444,
+    "vlm_uncertain_count": 2,
+    "false_pass_cases": [
+      {
+        "group": "V0_text_only",
+        "shot_id": 2,
+        "dimension": "motif_recognizability",
+        "human": "partial",
+        "vlm": "pass"
+      },
+      {
+        "group": "V0_text_only",
+        "shot_id": 2,
+        "dimension": "narration_visual_alignment",
+        "human": "partial",
+        "vlm": "pass"
+      },
+      {
+        "group": "V1_full_ref_all",
+        "shot_id": 3,
+        "dimension": "motion_naturalness",
+        "human": "partial",
+        "vlm": "pass"
+      },
+      {
+        "group": "V2_region_bound_ref",
+        "shot_id": 1,
+        "dimension": "motion_naturalness",
+        "human": "partial",
+        "vlm": "pass"
+      },
+      {
+        "group": "V2_region_bound_ref",
+        "shot_id": 2,
+        "dimension": "motif_recognizability",
+        "human": "partial",
+        "vlm": "pass"
+      },
+      {
+        "group": "V2_region_bound_ref",
+        "shot_id": 2,
+        "dimension": "motion_naturalness",
+        "human": "partial",
+        "vlm": "pass"
+      },
+      {
+        "group": "V2_region_bound_ref",
+        "shot_id": 3,
+        "dimension": "motion_naturalness",
+        "human": "partial",
+        "vlm": "pass"
+      }
+    ],
+    "false_fail_cases": [
+      {
+        "group": "V1_full_ref_all",
+        "shot_id": 1,
+        "dimension": "motif_recognizability",
+        "human": "pass",
+        "vlm": "fail"
+      },
+      {
+        "group": "V1_full_ref_all",
+        "shot_id": 1,
+        "dimension": "narration_visual_alignment",
+        "human": "pass",
+        "vlm": "fail"
+      }
+    ]
+  },
+  "per_shot": [
+    {
+      "experiment_group": "V0_text_only",
+      "shot_id": 1,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_full_clean.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "uncertain",
+        "narration_visual_alignment": "fail"
+      },
+      "vlm_notes_zh": "生成的器物（01.00s-05.00s）为带有三足和茶嘴的现代茶壶/奖杯造型，完全失去了唐代皮囊壶的扁圆竖口与圈足特征；材质全部变成通体黄金色，与原作为银质局部鎏金严重不符；马的姿态与结构也与原参考图不一致。",
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "fail"
+      }
+    },
+    {
+      "experiment_group": "V0_text_only",
+      "shot_id": 2,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_belly_dancing_horse_crop.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "partial",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "partial",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "在6.0秒至10.0秒的特写镜头中，舞马浮雕主体及衔杯动作清晰可辨，与讲解内容匹配（讲画一致）。然而，与馆藏原图（图1）相比，马尾形态有所简化，且画面材质感由银底鎏金呈现为更亮的黄金质感，存在一定程度的材质与细节偏差；此外后续镜头（11秒后）壶体结构发生了较大突变，影响了跨镜头一致性。",
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "partial",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "partial"
+      }
+    },
+    {
+      "experiment_group": "V0_text_only",
+      "shot_id": 3,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_full_clean.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "uncertain",
+        "narration_visual_alignment": "fail"
+      },
+      "vlm_notes_zh": "在11.0s至15.0s的画面中，器物形态完全变成了带有双耳、四足的带盖圆罐/香炉造型，与图1中真实的皮囊壶形制严重不符；材质、提梁、细银链等特征严重漂移，未保持身份一致性。",
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "fail"
+      }
+    },
+    {
+      "experiment_group": "V1_full_ref_all",
+      "shot_id": 1,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_full_clean.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "fail",
+        "narration_visual_alignment": "fail"
+      },
+      "vlm_notes_zh": "前5秒内（1.0s-5.0s）壶体器型、银胎与局部鎏金材质基本符合原貌。但在后续帧中出现了严重的解剖结构幻觉错误，壶腹上浮雕的舞马突然变成了一个巨大的独立黄金立体马匹从壶身凸出，严重偏离了唐代银壶浮雕的真实形态和工艺特征，导致动机识别与视听对齐失败。",
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      }
+    },
+    {
+      "experiment_group": "V1_full_ref_all",
+      "shot_id": 2,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_belly_dancing_horse_crop.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "partial",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "partial"
+      },
+      "vlm_notes_zh": "在6.0s至10.0s的特写镜头中，原本壶腹上的鎏金舞马浮雕被严重幻觉放大，变成了一个巨大的立体金马占据了整个容器甚至超出了壶身比例，严重偏离了图1的真实馆藏器物形态与材质特征；虽然保留了马的形态，但比例和结构出现重大失真。",
+      "human_verdicts": {
+        "shape_material_fidelity": "fail",
+        "motif_recognizability": "fail",
+        "cross_shot_identity": "fail",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "fail"
+      }
+    },
+    {
+      "experiment_group": "V1_full_ref_all",
+      "shot_id": 3,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_full_clean.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "第三段（11.0s-15.0s）完整回归了第一张图中的原版文物形态、提梁、细银链以及侧面鎏金卧马纹样，材质光泽与比例均保持高度一致，未出现之前镜头的严重幻觉与形制漂移，完美对应总结性解说词。",
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      }
+    },
+    {
+      "experiment_group": "V2_region_bound_ref",
+      "shot_id": 1,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_full_clean.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "生成的皮囊壶造型、银胎与局部鎏金材质、舞马衔杯纹饰均与博物馆参考图高度一致，镜头1各时间戳（1.0s至5.0s）的旋转与缩放自然流畅，无水印与异常伪影。",
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      }
+    },
+    {
+      "experiment_group": "V2_region_bound_ref",
+      "shot_id": 2,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_belly_dancing_horse_crop.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "特写镜头（6.0s-10.0s）清晰展示了壶腹中央鎏金舞马浮雕的细节，舞马形态、鬃毛、飘带及口衔杯细节与馆藏标准图（图1）高度一致；镜头推拉过渡自然，与舞马衔杯祝寿的语音讲解完美契合，未出现糊化或白边缺陷。",
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "partial",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      }
+    },
+    {
+      "experiment_group": "V2_region_bound_ref",
+      "shot_id": 3,
+      "reference_image": "outputs/evidence_assets/tang_gilt_silver_ewer/ewer_full_clean.jpg",
+      "vlm_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "pass",
+        "narration_visual_alignment": "pass"
+      },
+      "vlm_notes_zh": "第三段镜头（11.0s-15.0s）完整展示了银壶的全貌，器形、鎏金马纹及链条细节与参考图高度一致，身份保持稳定，镜头运动自然，未混入历史情境人物，与旁白内容完美契合。",
+      "human_verdicts": {
+        "shape_material_fidelity": "pass",
+        "motif_recognizability": "pass",
+        "cross_shot_identity": "pass",
+        "motion_naturalness": "partial",
+        "narration_visual_alignment": "pass"
+      }
+    }
+  ]
+}

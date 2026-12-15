@@ -233,12 +233,17 @@ def run_vlm_audit_for_image(
     image_path: Path,
     prompt_text: str,
     *,
+    reference_image_path: Path | None = None,
     api_key: str | None = None,
     base_url: str | None = None,
     model: str | None = None,
     timeout_sec: float = 60.0,
 ) -> dict[str, Any]:
-    """Call an OpenAI-compatible Vision LLM endpoint. Raises RuntimeError if no API key is set."""
+    """Call an OpenAI-compatible Vision LLM endpoint. Raises RuntimeError if no API key is set.
+
+    When `reference_image_path` is provided, sends the authentic museum reference image first
+    followed by the generated-video frames contact sheet for strict side-by-side comparison.
+    """
     key = api_key or os.getenv("VLM_API_KEY") or os.getenv("OPENAI_API_KEY")
     if not key:
         raise RuntimeError(
@@ -247,20 +252,32 @@ def run_vlm_audit_for_image(
     endpoint = (base_url or os.getenv("VLM_BASE_URL") or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
     mdl = model or os.getenv("VLM_MODEL") or "gpt-4o-mini"
 
-    img_b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
-    mime = "image/png" if image_path.suffix.lower() == ".png" else "image/jpeg"
+    def _encode_img(p: Path) -> str:
+        mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+        return f"data:{mime};base64,{base64.b64encode(p.read_bytes()).decode('ascii')}"
+
+    content_parts: list[dict[str, Any]] = []
+    if reference_image_path is not None:
+        content_parts.append(
+            {
+                "type": "text",
+                "text": (
+                    "IMAGE 1 below is the AUTHENTIC MUSEUM REFERENCE IMAGE (ground truth). "
+                    "IMAGE 2 below is the GENERATED VIDEO CONTACT SHEET. "
+                    "Strictly compare IMAGE 2's non-reference frames against IMAGE 1; "
+                    "mark 'fail' or 'partial' whenever shape, proportions, lid/foot details, "
+                    "motif scale/anatomy (e.g. oversized horse protruding from vessel), or material deviate from IMAGE 1."
+                ),
+            }
+        )
+        content_parts.append({"type": "image_url", "image_url": {"url": _encode_img(reference_image_path)}})
+    content_parts.append({"type": "text", "text": prompt_text})
+    content_parts.append({"type": "image_url", "image_url": {"url": _encode_img(image_path)}})
+
     payload = {
         "model": mdl,
         "temperature": 0.0,
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": prompt_text},
-                    {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{img_b64}"}},
-                ],
-            }
-        ],
+        "messages": [{"role": "user", "content": content_parts}],
     }
     req = urllib.request.Request(
         endpoint,
@@ -277,6 +294,7 @@ def run_vlm_audit_for_image(
     content = data["choices"][0]["message"]["content"]
     out = parse_vlm_audit_response(content)
     out["model"] = mdl
+    out["reference_anchored"] = reference_image_path is not None
     return out
 
 

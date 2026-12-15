@@ -1,0 +1,604 @@
+{
+  "schema_version": "v5_graph_vs_flat_report_1",
+  "benchmark_path": "/Users/theqin/XDU/毕业设计/HeritageFlow/data/eval/v5_graph_retrieval_eval_30.json",
+  "flat_text_rag": {
+    "total_queries": 30,
+    "answerable_queries": 24,
+    "missing_evidence_queries": 6,
+    "region_top1_acc": 0.5,
+    "region_top1_hits": 12,
+    "source_match_rate": 1.0,
+    "missing_evidence_rejection_rate": 0.0,
+    "missing_evidence_rejections": 0,
+    "false_rejection_rate": 0.0,
+    "false_rejections": 0
+  },
+  "neo4j_graph_constrained": {
+    "total_queries": 30,
+    "answerable_queries": 24,
+    "missing_evidence_queries": 6,
+    "region_top1_acc": 0.9583,
+    "region_top1_hits": 23,
+    "source_match_rate": 1.0,
+    "missing_evidence_rejection_rate": 1.0,
+    "missing_evidence_rejections": 6,
+    "false_rejection_rate": 0.0417,
+    "false_rejections": 1
+  },
+  "details": {
+    "flat": [
+      {
+        "qid": "ewer_ov_1",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_ov_2",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_loc_1",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_loc_2",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_ali_1",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_ali_2",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_amb_1",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_amb_2",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_mis_1",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": "ewer_full_clean",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_mis_2",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": "ewer_full_clean",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": false
+      },
+      {
+        "qid": "camel_ov_1",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_ov_2",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_loc_1",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_loc_2",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_ali_1",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_ali_2",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_amb_1",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_amb_2",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_mis_1",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": "camel_full_clean",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": false
+      },
+      {
+        "qid": "camel_mis_2",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": "camel_full_clean",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": false
+      },
+      {
+        "qid": "archer_ov_1",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_ov_2",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_loc_1",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_loc_2",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_ali_1",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_ali_2",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_amb_1",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_amb_2",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_mis_1",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": "archer_back_full",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": false
+      },
+      {
+        "qid": "archer_mis_2",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": "archer_back_full",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": false
+      }
+    ],
+    "graph": [
+      {
+        "qid": "ewer_ov_1",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "selection_reason": "selected=ewer_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_ov_2",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "selection_reason": "selected=ewer_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_loc_1",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "ewer_belly_dancing_horse_crop",
+        "selection_reason": "selected=ewer_belly_dancing_horse_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_loc_2",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "ewer_belly_dancing_horse_crop",
+        "selection_reason": "selected=ewer_belly_dancing_horse_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_ali_1",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "selection_reason": "selected=ewer_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_ali_2",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "ewer_belly_dancing_horse_crop",
+        "selection_reason": "selected=ewer_belly_dancing_horse_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_amb_1",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "ewer_full_clean",
+        "selection_reason": "selected=ewer_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_amb_2",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "ewer_belly_dancing_horse_crop",
+        "selection_reason": "selected=ewer_belly_dancing_horse_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "ewer_mis_1",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": null,
+        "selection_reason": "no_candidate_regions",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": true
+      },
+      {
+        "qid": "ewer_mis_2",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": null,
+        "selection_reason": "no_candidate_regions",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": true
+      },
+      {
+        "qid": "camel_ov_1",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "selection_reason": "selected=camel_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_ov_2",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "selection_reason": "selected=camel_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_loc_1",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "camel_musicians_platform_crop",
+        "selection_reason": "selected=camel_musicians_platform_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_loc_2",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "camel_musicians_platform_crop",
+        "selection_reason": "selected=camel_musicians_platform_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_ali_1",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "selection_reason": "selected=camel_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_ali_2",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "camel_musicians_platform_crop",
+        "selection_reason": "selected=camel_musicians_platform_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_amb_1",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "camel_full_clean",
+        "selection_reason": "selected=camel_full_clean (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_amb_2",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "camel_musicians_platform_crop",
+        "selection_reason": "selected=camel_musicians_platform_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "camel_mis_1",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": null,
+        "selection_reason": "no_candidate_regions",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": true
+      },
+      {
+        "qid": "camel_mis_2",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": null,
+        "selection_reason": "no_candidate_regions",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": true
+      },
+      {
+        "qid": "archer_ov_1",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "selection_reason": "selected=archer_back_full (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_ov_2",
+        "category": "overview",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "selection_reason": "selected=archer_back_full (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_loc_1",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "archer_armor_pigment_shoe_crop",
+        "selection_reason": "selected=archer_armor_pigment_shoe_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_loc_2",
+        "category": "local_detail",
+        "expect_missing": false,
+        "region": "archer_face_bun_crop",
+        "selection_reason": "selected=archer_face_bun_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_ali_1",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "archer_back_full",
+        "selection_reason": "selected=archer_back_full (human_verified=True, view_type=full_artifact, desired=full_artifact, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_ali_2",
+        "category": "alias",
+        "expect_missing": false,
+        "region": "archer_armor_pigment_shoe_crop",
+        "selection_reason": "selected=archer_armor_pigment_shoe_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_amb_1",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": "archer_face_bun_crop",
+        "selection_reason": "selected=archer_face_bun_crop (human_verified=True, view_type=motif_detail_closeup, desired=motif_detail_closeup, candidates=1)",
+        "region_correct": true,
+        "source_matched": true,
+        "rejected": false
+      },
+      {
+        "qid": "archer_amb_2",
+        "category": "ambiguous",
+        "expect_missing": false,
+        "region": null,
+        "selection_reason": "no_candidate_regions",
+        "region_correct": false,
+        "source_matched": true,
+        "rejected": true
+      },
+      {
+        "qid": "archer_mis_1",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": null,
+        "selection_reason": "no_candidate_regions",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": true
+      },
+      {
+        "qid": "archer_mis_2",
+        "category": "missing_evidence",
+        "expect_missing": true,
+        "region": null,
+        "selection_reason": "no_candidate_regions",
+        "region_correct": false,
+        "source_matched": false,
+        "rejected": true
+      }
+    ]
+  }
+}
