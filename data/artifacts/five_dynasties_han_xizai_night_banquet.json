@@ -183,7 +183,8 @@
   ],
   "media_assets": {
     "reference_images": [
-      "data/reference_images/five_dynasties_han_xizai_night_banquet/authentic_01_wikipedia_zh_commons.jpg"
+      "data/reference_images/five_dynasties_han_xizai_night_banquet/authentic_01_wikipedia_zh_commons.jpg",
+      "data/reference_images/five_dynasties_han_xizai_night_banquet/authentic_02_wikimedia_full_scroll_13898x1200.jpg"
     ],
     "motion_reference_videos": [],
     "lora_weights": {}

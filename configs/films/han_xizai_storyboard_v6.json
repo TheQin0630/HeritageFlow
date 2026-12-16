@@ -1,0 +1,123 @@
+{
+  "storyboard_version": "v6_hybrid_documentary_1",
+  "artifact_id": "five_dynasties_han_xizai_night_banquet",
+  "title_zh": "韩熙载夜宴图",
+  "subtitle_zh": "五代 · 顾闳中（宋摹本） · 故宫博物院藏",
+  "target_total_duration_sec": 54,
+  "output_resolution": "1920x1080",
+  "fps": 24,
+  "scroll_asset_id": "asset_wikimedia_han_full_scroll",
+  "reading_direction": "right_to_left",
+  "shots": [
+    {
+      "shot_id": 1,
+      "section_zh": "一 / 听乐 · 琵琶初响",
+      "render_mode": "parametric_authentic",
+      "artistic_reconstruction_badge": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "region_id": "han_s1_pipa_player_crop",
+      "camera_motion": {"type": "push_in_and_pan_right", "easing": "smoothstep"},
+      "target_duration_sec": 5.0,
+      "narration_zh": "深夜的烛火下，一曲琵琶正悄然拨响。",
+      "evidence_source_ids": ["dpm_digicol", "xuanhe_huapu"]
+    },
+    {
+      "shot_id": 2,
+      "section_zh": "一 / 听乐 · 满座凝神",
+      "render_mode": "generative_i2v",
+      "artistic_reconstruction_badge": true,
+      "evidence_boundary": "historical_context_record",
+      "region_id": "han_s1_pipa_player_crop",
+      "camera_motion": {"type": "subtle_dolly_in", "easing": "linear"},
+      "target_duration_sec": 5.0,
+      "narration_zh": "满座宾客屏息凝神，唯有榻上这位戴高冠的男子，神色沉郁。",
+      "prompt_en": "Fine Song-dynasty gongbi ink-and-mineral-color silk handscroll painting coming subtly to life: the female musician gently plucks the four-stringed crooked-neck pipa with delicate finger movements while seated noble guests listen attentively in soft warm candlelight; preserve exact historical attire, faces, mineral pigment palette, and aged silk texture. Slow gentle optical push-in.",
+      "evidence_source_ids": ["dpm_digicol", "xuanhe_huapu"]
+    },
+    {
+      "shot_id": 3,
+      "section_zh": "一 / 听乐 · 夜探韩府",
+      "render_mode": "parametric_authentic",
+      "artistic_reconstruction_badge": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "region_id": "han_s1_listening_full",
+      "camera_motion": {"type": "pan_right_to_left", "easing": "smoothstep"},
+      "target_duration_sec": 6.0,
+      "narration_zh": "他就是南唐重臣韩熙载。后主李煜心生猜忌，密派画师顾闳中夜入韩府，目识心记。",
+      "evidence_source_ids": ["xuanhe_huapu", "dpm_digicol"]
+    },
+    {
+      "shot_id": 4,
+      "section_zh": "二 / 观舞 · 亲擂羯鼓",
+      "render_mode": "parametric_authentic",
+      "artistic_reconstruction_badge": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "region_id": "han_s2_dancing_full",
+      "camera_motion": {"type": "pan_right_to_left", "easing": "smoothstep"},
+      "target_duration_sec": 6.0,
+      "narration_zh": "转过屏风，韩熙载竟脱去外袍，亲自擂响羯鼓，为宠伎王屋山伴起六幺舞。",
+      "evidence_source_ids": ["dpm_digicol", "academic_study"]
+    },
+    {
+      "shot_id": 5,
+      "section_zh": "二 / 观舞 · 六幺长袖",
+      "render_mode": "generative_i2v",
+      "artistic_reconstruction_badge": true,
+      "evidence_boundary": "historical_context_record",
+      "region_id": "han_s2_han_drumming_crop",
+      "camera_motion": {"type": "gentle_lateral_glide", "easing": "linear"},
+      "target_duration_sec": 5.0,
+      "narration_zh": "鼓点越急，长袖翻飞，他眼底的落寞却越发清晰。",
+      "prompt_en": "Song-dynasty gongbi silk painting animation: the tall-hatted bearded scholar Han Xizai beats the red lacquered jiegu drum with measured wrist strokes while his disciple claps wooden paiban clappers beside the solemn monk Deming; preserve exact painted faces, silk brushwork, and warm antique mineral colors without modern artifacts.",
+      "evidence_source_ids": ["dpm_digicol", "academic_study"]
+    },
+    {
+      "shot_id": 6,
+      "section_zh": "三 / 暂歇 · 榻边小憩",
+      "render_mode": "parametric_authentic",
+      "artistic_reconstruction_badge": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "region_id": "han_s3_resting_full",
+      "camera_motion": {"type": "push_in", "easing": "smoothstep"},
+      "target_duration_sec": 6.0,
+      "narration_zh": "乐声暂歇，他在拔步床边洗手小憩，纵情声色的背后，是以自污避祸的无奈。",
+      "evidence_source_ids": ["dpm_digicol", "academic_study"]
+    },
+    {
+      "shot_id": 7,
+      "section_zh": "四 / 清吹 · 五伎合奏",
+      "render_mode": "parametric_authentic",
+      "artistic_reconstruction_badge": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "region_id": "han_s4_flutes_full",
+      "camera_motion": {"type": "pan_right_to_left", "easing": "smoothstep"},
+      "target_duration_sec": 7.0,
+      "narration_zh": "换上素衫，五位乐伎并坐清吹，笛箫声声，仿佛在为风雨飘摇的南唐送行。",
+      "evidence_source_ids": ["dpm_digicol", "academic_study"]
+    },
+    {
+      "shot_id": 8,
+      "section_zh": "五 / 散宴 · 曲终人散",
+      "render_mode": "parametric_authentic",
+      "artistic_reconstruction_badge": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "region_id": "han_s5_farewell_full",
+      "camera_motion": {"type": "pull_back", "easing": "smoothstep"},
+      "target_duration_sec": 6.0,
+      "narration_zh": "曲终人散，他重新整衣送别宾客，喧嚣归于寂静。",
+      "evidence_source_ids": ["dpm_digicol"]
+    },
+    {
+      "shot_id": 9,
+      "section_zh": "五代 · 顾闳中",
+      "render_mode": "parametric_authentic",
+      "artistic_reconstruction_badge": false,
+      "evidence_boundary": "direct_artifact_fact",
+      "region_id": "han_s1_listening_full",
+      "camera_motion": {"type": "title_reveal_fade", "easing": "smoothstep"},
+      "target_duration_sec": 8.0,
+      "narration_zh": "纵二十八点七厘米，横三百三十五点五厘米——一场夜宴，照见一个时代的背影。",
+      "evidence_source_ids": ["dpm_digicol"]
+    }
+  ]
+}

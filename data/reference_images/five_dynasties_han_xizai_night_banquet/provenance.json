@@ -1,7 +1,7 @@
 {
   "artifact_id": "five_dynasties_han_xizai_night_banquet",
   "name_zh": "五代顾闳中《韩熙载夜宴图》",
-  "updated_at": "2026-12-03T19:20:16",
+  "updated_at": "2026-12-16T20:26:23",
   "images": [
     {
       "filename": "authentic_01_wikipedia_zh_commons.jpg",
@@ -19,6 +19,23 @@
       "sha256": "85d8f60812963639c6ea2d3dc2957f79d3a8b81c9d2d14561f70e46ce3058651",
       "ai_marker_check": "passed",
       "fetched_at": "2026-12-03T19:20:16"
+    },
+    {
+      "filename": "authentic_02_wikimedia_full_scroll_13898x1200.jpg",
+      "rel_path": "data/reference_images/five_dynasties_han_xizai_night_banquet/authentic_02_wikimedia_full_scroll_13898x1200.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Gu_Hongzhong%27s_Night_Revels_1_complete_scene.jpg",
+      "title": "Gu Hongzhong - The Night Revels of Han Xizai (Complete Handscroll, Song Copy, Palace Museum Beijing)",
+      "artist_or_institution": "Gu Hongzhong (Song Copy) / Palace Museum, Beijing via Wikimedia Commons",
+      "license": "Public domain (PD-Art / PD-old-100)",
+      "width": 13898,
+      "height": 1200,
+      "size_bytes": 8670294,
+      "sha256": "372dc5e3feeb6813658f0fa73cc6da989ebe663bde2fbe3d55bc1e4bc9836634",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-16T20:26:23"
     }
   ],
   "quarantined_ai_files": [],
