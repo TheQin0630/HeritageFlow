@@ -1347,6 +1347,14 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
         qs = urllib.parse.parse_qs(parsed.query)
 
         try:
+            if path == "/api/films/ewer":
+                completed = sorted(
+                    p.parent.name for p in VIDEOS_DIR.glob("ewer_film_*/README.md")
+                    if (p.parent / "film.mp4").is_file()
+                )
+                self._send_json({"url": f"/media/videos/{completed[-1]}/film.mp4" if completed else None})
+                return
+
             if path == "/api/health":
                 self._send_json({"ok": True, "service": "HeritageFlow Thin API"})
                 return
@@ -1707,6 +1715,14 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     {"error": f"不支持的升级方向：{direction}（可选 tier3_to_tier2 / tier2_to_tier1）"},
                     status=400,
                 )
+                return
+
+            if path == "/api/films/ewer":
+                task = STATE.tasks.enqueue_subprocess(
+                    kind="film", title="舞马衔杯 · 有声短片",
+                    cmd=[sys.executable, str(ROOT / "run_demo.py"), "--film", "ewer"],
+                )
+                self._send_json(task, status=202)
                 return
 
             if path == "/api/run-demo":

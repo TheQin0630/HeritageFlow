@@ -1,0 +1,140 @@
+"""Decode every frame of a narrated film or Wan job. Keep visual judgments separate."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+from src.engine.av_composer import _find_ffmpeg
+
+
+def check(folder: Path):
+    from PIL import Image, ImageChops, ImageStat
+
+    film = folder / "film_plan.json"
+    if film.exists():
+        plan = json.loads(film.read_text())
+        video = folder / "film.mp4"
+        expected = sum(s["frames"] for s in plan["shots"])
+        fps = plan["fps"]
+    else:
+        video = folder / "output.mp4"
+        expected = json.loads((folder / "job.json").read_text())["frames"]
+        fps = json.loads((folder / "result.json").read_text())["fps"]
+    ff = _find_ffmpeg()
+    if not ff:
+        raise RuntimeError("FFmpeg unavailable")
+    cmd = [
+        ff,
+        "-hide_banner",
+        "-xerror",
+        "-i",
+        str(video),
+        "-map",
+        "0:v:0",
+        "-vf",
+        "scale=320:180,format=gray",
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "rawvideo",
+        "-",
+    ]
+    log = folder / "decode.log"
+    previous = None
+    frames = []
+    with (
+        log.open("wb") as err,
+        subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=err) as proc,
+    ):
+        while data := proc.stdout.read(320 * 180):
+            image = Image.frombytes("L", (320, 180), data)
+            change = (
+                ImageStat.Stat(ImageChops.difference(image, previous)).mean[0]
+                if previous
+                else None
+            )
+            frames.append(
+                {
+                    "index": len(frames),
+                    "sec": len(frames) / fps,
+                    "peak": image.getextrema()[1],
+                    "change": change,
+                }
+            )
+            previous = image
+    if proc.returncode or len(frames) != expected:
+        raise ValueError(f"Decode failed or wrong length {len(frames)} / {expected}")
+    if film.exists():
+        with (folder / "audio.log").open("wb") as audio:
+            subprocess.run(
+                [
+                    ff,
+                    "-hide_banner",
+                    "-xerror",
+                    "-i",
+                    str(video),
+                    "-map",
+                    "0:a:0",
+                    "-af",
+                    "volumedetect",
+                    "-f",
+                    "null",
+                    "-",
+                ],
+                stderr=audio,
+                check=True,
+            )
+    report = {
+        "count": len(frames),
+        "black": [f["index"] for f in frames if f["peak"] < 10],
+        "duplicate": [f["index"] for f in frames if f["change"] == 0],
+        "cuts": sorted(frames[1:], key=lambda f: f["change"], reverse=True)[:4],
+    }
+    print(report)
+    (folder / "frames.json").write_text(
+        json.dumps({"summary": report, "frames": frames}, indent=2)
+    )
+    return report
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("folder", type=Path)
+    check(cli.parse_args().folder)
+
+
+def film_report(folder, plan, audit):
+    """Write the reproducibility note next to every narrated film."""
+    rows = []
+    for i, shot in enumerate(plan["shots"], 1):
+        rows.append(
+            f"|{i}|{shot['line']}|{shot['start']} → {shot['end']}|"
+            f"{shot['frame_start']}–{shot['frame_start'] + shot['frames'] - 1}|"
+            f"{shot['voice_start']}|{shot['encode_seconds']}|"
+        )
+    note = f"""# {plan["title"]} · 实拍图有声短片
+
+## 共享条件
+1920×1080，{plan["fps"]} fps，{audit["count"]} 帧，{plan["duration"]:.3f} 秒。CPU 参数化运镜，H.264 + AAC。无扩散权重、采样步数、潜帧、种子、CFG 或提示词。
+
+## 组别与方法
+单组实拍图展示，验证细节可读性与配音时间轴。四镜复用 [馆方实拍图]({plan["source"]["detail_page_url"]})，仓库路径为 `{plan["source"]["rel_path"]}`。仅供学术研究。画面以等比例裁切、缓动、硬切和片尾渐暗完成。无跨镜缓存或人物重绘。
+
+## 逐镜输入
+坐标为等比缩到宽 {plan["canvas_width"]} 时的中心 x、中心 y、取景宽度。最后一镜保留整器并在左侧排字。帧号从 0 开始，编码耗时仅计逐镜写入。
+
+|镜头|旁白原文|取景参数|帧号|人声起点（秒）|编码（秒）|
+|---|---|---|---|---|---|
+{chr(10).join(rows)}
+
+旁白使用 {plan["voice"]}。配乐为 [{plan["bgm"]["title"]}]({plan["bgm"]["source_url"]})，{plan["bgm"]["author"]}，[CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)，从第 {plan["music_offset"]} 秒截取，调整响度、淡入淡出和人声侧链压缩。现代演奏仅用于配乐。
+
+## 输出核验
+[成片](film.mp4) · [逐秒抽帧](film_sheet.jpg) · [分镜及音轨](film_plan.json) · [全部帧统计](frames.json) · [解码日志](decode.log) · [音量](audio.log)
+
+逐帧缩小到 320×180 灰度后检查。黑帧索引 {audit["black"]}，相邻完全重复帧索引 {audit["duplicate"]}。此检查只反映技术完整性。单照片不提供视差，细节放大有软化风险。
+"""
+    (folder / "README.md").write_text(note, encoding="utf-8")

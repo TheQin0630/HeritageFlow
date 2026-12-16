@@ -133,6 +133,9 @@ export const api = {
       body: JSON.stringify({}),
     }),
 
+  getEwerFilm: () => requestJson<{ url: string | null }>("/api/films/ewer"),
+  renderEwerFilm: () => requestJson<BackgroundTask>("/api/films/ewer", { method: "POST", body: "{}" }),
+
   startRunDemo: (payload: {
     query: string;
     mode: "remote" | "local";

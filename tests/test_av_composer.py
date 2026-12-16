@@ -107,7 +107,9 @@ class TestT8AudioVisualComposer(unittest.TestCase):
     def test_missing_ogg_tooling_raises_clear_diagnostic_error(self) -> None:
         _, bgm_path = load_silver_ewer_default_audio_specs()
         self.assertIsNotNone(bgm_path)
-        with mock.patch("src.engine.av_composer.shutil.which", return_value=None):
+        with mock.patch("src.engine.av_composer.shutil.which", return_value=None), mock.patch(
+            "src.engine.av_composer._find_ffmpeg", return_value=None
+        ):
             with self.assertRaises(AudioToolingError) as ctx:
                 probe_audio_duration_sec(bgm_path)
             self.assertIn("afinfo not installed", str(ctx.exception))

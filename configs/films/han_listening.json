@@ -1,0 +1,14 @@
+{
+  "artifact_id": "five_dynasties_han_xizai_night_banquet",
+  "image": "authentic_01_wikipedia_zh_commons.jpg",
+  "scene": "听乐 · 文物画面动态演绎",
+  "model": "Wan-AI/Wan2.2-TI2V-5B",
+  "seed": 42,
+  "frames": 49,
+  "steps": 30,
+  "guide_scale": 5.0,
+  "shift": 5.0,
+  "max_area": 399360,
+  "prompt": "中国古代工笔绢本设色长卷《韩熙载夜宴图》的听乐场景。固定机位，完整保留原画构图、绢本纹理、墨线、人物数量和服饰。画面左侧坐着的白衣女子用右手轻轻拨动琵琶的琴弦，手指有两次小幅而清晰的拨弦动作，袖口随手腕微微摆动。宾客们保持原来的姿态，静静聆听。画面宁静，细腻克制，全程保持古画风格。",
+  "negative": "写实摄影，三维渲染，镜头晃动，转场，字幕，水印，脸部变形，手指变形，多余肢体，新增人物，服装变色，乐器变形，闪烁"
+}

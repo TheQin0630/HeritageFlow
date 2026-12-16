@@ -48,6 +48,7 @@ function statusMeta(status: TaskStatus, queuePos?: number | null): {
 }
 
 function kindLabel(kind: string): string {
+  if (kind === "film") return "有声短片";
   if (kind === "run_demo") return "视频生成";
   if (kind === "batch_ingest") return "批量入库";
   return kind;

@@ -19,6 +19,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
+import { EwerFilm } from "../components/EwerFilm";
 import { api } from "../api";
 import { Badge, EmptyState, Panel, PanelHeader, TaskLogCard } from "../components/UiPrimitives";
 import type { ArtifactSummary, BackgroundTask, OverviewData, PlanResponse } from "../types";
@@ -327,6 +328,8 @@ export function StudioView({
           )}
         </div>
       </Panel>
+
+      {!result && !loading && <EwerFilm onTaskSubmitted={onTaskSubmitted} />}
 
       {/* Initial empty state */}
       {!result && !loading && (

@@ -1,0 +1,15 @@
+{
+  "artifact_id": "tang_gilt_silver_ewer",
+  "image": "authentic_01_sxhm_official.jpg",
+  "music": "bgm/music_02.ogg",
+  "music_offset": 4,
+  "music_credit": "古琴《酒狂》  Charlie Huang   ·   CC BY 2.5   /   节选",
+  "title": "舞马衔杯",
+  "canvas_width": 288,
+  "shots": [
+    {"base":1, "label":"一  /  提 梁", "role":"handle", "scale":"close_up", "motion":"push right", "start":[147,144,222], "end":[165,145,192], "seconds":4, "line":"一根细细的银链，连着莲瓣形的壶盖。"},
+    {"base":2, "label":"二  /  舞 马", "role":"horse", "scale":"close_up", "motion":"pull back", "start":[127,257,178], "end":[142,257,195], "seconds":5, "line":"顺着银链往下看，舞马屈膝，颈后飘带飞扬。"},
+    {"base":2, "label":"三  /  衔 杯", "role":"cup", "scale":"macro", "motion":"push in", "start":[166,233,116], "end":[179,232,93], "seconds":4, "line":"仔细看，马嘴里还衔着一只酒杯。"},
+    {"base":1, "label":"唐    ·    八 世 纪", "role":"reveal", "scale":"full", "motion":"pull back", "start":[143,232,577], "end":[143,232,630], "seconds":6, "line":"这就是唐代的鎏金舞马衔杯纹银壶。"}
+  ]
+}

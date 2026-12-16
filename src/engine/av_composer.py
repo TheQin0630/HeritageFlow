@@ -124,6 +124,18 @@ def probe_audio_duration_sec(path: Path) -> float:
     else:
         diagnostics.append("ffprobe not installed")
 
+    # imageio-ffmpeg may provide a decoder without an accompanying ffprobe.
+    ffmpeg = _find_ffmpeg()
+    if ffmpeg:
+        with tempfile.TemporaryDirectory() as tmp:
+            decoded = Path(tmp) / "probe.wav"
+            try:
+                subprocess.run([ffmpeg, "-v", "error", "-i", str(path), "-vn", "-ac", "1", str(decoded)],
+                               check=True, capture_output=True)
+                return probe_audio_duration_sec(decoded)
+            except (subprocess.CalledProcessError, OSError, wave.Error) as exc:
+                diagnostics.append(f"ffmpeg decode failed: {exc}")
+
     raise AudioToolingError(
         f"Unable to probe duration for '{path.name}' ({path.suffix}): " + "; ".join(diagnostics)
     )
