@@ -1,9 +1,15 @@
-"""Prepare a frame-aligned spoken timeline, then duck the music under narration."""
+"""Prepare a frame-aligned spoken timeline (Gemini 3.8 TTS with macOS Tingting fallback), then duck music under narration."""
 
 from __future__ import annotations
 
+import base64
+import json
 import math
+import os
 import subprocess
+import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from src.engine.av_composer import (
@@ -11,6 +17,16 @@ from src.engine.av_composer import (
     probe_audio_duration_sec,
     validate_shot_audio_timeline,
 )
+from src.paths import ROOT
+
+DEFAULT_GEMINI_TTS_MODEL = "gemini-3.8-flash-tts"
+DEFAULT_GEMINI_TTS_VOICE = "Charon"
+DEFAULT_GEMINI_TTS_STYLE = (
+    "Calm, warm, reverent Mandarin Chinese museum documentary narrator in the style of "
+    "CCTV 'Every Treasure Tells a Story' (如果国宝会说话), unhurried measured pace, "
+    "gentle gravitas, crisp articulation"
+)
+GEMINI_INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 
 
 def frames_for_voice(seconds, voice_seconds, fps, tail=0.36):
@@ -19,32 +35,202 @@ def frames_for_voice(seconds, voice_seconds, fps, tail=0.36):
     return math.ceil(max(seconds, 0.36 + voice_seconds + tail) * fps)
 
 
-def prepare_audio(shots, directory: Path, ffmpeg, voice, rate, recordings=None, fps=24):
+def resolve_gemini_api_key(env_path: Path | None = None) -> str | None:
+    """Resolve Gemini API key from environment variables or HeritageFlow/.env without printing secrets."""
+    for name in ("GEMINI_API_KEY", "VLM_API_KEY"):
+        val = (os.environ.get(name) or "").strip()
+        if val:
+            return val
+    dotenv = env_path or (ROOT / ".env")
+    if not dotenv.is_file():
+        return None
+    kv: dict[str, str] = {}
+    for raw in dotenv.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        kv[k.strip()] = v.strip().strip('"').strip("'")
+    for name in ("GEMINI_API_KEY", "VLM_API_KEY"):
+        val = kv.get(name, "").strip()
+        if val:
+            return val
+    return None
+
+
+def _extract_audio_base64(payload: dict) -> str:
+    """Extract base64 audio bytes from Gemini Interactions API response (both v1beta steps and helper formats)."""
+    direct = payload.get("output_audio")
+    if isinstance(direct, dict) and direct.get("data"):
+        return direct["data"]
+    for step in payload.get("steps") or []:
+        if step.get("type") != "model_output":
+            continue
+        for item in step.get("content") or []:
+            if item.get("type") == "audio" and item.get("data"):
+                return item["data"]
+    for item in payload.get("outputs") or []:
+        if item.get("type") == "audio" and item.get("data"):
+            return item["data"]
+    raise RuntimeError("Gemini TTS response contained no audio payload")
+
+
+def synthesize_gemini_tts(
+    text: str,
+    out_wav: Path,
+    *,
+    api_key: str,
+    voice: str = DEFAULT_GEMINI_TTS_VOICE,
+    model: str = DEFAULT_GEMINI_TTS_MODEL,
+    style: str = DEFAULT_GEMINI_TTS_STYLE,
+    timeout: int = 90,
+) -> Path:
+    """Synthesize a single Mandarin documentary narration line via Gemini 3.8 Flash TTS (v1beta REST)."""
+    body = {
+        "model": model,
+        "input": [
+            {
+                "type": "user_input",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": text,
+                        "annotations": [
+                            {
+                                "type": "speech_metadata",
+                                "style": style,
+                            }
+                        ],
+                    }
+                ],
+            }
+        ],
+        "response_format": {"type": "audio"},
+        "generation_config": {
+            "speech_config": [{"voice": voice}],
+        },
+    }
+    req = urllib.request.Request(
+        GEMINI_INTERACTIONS_URL,
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        detail = ""
+        try:
+            detail = exc.read().decode("utf-8", errors="ignore")[:300]
+        except Exception:
+            detail = str(exc)
+        raise RuntimeError(f"Gemini TTS HTTP {exc.code}: {detail}") from exc
+    except Exception as exc:
+        raise RuntimeError(f"Gemini TTS request failed: {exc}") from exc
+
+    raw_bytes = base64.b64decode(_extract_audio_base64(payload))
+    if len(raw_bytes) < 1024:
+        raise RuntimeError("Gemini TTS returned an unexpectedly small audio clip")
+    out_wav.write_bytes(raw_bytes)
+    return out_wav
+
+
+def _synthesize_macos_say(text: str, out_aiff: Path, voice: str, rate: int) -> Path:
+    subprocess.run(
+        ["say", "-v", voice, "-r", str(rate), "-o", str(out_aiff), text],
+        check=True,
+    )
+    if out_aiff.stat().st_size < 1024:
+        raise RuntimeError(
+            "Empty macOS speech. Run say outside the sandbox or supply --recordings."
+        )
+    return out_aiff
+
+
+def prepare_audio(
+    shots,
+    directory: Path,
+    ffmpeg,
+    voice,
+    rate,
+    recordings=None,
+    fps=24,
+    *,
+    tts_engine: str = "auto",
+    gemini_voice: str = DEFAULT_GEMINI_TTS_VOICE,
+    gemini_model: str = DEFAULT_GEMINI_TTS_MODEL,
+):
     specs = []
     offset = 0
+    if tts_engine not in {"auto", "gemini", "say"}:
+        raise ValueError(f"Unsupported tts_engine: {tts_engine}")
+
+    api_key = None if (recordings or tts_engine == "say") else resolve_gemini_api_key()
+    use_gemini = False
+    fallback_reason = None
+    if not recordings:
+        if tts_engine == "gemini":
+            if not api_key:
+                raise RuntimeError(
+                    "GEMINI_API_KEY / VLM_API_KEY not found for --tts-engine gemini."
+                )
+            use_gemini = True
+        elif tts_engine == "auto":
+            if api_key:
+                use_gemini = True
+            else:
+                fallback_reason = "no_api_key"
+
+    resolved_provider = f"recordings:{recordings}" if recordings else (
+        f"{gemini_model} ({gemini_voice})" if use_gemini else f"macos-say:{voice}"
+    )
+
     for k, shot in enumerate(shots, 1):
         wav = directory / f"voice_{k:02d}.wav"
         if recordings:
             source = Path(recordings) / wav.name
-        else:
-            source = wav.with_suffix(".aiff")
-            subprocess.run(
-                ["say", "-v", voice, "-r", str(rate), "-o", str(source), shot["line"]],
-                check=True,
-            )
-            if source.stat().st_size < 1024:
-                raise RuntimeError(
-                    "Empty macOS speech. Run say outside the sandbox or supply --recordings."
+        elif use_gemini:
+            raw_gemini = directory / f"voice_{k:02d}_raw.wav"
+            try:
+                source = synthesize_gemini_tts(
+                    shot["line"],
+                    raw_gemini,
+                    api_key=api_key,
+                    voice=gemini_voice,
+                    model=gemini_model,
                 )
+            except Exception as exc:
+                if tts_engine == "gemini":
+                    raise
+                fallback_reason = str(exc)
+                print(
+                    f"[film_audio] Gemini TTS unavailable ({exc}); falling back to macOS say ({voice}).",
+                    file=sys.stderr,
+                )
+                use_gemini = False
+                resolved_provider = f"macos-say:{voice} (fallback)"
+                source = _synthesize_macos_say(
+                    shot["line"], wav.with_suffix(".aiff"), voice, rate
+                )
+        else:
+            source = _synthesize_macos_say(
+                shot["line"], wav.with_suffix(".aiff"), voice, rate
+            )
+
         subprocess.run(
             [
                 ffmpeg,
                 "-v",
                 "error",
+                "-y",
                 "-i",
                 str(source),
                 "-af",
-                "highpass=f=75,loudnorm=I=-18:TP=-3:LRA=7",
+                "highpass=f=75,loudnorm=I=-16:TP=-2:LRA=7",
                 "-ar",
                 "48000",
                 "-ac",
@@ -54,11 +240,13 @@ def prepare_audio(shots, directory: Path, ffmpeg, voice, rate, recordings=None, 
             check=True,
         )
         length = probe_audio_duration_sec(wav)
-        count = frames_for_voice(
-            shot["seconds"], length, fps, 1 if k == len(shots) else 0.36
-        )
+        tail = 1.25 if k == len(shots) else 0.60
+        count = frames_for_voice(shot["seconds"], length, fps, tail)
         shot.update(
-            frame_start=offset, frames=count, voice_start=round(offset / fps + 0.36, 3)
+            frame_start=offset,
+            frames=count,
+            voice_start=round(offset / fps + 0.36, 3),
+            voice_duration=round(length, 3),
         )
         specs.append(
             ShotAudioSpec(
@@ -66,7 +254,13 @@ def prepare_audio(shots, directory: Path, ffmpeg, voice, rate, recordings=None, 
             )
         )
         offset += count
-    return validate_shot_audio_timeline(specs)
+
+    report = validate_shot_audio_timeline(specs)
+    for shot in shots:
+        shot["tts_provider"] = resolved_provider
+        if fallback_reason:
+            shot["tts_fallback_reason"] = fallback_reason
+    return report
 
 
 def mix(ffmpeg, directory, shots, music, start, duration):
@@ -80,11 +274,11 @@ def mix(ffmpeg, directory, shots, music, start, duration):
         [
             f"{voices}amix=inputs={len(shots)}:normalize=0,apad=whole_dur={duration},asplit[voice][key]",
             (
-                f"[{len(shots)}:a]atrim=duration={duration},loudnorm=I=-25:TP=-5:LRA=9,aresample=48000,"
-                f"afade=t=in:d=0.45,afade=t=out:st={duration - 1.8}:d=1.8[bg]"
+                f"[{len(shots)}:a]atrim=duration={duration},loudnorm=I=-26:TP=-5:LRA=9,aresample=48000,"
+                f"afade=t=in:d=0.55,afade=t=out:st={duration - 2.0}:d=2.0[bg]"
             ),
-            "[bg][key]sidechaincompress=threshold=0.025:ratio=4:attack=25:release=480:makeup=1[bed]",
-            "[voice][bed]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.85:level=0:latency=1[out]",
+            "[bg][key]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=520:makeup=1[bed]",
+            "[voice][bed]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.88:level=0:latency=1[out]",
         ]
     )
     subprocess.run(
@@ -92,6 +286,7 @@ def mix(ffmpeg, directory, shots, music, start, duration):
             ffmpeg,
             "-v",
             "error",
+            "-y",
             *inputs,
             "-ss",
             str(start),

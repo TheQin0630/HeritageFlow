@@ -1352,7 +1352,21 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     p.parent.name for p in VIDEOS_DIR.glob("ewer_film_*/README.md")
                     if (p.parent / "film.mp4").is_file()
                 )
-                self._send_json({"url": f"/media/videos/{completed[-1]}/film.mp4" if completed else None})
+                if completed:
+                    latest = completed[-1]
+                    plan_file = VIDEOS_DIR / latest / "film_plan.json"
+                    meta: dict[str, Any] = {"url": f"/media/videos/{latest}/film.mp4"}
+                    if plan_file.is_file():
+                        try:
+                            p_data = json.loads(plan_file.read_text(encoding="utf-8"))
+                            meta["voice"] = p_data.get("voice")
+                            meta["duration"] = p_data.get("duration")
+                            meta["film_id"] = latest
+                        except Exception:
+                            pass
+                    self._send_json(meta)
+                else:
+                    self._send_json({"url": None})
                 return
 
             if path == "/api/health":

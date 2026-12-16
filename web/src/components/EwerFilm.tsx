@@ -5,6 +5,7 @@ import { Panel } from "./UiPrimitives";
 
 export function EwerFilm({ onTaskSubmitted }: { onTaskSubmitted?: (task: BackgroundTask) => void }) {
   const [url, setUrl] = useState<string | null>(null);
+  const [filmMeta, setFilmMeta] = useState<{ voice?: string | null; duration?: number | null } | null>(null);
   const [task, setTask] = useState<BackgroundTask | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -20,7 +21,10 @@ export function EwerFilm({ onTaskSubmitted }: { onTaskSubmitted?: (task: Backgro
           if (active) setTask(current);
         } else {
           const film = await api.getEwerFilm();
-          if (active) setUrl(film.url);
+          if (active) {
+            setUrl(film.url);
+            setFilmMeta(film.url ? { voice: film.voice, duration: film.duration } : null);
+          }
         }
         if (active) setError("");
       } catch (err) {
@@ -56,7 +60,13 @@ export function EwerFilm({ onTaskSubmitted }: { onTaskSubmitted?: (task: Backgro
           aria-label="舞马衔杯有声短片" src={url} />}
         <div className="space-y-3">
           <h3 className="text-base font-semibold">舞马衔杯 · 银壶有声短片</h3>
-          <p className="text-sm text-[#54545b]">从提梁、舞马到马嘴间的酒杯，最后看整器。使用馆藏实拍图、中文旁白和古琴《酒狂》，在本机合成四个镜头。</p>
+          <p className="text-sm text-[#54545b]">从提梁、舞马到马嘴间的酒杯，最后看整器。使用馆藏实拍图、中文纪录片旁白（优先 Gemini 3.8 TTS，离线回退 Tingting）与古琴《酒狂》动态闪避混音。</p>
+          {filmMeta?.voice && (
+            <p className="text-xs text-[#6e6e73]">
+              当前成片：{filmMeta.voice}
+              {typeof filmMeta.duration === "number" ? ` · ${filmMeta.duration.toFixed(2)}s` : ""}
+            </p>
+          )}
           <button type="button" disabled={busy} onClick={render}
             className="rounded-lg bg-[#1d1d1f] px-4 py-2 text-sm text-white disabled:opacity-60">
             {busy ? (task?.status === "queued" ? "排队中…" : "合成中…") : url ? "重新合成" : "合成有声短片"}

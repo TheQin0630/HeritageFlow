@@ -11,7 +11,12 @@ from dataclasses import replace
 from pathlib import Path
 
 from src.engine.av_composer import _find_ffmpeg
-from src.engine.film_audio import mix, prepare_audio
+from src.engine.film_audio import (
+    DEFAULT_GEMINI_TTS_MODEL,
+    DEFAULT_GEMINI_TTS_VOICE,
+    mix,
+    prepare_audio,
+)
 from src.evaluation.check_render import check, film_report
 from src.kb.region_evidence import list_registered_region_ids, sha256_file
 from src.paths import (
@@ -205,6 +210,14 @@ def render(plan, out, ffmpeg, font_path):
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--tts-engine",
+        choices=["auto", "gemini", "say"],
+        default="auto",
+        help="TTS backend: auto (Gemini 3.8 Flash TTS with Tingting fallback), gemini, or say",
+    )
+    cli.add_argument("--gemini-voice", default=DEFAULT_GEMINI_TTS_VOICE)
+    cli.add_argument("--gemini-model", default=DEFAULT_GEMINI_TTS_MODEL)
     cli.add_argument("--voice", default="Tingting")
     cli.add_argument("--rate", type=int, default=178)
     cli.add_argument(
@@ -231,13 +244,27 @@ def main(argv=None):
     print(out, flush=True)
     shots = plan["shots"]
     plan["audio"] = prepare_audio(
-        shots, out, ffmpeg, a.voice, a.rate, a.recordings, FPS
+        shots,
+        out,
+        ffmpeg,
+        a.voice,
+        a.rate,
+        a.recordings,
+        FPS,
+        tts_engine=a.tts_engine,
+        gemini_voice=a.gemini_voice,
+        gemini_model=a.gemini_model,
     )
     for s in shots:
         s["semantic"]["duration_sec"] = s["frames"] / FPS
     duration = sum(s["frames"] for s in shots) / FPS
     plan.update(
-        fps=FPS, duration=duration, voice=str(a.recordings or a.voice), rate=a.rate
+        fps=FPS,
+        duration=duration,
+        voice=(shots[0].get("tts_provider") if shots else None)
+        or str(a.recordings or a.voice),
+        tts_engine=a.tts_engine,
+        rate=a.rate,
     )
     mix(ffmpeg, out, shots, AUDIO_DIR / plan["music"], plan["music_offset"], duration)
     render(plan, out, ffmpeg, a.font)
