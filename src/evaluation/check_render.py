@@ -126,26 +126,40 @@ def film_report(folder, plan, audit):
         + (f"；用户需求：{plan['query']}" if plan.get("query") else "")
     )
     bgm_license = plan.get("bgm", {}).get("license", "CC")
-    note = f"""# {plan["title"]} · 实拍图有声短片
+    engine = plan.get("video_engine") or plan.get("visual_mode", "photo")
+    method = {
+        "photo": "CPU 参数化运镜",
+        "model": "导入模型片段",
+        "hybrid": "导入片段与真品图混合",
+        "wan": "Wan2.2 TI2V-5B，24 fps，13 潜帧，UniPC，逐镜独立参考",
+        "causvid": "CausVid 1.3B，16 fps，81 帧，蒸馏配置，逐镜重新锚定，无负向提示词",
+    }.get(engine, engine)
+    inputs = json.dumps(plan.get("generation") or [s.get("visual_source") for s in plan["shots"]],
+                        ensure_ascii=False, indent=2)
+    note = f"""# {plan["title"]} · 有声短片
 
 ## 共享条件
-1920×1080，{plan["fps"]} fps，{audit["count"]} 帧，{plan["duration"]:.3f} 秒。CPU 参数化运镜，H.264 + AAC。无扩散权重、采样步数、潜帧、种子、CFG 或提示词。
+1920×1080，{plan["fps"]} fps，{audit["count"]} 帧，{plan["duration"]:.3f} 秒。{method}，H.264 + AAC。
 
 ## 组别与方法
-单组真品实拍图知识增强展示，验证细节可读性、视觉区域绑定与配音时间轴。{planner_note}。主真品图来源 {source_label}，仓库路径为 `{plan["source"]["rel_path"]}`。仅供学术研究。画面以等比例裁切、缓动、硬切和片尾渐暗完成。无跨镜缓存或人物重绘。
+单组 {method}，验证细节可读性、视觉区域绑定与配音时间轴。{planner_note}。主真品图来源 {source_label}，仓库路径为 `{plan["source"]["rel_path"]}`。仅供学术研究。模型镜头按旁白时间轴重采样。
 
 ## 逐镜输入
-坐标为对应源图画布（主画布宽 {plan["canvas_width"]}）下的中心 x、中心 y、取景宽度。最后一镜保留全貌并排布片尾标题与馆藏信息。帧号从 0 开始，编码耗时仅计逐镜写入。
+坐标为对应源图画布（主画布宽 {plan["canvas_width"]}）下的中心 x、中心 y、取景宽度。帧号从 0 开始，编码耗时仅计逐镜写入。
 
 |镜头|视觉区域/角色|旁白原文|取景参数|帧号|人声起点（秒）|编码（秒）|
 |---|---|---|---|---|---|---|
 {chr(10).join(rows)}
+
+~~~~json
+{inputs}
+~~~~
 
 旁白使用 {plan["voice"]}。配乐为 [{plan["bgm"]["title"]}]({plan["bgm"]["source_url"]})，{plan["bgm"]["author"]}，{bgm_license}，从第 {plan["music_offset"]} 秒截取，调整响度、淡入淡出和人声侧链压缩。现代演奏仅用于配乐。
 
 ## 输出核验
 [成片](film.mp4) · [逐秒抽帧](film_sheet.jpg) · [分镜及音轨](film_plan.json) · [全部帧统计](frames.json) · [解码日志](decode.log) · [音量](audio.log)
 
-逐帧缩小到 320×180 灰度后检查。黑帧索引 {audit["black"]}，相邻完全重复帧索引 {audit["duplicate"]}。此检查只反映技术完整性。单照片不提供视差，细节放大有软化风险。
+逐帧缩小到 320×180 灰度后检查。黑帧索引 {audit["black"]}，相邻完全重复帧索引 {audit["duplicate"]}。此检查只反映技术完整性。纹饰保真与讲画对应仍需目视核验。
 """
     (folder / "README.md").write_text(note, encoding="utf-8")

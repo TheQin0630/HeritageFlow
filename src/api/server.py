@@ -1353,6 +1353,7 @@ def _list_rendered_films() -> list[dict[str, Any]]:
                         "subtitle_mode": p_data.get("subtitle_mode") or "pil",
                         "subtitle_aligner": sub_meta.get("aligner"),
                         "visual_mode": vmode,
+                        "video_engine": p_data.get("video_engine"),
                         "music_credit": p_data.get("music_credit"),
                         "shots": [
                             {
@@ -1924,6 +1925,12 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 if visual_mode not in {"auto", "photo", "model", "hybrid"}:
                     self._send_json({"error": f"不支持的 visual_mode：{visual_mode}"}, status=400)
                     return
+                engine = body.get("video_engine")
+                if engine is not None:
+                    if engine not in ("causvid", "wan") or shot_clips_rel or visual_mode not in ("auto", "model"):
+                        self._send_json({"error": "请选择单一视频模型，不能同时导入素材"}, status=400)
+                        return
+                    cmd.extend(["--video-engine", engine])
                 cmd.extend(["--visual-mode", visual_mode])
 
                 hybrid_shots = str(body.get("hybrid_model_shots") or "").strip()
@@ -1942,7 +1949,7 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     cmd.extend(["--shot-clips", str(clip_dir)])
 
                 short_label = artifact_query if len(artifact_query) <= 18 else artifact_query[:18] + "…"
-                mode_tag = "模型素材合成" if shot_clips_rel else "有声微纪录片"
+                mode_tag = engine or ("模型素材合成" if shot_clips_rel else "有声微纪录片")
                 task = STATE.tasks.enqueue_subprocess(
                     kind="film",
                     title=f"{mode_tag} · {short_label}",

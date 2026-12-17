@@ -46,7 +46,7 @@ function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,comp
                 </h4>
                 <span className="rounded-full bg-[#f2f2f7] px-2.5 py-0.5 text-[11px] text-[#3a3a3c]">
                   {activeFilm.visual_mode === "model" || activeFilm.visual_mode === "model_clips"
-                    ? "全模型生成 (B)"
+                    ? activeFilm.video_engine === "wan" ? "Wan2.2" : activeFilm.video_engine === "causvid" ? "CausVid" : "全模型生成 (B)"
                     : activeFilm.visual_mode === "hybrid"
                       ? "真品+模型混合 (C)"
                       : "真品图运镜 (A)"}
@@ -151,7 +151,9 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
   const {data,error,refresh}=useCatalog();
   const [query,setQuery]=useState("");
   const [planner,setPlanner]=useState<"auto"|"llm"|"offline"|"static">("auto");
-  const [mode,setMode]=useState<"photo"|"model"|"hybrid">("photo");
+  const [mode,setMode]=useState<"photo"|"model"|"hybrid"|"wan"|"causvid">("photo");
+  const importing = mode==="model" || mode==="hybrid";
+  const engine = mode==="wan" || mode==="causvid" ? mode : undefined;
   const [dir,setDir]=useState("");
   const [duration,setDuration]=useState(20);
   const [history,setHistory]=useState(false);
@@ -194,7 +196,8 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
     try {
       const created=await api.generateFilm({
         artifact:fixed?"tang_gilt_silver_ewer":query.trim(), planner,
-        visual_mode:mode, shot_clips_dir:mode==="photo"?undefined:dir,
+        video_engine:engine, visual_mode:importing ? mode : engine ? "model" : "photo",
+        shot_clips_dir:importing?dir:undefined,
         target_duration:duration,tts_engine:"auto",subtitle_mode:"ass"
       });
       setCurrent(created);
@@ -227,9 +230,17 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
             <option value="offline">离线规则</option><option value="static">银壶固定基准</option>
           </select>
         </label>
-        <label className="grid min-w-0 gap-2 text-xs text-slate-500">画面来源
+        <label className="grid min-w-0 gap-2 text-xs text-slate-500">视频模型与运镜
           <select className={field} value={mode} onChange={e=>{setMode(e.target.value as typeof mode);setDir("");}}>
-            <option value="photo">真品图运镜</option><option value="model">导入模型视频</option><option value="hybrid">真品图与模型混合</option>
+            <optgroup label="生成画面">
+              <option value="photo">真品图运镜 · 本地</option>
+              <option value="causvid">CausVid 1.3B · 3090</option>
+              <option value="wan">Wan2.2 TI2V-5B · 3090</option>
+            </optgroup>
+            <optgroup label="导入已有素材">
+              <option value="model">导入全部镜头</option>
+              <option value="hybrid">导入镜头 + 真品运镜</option>
+            </optgroup>
           </select>
         </label>
         <label className="grid min-w-0 gap-2 text-xs text-slate-500">目标时长
@@ -238,7 +249,12 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
           </select>
         </label>
       </div>
-      {mode!=="photo" && <div className="space-y-2 text-xs text-slate-500">
+      {!importing && <p className="text-sm leading-6 text-slate-600">
+        {engine ? <>将向实验室 3090 上传逐镜参考图和提示词，生成后自动回收、配音与剪辑。
+          {engine==="wan"?"Wan 每镜 49 帧，约 2 秒，合成时会按旁白拉伸。":"CausVid 每镜约 5 秒。"}
+          无空闲显卡时任务会报错。</> : "使用真品照片推拉、平移和光影变化，无需远端显卡。"}
+      </p>}
+      {importing && <div className="space-y-2 text-xs text-slate-500">
         <select aria-label="镜头目录" className={field+" w-full"} value={dir} onChange={e=>setDir(e.target.value)}>
           <option value="">选择已生成的镜头目录</option>
           {data?.shot_clip_dirs.map(d=><option key={d.rel_path} disabled={mode==="model" && d.clip_count<4} value={d.rel_path}>{d.rel_path} · {d.clip_count} 镜</option>)}
@@ -249,8 +265,8 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
         <p className="text-sm text-slate-500">中文旁白 · 同步字幕 · 配乐 · 1080p</p>
         <button className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-          disabled={busy || (!fixed&&!query.trim()) || (mode!=="photo"&&!dir)} onClick={generate}>
-          <Play size={15} fill="currentColor"/>{busy?"任务处理中…":"生成有声短片"}
+          disabled={busy || (!fixed&&!query.trim()) || (importing&&!dir)} onClick={generate}>
+          <Play size={15} fill="currentColor"/>{busy?"任务处理中…":engine?"提交远端生成":"生成有声短片"}
         </button>
       </div>
       {(error||message) && <p role="alert" className="text-sm text-red-700">{error||message} {error && <button onClick={refresh}>重新加载</button>}</p>}

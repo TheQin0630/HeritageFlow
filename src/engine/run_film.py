@@ -542,6 +542,7 @@ def main(argv=None):
         type=Path,
         default=Path("/System/Library/Fonts/Supplemental/Songti.ttc"),
     )
+    cli.add_argument("--video-engine", choices=["wan", "causvid"])
     cli.add_argument("--plan-only", action="store_true")
     a = cli.parse_args(argv)
 
@@ -558,6 +559,17 @@ def main(argv=None):
             target_duration_sec=a.target_duration,
         )
         plan["plan_source"] = f"dynamic:{a.planner}"
+
+    if a.video_engine:
+        if a.shot_clips or a.visual_mode not in ("auto", "model"):
+            cli.error("Direct inference cannot be combined with imported clips or photo mode")
+        plan["video_engine"] = a.video_engine
+        if a.plan_only:
+            plan["visual_mode"] = "model"
+            print(json.dumps(plan, ensure_ascii=False, indent=2))
+            return
+        from src.engine.film_gpu import generate_clips
+        a.shot_clips = generate_clips(plan, a.video_engine)
 
     resolved_visual_mode = (
         ("model" if a.shot_clips else "photo")

@@ -48,7 +48,7 @@ def validate_job(job):
     return cfg
 
 
-def execute(job, weights):
+def execute(job, weights, pipeline=None):
     cfg = validate_job(job)
     import imageio.v2 as imageio
     import torch
@@ -60,7 +60,7 @@ def execute(job, weights):
     t0 = time.monotonic()
     model_cfg = WAN_CONFIGS["ti2v-5B"]
     print("Loading TI2V-5B", flush=True)
-    pipeline = WanTI2V(
+    pipeline = pipeline or WanTI2V(
         config=model_cfg,
         checkpoint_dir=str(weights),
         t5_cpu=True,
@@ -108,6 +108,7 @@ def execute(job, weights):
     (job / "result.json").write_text(json.dumps(result, indent=2))
     target.rename(job / "output.mp4")
     print(result, flush=True)
+    return pipeline
 
 
 if __name__ == "__main__":
@@ -115,9 +116,14 @@ if __name__ == "__main__":
     cli.add_argument(
         "--weights", type=Path, help="Worker only. Put official Wan2.2 on PYTHONPATH."
     )
+    cli.add_argument("--batch", action="store_true")
     a = cli.parse_args()
     if a.weights:
-        execute(Path(__file__).resolve().parent, a.weights.resolve())
+        base = Path(__file__).resolve().parent
+        pipeline = None
+        for job in sorted(base.glob("shot_*")) if a.batch else [base]:
+            print(job.name, flush=True)
+            pipeline = execute(job, a.weights.resolve(), pipeline)
     else:
         from datetime import datetime
 
