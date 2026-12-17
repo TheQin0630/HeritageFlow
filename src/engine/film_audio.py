@@ -8,6 +8,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -83,7 +84,8 @@ def synthesize_gemini_tts(
     voice: str = DEFAULT_GEMINI_TTS_VOICE,
     model: str = DEFAULT_GEMINI_TTS_MODEL,
     style: str = DEFAULT_GEMINI_TTS_STYLE,
-    timeout: int = 90,
+    timeout: int = 120,
+    max_retries: int = 3,
 ) -> Path:
     """Synthesize a single Mandarin documentary narration line via Gemini 3.8 Flash TTS (v1beta REST)."""
     body = {
@@ -110,27 +112,45 @@ def synthesize_gemini_tts(
             "speech_config": [{"voice": voice}],
         },
     }
-    req = urllib.request.Request(
-        GEMINI_INTERACTIONS_URL,
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "x-goog-api-key": api_key,
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = ""
+    encoded_body = json.dumps(body).encode("utf-8")
+    last_exc: Exception | None = None
+    payload: dict | None = None
+
+    for attempt in range(1, max(1, max_retries) + 1):
+        req = urllib.request.Request(
+            GEMINI_INTERACTIONS_URL,
+            data=encoded_body,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+                "Connection": "close",
+                "Accept-Encoding": "identity",
+            },
+            method="POST",
+        )
         try:
-            detail = exc.read().decode("utf-8", errors="ignore")[:300]
-        except Exception:
-            detail = str(exc)
-        raise RuntimeError(f"Gemini TTS HTTP {exc.code}: {detail}") from exc
-    except Exception as exc:
-        raise RuntimeError(f"Gemini TTS request failed: {exc}") from exc
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw_resp = resp.read()
+                payload = json.loads(raw_resp.decode("utf-8"))
+                break
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                detail = exc.read().decode("utf-8", errors="ignore")[:300]
+            except Exception:
+                detail = str(exc)
+            # Only retry transient 429/5xx HTTP errors
+            last_exc = RuntimeError(f"Gemini TTS HTTP {exc.code}: {detail}")
+            if exc.code not in {429, 500, 502, 503, 504} or attempt >= max_retries:
+                raise last_exc from exc
+        except Exception as exc:
+            last_exc = RuntimeError(f"Gemini TTS request failed: {exc}")
+            if attempt >= max_retries:
+                raise last_exc from exc
+        time.sleep(min(4.0, 1.0 * attempt))
+
+    if payload is None:
+        raise last_exc or RuntimeError("Gemini TTS request failed with empty response")
 
     raw_bytes = base64.b64decode(_extract_audio_base64(payload))
     if len(raw_bytes) < 1024:
