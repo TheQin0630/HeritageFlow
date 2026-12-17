@@ -4,6 +4,34 @@ import { api } from "../api";
 import type { BackgroundTask, RenderedFilmItem, FilmCatalogResponse } from "../types";
 import { Panel } from "./UiPrimitives";
 
+function ShotInputs({film, index}:{film:RenderedFilmItem, index:number}) {
+  const shot = film.shots[index];
+  const input = shot?.inputs;
+  if (!input?.input_kind) return <p className="text-sm text-slate-500">此镜无输入记录</p>;
+  const photo = input.input_kind === "photo";
+  return <section className="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm">
+    <h4 className="font-semibold">第 {index+1} 镜 · {photo ? "真品图运镜" : input.model || "导入视频"}</h4>
+    <p>{shot.line}</p>
+    {input.reference_url ? <a className="block" href={input.reference_url} target="_blank" rel="noreferrer">
+      <img className="max-h-64 w-full rounded-lg bg-slate-950 object-contain" loading="lazy"
+        src={input.reference_url} alt={shot.label+"参考图"}/>
+      <span className="mt-1 block break-all text-xs text-blue-700">{photo?"真品原图":"模型输入图"} · {input.reference_url.split("/").pop()} ↗</span>
+    </a> : <p>未找到对应参考图</p>}
+    {photo ? <>
+      <p>本镜未调用视频模型，无扩散提示词。</p>
+      <p className="text-xs text-slate-600">{input.motion} · 取景中心与宽度（x, y, w）<br/>
+        {input.start?.join(", ")} → {input.end?.join(", ")}</p>
+    </> : <>
+      <div className="flex flex-wrap gap-1.5">{Object.entries(input.params || {}).map(([k,v])=>
+        <span className="rounded border bg-white px-2 py-1 font-mono text-xs" key={k}>{k} {v}</span>)}</div>
+      <h5 className="font-semibold">正向提示词</h5>
+      <p className="whitespace-pre-wrap break-words leading-6">{input.prompt || "该视频未附提示词记录"}</p>
+      {input.negative && <><h5 className="font-semibold">负向提示词</h5>
+        <p className="whitespace-pre-wrap break-words text-slate-600">{input.negative}</p></>}
+    </>}
+  </section>
+}
+
 function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,compact?:boolean}) {
   return (
           <div className={compact ? "space-y-4" : "grid gap-5 lg:grid-cols-12"}>
@@ -69,7 +97,8 @@ function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,comp
 
               {/* 4-Shot Timeline Cards */}
               {activeFilm.shots.length > 0 && (
-                <div className="space-y-1.5">
+                <details className="space-y-1.5">
+                  <summary className="cursor-pointer text-sm text-blue-700">查看全部分镜旁白</summary>
                   {activeFilm.shots.map((shot) => (
                     <div
                       key={shot.shot_id}
@@ -87,7 +116,7 @@ function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,comp
                       <p className="mt-0.5 text-[#3a3a3c]">{shot.line}</p>
                     </div>
                   ))}
-                </div>
+                </details>
               )}
             </div>
           </div>
@@ -98,6 +127,8 @@ const field = "min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px
 const secondary = field + " hover:bg-slate-50";
 
 function filmLabel(f: RenderedFilmItem) {
+  const abc = f.film_id.match(/_abc_([ABC])_.*_film_(\d{8})$/);
+  if (abc) return abc[1]+" 组 · "+f.name+" · "+({A:"真品运镜",B:"模型视频",C:"混合镜头"}[abc[1]])+" · "+abc[2];
   const date = f.film_id.match(/_film_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)/);
   const time = date ? `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}:${date[6]}` : f.film_id;
   return [f.name, time, f.duration && f.duration.toFixed(1)+" 秒"].filter(Boolean).join(" · ");
@@ -121,12 +152,16 @@ export function FilmLibrary({history=false}:{history?:boolean}) {
   const {data,error,refresh}=useCatalog();
   const [left,setLeft]=useState("");
   const [right,setRight]=useState("");
+  const [shotIndex,setShotIndex]=useState(0);
   const [compare,setCompare]=useState(false);
   const films=data?.films ?? [];
   const first=films.find(f=>f.film_id===left) ?? films[0];
   const others=films.filter(f=>f!==first);
   const second=others.find(f=>f.film_id===right) ?? others[0];
   const dual=compare && !!second;
+  const columns=dual?[first,second]:[first];
+  const count=Math.max(0,...columns.map(f=>f?.shots.length || 0));
+  const index=Math.min(shotIndex,count-1);
   return <Panel className="space-y-5 p-5">
     <div className="flex flex-wrap items-center gap-3">
       <h2 className="mr-auto text-lg font-semibold">{history?"成片历史":"成片库"} {data && <span className="text-sm text-slate-500"> / {films.length} 部</span>}</h2>
@@ -136,7 +171,7 @@ export function FilmLibrary({history=false}:{history?:boolean}) {
     {error && <p role="alert">{error}</p>}
     {!first && !error && <p>{data?"暂时没有已完成的短片。":"正在读取成片…"}</p>}
     <div className={dual?"grid gap-6 lg:grid-cols-2":""}>
-      {(dual?[first,second]:[first]).map((film,i)=>film && <section key={i} className="min-w-0 space-y-4">
+      {columns.map((film,i)=>film && <section key={i} className="min-w-0 space-y-4">
         <select aria-label={i?"对比成片":"选择历史成片"} className={field+" w-full"} value={film.film_id}
           onChange={e=>(i?setRight:setLeft)(e.target.value)}>
           {(i?others:films).map(f=><option key={f.film_id} value={f.film_id}>{filmLabel(f)}</option>)}
@@ -144,6 +179,17 @@ export function FilmLibrary({history=false}:{history?:boolean}) {
         <FilmPlayer activeFilm={film} compact={dual}/>
       </section>)}
     </div>
+    {count>0 && <div className="space-y-4 border-t pt-5">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="mr-auto font-semibold">逐镜提示词与参考图</h3>
+        {Array.from({length:count},(_,i)=><button key={i} aria-pressed={index===i}
+          className={field+" aria-pressed:bg-blue-600 aria-pressed:text-white"}
+          onClick={()=>setShotIndex(i)}>第 {i+1} 镜</button>)}
+      </div>
+      <div className={dual?"grid gap-6 lg:grid-cols-2":""}>
+        {columns.map((film,i)=>film && <ShotInputs key={i} film={film} index={index}/>)}
+      </div>
+    </div>}
   </Panel>
 }
 

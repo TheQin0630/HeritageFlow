@@ -1278,6 +1278,57 @@ def _resolve_film_python() -> str:
     return sys.executable
 
 
+def _film_shot_inputs(shot: dict, plan: dict) -> dict:
+    """Resolve inputs by actual clip, including reused shots in hybrid edits."""
+    source = shot.get("visual_source")
+    if not source:
+        return {}
+    path = (ROOT / source).resolve()
+
+    def image_url(image: Path, base: Path, prefix: str):
+        image = image.resolve()
+        if (image.is_relative_to(base.resolve()) and image.is_file()
+                and image.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}):
+            return prefix + urllib.parse.quote(image.relative_to(base.resolve()).as_posix())
+        return None
+
+    if path.suffix.lower() != ".mp4":
+        return dict(input_kind="photo", reference_url=image_url(path, REFERENCE_IMAGES_DIR, "/media/refs/"),
+                    motion=shot.get("motion"), start=shot.get("start"), end=shot.get("end"))
+
+    info = {"input_kind": "clip"}
+    if not path.is_relative_to(VIDEOS_DIR.resolve()):
+        return info
+    try:
+        clip_id = int(path.stem.removeprefix("shot_"))
+        base = path.parent
+        if base.name == "clips" and (base.parent / "manifest.json").is_file():
+            base = base.parent
+            config = json.loads((base / "manifest.json").read_text())
+        else:
+            config = json.loads((base / "jobs.json").read_text())
+        if config.get("artifact_id") and config["artifact_id"] != plan.get("artifact_id"):
+            return info
+        job = next(j for j in config["shots"] if int(j["shot_id"]) == clip_id)
+        ref = job.get("ref_image") or job.get("reference_image")
+        engine = config.get("engine")
+        model = config.get("model") or {"wan": "Wan2.2-TI2V-5B", "causvid": "CausVid 1.3B"}.get(engine)
+        info.update(model=model, prompt=job.get("prompt") or job.get("shot_prompt_en"),
+                    negative=job.get("negative"), reference_url=image_url(base / ref, VIDEOS_DIR, "/media/videos/") if ref else None,
+                    params={k: job.get(k, config.get(k)) for k in
+                            ("seed", "frames", "num_latent_frames", "steps", "guide_scale", "shift", "max_area")
+                            if job.get(k, config.get(k)) is not None})
+        result = path.with_name(path.stem + "_result.json")
+        if result.is_file():
+            metrics = json.loads(result.read_text())
+            if metrics.get("file") == path.name and len(metrics.get("shape", [])) == 4:
+                info["params"].update(width=metrics["shape"][3], height=metrics["shape"][2],
+                                      fps=metrics.get("fps"))
+    except (OSError, ValueError, KeyError, TypeError, StopIteration, AttributeError):
+        pass  # Imported MP4s may not have a recoverable generation manifest.
+    return info
+
+
 def _list_rendered_films() -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     if not VIDEOS_DIR.is_dir():
@@ -1367,6 +1418,7 @@ def _list_rendered_films() -> list[dict[str, Any]]:
                                 if s.get("frames")
                                 else s.get("seconds"),
                                 "visual_source": s.get("visual_source"),
+                                "inputs": _film_shot_inputs(s, p_data),
                                 "region_id": s.get("region_id")
                                 or (s.get("semantic") or {}).get("target_region_id"),
                             }

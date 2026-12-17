@@ -460,6 +460,17 @@ export interface VideoExperiment {
 }
 
 export interface RenderedFilmShot {
+  inputs?: {
+    input_kind?: "clip" | "photo";
+    reference_url?: string | null;
+    motion?: string;
+    start?: number[];
+    end?: number[];
+    prompt?: string;
+    negative?: string;
+    model?: string;
+    params?: Record<string,number>;
+  };
   shot_id: number;
   label: string;
   role: string;
