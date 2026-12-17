@@ -1516,28 +1516,6 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 )
                 return
 
-            if path == "/api/films/ewer":
-                completed = sorted(
-                    p.parent.name for p in VIDEOS_DIR.glob("ewer_film_*/README.md")
-                    if (p.parent / "film.mp4").is_file()
-                )
-                if completed:
-                    latest = completed[-1]
-                    plan_file = VIDEOS_DIR / latest / "film_plan.json"
-                    meta: dict[str, Any] = {"url": f"/media/videos/{latest}/film.mp4"}
-                    if plan_file.is_file():
-                        try:
-                            p_data = json.loads(plan_file.read_text(encoding="utf-8"))
-                            meta["voice"] = p_data.get("voice")
-                            meta["duration"] = p_data.get("duration")
-                            meta["film_id"] = latest
-                        except Exception:
-                            pass
-                    self._send_json(meta)
-                else:
-                    self._send_json({"url": None})
-                return
-
             if path == "/api/health":
                 self._send_json({"ok": True, "service": "HeritageFlow Thin API"})
                 return
@@ -1898,14 +1876,6 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     {"error": f"不支持的升级方向：{direction}（可选 tier3_to_tier2 / tier2_to_tier1）"},
                     status=400,
                 )
-                return
-
-            if path == "/api/films/ewer":
-                task = STATE.tasks.enqueue_subprocess(
-                    kind="film", title="舞马衔杯 · 有声短片",
-                    cmd=[_resolve_film_python(), "-m", "src.engine.run_film", "--planner", "static"],
-                )
-                self._send_json(task, status=202)
                 return
 
             if path == "/api/films/generate":

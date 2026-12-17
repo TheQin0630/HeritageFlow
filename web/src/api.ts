@@ -133,15 +133,6 @@ export const api = {
       body: JSON.stringify({}),
     }),
 
-  getEwerFilm: () =>
-    requestJson<{
-      url: string | null;
-      voice?: string | null;
-      duration?: number | null;
-      film_id?: string | null;
-    }>("/api/films/ewer"),
-  renderEwerFilm: () => requestJson<BackgroundTask>("/api/films/ewer", { method: "POST", body: "{}" }),
-
   listFilms: () => requestJson<import("./types").FilmCatalogResponse>("/api/films"),
   generateFilm: (payload: {
     artifact: string;
