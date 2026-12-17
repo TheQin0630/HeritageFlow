@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_gilt_silver_parrot_jar",
+  "assets": [
+    {
+      "asset_id": "asset_tang_gilt_silver_parrot_jar_src_01",
+      "rel_path": "data/reference_images/tang_gilt_silver_parrot_jar/authentic_01_wikimedia_commons.jpg",
+      "source_id": "tang_gilt_silver_parrot_jar__ref_source_01",
+      "author": "Original uploader was Mountain at zh.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Gilt_silver_bottle_with_a_handle_and_parrot_patterns.jpg",
+      "width": 600,
+      "height": 800,
+      "sha256": "06fe0072e3b590643ba8f84730859fc8abf7a599dda9092b7b6d3b829d7f0110",
+      "has_alpha": false,
+      "notes": "唐鎏金鹦鹉纹提梁银罐 真品参考原图（600x800）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_gilt_silver_parrot_jar_full_overview",
+      "asset_id": "asset_tang_gilt_silver_parrot_jar_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_gilt_silver_parrot_jar__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐鎏金鹦鹉纹提梁银罐 全貌参考图（600x800），对应核心特征：鹦鹉。"
+    },
+    {
+      "region_id": "tang_gilt_silver_parrot_jar_detail_focus",
+      "asset_id": "asset_tang_gilt_silver_parrot_jar_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_gilt_silver_parrot_jar__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "唐鎏金鹦鹉纹提梁银罐 核心局部特写裁切（408x576），聚焦：折枝团花。"
+    }
+  ]
+}

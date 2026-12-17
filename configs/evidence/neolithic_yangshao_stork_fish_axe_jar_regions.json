@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "neolithic_yangshao_stork_fish_axe_jar",
+  "assets": [
+    {
+      "asset_id": "asset_neolithic_yangshao_stork_fish_axe_jar_src_01",
+      "rel_path": "data/reference_images/neolithic_yangshao_stork_fish_axe_jar/authentic_01_wikimedia_commons.jpg",
+      "source_id": "neolithic_yangshao_stork_fish_axe_jar__ref_source_01",
+      "author": "Acstar",
+      "license": "CC BY-SA 3.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E5%BD%A9%E7%BB%98%E9%B9%B3%E9%B1%BC%E7%9F%B3%E6%96%A7%E5%9B%BE%E9%99%B6%E7%BC%B8.JPG",
+      "width": 1333,
+      "height": 2000,
+      "sha256": "fd0124595bf054866b282549179fae677da8bfa54168f6a2de30488c9ba567b9",
+      "has_alpha": false,
+      "notes": "仰韶文化彩陶鹳鱼石斧图缸 真品参考原图（1333x2000）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "neolithic_yangshao_stork_fish_axe_jar_full_overview",
+      "asset_id": "asset_neolithic_yangshao_stork_fish_axe_jar_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "neolithic_yangshao_stork_fish_axe_jar__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "仰韶文化彩陶鹳鱼石斧图缸 全貌参考图（1333x2000），对应核心特征：鹳鸟衔鱼。"
+    },
+    {
+      "region_id": "neolithic_yangshao_stork_fish_axe_jar_detail_focus",
+      "asset_id": "asset_neolithic_yangshao_stork_fish_axe_jar_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "neolithic_yangshao_stork_fish_axe_jar__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "仰韶文化彩陶鹳鱼石斧图缸 核心局部特写裁切（906x1440），聚焦：带柄穿孔石斧。"
+    }
+  ]
+}

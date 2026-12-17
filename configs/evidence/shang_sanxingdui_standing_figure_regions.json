@@ -1,0 +1,84 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "shang_sanxingdui_standing_figure",
+  "assets": [
+    {
+      "asset_id": "asset_shang_sanxingdui_standing_figure_src_01",
+      "rel_path": "data/reference_images/shang_sanxingdui_standing_figure/authentic_02_wikimedia_commons.jpg",
+      "source_id": "shang_sanxingdui_standing_figure__ref_source_01",
+      "author": "Gary Todd",
+      "license": "CC0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Bronze_Colossal_Standing_Figure,_Sanxingdui_a.jpg",
+      "width": 1920,
+      "height": 2880,
+      "sha256": "da54736389cea52ffa1e044f8aefa815e3c54cabc35ae60ad6c7cb75846485af",
+      "has_alpha": false,
+      "notes": "三星堆青铜大立人像 真品参考原图（1920x2880）。"
+    },
+    {
+      "asset_id": "asset_shang_sanxingdui_standing_figure_src_02",
+      "rel_path": "data/reference_images/shang_sanxingdui_standing_figure/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "shang_sanxingdui_standing_figure__ref_source_02",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E9%93%9C%E7%AB%8B%E4%BA%BA%E5%83%8F",
+      "width": 1920,
+      "height": 2876,
+      "sha256": "8bedb0e9b42dd8fab10fad87f1795cab4b33206f95628d80dffdc7b2a91b5ef8",
+      "has_alpha": false,
+      "notes": "三星堆青铜大立人像 真品参考原图（1920x2876）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "shang_sanxingdui_standing_figure_full_overview",
+      "asset_id": "asset_shang_sanxingdui_standing_figure_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "shang_sanxingdui_standing_figure__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "三星堆青铜大立人像 全貌参考图（1920x2880），对应核心特征：高大花状高冠与极具古蜀特色的浓眉巨目面庞。"
+    },
+    {
+      "region_id": "shang_sanxingdui_standing_figure_detail_focus",
+      "asset_id": "asset_shang_sanxingdui_standing_figure_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "shang_sanxingdui_standing_figure__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "三星堆青铜大立人像 核心局部特写裁切（1306x2074），聚焦：左衽燕尾式三层龙纹华服与繁复回纹。"
+    }
+  ]
+}

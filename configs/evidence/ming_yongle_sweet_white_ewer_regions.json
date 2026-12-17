@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "ming_yongle_sweet_white_ewer",
+  "assets": [
+    {
+      "asset_id": "asset_ming_yongle_sweet_white_ewer_src_01",
+      "rel_path": "data/reference_images/ming_yongle_sweet_white_ewer/authentic_01_wikimedia_commons.jpg",
+      "source_id": "ming_yongle_sweet_white_ewer__ref_source_01",
+      "author": "Wikimedia Commons Contributor",
+      "license": "Public domain",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Monk%27s_Cap_Ewer_(Sengmaohu)_LACMA_AC1999.38.7.jpg",
+      "width": 1759,
+      "height": 2100,
+      "sha256": "590c60114ebbaa58566c07dffa319bf57ff3b93ea4890d50d70ac23084a0d364",
+      "has_alpha": false,
+      "notes": "明永乐甜白釉僧帽壶 真品参考原图（1759x2100）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "ming_yongle_sweet_white_ewer_full_overview",
+      "asset_id": "asset_ming_yongle_sweet_white_ewer_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "ming_yongle_sweet_white_ewer__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "明永乐甜白釉僧帽壶 全貌参考图（1759x2100），对应核心特征：僧帽形口。"
+    },
+    {
+      "region_id": "ming_yongle_sweet_white_ewer_detail_focus",
+      "asset_id": "asset_ming_yongle_sweet_white_ewer_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "ming_yongle_sweet_white_ewer__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "明永乐甜白釉僧帽壶 核心局部特写裁切（1196x1512），聚焦：暗刻藏文吉祥经句。"
+    }
+  ]
+}

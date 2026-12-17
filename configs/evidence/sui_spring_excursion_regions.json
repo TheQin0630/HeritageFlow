@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "sui_spring_excursion",
+  "assets": [
+    {
+      "asset_id": "asset_sui_spring_excursion_src_01",
+      "rel_path": "data/reference_images/sui_spring_excursion/authentic_01_dpm.jpg",
+      "source_id": "sui_spring_excursion__ref_source_01",
+      "author": "Museum / Wikimedia Commons",
+      "license": "Museum / Open Archive",
+      "description_url": "",
+      "width": 1258,
+      "height": 500,
+      "sha256": "30510cb1ef7351a2fb4a67fb62ba0991d8205a7feb2bab6f38310a16e77f6520",
+      "has_alpha": false,
+      "notes": "传展子虔《游春图》 真品参考原图（1258x500）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "sui_spring_excursion_full_overview",
+      "asset_id": "asset_sui_spring_excursion_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "sui_spring_excursion__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "传展子虔《游春图》 全貌参考图（1258x500），对应核心特征：湖岸。"
+    },
+    {
+      "region_id": "sui_spring_excursion_detail_focus",
+      "asset_id": "asset_sui_spring_excursion_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "sui_spring_excursion__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.25,
+        0.04,
+        0.75,
+        0.96
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "传展子虔《游春图》 核心局部特写裁切（629x460），聚焦：骑马游人。"
+    }
+  ]
+}

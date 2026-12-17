@@ -1,0 +1,84 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "spring_autumn_lotus_crane_fanghu",
+  "assets": [
+    {
+      "asset_id": "asset_spring_autumn_lotus_crane_fanghu_src_01",
+      "rel_path": "data/reference_images/spring_autumn_lotus_crane_fanghu/authentic_01_wikimedia_commons.jpg",
+      "source_id": "spring_autumn_lotus_crane_fanghu__ref_source_01",
+      "author": "G41rn8",
+      "license": "CC BY-SA 4.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Henan_Museum_2006_9-10.jpg",
+      "width": 1506,
+      "height": 2505,
+      "sha256": "d697a1d4284ea2be5150f0d26dee8734dfb1c2f7f91682f2fc3eb40fe047215e",
+      "has_alpha": false,
+      "notes": "莲鹤方壶 真品参考原图（1506x2505）。"
+    },
+    {
+      "asset_id": "asset_spring_autumn_lotus_crane_fanghu_src_02",
+      "rel_path": "data/reference_images/spring_autumn_lotus_crane_fanghu/authentic_02_wikimedia_commons.jpg",
+      "source_id": "spring_autumn_lotus_crane_fanghu__ref_source_02",
+      "author": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Rectangular_Pot_with_Lotus_Petal_Cover_and_Crane_Decoration_(10339386713).jpg",
+      "width": 1920,
+      "height": 1280,
+      "sha256": "77e1c03493c8e4858d9d4685dad69ad27c7853859cbfc8b9cb1a03e6c8aa5f35",
+      "has_alpha": false,
+      "notes": "莲鹤方壶 真品参考原图（1920x1280）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "spring_autumn_lotus_crane_fanghu_full_overview",
+      "asset_id": "asset_spring_autumn_lotus_crane_fanghu_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "spring_autumn_lotus_crane_fanghu__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "莲鹤方壶 全貌参考图（1506x2505），对应核心特征：盖顶双层镂空盛开莲瓣与中央展翅欲飞的圆雕仙鹤（灵魂核心）。"
+    },
+    {
+      "region_id": "spring_autumn_lotus_crane_fanghu_detail_focus",
+      "asset_id": "asset_spring_autumn_lotus_crane_fanghu_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "spring_autumn_lotus_crane_fanghu__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "莲鹤方壶 核心局部特写裁切（1024x1804），聚焦：颈侧一对镂空卷尾夔龙耳与腹部四条立体小龙。"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_gold_mandarin_duck_lotus_bowl",
+  "assets": [
+    {
+      "asset_id": "asset_tang_gold_mandarin_duck_lotus_bowl_src_01",
+      "rel_path": "data/reference_images/tang_gold_mandarin_duck_lotus_bowl/authentic_01_sxhm_official.jpg",
+      "source_id": "tang_gold_mandarin_duck_lotus_bowl__ref_source_01",
+      "author": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "description_url": "https://www.sxhm.com/collections/detail/9977.html",
+      "width": 5616,
+      "height": 3744,
+      "sha256": "7a944e63546aaabb0b45df21ea80644f200e9774348248e35856f73f88e382dc",
+      "has_alpha": false,
+      "notes": "唐鸳鸯莲瓣纹金碗 真品参考原图（5616x3744）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_gold_mandarin_duck_lotus_bowl_full_overview",
+      "asset_id": "asset_tang_gold_mandarin_duck_lotus_bowl_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_gold_mandarin_duck_lotus_bowl__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐鸳鸯莲瓣纹金碗 全貌参考图（5616x3744），对应核心特征：鸳鸯。"
+    },
+    {
+      "region_id": "tang_gold_mandarin_duck_lotus_bowl_detail_focus",
+      "asset_id": "asset_tang_gold_mandarin_duck_lotus_bowl_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_gold_mandarin_duck_lotus_bowl__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "唐鸳鸯莲瓣纹金碗 核心局部特写裁切（3819x2696），聚焦：鸿雁。"
+    }
+  ]
+}

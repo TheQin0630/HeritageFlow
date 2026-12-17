@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "ming_chenghua_doucai_chicken_cup",
+  "assets": [
+    {
+      "asset_id": "asset_ming_chenghua_doucai_chicken_cup_src_01",
+      "rel_path": "data/reference_images/ming_chenghua_doucai_chicken_cup/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "ming_chenghua_doucai_chicken_cup__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E6%98%8E%E6%88%90%E5%8C%96%E6%96%97%E5%BD%A9%E9%B8%A1%E7%BC%B8%E6%9D%AF",
+      "width": 1920,
+      "height": 1358,
+      "sha256": "46aaf3529c72343538f510c46acd2c1109b5ed1b562bbf6ff8ef8c2f64033669",
+      "has_alpha": false,
+      "notes": "明成化斗彩鸡缸杯 真品参考原图（1920x1358）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "ming_chenghua_doucai_chicken_cup_full_overview",
+      "asset_id": "asset_ming_chenghua_doucai_chicken_cup_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "ming_chenghua_doucai_chicken_cup__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "明成化斗彩鸡缸杯 全貌参考图（1920x1358），对应核心特征：公鸡。"
+    },
+    {
+      "region_id": "ming_chenghua_doucai_chicken_cup_detail_focus",
+      "asset_id": "asset_ming_chenghua_doucai_chicken_cup_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "ming_chenghua_doucai_chicken_cup__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "明成化斗彩鸡缸杯 核心局部特写裁切（1306x978），聚焦：母鸡。"
+    }
+  ]
+}

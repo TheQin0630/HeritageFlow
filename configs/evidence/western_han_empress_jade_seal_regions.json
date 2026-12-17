@@ -1,0 +1,46 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "western_han_empress_jade_seal",
+  "assets": [
+    {
+      "asset_id": "asset_western_han_empress_jade_seal_src_01",
+      "rel_path": "data/reference_images/western_han_empress_jade_seal/authentic_01_sxhm_official.png",
+      "source_id": "western_han_empress_jade_seal__ref_source_01",
+      "author": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "description_url": "https://www.sxhm.com/collections/detail/466.html",
+      "width": 458,
+      "height": 467,
+      "sha256": "f007478da92717372efc626d5074692c9a0b4139f208daaf8eebed6d5d12541b",
+      "has_alpha": true,
+      "notes": "西汉皇后之玺玉印 真品参考原图（458x467）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "western_han_empress_jade_seal_full_overview",
+      "asset_id": "asset_western_han_empress_jade_seal_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "western_han_empress_jade_seal__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 229,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "西汉皇后之玺玉印 全貌参考图（458x467），对应核心特征：螭虎。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "warring_states_qin_du_tiger_tally",
+  "assets": [
+    {
+      "asset_id": "asset_warring_states_qin_du_tiger_tally_src_01",
+      "rel_path": "data/reference_images/warring_states_qin_du_tiger_tally/authentic_01_sxhm_official.png",
+      "source_id": "warring_states_qin_du_tiger_tally__ref_source_01",
+      "author": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "description_url": "https://www.sxhm.com/collections/detail/518.html",
+      "width": 575,
+      "height": 264,
+      "sha256": "a79aea3f182cc062fde0f53833f36ac802e5c42c792d4083b6b434ad3ad6543a",
+      "has_alpha": true,
+      "notes": "战国秦杜虎符 真品参考原图（575x264）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "warring_states_qin_du_tiger_tally_full_overview",
+      "asset_id": "asset_warring_states_qin_du_tiger_tally_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "warring_states_qin_du_tiger_tally__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "战国秦杜虎符 全貌参考图（575x264），对应核心特征：猛虎。"
+    }
+  ]
+}

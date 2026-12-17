@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "qing_qianlong_gold_cup_eternal_stability",
+  "assets": [
+    {
+      "asset_id": "asset_qing_qianlong_gold_cup_eternal_stability_src_01",
+      "rel_path": "data/reference_images/qing_qianlong_gold_cup_eternal_stability/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "qing_qianlong_gold_cup_eternal_stability__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF",
+      "width": 1920,
+      "height": 2560,
+      "sha256": "f67a66b590b542d516e2593fb2e0daa6435412385a487454016dd53136348456",
+      "has_alpha": false,
+      "notes": "清乾隆金嵌珍珠宝石金瓯永固杯 真品参考原图（1920x2560）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "qing_qianlong_gold_cup_eternal_stability_full_overview",
+      "asset_id": "asset_qing_qianlong_gold_cup_eternal_stability_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "qing_qianlong_gold_cup_eternal_stability__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "清乾隆金嵌珍珠宝石金瓯永固杯 全貌参考图（1920x2560），对应核心特征：夔龙双耳。"
+    },
+    {
+      "region_id": "qing_qianlong_gold_cup_eternal_stability_detail_focus",
+      "asset_id": "asset_qing_qianlong_gold_cup_eternal_stability_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "qing_qianlong_gold_cup_eternal_stability__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "清乾隆金嵌珍珠宝石金瓯永固杯 核心局部特写裁切（1306x1843），聚焦：象鼻卷足。"
+    }
+  ]
+}

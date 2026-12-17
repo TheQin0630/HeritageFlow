@@ -1,0 +1,68 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "yuan_huang_gongwang_fuchun_mountains",
+  "assets": [
+    {
+      "asset_id": "asset_yuan_huang_gongwang_fuchun_mountains_src_01",
+      "rel_path": "data/reference_images/yuan_huang_gongwang_fuchun_mountains/authentic_01_wikimedia_commons.jpg",
+      "source_id": "yuan_huang_gongwang_fuchun_mountains__ref_source_01",
+      "width": 1920,
+      "height": 66,
+      "sha256": "acbbcf84f8167a5177e792d5f72e672987fdffe83f6467231c2582fb9c93a9ce",
+      "has_alpha": false,
+      "notes": "元黄公望《富春山居图》（无用师卷） 超宽公版长卷真品原图（1920x66）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "yuan_huang_gongwang_fuchun_mountains_full_overview",
+      "asset_id": "asset_yuan_huang_gongwang_fuchun_mountains_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "yuan_huang_gongwang_fuchun_mountains__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 64,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.02,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "元黄公望《富春山居图》（无用师卷） 完整长卷全貌（1920x66）。"
+    },
+    {
+      "region_id": "yuan_huang_gongwang_fuchun_mountains_detail_focus",
+      "asset_id": "asset_yuan_huang_gongwang_fuchun_mountains_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_huang_gongwang_fuchun_mountains__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.28,
+        0.02,
+        0.72,
+        0.98
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 59,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "元黄公望《富春山居图》（无用师卷） 长卷中段核心局部特写，聚焦：平沙远岫。"
+    }
+  ]
+}

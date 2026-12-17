@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "western_zhou_li_gui",
+  "assets": [
+    {
+      "asset_id": "asset_western_zhou_li_gui_src_01",
+      "rel_path": "data/reference_images/western_zhou_li_gui/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "western_zhou_li_gui__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E5%88%A9%E7%B0%8B",
+      "width": 1920,
+      "height": 1280,
+      "sha256": "bbcbe2d90fa469931e8a33d255eac23cbbbffcee0d0e7040c414d3c480545995",
+      "has_alpha": false,
+      "notes": "西周利簋 真品参考原图（1920x1280）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "western_zhou_li_gui_full_overview",
+      "asset_id": "asset_western_zhou_li_gui_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "western_zhou_li_gui__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "西周利簋 全貌参考图（1920x1280），对应核心特征：云雷纹地。"
+    },
+    {
+      "region_id": "western_zhou_li_gui_detail_focus",
+      "asset_id": "asset_western_zhou_li_gui_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "western_zhou_li_gui__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "西周利簋 核心局部特写裁切（1306x922），聚焦：饕餮兽面纹。"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "song_jun_rose_purple_flowerpot",
+  "assets": [
+    {
+      "asset_id": "asset_song_jun_rose_purple_flowerpot_src_01",
+      "rel_path": "data/reference_images/song_jun_rose_purple_flowerpot/authentic_01_wikipedia_zh_commons.png",
+      "source_id": "song_jun_rose_purple_flowerpot__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E9%92%A7%E7%AA%91",
+      "width": 1920,
+      "height": 2404,
+      "sha256": "15be0e060563638647de5c250100805c1640fc12cef421b7e7f1e7e5f5c3f583",
+      "has_alpha": true,
+      "notes": "钧窑玫瑰紫釉菱花式花盆 真品参考原图（1920x2404）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "song_jun_rose_purple_flowerpot_full_overview",
+      "asset_id": "asset_song_jun_rose_purple_flowerpot_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "song_jun_rose_purple_flowerpot__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "钧窑玫瑰紫釉菱花式花盆 全貌参考图（1920x2404），对应核心特征：菱花形口沿。"
+    },
+    {
+      "region_id": "song_jun_rose_purple_flowerpot_detail_focus",
+      "asset_id": "asset_song_jun_rose_purple_flowerpot_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "song_jun_rose_purple_flowerpot__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "钧窑玫瑰紫釉菱花式花盆 核心局部特写裁切（1306x1731），聚焦：如意云头足。"
+    }
+  ]
+}

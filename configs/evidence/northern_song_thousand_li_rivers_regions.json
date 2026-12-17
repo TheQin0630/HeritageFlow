@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "northern_song_thousand_li_rivers",
+  "assets": [
+    {
+      "asset_id": "asset_northern_song_thousand_li_rivers_src_01",
+      "rel_path": "data/reference_images/northern_song_thousand_li_rivers/authentic_01_dpm_official.jpg",
+      "source_id": "northern_song_thousand_li_rivers__ref_source_01",
+      "author": "故宫博物院",
+      "license": "Palace Museum Official Digital Collection (Academic Research Use)",
+      "description_url": "https://www.dpm.org.cn/collection/paint/228354.html",
+      "width": 1258,
+      "height": 500,
+      "sha256": "0cc4de9f718e39d0c6d0820efdc0c1a4732255ba56402d100b1e699b42c7b9a0",
+      "has_alpha": false,
+      "notes": "王希孟《千里江山图》 真品参考原图（1258x500）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "northern_song_thousand_li_rivers_full_overview",
+      "asset_id": "asset_northern_song_thousand_li_rivers_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "northern_song_thousand_li_rivers__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "王希孟《千里江山图》 全貌参考图（1258x500），对应核心特征：青绿叠翠、峰峦起伏的宝石矿彩（石青、石绿、赭石）连绵山脉。"
+    },
+    {
+      "region_id": "northern_song_thousand_li_rivers_detail_focus",
+      "asset_id": "asset_northern_song_thousand_li_rivers_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "northern_song_thousand_li_rivers__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.25,
+        0.04,
+        0.75,
+        0.96
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "王希孟《千里江山图》 核心局部特写裁切（629x460），聚焦：浩渺平静的古绢底色江水与横跨江面的木结构长桥。"
+    }
+  ]
+}

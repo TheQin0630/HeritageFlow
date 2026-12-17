@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "yuan_underglaze_red_yuhuchun_vase",
+  "assets": [
+    {
+      "asset_id": "asset_yuan_underglaze_red_yuhuchun_vase_src_01",
+      "rel_path": "data/reference_images/yuan_underglaze_red_yuhuchun_vase/authentic_01_wikimedia_commons.jpg",
+      "source_id": "yuan_underglaze_red_yuhuchun_vase__ref_source_01",
+      "author": "BabelStone",
+      "license": "CC BY-SA 3.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Inner_Mongolia_Museum_red_and_white_glazed_vase_A.jpg",
+      "width": 1920,
+      "height": 2945,
+      "sha256": "80b820c36f308d9bc8cda4da00362154de55a2bceb65834cb696439c1ef007a0",
+      "has_alpha": false,
+      "notes": "元釉里红缠枝牡丹纹玉壶春瓶 真品参考原图（1920x2945）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "yuan_underglaze_red_yuhuchun_vase_full_overview",
+      "asset_id": "asset_yuan_underglaze_red_yuhuchun_vase_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "yuan_underglaze_red_yuhuchun_vase__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "元釉里红缠枝牡丹纹玉壶春瓶 全貌参考图（1920x2945），对应核心特征：蕉叶纹。"
+    },
+    {
+      "region_id": "yuan_underglaze_red_yuhuchun_vase_detail_focus",
+      "asset_id": "asset_yuan_underglaze_red_yuhuchun_vase_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_underglaze_red_yuhuchun_vase__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "元釉里红缠枝牡丹纹玉壶春瓶 核心局部特写裁切（1306x2120），聚焦：回纹。"
+    }
+  ]
+}

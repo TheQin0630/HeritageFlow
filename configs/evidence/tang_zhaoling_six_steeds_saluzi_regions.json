@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_zhaoling_six_steeds_saluzi",
+  "assets": [
+    {
+      "asset_id": "asset_tang_zhaoling_six_steeds_saluzi_src_01",
+      "rel_path": "data/reference_images/tang_zhaoling_six_steeds_saluzi/authentic_01_wikimedia_commons.jpg",
+      "source_id": "tang_zhaoling_six_steeds_saluzi__ref_source_01",
+      "author": "Mary Harrsch",
+      "license": "CC BY-SA 4.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Emperor_Taizong_Horse_Relief,_Saluzi,_636-649_CE_Tang_Dynasty,_Shaanxi_Province,_China_Penn_Museum.jpg",
+      "width": 1920,
+      "height": 1440,
+      "sha256": "3ea6f49c8f81ae19dfa143315f59d205ca41e9bf4de648be62682da3b62955e6",
+      "has_alpha": false,
+      "notes": "唐昭陵六骏之飒露紫石刻 真品参考原图（1920x1440）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_zhaoling_six_steeds_saluzi_full_overview",
+      "asset_id": "asset_tang_zhaoling_six_steeds_saluzi_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_zhaoling_six_steeds_saluzi__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐昭陵六骏之飒露紫石刻 全貌参考图（1920x1440），对应核心特征：战马飒露紫。"
+    },
+    {
+      "region_id": "tang_zhaoling_six_steeds_saluzi_detail_focus",
+      "asset_id": "asset_tang_zhaoling_six_steeds_saluzi_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_zhaoling_six_steeds_saluzi__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "唐昭陵六骏之飒露紫石刻 核心局部特写裁切（1306x1037），聚焦：丘行恭拔箭。"
+    }
+  ]
+}

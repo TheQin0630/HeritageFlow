@@ -223,6 +223,51 @@
       "rel_path": "data/audio/bgm/bgm_guqin_zuiyu_changwan.ogg",
       "duration_sec": 286.9551,
       "sha256": "047c95538c2b37c6bcc4f771b9a804981dff408b56b19b6800fd78154f4bb7d0"
+    },
+    {
+      "audio_id": "speech_western_zhou_he_zun_nmc",
+      "artifact_id": "western_zhou_he_zun",
+      "title": "西周何尊亮相中国国家博物馆专题讲解语音（真人实录）",
+      "author": "China News Service (@cnsvideo, via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2020%E5%B9%B48%E6%9C%8814%E6%97%A5_%E6%9C%80%E6%97%A9%E8%AE%B0%E8%BD%BD%E2%80%9C%E4%B8%AD%E5%9B%BD%E2%80%9D%E7%9A%84%E9%9D%92%E9%93%9C%E5%99%A8%E4%BD%95%E5%B0%8A%E4%BA%AE%E7%9B%B8%E4%B8%AD%E5%9B%BD%E5%9B%BD%E5%AE%B6%E5%8D%9A%E7%89%A9%E9%A6%86.webm",
+      "voice_source": "wikimedia_cc_by_3_0_extracted_speech",
+      "is_official_museum_voice": false,
+      "historical_boundary_note": "从 Wikimedia Commons CC BY 3.0 何尊国博特展视频无损提取的真实中文讲解语音（2分48秒），可本地播放。",
+      "role": "expert_speech",
+      "rel_path": "data/audio/expert_speech/he_zun_nmc_2020.m4a",
+      "duration_sec": 168.0196,
+      "sha256": "a104ff974e291716bc8d206ebe33dc85cfd361f13c5b956b2b3e803bd3"
+    },
+    {
+      "audio_id": "speech_western_han_liu_sheng_jade_suit_nmc",
+      "artifact_id": "western_han_liu_sheng_jade_suit",
+      "title": "西汉刘胜金缕玉衣亮相中国国家博物馆讲解语音（真人实录）",
+      "author": "China News Service (@cnsvideo, via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018%E5%B9%B412%E6%9C%8828%E6%97%A5_%E5%9B%BD%E5%AE%9D%E9%87%91%E7%BC%95%E7%8E%89%E8%A1%A3%E4%BA%AE%E7%9B%B8%E5%9B%BD%E5%8D%9A_%E7%9C%8B%E8%BF%99%E4%BD%93%E5%9E%8B%E9%9A%BE%E9%81%93%E6%9C%89%E2%80%9C%E5%95%A4%E9%85%92%E8%82%9A%E2%80%9D%EF%BC%9F.webm",
+      "voice_source": "wikimedia_cc_by_3_0_extracted_speech",
+      "is_official_museum_voice": false,
+      "historical_boundary_note": "从 Wikimedia Commons CC BY 3.0 金缕玉衣国博展厅视频无损提取的中文讲解语音（23.9秒），可本地播放。",
+      "role": "expert_speech",
+      "rel_path": "data/audio/expert_speech/liu_sheng_jade_suit_nmc_2018.m4a",
+      "duration_sec": 23.9398,
+      "sha256": "2955258afb414abc3c2152f06c6b96ab39382f8f4fafccaf3aa579b37a6d9443"
+    },
+    {
+      "audio_id": "speech_hongshan_museum_dragon_origin",
+      "artifact_id": "neolithic_hongshan_jade_dragon",
+      "title": "博物馆寻“龙”记：史前龙起源与红山文化对照讲解语音（真人实录）",
+      "author": "China News Service (@cnsvideo, via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8D%9A%E7%89%A9%E9%A6%86%E5%AF%BB%E2%80%9C%E9%BE%99%E2%80%9D%E8%AE%B0%E3%80%91%E5%B7%A6%E5%AE%B6%E5%B1%B1%E7%9F%B3%E9%BE%99%EF%BC%9A%E7%A0%94%E7%A9%B6%E9%BE%99%E7%9A%84%E2%80%9C%E8%B5%B7%E6%BA%90%E2%80%9D%E7%BB%95%E4%B8%8D%E5%BC%80%E7%9A%84%E2%80%9C%E4%B8%AD%E5%8D%8E%E7%AC%AC%E4%B8%80%E9%BE%99%E2%80%9D.webm",
+      "voice_source": "wikimedia_cc_by_3_0_extracted_speech",
+      "is_official_museum_voice": false,
+      "historical_boundary_note": "从 Wikimedia Commons CC BY 3.0 博物馆专题视频无损提取的中文讲解语音（3分46秒，对照讲解左家山石龙与红山文化史前龙起源）。",
+      "role": "expert_speech",
+      "rel_path": "data/audio/expert_speech/museum_dragon_origin.m4a",
+      "duration_sec": 226.1972,
+      "sha256": "311ddcb5b03e70c8f0c6981900f1dc285dcdb57865a54a09faa2afe49118cc51"
     }
   ],
   "reference_records": [

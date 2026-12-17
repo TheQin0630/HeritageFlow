@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "western_zhou_dayu_ding",
+  "assets": [
+    {
+      "asset_id": "asset_western_zhou_dayu_ding_src_01",
+      "rel_path": "data/reference_images/western_zhou_dayu_ding/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "western_zhou_dayu_ding__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E7%9B%82%E9%BC%8E",
+      "width": 1920,
+      "height": 2560,
+      "sha256": "d7cbe2d3f6d42865fd6803e23d12f129238727aa3b30a4aada847fd5d11544b7",
+      "has_alpha": false,
+      "notes": "西周大盂鼎 真品参考原图（1920x2560）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "western_zhou_dayu_ding_full_overview",
+      "asset_id": "asset_western_zhou_dayu_ding_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "western_zhou_dayu_ding__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "西周大盂鼎 全貌参考图（1920x2560），对应核心特征：饕餮纹（兽面纹）。"
+    },
+    {
+      "region_id": "western_zhou_dayu_ding_detail_focus",
+      "asset_id": "asset_western_zhou_dayu_ding_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "western_zhou_dayu_ding__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "西周大盂鼎 核心局部特写裁切（1306x1843），聚焦：雷纹衬底。"
+    }
+  ]
+}

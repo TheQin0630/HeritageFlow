@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "warring_states_zenghouyi_zun_pan",
+  "assets": [
+    {
+      "asset_id": "asset_warring_states_zenghouyi_zun_pan_src_01",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_zun_pan/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "warring_states_zenghouyi_zun_pan__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E6%9B%BE%E4%BE%AF%E4%B9%99%E9%9D%92%E9%93%9C%E5%B0%8A%E7%9B%98",
+      "width": 1920,
+      "height": 1278,
+      "sha256": "de9315bbb5f1641cf64fde3df25a5a333997ab784caaad88fb83d1b3306b7c86",
+      "has_alpha": false,
+      "notes": "战国曾侯乙尊盘 真品参考原图（1920x1278）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "warring_states_zenghouyi_zun_pan_full_overview",
+      "asset_id": "asset_warring_states_zenghouyi_zun_pan_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "warring_states_zenghouyi_zun_pan__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "战国曾侯乙尊盘 全貌参考图（1920x1278），对应核心特征：蟠螭纹。"
+    },
+    {
+      "region_id": "warring_states_zenghouyi_zun_pan_detail_focus",
+      "asset_id": "asset_warring_states_zenghouyi_zun_pan_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "warring_states_zenghouyi_zun_pan__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "战国曾侯乙尊盘 核心局部特写裁切（1306x920），聚焦：立体蟠龙。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "qing_qianlong_return_capital",
+  "assets": [
+    {
+      "asset_id": "asset_qing_qianlong_return_capital_src_01",
+      "rel_path": "data/reference_images/qing_qianlong_return_capital/authentic_01_dpm.jpg",
+      "source_id": "qing_qianlong_return_capital__ref_source_01",
+      "author": "Museum / Wikimedia Commons",
+      "license": "Museum / Open Archive",
+      "description_url": "",
+      "width": 400,
+      "height": 279,
+      "sha256": "ed67299ea5b66cf0a5267bf2690140bb5c3fa0a43d464b02abde1e2ab92f84a8",
+      "has_alpha": false,
+      "notes": "徐扬《乾隆皇帝南巡图·返回京师》 真品参考原图（400x279）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "qing_qianlong_return_capital_full_overview",
+      "asset_id": "asset_qing_qianlong_return_capital_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "qing_qianlong_return_capital__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 200,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "徐扬《乾隆皇帝南巡图·返回京师》 全貌参考图（400x279），对应核心特征：仪仗。"
+    }
+  ]
+}

@@ -58,6 +58,48 @@
       "duration_sec": 14.531,
       "size_bytes": 3051227,
       "sha256": "8f31a85ace5f3354d0d1862370870df2e8201c999360bcddc11d3e859749c14f"
+    },
+    {
+      "video_id": "vid_western_zhou_he_zun_nmc",
+      "artifact_id": "western_zhou_he_zun",
+      "title": "最早记载“中国”的青铜器何尊亮相中国国家博物馆（2020年专题实拍）",
+      "role": "museum_documentary",
+      "author": "China News Service (@cnsvideo, via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2020%E5%B9%B48%E6%9C%8814%E6%97%A5_%E6%9C%80%E6%97%A9%E8%AE%B0%E8%BD%BD%E2%80%9C%E4%B8%AD%E5%9B%BD%E2%80%9D%E7%9A%84%E9%9D%92%E9%93%9C%E5%99%A8%E4%BD%95%E5%B0%8A%E4%BA%AE%E7%9B%B8%E4%B8%AD%E5%9B%BD%E5%9B%BD%E5%AE%B6%E5%8D%9A%E7%89%A9%E9%A6%86.webm",
+      "historical_boundary_note": "中新社2020年实拍西周何尊亮相中国国家博物馆专题视频（含完整中文真人讲解，2分48秒），CC BY 3.0 开放许可。",
+      "rel_path": "data/reference_videos/western_zhou_he_zun/he_zun_nmc_2020.mp4",
+      "duration_sec": 168.0196,
+      "size_bytes": 25555419,
+      "sha256": "7fd221d7b5b362d147fff2773e743e7b79e418bc7e6e286c8b6b3fb1a8a5e4a8"
+    },
+    {
+      "video_id": "vid_western_han_liu_sheng_jade_suit_nmc",
+      "artifact_id": "western_han_liu_sheng_jade_suit",
+      "title": "国宝刘胜金缕玉衣亮相中国国家博物馆（2018年展厅实拍）",
+      "role": "museum_documentary",
+      "author": "China News Service (@cnsvideo, via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2018%E5%B9%B412%E6%9C%8828%E6%97%A5_%E5%9B%BD%E5%AE%9D%E9%87%91%E7%BC%95%E7%8E%89%E8%A1%A3%E4%BA%AE%E7%9B%B8%E5%9B%BD%E5%8D%9A_%E7%9C%8B%E8%BF%99%E4%BD%93%E5%9E%8B%E9%9A%BE%E9%81%93%E6%9C%89%E2%80%9C%E5%95%A4%E9%85%92%E8%82%9A%E2%80%9D%EF%BC%9F.webm",
+      "historical_boundary_note": "中新社2018年实拍西汉刘胜金缕玉衣亮相中国国家博物馆专题视频（含中文真人讲解，23.9秒），CC BY 3.0 开放许可。",
+      "rel_path": "data/reference_videos/western_han_liu_sheng_jade_suit/liu_sheng_jade_suit_nmc_2018.mp4",
+      "duration_sec": 23.9398,
+      "size_bytes": 3700619,
+      "sha256": "e46b99d03928e632d2cd1dcbfda9d9fc7a8c4389310c0991c0512864776a0548"
+    },
+    {
+      "video_id": "vid_hongshan_museum_dragon_origin",
+      "artifact_id": "neolithic_hongshan_jade_dragon",
+      "title": "【博物馆寻“龙”记】新石器龙起源专题（含红山/左家山石龙对照研究）",
+      "role": "expert_talk",
+      "author": "China News Service (@cnsvideo, via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8D%9A%E7%89%A9%E9%A6%86%E5%AF%BB%E2%80%9C%E9%BE%99%E2%80%9D%E8%AE%B0%E3%80%91%E5%B7%A6%E5%AE%B6%E5%B1%B1%E7%9F%B3%E9%BE%99%EF%BC%9A%E7%A0%94%E7%A9%B6%E9%BE%99%E7%9A%84%E2%80%9C%E8%B5%B7%E6%BA%90%E2%80%9D%E7%BB%95%E4%B8%8D%E5%BC%80%E7%9A%84%E2%80%9C%E4%B8%AD%E5%8D%8E%E7%AC%AC%E4%B8%80%E9%BE%99%E2%80%9D.webm",
+      "historical_boundary_note": "中新社博物馆专题视频，以左家山石龙对照讨论红山文化“中华第一龙”与史前龙起源（含中文真人讲解，3分46秒；明确标注主拍对象为左家山石龙，作红山玉龙文化语境对照）。",
+      "rel_path": "data/reference_videos/neolithic_hongshan_jade_dragon/museum_dragon_origin.mp4",
+      "duration_sec": 226.1972,
+      "size_bytes": 27305418,
+      "sha256": "03796ea8a202e9f8f7456880edfd0e84ed71e27f679868a731238531572a5578"
     }
   ]
 }

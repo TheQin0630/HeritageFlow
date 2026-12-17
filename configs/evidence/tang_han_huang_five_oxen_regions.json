@@ -1,0 +1,68 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_han_huang_five_oxen",
+  "assets": [
+    {
+      "asset_id": "asset_tang_han_huang_five_oxen_src_01",
+      "rel_path": "data/reference_images/tang_han_huang_five_oxen/authentic_01_wikimedia_commons.jpg",
+      "source_id": "tang_han_huang_five_oxen__ref_source_01",
+      "width": 1920,
+      "height": 76,
+      "sha256": "597eff69fb5f1cd2f536da945e86f222b548c477d93cf1e1d7a9fae46bd9e5ac",
+      "has_alpha": false,
+      "notes": "唐韩滉《五牛图》 超宽公版长卷真品原图（1920x76）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_han_huang_five_oxen_full_overview",
+      "asset_id": "asset_tang_han_huang_five_oxen_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_han_huang_five_oxen__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 64,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.02,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐韩滉《五牛图》 完整长卷全貌（1920x76）。"
+    },
+    {
+      "region_id": "tang_han_huang_five_oxen_detail_focus",
+      "asset_id": "asset_tang_han_huang_five_oxen_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_han_huang_five_oxen__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.28,
+        0.02,
+        0.72,
+        0.98
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 64,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "唐韩滉《五牛图》 长卷中段核心局部特写，聚焦：耕牛。"
+    }
+  ]
+}

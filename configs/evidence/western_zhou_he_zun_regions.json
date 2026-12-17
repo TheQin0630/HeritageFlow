@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "western_zhou_he_zun",
+  "assets": [
+    {
+      "asset_id": "asset_western_zhou_he_zun_src_01",
+      "rel_path": "data/reference_images/western_zhou_he_zun/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "western_zhou_he_zun__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E4%BD%95%E5%B0%8A",
+      "width": 600,
+      "height": 600,
+      "sha256": "f5987e1a203f9a2ae1ec3c478b63b2883cb989962840d1b31ae5be610bb8f238",
+      "has_alpha": false,
+      "notes": "西周何尊 真品参考原图（600x600）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "western_zhou_he_zun_full_overview",
+      "asset_id": "asset_western_zhou_he_zun_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "western_zhou_he_zun__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "西周何尊 全貌参考图（600x600），对应核心特征：饕餮兽面纹。"
+    },
+    {
+      "region_id": "western_zhou_he_zun_detail_focus",
+      "asset_id": "asset_western_zhou_he_zun_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "western_zhou_he_zun__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "西周何尊 核心局部特写裁切（408x432），聚焦：蕉叶纹。"
+    }
+  ]
+}

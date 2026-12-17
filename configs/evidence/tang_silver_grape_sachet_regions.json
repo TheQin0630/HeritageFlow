@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_silver_grape_sachet",
+  "assets": [
+    {
+      "asset_id": "asset_tang_silver_grape_sachet_src_01",
+      "rel_path": "data/reference_images/tang_silver_grape_sachet/authentic_01_sxhm_official.jpg",
+      "source_id": "tang_silver_grape_sachet__ref_source_01",
+      "author": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "description_url": "https://www.sxhm.com/collections/detail/9948.html",
+      "width": 2048,
+      "height": 1371,
+      "sha256": "b0171d1ca6cd29da5082c4e0858c5d0ce3cde2a755259862ebb704d414b71b28",
+      "has_alpha": false,
+      "notes": "唐葡萄花鸟纹银香囊 真品参考原图（2048x1371）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_silver_grape_sachet_full_overview",
+      "asset_id": "asset_tang_silver_grape_sachet_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_silver_grape_sachet__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐葡萄花鸟纹银香囊 全貌参考图（2048x1371），对应核心特征：缠枝葡萄纹。"
+    },
+    {
+      "region_id": "tang_silver_grape_sachet_detail_focus",
+      "asset_id": "asset_tang_silver_grape_sachet_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_silver_grape_sachet__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "唐葡萄花鸟纹银香囊 核心局部特写裁切（1393x987），聚焦：飞鸟纹。"
+    }
+  ]
+}

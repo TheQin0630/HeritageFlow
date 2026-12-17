@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "shang_fuhao_owl_zun",
+  "assets": [
+    {
+      "asset_id": "asset_shang_fuhao_owl_zun_src_01",
+      "rel_path": "data/reference_images/shang_fuhao_owl_zun/authentic_01_wikimedia_commons.jpg",
+      "source_id": "shang_fuhao_owl_zun__ref_source_01",
+      "author": "Cangminzho",
+      "license": "CC BY-SA 4.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Fuhao_Owl_Zun_front.jpg",
+      "width": 1920,
+      "height": 2879,
+      "sha256": "95c83976ada3ad2a6e1ac016d36a706cf270247426b62195633648e3f5a4bde2",
+      "has_alpha": false,
+      "notes": "妇好鸮尊 真品参考原图（1920x2879）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "shang_fuhao_owl_zun_full_overview",
+      "asset_id": "asset_shang_fuhao_owl_zun_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "shang_fuhao_owl_zun__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "妇好鸮尊 全貌参考图（1920x2879），对应核心特征：生动的猫头鹰圆目宽喙、双耳高耸神态。"
+    },
+    {
+      "region_id": "shang_fuhao_owl_zun_detail_focus",
+      "asset_id": "asset_shang_fuhao_owl_zun_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "shang_fuhao_owl_zun__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "妇好鸮尊 核心局部特写裁切（1306x2073），聚焦：器身满布云雷纹、蝉纹、饕餮纹、夔龙纹、盘蛇纹等八种商代青铜纹饰。"
+    }
+  ]
+}

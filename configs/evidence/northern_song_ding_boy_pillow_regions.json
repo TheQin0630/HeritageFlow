@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "northern_song_ding_boy_pillow",
+  "assets": [
+    {
+      "asset_id": "asset_northern_song_ding_boy_pillow_src_01",
+      "rel_path": "data/reference_images/northern_song_ding_boy_pillow/authentic_01_wikimedia_commons.jpg",
+      "source_id": "northern_song_ding_boy_pillow__ref_source_01",
+      "author": "Rosemania",
+      "license": "CC BY 2.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Baby_pillow.JPG",
+      "width": 1920,
+      "height": 1219,
+      "sha256": "46b6109a66648563b073b526cd4617de30b88cca2cc04f1090532b7ccc946be7",
+      "has_alpha": false,
+      "notes": "定窑白釉孩儿枕 真品参考原图（1920x1219）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "northern_song_ding_boy_pillow_full_overview",
+      "asset_id": "asset_northern_song_ding_boy_pillow_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "northern_song_ding_boy_pillow__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "定窑白釉孩儿枕 全貌参考图（1920x1219），对应核心特征：男童。"
+    },
+    {
+      "region_id": "northern_song_ding_boy_pillow_detail_focus",
+      "asset_id": "asset_northern_song_ding_boy_pillow_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "northern_song_ding_boy_pillow__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "定窑白釉孩儿枕 核心局部特写裁切（1306x878），聚焦：卧榻。"
+    }
+  ]
+}

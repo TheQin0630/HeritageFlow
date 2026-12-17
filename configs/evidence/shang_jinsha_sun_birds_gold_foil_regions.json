@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "shang_jinsha_sun_birds_gold_foil",
+  "assets": [
+    {
+      "asset_id": "asset_shang_jinsha_sun_birds_gold_foil_src_01",
+      "rel_path": "data/reference_images/shang_jinsha_sun_birds_gold_foil/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "shang_jinsha_sun_birds_gold_foil__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E9%98%B3%E7%A5%9E%E9%B8%9F%E9%87%91%E9%A5%B0",
+      "width": 1920,
+      "height": 1118,
+      "sha256": "50ad0d6e5576afb1d42019bed4fec547e8a4d9ac335ae48ccaaec14c83852710",
+      "has_alpha": false,
+      "notes": "商周太阳神鸟金饰 真品参考原图（1920x1118）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "shang_jinsha_sun_birds_gold_foil_full_overview",
+      "asset_id": "asset_shang_jinsha_sun_birds_gold_foil_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "shang_jinsha_sun_birds_gold_foil__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "商周太阳神鸟金饰 全貌参考图（1920x1118），对应核心特征：十二道旋转太阳光芒。"
+    },
+    {
+      "region_id": "shang_jinsha_sun_birds_gold_foil_detail_focus",
+      "asset_id": "asset_shang_jinsha_sun_birds_gold_foil_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "shang_jinsha_sun_birds_gold_foil__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "商周太阳神鸟金饰 核心局部特写裁切（1306x805），聚焦：四只展翅飞翔神鸟。"
+    }
+  ]
+}

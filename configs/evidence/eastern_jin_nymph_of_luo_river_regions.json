@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "eastern_jin_nymph_of_luo_river",
+  "assets": [
+    {
+      "asset_id": "asset_eastern_jin_nymph_of_luo_river_src_01",
+      "rel_path": "data/reference_images/eastern_jin_nymph_of_luo_river/authentic_01_wikimedia_commons.jpg",
+      "source_id": "eastern_jin_nymph_of_luo_river__ref_source_01",
+      "author": "Gu Kaizhi",
+      "license": "Public domain",
+      "description_url": "https://commons.wikimedia.org/wiki/File:B_Gu_Kaizhi._Nymph_of_the_Luo_River._(section)_Southern_Song_Copy._Liaoning_Provincial_museum.jpg",
+      "width": 1920,
+      "height": 458,
+      "sha256": "ed1b788d38b7fb6ea19c22ce4820bb74bfc5ebe4b196f26bfc16517fc234ac27",
+      "has_alpha": false,
+      "notes": "东晋顾恺之《洛神赋图》（宋摹本） 真品参考原图（1920x458）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "eastern_jin_nymph_of_luo_river_full_overview",
+      "asset_id": "asset_eastern_jin_nymph_of_luo_river_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "eastern_jin_nymph_of_luo_river__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "东晋顾恺之《洛神赋图》（宋摹本） 全貌参考图（1920x458），对应核心特征：洛神宓妃。"
+    },
+    {
+      "region_id": "eastern_jin_nymph_of_luo_river_detail_focus",
+      "asset_id": "asset_eastern_jin_nymph_of_luo_river_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "eastern_jin_nymph_of_luo_river__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.25,
+        0.04,
+        0.75,
+        0.96
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "东晋顾恺之《洛神赋图》（宋摹本） 核心局部特写裁切（960x421），聚焦：曹植及随从。"
+    }
+  ]
+}

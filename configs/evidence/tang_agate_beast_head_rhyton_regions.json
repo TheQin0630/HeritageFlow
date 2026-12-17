@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_agate_beast_head_rhyton",
+  "assets": [
+    {
+      "asset_id": "asset_tang_agate_beast_head_rhyton_src_01",
+      "rel_path": "data/reference_images/tang_agate_beast_head_rhyton/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "tang_agate_beast_head_rhyton__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E5%85%BD%E9%A6%96%E7%8E%9B%E7%91%99%E6%9D%AF",
+      "width": 1920,
+      "height": 911,
+      "sha256": "6654b09c4a0a003fdff073c78dc98c320b19fd065e3a43bb325aa2af46e268e4",
+      "has_alpha": false,
+      "notes": "唐镶金兽首玛瑙杯 真品参考原图（1920x911）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_agate_beast_head_rhyton_full_overview",
+      "asset_id": "asset_tang_agate_beast_head_rhyton_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_agate_beast_head_rhyton__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐镶金兽首玛瑙杯 全貌参考图（1920x911），对应核心特征：兽首。"
+    },
+    {
+      "region_id": "tang_agate_beast_head_rhyton_detail_focus",
+      "asset_id": "asset_tang_agate_beast_head_rhyton_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_agate_beast_head_rhyton__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "唐镶金兽首玛瑙杯 核心局部特写裁切（1306x656），聚焦：羚羊角。"
+    }
+  ]
+}

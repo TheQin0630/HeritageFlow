@@ -1,0 +1,46 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_jiuxiao_huanpei_guqin",
+  "assets": [
+    {
+      "asset_id": "asset_tang_jiuxiao_huanpei_guqin_src_01",
+      "rel_path": "data/reference_images/tang_jiuxiao_huanpei_guqin/authentic_01_wikimedia_commons.jpg",
+      "source_id": "tang_jiuxiao_huanpei_guqin__ref_source_01",
+      "author": "Wikimedia Commons (Palace Museum Exhibit Photo)",
+      "license": "CC BY-SA 3.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Jiu_Xiao_Huan_Pei.jpg",
+      "width": 642,
+      "height": 123,
+      "sha256": "5edbe80fef0fbb5f74713aedb0b16f6df2c189e923d8ec308d803534c25dabf8",
+      "has_alpha": false,
+      "notes": "唐“九霄环佩”伏羲式古琴 真品参考原图（642x123）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_jiuxiao_huanpei_guqin_full_overview",
+      "asset_id": "asset_tang_jiuxiao_huanpei_guqin_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_jiuxiao_huanpei_guqin__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 80,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐“九霄环佩”伏羲式古琴 全貌参考图（642x123），对应核心特征：伏羲式宽博琴体与盛唐浑厚造型轮廓。"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "han_galloping_horse",
+  "assets": [
+    {
+      "asset_id": "asset_han_galloping_horse_src_01",
+      "rel_path": "data/reference_images/han_galloping_horse/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "han_galloping_horse__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E9%93%9C%E5%A5%94%E9%A9%AC",
+      "width": 1920,
+      "height": 1440,
+      "sha256": "dc3e35c081cd993131f0e8fc91579a5fda7a8690438bf96c0cb6e729122c35bc",
+      "has_alpha": false,
+      "notes": "东汉铜奔马 真品参考原图（1920x1440）。"
+    },
+    {
+      "asset_id": "asset_han_galloping_horse_src_02",
+      "rel_path": "data/reference_images/han_galloping_horse/authentic_02_wikimedia_commons.jpg",
+      "source_id": "han_galloping_horse__ref_source_02",
+      "author": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Eastern_Han_Bronze_Galloping_Horse_(10094006603).jpg",
+      "width": 1920,
+      "height": 1280,
+      "sha256": "14f9272f070f2531b0cbc09394d7c68964373b2b6eaae2c38ddcc31d11c3657c",
+      "has_alpha": false,
+      "notes": "东汉铜奔马 真品参考原图（1920x1280）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "han_galloping_horse_full_overview",
+      "asset_id": "asset_han_galloping_horse_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "han_galloping_horse__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "东汉铜奔马 全貌参考图（1920x1440），对应核心特征：三足腾空、右后蹄踏飞鸟的极致平衡造型。"
+    },
+    {
+      "region_id": "han_galloping_horse_detail_focus",
+      "asset_id": "asset_han_galloping_horse_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "han_galloping_horse__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "东汉铜奔马 核心局部特写裁切（1306x1037），聚焦：昂首张口、长尾打结飞扬的东汉骏马轮廓。"
+    }
+  ]
+}

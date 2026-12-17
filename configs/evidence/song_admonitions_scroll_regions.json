@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "song_admonitions_scroll",
+  "assets": [
+    {
+      "asset_id": "asset_song_admonitions_scroll_src_01",
+      "rel_path": "data/reference_images/song_admonitions_scroll/authentic_01_dpm.jpg",
+      "source_id": "song_admonitions_scroll__ref_source_01",
+      "author": "Museum / Wikimedia Commons",
+      "license": "Museum / Open Archive",
+      "description_url": "",
+      "width": 1258,
+      "height": 500,
+      "sha256": "86a974b5da44f43d7f73a726081e1eeaf6b822f36cb6460e74c95e71c1e80b4f",
+      "has_alpha": false,
+      "notes": "《女史箴图》宋摹本 真品参考原图（1258x500）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "song_admonitions_scroll_full_overview",
+      "asset_id": "asset_song_admonitions_scroll_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "song_admonitions_scroll__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "《女史箴图》宋摹本 全貌参考图（1258x500），对应核心特征：白描人物。"
+    },
+    {
+      "region_id": "song_admonitions_scroll_detail_focus",
+      "asset_id": "asset_song_admonitions_scroll_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "song_admonitions_scroll__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.25,
+        0.04,
+        0.75,
+        0.96
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "《女史箴图》宋摹本 核心局部特写裁切（629x460），聚焦：冯婕妤挡熊。"
+    }
+  ]
+}

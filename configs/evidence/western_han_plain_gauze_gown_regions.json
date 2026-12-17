@@ -1,0 +1,84 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "western_han_plain_gauze_gown",
+  "assets": [
+    {
+      "asset_id": "asset_western_han_plain_gauze_gown_src_01",
+      "rel_path": "data/reference_images/western_han_plain_gauze_gown/authentic_01_wikimedia_commons.jpg",
+      "source_id": "western_han_plain_gauze_gown__ref_source_01",
+      "author": "Huangdan2060",
+      "license": "CC0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Plain_Unlined_Silk_Gauze_Gown,_Hunan_Museum,_picture1.jpg",
+      "width": 1920,
+      "height": 2560,
+      "sha256": "b4281e7ee9ca0ed5c1bb5764fe82e86d51e78700b8868b03b4a818d20abd6083",
+      "has_alpha": false,
+      "notes": "直裾素纱襌衣 真品参考原图（1920x2560）。"
+    },
+    {
+      "asset_id": "asset_western_han_plain_gauze_gown_src_02",
+      "rel_path": "data/reference_images/western_han_plain_gauze_gown/authentic_02_wikimedia_commons.jpg",
+      "source_id": "western_han_plain_gauze_gown__ref_source_02",
+      "author": "Huangdan2060",
+      "license": "CC0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:Plain_Unlined_Silk_Gauze_Gown,_Hunan_Museum,_picture2.jpg",
+      "width": 1920,
+      "height": 1440,
+      "sha256": "a824f215c6ed8f12bdf3b271b03aaf7aa7f3cd1024b37612e67b125fc02ca0dd",
+      "has_alpha": false,
+      "notes": "直裾素纱襌衣 真品参考原图（1920x1440）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "western_han_plain_gauze_gown_full_overview",
+      "asset_id": "asset_western_han_plain_gauze_gown_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "western_han_plain_gauze_gown__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "直裾素纱襌衣 全貌参考图（1920x2560），对应核心特征：极致半透明、轻若烟雾的未染色平纹方孔素纱质感。"
+    },
+    {
+      "region_id": "western_han_plain_gauze_gown_detail_focus",
+      "asset_id": "asset_western_han_plain_gauze_gown_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "western_han_plain_gauze_gown__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "直裾素纱襌衣 核心局部特写裁切（1306x1843），聚焦：交领右衽直裾宽袖的典雅西汉袍服廓形。"
+    }
+  ]
+}

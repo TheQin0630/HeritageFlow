@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "tang_gilt_bronze_walking_dragon",
+  "assets": [
+    {
+      "asset_id": "asset_tang_gilt_bronze_walking_dragon_src_01",
+      "rel_path": "data/reference_images/tang_gilt_bronze_walking_dragon/authentic_01_sxhm_official.png",
+      "source_id": "tang_gilt_bronze_walking_dragon__ref_source_01",
+      "author": "陕西历史博物馆",
+      "license": "Museum Official Digital Collection (Academic Research Use)",
+      "description_url": "https://www.sxhm.com/collections/detail/437.html",
+      "width": 625,
+      "height": 771,
+      "sha256": "3982632d626c3c669e26708e6e6b0d5770a9867746092404ddf5f63b19dc73f4",
+      "has_alpha": true,
+      "notes": "唐鎏金铁芯铜龙 真品参考原图（625x771）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "tang_gilt_bronze_walking_dragon_full_overview",
+      "asset_id": "asset_tang_gilt_bronze_walking_dragon_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "tang_gilt_bronze_walking_dragon__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "唐鎏金铁芯铜龙 全貌参考图（625x771），对应核心特征：S形走龙。"
+    },
+    {
+      "region_id": "tang_gilt_bronze_walking_dragon_detail_focus",
+      "asset_id": "asset_tang_gilt_bronze_walking_dragon_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "tang_gilt_bronze_walking_dragon__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "唐鎏金铁芯铜龙 核心局部特写裁切（425x555），聚焦：火焰状锯齿背脊。"
+    }
+  ]
+}

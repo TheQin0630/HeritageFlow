@@ -1,0 +1,71 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "western_han_liu_sheng_jade_suit",
+  "assets": [
+    {
+      "asset_id": "asset_western_han_liu_sheng_jade_suit_src_01",
+      "rel_path": "data/reference_images/western_han_liu_sheng_jade_suit/authentic_01_wikipedia_zh_commons.jpg",
+      "source_id": "western_han_liu_sheng_jade_suit__ref_source_01",
+      "author": "Wikimedia Commons (Museum Photograph)",
+      "license": "CC / Public Domain (see Wikimedia Commons file page)",
+      "description_url": "https://zh.wikipedia.org/wiki/%E5%88%98%E8%83%9C%E9%87%91%E7%BC%95%E7%8E%89%E8%A1%A3",
+      "width": 761,
+      "height": 507,
+      "sha256": "e0c0c0da8335fb833bb0e645f23839f1efc6e6f8009fab2d369cbc46d1260e31",
+      "has_alpha": false,
+      "notes": "西汉刘胜金缕玉衣 真品参考原图（761x507）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "western_han_liu_sheng_jade_suit_full_overview",
+      "asset_id": "asset_western_han_liu_sheng_jade_suit_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "western_han_liu_sheng_jade_suit__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_overview",
+      "notes": "西汉刘胜金缕玉衣 全貌参考图（761x507），对应核心特征：玉片。"
+    },
+    {
+      "region_id": "western_han_liu_sheng_jade_suit_detail_focus",
+      "asset_id": "asset_western_han_liu_sheng_jade_suit_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "western_han_liu_sheng_jade_suit__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.16,
+        0.14,
+        0.84,
+        0.86
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 240,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": false,
+      "derivation_mode": "batch_auto_centered_crop",
+      "notes": "西汉刘胜金缕玉衣 核心局部特写裁切（517x365），聚焦：金丝。"
+    }
+  ]
+}
