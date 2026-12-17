@@ -176,6 +176,36 @@
       "rel_path": "data/audio/bgm/bgm_jiangheshui.ogg",
       "duration_sec": 301.963,
       "sha256": "ad5d178c66dceac6ae259bcd4e31af40472f016600984bb5f6eb1d3bb4c2dcd8"
+    },
+    {
+      "audio_id": "speech_qin_terracotta_exhibition_50yr",
+      "artifact_id": "qin_kneeling_archer",
+      "title": "秦始皇陵考古发现展 50 年成果专题中文讲解语音（真人实录）",
+      "author": "China News Service (@cnsvideo, via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E7%A7%A6%E5%A7%8B%E7%9A%87%E9%99%B5%E8%80%83%E5%8F%A4%E5%8F%91%E7%8E%B0%E5%B1%95%E5%BC%80%E5%B9%95%EF%BC%9A%E5%B1%95%E7%8E%B050%E5%B9%B4%E6%9D%A5%E7%A7%A6%E9%99%B5%E5%8F%91%E6%8E%98%E3%80%81%E4%BF%9D%E6%8A%A4%E3%80%81%E5%AD%A6%E6%9C%AF%E7%A0%94%E7%A9%B6%E7%AD%89%E6%88%90%E6%9E%9C.webm",
+      "voice_source": "wikimedia_cc_by_3_0_extracted_speech",
+      "is_official_museum_voice": false,
+      "historical_boundary_note": "从 Wikimedia Commons CC BY 3.0 秦始皇陵考古展专题视频中直接无损提取的真实中文讲解与采访原声（3分10秒），可离线本地播放。",
+      "role": "expert_speech",
+      "rel_path": "data/audio/expert_speech/qin_terracotta_exhibition_50yr.m4a",
+      "duration_sec": 190.6126,
+      "sha256": "0e8c15dff7737e1f00433aafafb42c9324b8ef6d1b7da22caf33cd9247ebe3d0"
+    },
+    {
+      "audio_id": "speech_sanxingdui_cass_shi_jinsong",
+      "artifact_id": "shang_sanxingdui_standing_figure",
+      "title": "社科院考古所施劲松研究员解读三星堆遗址与文物（真人专家语音）",
+      "author": "China News Service / CASS Archaeology (via Wikimedia Commons)",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2021%E5%B9%B43%E6%9C%8831%E6%97%A5_%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E9%99%A2%E8%80%83%E5%8F%A4%E7%A0%94%E7%A9%B6%E6%89%80%E7%A0%94%E7%A9%B6%E5%91%98%E6%96%BD%E5%8A%B2%E6%9D%BE%E8%AE%A8%E8%AE%BA%E4%B8%89%E6%98%9F%E5%A0%86%E9%81%97%E5%9D%80.webm",
+      "voice_source": "wikimedia_cc_by_3_0_extracted_speech",
+      "is_official_museum_voice": false,
+      "historical_boundary_note": "从 Wikimedia Commons CC BY 3.0 专家访谈视频中直接无损提取的社科院考古所研究员真人中文讲解语音（4分05秒），可离线本地播放。",
+      "role": "expert_speech",
+      "rel_path": "data/audio/expert_speech/sanxingdui_cass_shi_jinsong.m4a",
+      "duration_sec": 245.1331,
+      "sha256": "1804c623cf7fa0cb6756b0cb005c75519be33971962df92324fb55266e39ed80"
     }
   ],
   "reference_records": [

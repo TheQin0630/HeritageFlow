@@ -13,3 +13,8 @@ outputs/videos/*
 outputs/task_queue/
 web/node_modules/
 web/dist/
+
+# Local downloaded reference videos and Safari-playable audio caches
+data/reference_videos/*/*.mp4
+data/audio/web_playable/
+data/audio/expert_speech/*.m4a

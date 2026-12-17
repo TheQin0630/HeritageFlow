@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Database, ExternalLink, Headphones, Image as ImageIcon, RefreshCw } from "lucide-react";
+import { Database, ExternalLink, Film, Headphones, Image as ImageIcon, RefreshCw } from "lucide-react";
 import { api } from "../api";
 import { Badge } from "../components/UiPrimitives";
 import { CatalogGraphView } from "../components/CatalogGraphView";
@@ -32,7 +32,11 @@ const REGION_NAMES: Record<string, string> = {
 const ROLE_LABELS: Record<string, string> = {
   bgm: "传统配乐 BGM",
   timbre_sample: "器乐音色样本",
-  narration: "讲解旁白",
+  narration: "合成旁白",
+  expert_speech: "真人专家/馆展讲解语音",
+  museum_documentary: "馆展/考古实拍视频",
+  expert_talk: "考古学者讲解视频",
+  artifact_footage: "文物实拍视频",
   audition_reference: "试听参考",
   two_tone_comparison: "双音对比",
 };
@@ -52,8 +56,8 @@ export const V5EvidenceView: React.FC = () => {
 
   const [catalog, setCatalog] = useState<ArtifactSummary[]>([]);
   const [trail, setTrail] = useState(["warring_states_zenghouyi_bells"]);
-  const [tab, setTab] = useState<"关系探索" | "区域图像" | "音频数据库">("关系探索");
-  const [audioFilter, setAudioFilter] = useState<"all" | "bgm" | "timbre_sample" | "narration" | "reference">("all");
+  const [tab, setTab] = useState<"关系探索" | "区域图像" | "视听资料库">("关系探索");
+  const [audioFilter, setAudioFilter] = useState<"all" | "expert_speech" | "bgm" | "timbre_sample" | "narration" | "reference">("all");
   const current = catalog.find(item => item.artifact_id === trail[trail.length - 1]) ?? catalog[0];
 
   const load = useCallback(async () => {
@@ -97,6 +101,7 @@ export const V5EvidenceView: React.FC = () => {
   const registries: Array<{ artifact_id: string; regions: Array<Record<string, any>> }> = data?.region_registries || [];
   const audioAssets: Array<Record<string, any>> = data?.audio_assets || [];
   const audioReferences: Array<Record<string, any>> = data?.audio_reference_records || [];
+  const videoAssets: Array<Record<string, any>> = data?.video_assets || [];
 
   const visiblePlayableAudio =
     audioFilter === "reference"
@@ -108,7 +113,7 @@ export const V5EvidenceView: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex rounded-xl border border-slate-200 bg-white p-1">
-          {(["关系探索", "区域图像", "音频数据库"] as const).map(name => (
+          {(["关系探索", "区域图像", "视听资料库"] as const).map(name => (
             <button
               key={name}
               aria-pressed={tab === name}
@@ -184,6 +189,7 @@ export const V5EvidenceView: React.FC = () => {
                   ["权威事实", counts.claims],
                   ["标注区域", counts.regions],
                   ["真品原图", counts.visual_assets],
+                  ["视频资料", counts.video_assets],
                   ["音频资产", counts.audio_assets],
                   ["文献来源", counts.sources],
                 ].map(([label, val]) => (
@@ -255,23 +261,94 @@ export const V5EvidenceView: React.FC = () => {
         </section>
       )}
 
-      {tab === "音频数据库" && (
-        <section className="rounded-[14px] border border-[#D2D2D7] bg-white p-5 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      {tab === "视听资料库" && (
+        <div className="space-y-6">
+          <section className="rounded-[14px] border border-[#D2D2D7] bg-white p-5 space-y-4">
             <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
-              <Headphones className="h-4 w-4 text-[#0071E3]" />
-              <span>文物音频数据库 · {audioAssets.length} 条可播放音频 + {audioReferences.length} 条边界登记</span>
+              <Film className="h-4 w-4 text-[#0071E3]" />
+              <span>文物实拍与讲解视频库 · {videoAssets.length} 条本地可播放视频</span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {(
-                [
-                  ["all", "全部"],
-                  ["bgm", "传统配乐 BGM"],
-                  ["timbre_sample", "器乐音色"],
-                  ["narration", "讲解旁白"],
-                  ["reference", "试听参考与待核"],
-                ] as const
-              ).map(([key, label]) => (
+            {videoAssets.length === 0 ? (
+              <div className="text-[13px] text-[#6E6E73]">暂无本地视频资料</div>
+            ) : (
+              <div className="grid gap-4 md:grid-cols-2">
+                {videoAssets.map(item => (
+                  <div
+                    key={item.video_id}
+                    className="overflow-hidden rounded-[12px] border border-[#E5E5EA] bg-[#FAFAFC] flex flex-col"
+                  >
+                    {item.video_url ? (
+                      <video
+                        controls
+                        preload="metadata"
+                        src={item.video_url}
+                        className="h-56 w-full bg-black object-contain"
+                      />
+                    ) : (
+                      <div className="flex h-56 items-center justify-center bg-slate-100 text-xs text-slate-500">
+                        视频文件暂不可访问
+                      </div>
+                    )}
+                    <div className="p-4 space-y-2 flex-1 flex flex-col">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <div className="text-[13.5px] font-semibold text-[#1D1D1F]">{item.title}</div>
+                          <div className="mt-0.5 text-[11.5px] text-[#6E6E73]">
+                            {ROLE_LABELS[item.role] || item.role} · 时长 <span className="font-mono">{formatDuration(item.duration_sec)}</span> · 许可 {item.license}
+                          </div>
+                        </div>
+                        <Badge tone="green">本地可播</Badge>
+                      </div>
+                      {item.historical_boundary_note && (
+                        <div className="text-[11.5px] text-[#6E6E73]">说明：{item.historical_boundary_note}</div>
+                      )}
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1 mt-auto">
+                        {item.artifact_id && (
+                          <button
+                            onClick={() => {
+                              setTrail([...trail, item.artifact_id]);
+                              setTab("关系探索");
+                            }}
+                            className="rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] text-blue-700 hover:bg-blue-100"
+                          >
+                            {artifactLabels[item.artifact_id] || item.artifact_id}
+                          </button>
+                        )}
+                        {item.source_url && (
+                          <a
+                            href={item.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="ml-auto inline-flex items-center gap-1 text-[11.5px] text-blue-700 hover:underline"
+                          >
+                            Wikimedia 来源 <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="rounded-[14px] border border-[#D2D2D7] bg-white p-5 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
+                <Headphones className="h-4 w-4 text-[#0071E3]" />
+                <span>文物音频数据库 · {audioAssets.length} 条本地可播放音频 + {audioReferences.length} 条边界登记</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    ["all", "全部"],
+                    ["expert_speech", "真人讲解语音"],
+                    ["bgm", "传统配乐 BGM"],
+                    ["timbre_sample", "器乐音色"],
+                    ["narration", "合成旁白"],
+                    ["reference", "试听参考与待核"],
+                  ] as const
+                ).map(([key, label]) => (
                 <button
                   key={key}
                   onClick={() => setAudioFilter(key)}
@@ -401,6 +478,7 @@ export const V5EvidenceView: React.FC = () => {
             </div>
           )}
         </section>
+        </div>
       )}
     </div>
   );

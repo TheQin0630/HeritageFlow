@@ -29,7 +29,7 @@ if not __package__:
 
 from src.kb.taxonomy import normalize_dynasty
 from src.kb.region_evidence import load_region_registry
-from src.paths import ARTIFACTS_DIR, AUDIO_REGISTRY_PATH, EVIDENCE_ASSETS_DIR, EVIDENCE_CONFIGS_DIR, SHOT_SPECS_DIR
+from src.paths import ARTIFACTS_DIR, AUDIO_REGISTRY_PATH, EVIDENCE_ASSETS_DIR, EVIDENCE_CONFIGS_DIR, SHOT_SPECS_DIR, VIDEO_REGISTRY_PATH
 
 try:
     from neo4j import GraphDatabase  # type: ignore
@@ -158,6 +158,7 @@ class Neo4jEvidenceStore:
             "CREATE CONSTRAINT source_id_uniq IF NOT EXISTS FOR (s:Source) REQUIRE s.source_id IS UNIQUE",
             "CREATE CONSTRAINT passage_id_uniq IF NOT EXISTS FOR (p:Passage) REQUIRE p.passage_id IS UNIQUE",
             "CREATE CONSTRAINT audio_id_uniq IF NOT EXISTS FOR (au:AudioAsset) REQUIRE au.audio_id IS UNIQUE",
+            "CREATE CONSTRAINT video_id_uniq IF NOT EXISTS FOR (vd:VideoAsset) REQUIRE vd.video_id IS UNIQUE",
         ]
         for stmt in ddl:
             self.run_cypher(stmt)
@@ -849,6 +850,70 @@ class Neo4jEvidenceStore:
         return {
             "audio_assets": int(rows[0]["audio_assets"]),
             "has_audio_edges": int(rows[0]["has_audio_edges"]),
+        }
+
+    def import_video_assets(self, registry_path: Path | None = None) -> dict[str, int]:
+        """Idempotently import verified VideoAsset nodes and HAS_VIDEO edges into Neo4j."""
+        self.ensure_constraints()
+        reg_path = registry_path or VIDEO_REGISTRY_PATH
+        if not reg_path.exists():
+            return {"video_assets": 0, "has_video_edges": 0}
+        reg = json.loads(reg_path.read_text(encoding="utf-8"))
+        assets = list(reg.get("assets", []))
+        for v in assets:
+            dur = v.get("duration_sec")
+            self.run_cypher(
+                """
+                MERGE (vd:VideoAsset {video_id: $video_id})
+                SET vd.title = $title,
+                    vd.role = $role,
+                    vd.rel_path = $rel_path,
+                    vd.duration_sec = $duration_sec,
+                    vd.sha256 = $sha256,
+                    vd.author = $author,
+                    vd.license = $license,
+                    vd.source_url = $source_url,
+                    vd.historical_boundary_note = $historical_boundary_note
+                """,
+                {
+                    "video_id": v["video_id"],
+                    "title": v.get("title", v["video_id"]),
+                    "role": v.get("role", "museum_documentary"),
+                    "rel_path": v.get("rel_path", ""),
+                    "duration_sec": float(dur) if dur is not None else None,
+                    "sha256": v.get("sha256", ""),
+                    "author": v.get("author", ""),
+                    "license": v.get("license", ""),
+                    "source_url": v.get("source_url", ""),
+                    "historical_boundary_note": v.get("historical_boundary_note", ""),
+                },
+            )
+            linked = []
+            if v.get("artifact_id"):
+                linked.append(str(v["artifact_id"]))
+            for aid in v.get("suitable_artifacts") or []:
+                if str(aid) not in linked:
+                    linked.append(str(aid))
+            for aid in linked:
+                self.run_cypher(
+                    """
+                    MERGE (art:Artifact {artifact_id: $artifact_id})
+                    WITH art
+                    MATCH (vd:VideoAsset {video_id: $video_id})
+                    MERGE (art)-[:HAS_VIDEO]->(vd)
+                    """,
+                    {"artifact_id": aid, "video_id": v["video_id"]},
+                )
+        rows = self.run_cypher(
+            """
+            MATCH (vd:VideoAsset)
+            OPTIONAL MATCH (art:Artifact)-[r:HAS_VIDEO]->(vd)
+            RETURN count(DISTINCT vd) AS video_assets, count(DISTINCT r) AS has_video_edges
+            """
+        )
+        return {
+            "video_assets": int(rows[0]["video_assets"]),
+            "has_video_edges": int(rows[0]["has_video_edges"]),
         }
 
     def import_multimodal_part_claims(self, claims_path: Path | None = None) -> dict[str, int]:
