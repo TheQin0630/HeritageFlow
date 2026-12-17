@@ -1,0 +1,125 @@
+{
+  "schema_version": "heritageflow_evidence_card_v1",
+  "card_id": "evidence_card_zenghouyi_bells_two_tone_batch1",
+  "artifact_id": "warring_states_zenghouyi_bells",
+  "artifact_name_zh": "曾侯乙编钟",
+  "topic_zh": "曾侯乙编钟 · 一钟双音（第一批证据卡）",
+  "verified_at": "2026-12-17",
+  "evidence_boundary_policy": {
+    "separate_original_and_replica": true,
+    "disallow_unlicensed_audio_import": true,
+    "disallow_untraceable_audio_splicing": true,
+    "summary_zh": "严格区分曾侯乙编钟文物原件与1:1复制件；仅开放许可（CC/PD）且可溯源媒体允许入库再分发，央视/长江网复制件采样报道仅登记为试听参考（不可直接再发布），无明确许可的同钟正击/侧击单音对比音频如实标为「音频待核」。"
+  },
+  "textual_and_archival_evidence": [
+    {
+      "source_id": "hbww_intro_7841",
+      "title": "“随州曾侯乙编钟”入选第五批中国档案文献遗产名录",
+      "institution": "湖北省博物馆",
+      "author": "曾攀",
+      "published_date": "2023-01-16",
+      "url": "https://www.hbww.org.cn/xwdt/p/7841.html",
+      "object_scope": "original_artifact",
+      "verified_facts": [
+        "1978年出土于湖北省随州市曾侯乙墓，年代距今约2400年（公元前5世纪曾国国君曾侯乙）。",
+        "全套分三层悬挂、分为八组、共65件青铜钟。",
+        "共有铭文3755字：其中钟体铭文2828字，挂件铭文740字，钟架横梁刻文187字，主要内容为编号、标音及乐律理论，声文对应。",
+        "青铜钟为固定音高乐器，公元前5世纪中国“一钟双音”制造技术已达到精确控制音分的水平；高、中、低音区的中间部分具有完备齐全的半音列，可以旋宫转调。",
+        "甬钟标音体系以姑洗均（相当于C调）的五正声为基础；铭文标示五个半八度（A1至D7）及其八度分组（注：既有文物档案JSON同时记载了C2至D7表述，本证据卡实录馆方7841原文A1至D7并保留文献口径差异说明）。",
+        "2023年“随州曾侯乙编钟”入选第五批中国档案文献遗产名录。"
+      ]
+    },
+    {
+      "source_id": "hbww_archive_9487",
+      "title": "“中国记忆——曾侯乙编钟出土45周年文献展”",
+      "institution": "湖北省博物馆",
+      "published_date": "2023-12-11",
+      "exhibition_opened": "2023-12-12",
+      "url": "https://m-www.hbww.org.cn/p/9487.html",
+      "object_scope": "original_artifact_and_replica_research_history",
+      "verified_facts": [
+        "三大标志性事件：1978年曾侯乙墓发掘、1984年曾侯乙编钟复制成功、1988年曾侯乙编钟国际会议召开。",
+        "展览以155件（套）珍贵档案文献首次全面公布发掘工作人员名单、编钟测音及复制原始资料。",
+        "1978年原件首展与首演时间线：1978年7月1日随县展览馆首次出土文物汇报展；1978年8月1日随县炮师某部礼堂首场编钟音乐会（原件首演）；1978年10月1日湖北省博物馆首次正式对外展出“随县擂鼓墩一号墓出土文物展览”；1979年9月20日中国历史博物馆（今国家博物馆）编钟原件首次赴京展出。",
+        "复制件研究与演出边界：第三单元“钟磬复制”记录了编钟、编磬复制科研项目促进先秦音乐学、声学、冶金铸造技术研究与文物保护；1984年编钟复制成功，同年国庆期间编钟乐团赴京在怀仁堂汇报演出；1997年7月1日为编钟复制件参加香港回归庆典，编钟复制件先后出访20多个国家和地区。"
+      ]
+    }
+  ],
+  "visual_evidence": {
+    "regions_config_path": "configs/evidence/warring_states_zenghouyi_bells_regions.json",
+    "derived_manifest_path": "outputs/evidence_assets/warring_states_zenghouyi_bells/derived_manifest.json",
+    "assets": [
+      {
+        "asset_id": "asset_wikimedia_bells_panorama_ccbysa4",
+        "commons_file": "File:湖北博物館曾侯乙編鐘.jpg",
+        "local_rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_03_wikimedia_panorama_ccbysa4.jpg",
+        "author": "YouTable",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%B7%A8%E9%90%98.jpg",
+        "width": 4032,
+        "height": 3024,
+        "size_bytes": 2635579,
+        "sha256": "fca52544f5449a28691e20d4d272f2dfe0efdbed3bf216d3c61a2cfdea11a1a8",
+        "object_scope": "original_artifact_museum_display",
+        "annotated_regions": [
+          "bells_panorama_three_tier_rack"
+        ]
+      },
+      {
+        "asset_id": "asset_wikimedia_bells_detail_04_ccbysa4",
+        "commons_file": "File:湖北省博物馆藏品之曾侯乙编钟_04.jpg",
+        "local_rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_04_wikimedia_single_bell_ccbysa4.jpg",
+        "author": "Liuxingy",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F%E5%93%81%E4%B9%8B%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%BC%96%E9%92%9F_04.jpg",
+        "width": 6000,
+        "height": 4000,
+        "size_bytes": 11403982,
+        "sha256": "f1abdeb81f80b0b41d3696ee7d1e1930904202ebd183d24450a846a0eae31530",
+        "object_scope": "original_artifact_museum_display",
+        "annotated_regions": [
+          "bells_single_yongzhong_overview",
+          "bells_zhenggu_strike_zone",
+          "bells_cegu_strike_zone",
+          "bells_warrior_pillar_and_beam"
+        ]
+      }
+    ]
+  },
+  "audio_evidence": {
+    "registry_path": "data/audio/audio_registry.json",
+    "entries": [
+      {
+        "audio_id": "zenghouyi_replica_613_cctv_reference",
+        "status_label_zh": "试听参考（复制件，不可直接再发布）",
+        "audio_status": "reference_only_no_redistribution",
+        "source_object_type": "replica_1to1",
+        "redistribution_allowed": false,
+        "source_title": "守护国宝古乐！曾侯乙编钟复制件音源首次被数字化保存（央视新闻客户端 / 长江网转载，2023-03-06）",
+        "source_url": "https://news.cjn.cn/hbpd_19912/wh_19927/202303/t4478736.htm",
+        "verified_facts": [
+          "采集对象为曾侯乙编钟1:1复制件（报道称自1978年出土以来原件仅奏响过3次，经国家文物局批准共制作6套复制件）。",
+          "“传统器乐数字化”项目录音团队与湖北省博物馆编钟乐团合作，采集64个钟体正击和侧击位，总计613条有效单音音源。",
+          "网页版权声明“未经授权禁止复制和建立镜像”，无公开 CC/PD 授权，仅登记为试听参考，不下载、不剪入视频、不再发布。"
+        ]
+      },
+      {
+        "audio_id": "zenghouyi_same_bell_zhenggu_vs_cegu_pending",
+        "status_label_zh": "音频待核",
+        "audio_status": "pending_verification",
+        "source_object_type": "replica_single_bell_required",
+        "redistribution_allowed": false,
+        "search_audit": {
+          "checked_repositories": [
+            "Wikimedia Commons (Category:Bianzhong, Category:Bianzhong of Marquis Yi of Zeng, filetype:audio search)",
+            "Freesound.org",
+            "Internet Archive (archive.org)"
+          ],
+          "result_zh": "经检索均未发现可明确溯源至同一口曾侯乙编钟复制件且具备明确开放再发布许可（CC0 / CC BY / CC BY-SA / PD）的「正击 vs 侧击」单音对比音频；商业音源库（如空音软件、Sound Magic）与项目数字化音源库均受版权保护不可直接开源再分发。严格执行不拼接来源不明音频原则，维持「音频待核」状态。"
+        }
+      }
+    ]
+  }
+}

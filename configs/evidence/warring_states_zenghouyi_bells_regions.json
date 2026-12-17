@@ -1,0 +1,132 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "warring_states_zenghouyi_bells",
+  "assets": [
+    {
+      "asset_id": "asset_wikimedia_bells_panorama_ccbysa4",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_03_wikimedia_panorama_ccbysa4.jpg",
+      "source_id": "wikimedia_bells_panorama_ccbysa4",
+      "author": "YouTable",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%B7%A8%E9%90%98.jpg",
+      "width": 4032,
+      "height": 3024,
+      "sha256": "fca52544f5449a28691e20d4d272f2dfe0efdbed3bf216d3c61a2cfdea11a1a8",
+      "has_alpha": false,
+      "notes": "Wikimedia Commons CC BY-SA 4.0 湖北省博物馆曾侯乙编钟原件展柜全景实拍（作者 YouTable，4032x3024），完整呈现三层八组曲尺形钟架、65件青铜钟（含中下层楚惠王镈钟）、撞木及青铜武士立柱。"
+    },
+    {
+      "asset_id": "asset_wikimedia_bells_detail_04_ccbysa4",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_04_wikimedia_single_bell_ccbysa4.jpg",
+      "source_id": "wikimedia_bells_detail_04_ccbysa4",
+      "author": "Liuxingy",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F%E5%93%81%E4%B9%8B%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%BC%96%E9%92%9F_04.jpg",
+      "width": 6000,
+      "height": 4000,
+      "sha256": "f1abdeb81f80b0b41d3696ee7d1e1930904202ebd183d24450a846a0eae31530",
+      "has_alpha": false,
+      "notes": "Wikimedia Commons CC BY-SA 4.0 湖北省博物馆曾侯乙编钟原件近景斜侧高清实拍（作者 Liuxingy，6000x4000），清晰呈现前排下层大型合瓦形甬钟的拱形于口、正鼓部浮雕纹饰、侧鼓部区域、钟枚以及右端佩剑青铜武士立柱与黑红彩绘横梁。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "bells_panorama_three_tier_rack",
+      "asset_id": "asset_wikimedia_bells_panorama_ccbysa4",
+      "part_or_motif": "three_tier_eight_groups_65_bells",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "warring_states_zenghouyi_bells__claim_three_tier_eight_groups_65_bells"
+      ],
+      "bbox_norm": [0.0, 0.20, 1.0, 0.78],
+      "min_crop_width": 1200,
+      "min_crop_height": 600,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "从 4032x3024 原件全景图裁去顶部射灯与底部大面积红毯，聚焦三层八组65件青铜钟曲尺形钟架、下层中央平口镈钟、撞木与承托立柱全貌。"
+    },
+    {
+      "region_id": "bells_single_yongzhong_overview",
+      "asset_id": "asset_wikimedia_bells_detail_04_ccbysa4",
+      "part_or_motif": "single_almond_bell_body",
+      "view_type": "part_closeup",
+      "supported_claim_ids": [
+        "warring_states_zenghouyi_bells__claim_zhenggu_strike_zone",
+        "warring_states_zenghouyi_bells__claim_cegu_strike_zone"
+      ],
+      "bbox_norm": [0.50, 0.51, 0.80, 0.99],
+      "min_crop_width": 800,
+      "min_crop_height": 800,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "从 6000x4000 近景图裁取最前排下层单件大型合瓦形甬钟全貌（约 1800x1920 像素），清晰可见合瓦形拱形于口、钟枚、正鼓部与侧鼓部空间位置关系。"
+    },
+    {
+      "region_id": "bells_zhenggu_strike_zone",
+      "asset_id": "asset_wikimedia_bells_detail_04_ccbysa4",
+      "part_or_motif": "zhenggu_strike_zone",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "warring_states_zenghouyi_bells__claim_zhenggu_strike_zone"
+      ],
+      "bbox_norm": [0.535, 0.71, 0.70, 0.92],
+      "min_crop_width": 512,
+      "min_crop_height": 400,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "同一口下层大型甬钟的【正鼓部】特写（钟口拱弧正上方中央浮雕蟠龙纹区域，约 990x840 像素），对应“一钟双音”正面敲击位。"
+    },
+    {
+      "region_id": "bells_cegu_strike_zone",
+      "asset_id": "asset_wikimedia_bells_detail_04_ccbysa4",
+      "part_or_motif": "cegu_strike_zone",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "warring_states_zenghouyi_bells__claim_cegu_strike_zone"
+      ],
+      "bbox_norm": [0.635, 0.73, 0.76, 0.94],
+      "min_crop_width": 512,
+      "min_crop_height": 400,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "同一口下层大型甬钟的【侧鼓部】特写（正鼓部右侧、临近铣棱并带有错金乐律铭文的侧翼区域，约 750x840 像素），对应“一钟双音”侧面敲击位（与正鼓音呈三度音程关系）。"
+    },
+    {
+      "region_id": "bells_warrior_pillar_and_beam",
+      "asset_id": "asset_wikimedia_bells_detail_04_ccbysa4",
+      "part_or_motif": "bronze_warrior_pillar_and_beam",
+      "view_type": "part_closeup",
+      "supported_claim_ids": [
+        "warring_states_zenghouyi_bells__claim_bronze_warrior_pillar_and_beam"
+      ],
+      "bbox_norm": [0.71, 0.18, 0.99, 0.99],
+      "min_crop_width": 600,
+      "min_crop_height": 800,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "右端托举横梁的佩剑青铜武士立柱、蟠龙铜座与黑红几何彩绘漆木横梁特写。"
+    }
+  ]
+}

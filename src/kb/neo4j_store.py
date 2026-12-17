@@ -622,9 +622,10 @@ class Neo4jEvidenceStore:
         self.ensure_constraints()
         reg_path = registry_path or AUDIO_REGISTRY_PATH
         reg = json.loads(reg_path.read_text(encoding="utf-8"))
-        assets = reg.get("assets", [])
+        assets = list(reg.get("assets", [])) + list(reg.get("reference_records", []))
 
         for a in assets:
+            dur = a.get("duration_sec")
             self.run_cypher(
                 """
                 MERGE (au:AudioAsset {audio_id: $audio_id})
@@ -639,14 +640,18 @@ class Neo4jEvidenceStore:
                     au.voice_source = $voice_source,
                     au.is_official_museum_voice = $is_official_museum_voice,
                     au.historical_boundary_note = $historical_boundary_note,
-                    au.source_url = $source_url
+                    au.source_url = $source_url,
+                    au.audio_status = $audio_status,
+                    au.status_label_zh = $status_label_zh,
+                    au.source_object_type = $source_object_type,
+                    au.redistribution_allowed = $redistribution_allowed
                 """,
                 {
                     "audio_id": a["audio_id"],
                     "role": a["role"],
-                    "rel_path": a["rel_path"],
-                    "duration_sec": float(a["duration_sec"]),
-                    "sha256": a["sha256"],
+                    "rel_path": a.get("rel_path", ""),
+                    "duration_sec": float(dur) if dur is not None else None,
+                    "sha256": a.get("sha256", ""),
                     "license": a.get("license", ""),
                     "title": a.get("title", a["audio_id"]),
                     "text_zh": a.get("text_zh", ""),
@@ -655,6 +660,10 @@ class Neo4jEvidenceStore:
                     "is_official_museum_voice": bool(a.get("is_official_museum_voice", False)),
                     "historical_boundary_note": a.get("historical_boundary_note", ""),
                     "source_url": a.get("source_url") or a.get("source_basis_url", ""),
+                    "audio_status": a.get("audio_status", "verified_local"),
+                    "status_label_zh": a.get("status_label_zh", "已核验本地音频"),
+                    "source_object_type": a.get("source_object_type", "local_verified_audio"),
+                    "redistribution_allowed": bool(a.get("redistribution_allowed", True)),
                 },
             )
             linked_artifacts: list[str] = []
@@ -703,6 +712,11 @@ class Neo4jEvidenceStore:
             "seven_seated_men": ["乐手", "七名男乐手", "乐队", "奏乐", "汉服乐手", "乐器"],
             "standing_singer": ["女歌者", "中央女歌者", "歌唱", "站立女子"],
             "singer_dress": ["女歌者服饰", "高束腰长裙", "长裙"],
+            "three_tier_eight_groups_65_bells": ["三层", "八组", "65件", "全貌", "曲尺形钟架", "铭文", "3755字"],
+            "zhenggu_strike_zone": ["正鼓", "正鼓部", "正击", "一钟双音", "正面敲击"],
+            "cegu_strike_zone": ["侧鼓", "侧鼓部", "侧击", "一钟双音", "侧面敲击", "错金铭文"],
+            "original_1978_premiere_and_replica_boundary": ["1978", "原件首演", "测音", "复制件", "1984", "证据边界"],
+            "bronze_warrior_pillar_and_beam": ["青铜武士", "武士立柱", "漆木横梁", "彩绘横梁"],
         }
 
         for idx, item in enumerate(claims, start=1):
@@ -715,7 +729,8 @@ class Neo4jEvidenceStore:
             art_file = ARTIFACTS_DIR / f"{aid}.json"
             art_name = aid
             if art_file.exists():
-                art_name = json.loads(art_file.read_text(encoding="utf-8")).get("name_zh", aid)
+                art_doc = json.loads(art_file.read_text(encoding="utf-8"))
+                art_name = art_doc.get("metadata", {}).get("name_zh") or art_doc.get("name_zh", aid)
 
             self.run_cypher(
                 """
@@ -870,6 +885,11 @@ class Neo4jEvidenceStore:
               au.voice_source AS voice_source,
               au.is_official_museum_voice AS is_official_museum_voice,
               au.historical_boundary_note AS historical_boundary_note,
+              au.audio_status AS audio_status,
+              au.status_label_zh AS status_label_zh,
+              au.source_object_type AS source_object_type,
+              au.redistribution_allowed AS redistribution_allowed,
+              au.source_url AS source_url,
               au.sha256 AS sha256
             ORDER BY coalesce(au.shot_id, 999), au.audio_id
         """
@@ -881,7 +901,8 @@ def main() -> None:
     parser.add_argument("--import-catalog", action="store_true", help="Sync shared dynasty and museum nodes")
     parser.add_argument("--import-silver-ewer", action="store_true", help="Idempotently import silver ewer subgraph")
     parser.add_argument("--import-audio", action="store_true", help="Idempotently import verified AudioAssets")
-    parser.add_argument("--import-part-claims", action="store_true", help="Idempotently import archer/camel part claims")
+    parser.add_argument("--import-part-claims", action="store_true", help="Idempotently import part claims")
+    parser.add_argument("--import-regions", type=str, default=None, help="Import V5 visual regions for an artifact_id")
     parser.add_argument("--query", type=str, default=None, help="Query evidence path for a part/motif")
     parser.add_argument("--artifact", type=str, default="tang_gilt_silver_ewer")
     args = parser.parse_args()
@@ -898,6 +919,9 @@ def main() -> None:
         if args.import_part_claims:
             stats = store.import_multimodal_part_claims()
             print(json.dumps({"imported_part_claims": True, "stats": stats}, ensure_ascii=False, indent=2))
+        if args.import_regions:
+            stats = store.import_artifact_v5_regions(args.import_regions)
+            print(json.dumps({"imported_regions": True, "stats": stats}, ensure_ascii=False, indent=2))
         if args.query:
             res = store.query_evidence_for_target(args.artifact, args.query)
             print(json.dumps(res, ensure_ascii=False, indent=2))

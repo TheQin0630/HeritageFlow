@@ -1,7 +1,7 @@
 {
   "artifact_id": "warring_states_zenghouyi_bells",
   "name_zh": "曾侯乙编钟",
-  "updated_at": "2026-12-03T19:01:47",
+  "updated_at": "2026-12-17T20:20:00",
   "images": [
     {
       "filename": "authentic_01_wikipedia_zh_commons.jpg",
@@ -36,6 +36,44 @@
       "sha256": "db95bb13d7d759d23f40d3fc8b3b9b40b2b45e1a57a3c77795f297afcdffdac7",
       "ai_marker_check": "passed",
       "fetched_at": "2026-12-03T19:01:47"
+    },
+    {
+      "filename": "authentic_03_wikimedia_panorama_ccbysa4.jpg",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_03_wikimedia_panorama_ccbysa4.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%B7%A8%E9%90%98.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/%E6%B9%96%E5%8C%97%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%B7%A8%E9%90%98.jpg",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/%E6%B9%96%E5%8C%97%E5%8D%9A%E7%89%A9%E9%A4%A8%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%B7%A8%E9%90%98.jpg",
+      "title": "File:湖北博物館曾侯乙編鐘.jpg",
+      "artist_or_institution": "YouTable (Wikimedia Commons, Own work)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 4032,
+      "height": 3024,
+      "size_bytes": 2635579,
+      "sha256": "fca52544f5449a28691e20d4d272f2dfe0efdbed3bf216d3c61a2cfdea11a1a8",
+      "ai_marker_check": "passed",
+      "human_visual_verified": true,
+      "fetched_at": "2026-12-17T20:18:00"
+    },
+    {
+      "filename": "authentic_04_wikimedia_single_bell_ccbysa4.jpg",
+      "rel_path": "data/reference_images/warring_states_zenghouyi_bells/authentic_04_wikimedia_single_bell_ccbysa4.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F%E5%93%81%E4%B9%8B%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%BC%96%E9%92%9F_04.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F%E5%93%81%E4%B9%8B%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%BC%96%E9%92%9F_04.jpg",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/%E6%B9%96%E5%8C%97%E7%9C%81%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F%E5%93%81%E4%B9%8B%E6%9B%BE%E4%BE%AF%E4%B9%99%E7%BC%96%E9%92%9F_04.jpg",
+      "title": "File:湖北省博物馆藏品之曾侯乙编钟_04.jpg",
+      "artist_or_institution": "Liuxingy (Wikimedia Commons, Own work)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 6000,
+      "height": 4000,
+      "size_bytes": 11403982,
+      "sha256": "f1abdeb81f80b0b41d3696ee7d1e1930904202ebd183d24450a846a0eae31530",
+      "ai_marker_check": "passed",
+      "human_visual_verified": true,
+      "fetched_at": "2026-12-17T20:18:00"
     }
   ],
   "quarantined_ai_files": [],

@@ -118,5 +118,65 @@
     "source_title": "陕西历史博物馆 — 唐三彩载乐骆驼俑",
     "source_url": "https://www.sxhm.com/collections/detail/509.html",
     "scope_note": "仅陕历博8人版。"
+  },
+  {
+    "artifact_id": "warring_states_zenghouyi_bells",
+    "part_or_motif_id": "three_tier_eight_groups_65_bells",
+    "part_name_zh": "三层八组65件编钟与3755字铭文",
+    "claim_text_zh": "曾侯乙编钟1978年出土于湖北随州曾侯乙墓，分三层悬挂、分为八组、共65件，共有铭文3755字（钟体2828字、挂件740字、横梁187字），声文对应记录先秦乐律体系。",
+    "cultural_meaning_zh": "是目前所见唯一的中国先秦官方乐律文献与最早体现音乐数理关系的出土有声文献；2023年入选第五批中国档案文献遗产名录。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "official_museum_assessment",
+    "source_title": "湖北省博物馆 — “随州曾侯乙编钟”入选第五批中国档案文献遗产名录（2023-01-16）",
+    "source_url": "https://www.hbww.org.cn/xwdt/p/7841.html",
+    "scope_note": "绑定湖北省博物馆藏曾侯乙编钟原件；不得与复制件演出记录混为一谈。"
+  },
+  {
+    "artifact_id": "warring_states_zenghouyi_bells",
+    "part_or_motif_id": "zhenggu_strike_zone",
+    "part_name_zh": "正鼓部（一钟双音正面敲击区）",
+    "claim_text_zh": "合瓦形青铜编钟钟口拱弧正上方中央为正鼓部，与侧鼓部配合实现“一钟双音”，公元前5世纪制造技术已达到精确控制音分的水平。",
+    "cultural_meaning_zh": "正鼓部是单钟主音敲击区，与钟体标音铭文共同构成固定音高双音体系的物理与文献依据。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "湖北省博物馆 — “随州曾侯乙编钟”入选第五批中国档案文献遗产名录（2023-01-16）",
+    "source_url": "https://www.hbww.org.cn/xwdt/p/7841.html",
+    "scope_note": "视觉区域标注取自原件下层大型甬钟特写（File:湖北省博物馆藏品之曾侯乙编钟_04.jpg）；单音音频当前为「音频待核」。"
+  },
+  {
+    "artifact_id": "warring_states_zenghouyi_bells",
+    "part_or_motif_id": "cegu_strike_zone",
+    "part_name_zh": "侧鼓部（一钟双音侧面敲击区）",
+    "claim_text_zh": "合瓦形青铜编钟正鼓部两侧临近铣棱的侧翼为侧鼓部，敲击侧鼓部可发出区别于正鼓部的第二乐音，与正鼓部共同构成“一钟双音”，并在侧鼓区域铸刻错金标音铭文。",
+    "cultural_meaning_zh": "使全套编钟在高、中、低音区中间部分具备完备半音列并可旋宫转调。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "湖北省博物馆 — “随州曾侯乙编钟”入选第五批中国档案文献遗产名录（2023-01-16）",
+    "source_url": "https://www.hbww.org.cn/xwdt/p/7841.html",
+    "scope_note": "视觉区域标注与正鼓部取自同一口下层大型甬钟（File:湖北省博物馆藏品之曾侯乙编钟_04.jpg）；单音音频当前为「音频待核」。"
+  },
+  {
+    "artifact_id": "warring_states_zenghouyi_bells",
+    "part_or_motif_id": "original_1978_premiere_and_replica_boundary",
+    "part_name_zh": "1978年原件首演与1984年测音复制研究",
+    "claim_text_zh": "1978年8月1日在随县炮师某部礼堂举办首场编钟音乐会（原件首演），1978年10月1日在湖北省博物馆首次正式对外展出；1984年曾侯乙编钟复制成功，1997年7月1日参加香港回归庆典及出访20余国均为编钟复制件。",
+    "cultural_meaning_zh": "严格区分原件文物保护展示与1:1复制件声学测音、演出传播的证据边界，避免将复制件音频或演出误标为原件。",
+    "evidence_boundary": "direct_archival_fact",
+    "cultural_meaning_boundary": "evidence_boundary_rule",
+    "source_title": "湖北省博物馆 — “中国记忆——曾侯乙编钟出土45周年文献展”（2023-12-11）",
+    "source_url": "https://m-www.hbww.org.cn/p/9487.html",
+    "scope_note": "原件与复制件在叙事文案、图像标注与音频元数据中必须显式区分。"
+  },
+  {
+    "artifact_id": "warring_states_zenghouyi_bells",
+    "part_or_motif_id": "bronze_warrior_pillar_and_beam",
+    "part_name_zh": "佩剑青铜武士立柱与彩绘漆木横梁",
+    "claim_text_zh": "三层铜木复合钟架由佩剑青铜武士立柱承托，横梁饰有黑红几何彩绘纹饰与铜套，钟架横梁刻有187字乐律相关铭文。",
+    "cultural_meaning_zh": "为全貌与局部特写镜头提供可核验的钟架结构与色彩锚点。",
+    "evidence_boundary": "direct_artifact_fact",
+    "cultural_meaning_boundary": "interpretation_not_an_additional_direct_fact",
+    "source_title": "湖北省博物馆 — “随州曾侯乙编钟”入选第五批中国档案文献遗产名录（2023-01-16）",
+    "source_url": "https://www.hbww.org.cn/xwdt/p/7841.html",
+    "scope_note": "视觉区域标注取自 File:湖北省博物馆藏品之曾侯乙编钟_04.jpg 右端青铜武士立柱与彩绘横梁。"
   }
 ]

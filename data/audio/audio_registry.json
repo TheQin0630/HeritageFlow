@@ -1,7 +1,7 @@
 {
   "schema_version": "heritageflow_audio_registry_v1",
-  "updated_at": "2026-12-10",
-  "notes": "All durations measured via macOS afinfo; TTS narration is explicitly marked non-museum-voice; modern guqin recordings are explicitly marked non-period-reconstruction.",
+  "updated_at": "2026-12-17",
+  "notes": "All durations measured via macOS afinfo; TTS narration is explicitly marked non-museum-voice; modern guqin recordings are explicitly marked non-period-reconstruction; reference_records strictly track non-redistributable audition references and pending-verification audio boundaries without importing unlicensed audio files.",
   "assets": [
     {
       "audio_id": "ewer_narr_shot1_overview",
@@ -91,6 +91,40 @@
       "rel_path": "data/audio/bgm/timbre_01.ogg",
       "duration_sec": 11.4177,
       "sha256": "284dd9cbf70a273ebab540fe8cf2a2893ab8ce33bc6844dc04c608349dff2b3c"
+    }
+  ],
+  "reference_records": [
+    {
+      "audio_id": "zenghouyi_replica_613_cctv_reference",
+      "artifact_id": "warring_states_zenghouyi_bells",
+      "title": "曾侯乙编钟1:1复制件613条有效单音音源数字化采集报道（试听参考）",
+      "role": "audition_reference",
+      "audio_status": "reference_only_no_redistribution",
+      "status_label_zh": "试听参考（复制件，不可直接再发布）",
+      "source_object_type": "replica_1to1",
+      "redistribution_allowed": false,
+      "license": "All Rights Reserved / 未经授权禁止复制和建立镜像（央视新闻客户端 / 长江网转载）",
+      "source_url": "https://news.cjn.cn/hbpd_19912/wh_19927/202303/t4478736.htm",
+      "historical_boundary_note": "采集对象为经国家文物局批准制作的曾侯乙编钟1:1复制件（64个钟体正击和侧击位共613条有效单音音源，报道另指出原件自1978年出土以来仅奏响过3次）；无公开CC/PD再发布许可，仅作人工试听参考，不下载、不剪入成片、不再发布。",
+      "rel_path": "",
+      "duration_sec": null,
+      "sha256": ""
+    },
+    {
+      "audio_id": "zenghouyi_same_bell_zhenggu_vs_cegu_pending",
+      "artifact_id": "warring_states_zenghouyi_bells",
+      "title": "曾侯乙编钟同一口复制钟「正击 vs 侧击」开放授权单音对比音频（音频待核）",
+      "role": "two_tone_comparison",
+      "audio_status": "pending_verification",
+      "status_label_zh": "音频待核",
+      "source_object_type": "replica_single_bell_required",
+      "redistribution_allowed": false,
+      "license": "Pending open-license verification (CC0 / CC BY / CC BY-SA / PD required)",
+      "source_url": "",
+      "historical_boundary_note": "已检索 Wikimedia Commons（Category:Bianzhong、Category:Bianzhong of Marquis Yi of Zeng 及全站音频搜索）、Freesound.org 与 Internet Archive，均未找到可明确溯源至同一口曾侯乙编钟复制件且允许公开再使用的「正击 vs 侧击」单音对比音频；严格遵守证据边界，绝不拼接来源不明或未授权音频，当前保持「音频待核」。",
+      "rel_path": "",
+      "duration_sec": null,
+      "sha256": ""
     }
   ]
 }
