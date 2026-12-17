@@ -12,6 +12,14 @@ from src.engine.film_audio import (
     synthesize_gemini_tts,
 )
 from src.engine.run_film import load_plan
+from src.engine.subtitle_builder import (
+    build_and_write_subtitles,
+    split_narration_clauses,
+)
+from src.planner.film_narrative_planner import (
+    plan_documentary_film,
+    solve_camera_trajectory,
+)
 
 
 class FilmTests(unittest.TestCase):
@@ -106,3 +114,67 @@ class FilmTests(unittest.TestCase):
                     prepare_audio(
                         shots, Path(tmp), "ffmpeg", "Tingting", 178, tts_engine="gemini"
                     )
+
+    def test_plan_documentary_film_offline_builds_four_grounded_shots(self):
+        plan = plan_documentary_film("tang_gilt_silver_ewer", planner_mode="offline")
+        self.assertEqual(plan["artifact_id"], "tang_gilt_silver_ewer")
+        self.assertEqual(plan["planner_provider"], "offline_kb")
+        self.assertEqual(len(plan["shots"]), 4)
+        self.assertEqual(
+            [s["role"] for s in plan["shots"]],
+            ["intro_reveal", "craft_detail", "motif_narrative", "closing_elevation"],
+        )
+        for shot in plan["shots"]:
+            self.assertTrue(shot["line"])
+            self.assertEqual(len(shot["start"]), 3)
+            self.assertEqual(len(shot["end"]), 3)
+            self.assertTrue(shot["evidence_facts"])
+
+    def test_solve_camera_trajectory_stays_within_image_bounds(self):
+        start, end = solve_camera_trajectory(
+            2592, 3872, [0.125, 0.445, 0.825, 0.715], scale="macro", motion="track_motif"
+        )
+        for cx, cy, cw in (start, end):
+            ch = cw * 9.0 / 16.0
+            self.assertGreaterEqual(cx - cw / 2.0, -0.5)
+            self.assertLessEqual(cx + cw / 2.0, 2592.5)
+            self.assertGreaterEqual(cy - ch / 2.0, -0.5)
+            self.assertLessEqual(cy + ch / 2.0, 3872.5)
+
+    def test_subtitle_builder_splits_and_writes_srt_and_ass(self):
+        clauses = split_narration_clauses("壶身上的舞马屈膝衔杯，仿佛重现了大唐宫宴上的舞马盛景。")
+        self.assertGreaterEqual(len(clauses), 2)
+        self.assertTrue(all(len(c) <= 18 for c in clauses))
+        plan = {
+            "title": "舞马衔杯",
+            "name": "鎏金舞马衔杯纹银壶",
+            "dynasty_badge": "唐 · 八世纪",
+            "museum": "陕西历史博物馆",
+            "shots": [
+                {
+                    "role": "intro_reveal",
+                    "label": "唐 / 全貌",
+                    "frames": 120,
+                    "voice_seconds": 3.2,
+                    "line": "这是唐代的鎏金舞马衔杯纹银壶。",
+                    "render_mode": "parametric_authentic",
+                },
+                {
+                    "role": "closing_elevation",
+                    "label": "唐 / 余韵",
+                    "frames": 120,
+                    "voice_seconds": 3.0,
+                    "line": "方寸之间，留住了千年前的盛唐气象。",
+                    "render_mode": "parametric_authentic",
+                },
+            ],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            meta = build_and_write_subtitles(plan, out_dir, aligner="proportional")
+            self.assertTrue((out_dir / "subtitles.srt").is_file())
+            self.assertTrue((out_dir / "subtitles.ass").is_file())
+            self.assertGreaterEqual(meta["cue_count"], 2)
+            ass_text = (out_dir / "subtitles.ass").read_text(encoding="utf-8")
+            self.assertIn("PlayResX: 1920", ass_text)
+            self.assertIn("鎏金舞马衔杯纹银壶", ass_text)

@@ -464,7 +464,7 @@ def build_parser() -> argparse.ArgumentParser:
         description="HeritageFlow 一键端到端运行入口（本地 RAG 编译 -> 远程/本机 GPU 生成 -> 拉回成片与实验说明）",
         formatter_class=argparse.RawTextHelpFormatter,
     )
-    p.add_argument("--film", choices=["ewer"], help="生成银壶实拍图讲解短片，--dry-run 只查看计划")
+    p.add_argument("--film", type=str, help="生成文物知识增强有声微纪录片（如 ewer 或任意 artifact_id），--dry-run 只查看计划")
     # 1. 输入内容
     g_in = p.add_argument_group("输入参数（二选一指定目标文物）")
     g_in.add_argument("--query", type=str, help="中文或英文自然语言需求（走 RAG 混合检索自动匹配文物）")
@@ -553,7 +553,11 @@ def main() -> None:
                      if k not in ("film", "dry_run") and v != getattr(defaults, k)]
         if conflicts:
             parser.error("实拍图模式不支持这些生成参数 " + ", ".join(conflicts))
-        run_film(["--plan-only"] if args.dry_run else [])
+        artifact_arg = "tang_gilt_silver_ewer" if args.film == "ewer" else args.film
+        film_argv = ["--artifact", artifact_arg]
+        if args.dry_run:
+            film_argv.append("--plan-only")
+        run_film(film_argv)
         return
 
     if args.list_servers:

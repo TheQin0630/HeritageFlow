@@ -1,4 +1,19 @@
-"""Render an evidence-backed narrated photo film. No GPU or model API required."""
+"""Render a knowledge-enhanced, narrated documentary film with automated ASS/SRT subtitles.
+
+Workflow (V6 Automated Pipeline):
+  1. Knowledge-Enhanced Narrative Planning (`src.planner.film_narrative_planner`):
+     Extracts verified KB / Neo4j facts & regions -> calls DeepSeek LLM (70% artifact
+     intro / 20% historical narrative / 10% aesthetic elevation) -> solves 16:9 camera windows.
+  2. Audio-First Timeline (`src.engine.film_audio`):
+     Synthesizes per-shot narration via Gemini 3.8 Flash TTS (Tingting fallback), measures
+     exact speech durations, computes frame counts, and mixes sidechain-ducked BGM.
+  3. Automated Subtitle Alignment (`src.engine.subtitle_builder`):
+     Runs local `faster-whisper` on each shot WAV to align verified Chinese clauses (14-18 chars)
+     -> exports editable `subtitles.srt` and documentary-styled `subtitles.ass`.
+  4. Museum Spatial Lighting & Late-Stage FFmpeg Burn-in:
+     Renders 1080p@24fps authentic photography with museum vignette, spotlight fade-in, and
+     subtle metallic specular sweep, burning `subtitles.ass` in a single FFmpeg pass.
+"""
 
 from __future__ import annotations
 
@@ -17,6 +32,7 @@ from src.engine.film_audio import (
     mix,
     prepare_audio,
 )
+from src.engine.subtitle_builder import build_and_write_subtitles
 from src.evaluation.check_render import check, film_report
 from src.kb.region_evidence import list_registered_region_ids, sha256_file
 from src.paths import (
@@ -28,6 +44,7 @@ from src.paths import (
     ROOT,
     VIDEOS_DIR,
 )
+from src.planner.film_narrative_planner import plan_documentary_film
 from src.planner.shot_plan import (
     PlanningConstraints,
     build_artifact_only_three_shot_plan,
@@ -38,11 +55,18 @@ W, H = 1920, 1080
 
 
 def load_plan():
+    """Legacy static 4-shot silver ewer plan loader (preserved for regression & tests)."""
     plan = json.loads((CONFIGS_DIR / "films/ewer.json").read_text())
     aid = plan["artifact_id"]
     source = REFERENCE_IMAGES_DIR / aid
     meta = json.loads((ARTIFACTS_DIR / f"{aid}.json").read_text())["metadata"]
-    plan.update(name=meta["name_zh"], museum=meta["collection_museum"])
+    plan.update(
+        name=meta["name_zh"],
+        dynasty=meta.get("dynasty", ""),
+        dynasty_badge=str(meta.get("dynasty", "唐")).split("（")[0],
+        museum=meta["collection_museum"],
+        planner_provider="static_config",
+    )
     image = source / plan["image"]
     record = next(
         r
@@ -69,7 +93,6 @@ def load_plan():
         original = base.shots[s["base"] - 1]
         if original.evidence_status != "ready":
             raise ValueError(f"Missing evidence for {s['role']}")
-        # Reuse verified factual claims. Crop coordinates refer to the original photo.
         facts = [
             replace(b, region_id=None, visual_asset_id=None, graph_path=[])
             for b in original.evidence_bundles
@@ -96,21 +119,105 @@ def load_plan():
     return plan
 
 
-def render(plan, out, ffmpeg, font_path):
+def _build_lighting_lut():
+    """Precompute 1080p spatial museum vignette, bottom subtitle scrim, and sweep coords."""
+    import numpy as np
+
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    nx = (xx - W * 0.5) / (W * 0.5)
+    ny = (yy - H * 0.46) / (H * 0.54)
+    r2 = nx * nx * 0.85 + ny * ny * 0.95
+    # Subtle museum showcase vignette (center=1.0, outer corners~0.68)
+    vignette = np.clip(1.04 - 0.34 * np.power(np.clip(r2, 0.0, 2.0), 1.15), 0.66, 1.02)
+
+    # Restrained bottom gradient scrim for crisp late-stage ASS subtitle legibility
+    scrim_t = np.clip((yy - 790.0) / (H - 790.0), 0.0, 1.0)
+    scrim = 1.0 - 0.52 * np.power(scrim_t, 1.45)
+
+    base_mul = (vignette * scrim)[..., None]  # (H, W, 1)
+    # Diagonal coordinate [-1, 1] for subtle metallic specular sheen
+    diag = (nx * 0.78 + ny * 0.42).astype(np.float32)
+    return base_mul, diag
+
+
+def _escape_ffmpeg_filter_path(path: Path) -> str:
+    """Escape a filesystem path for FFmpeg's libass `ass=` filter argument."""
+    s = str(path.resolve())
+    return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
+
+
+def _iter_video_clip_frames(
+    clip_path: Path,
+    target_frames: int,
+    ffmpeg: str,
+    fps: int = FPS,
+):
+    """Decode a generated video clip (Wan/CausVid) to exact 1920x1080 rgb24 target_frames."""
+    import numpy as np
+
+    frame_bytes = W * H * 3
+    cmd = [
+        ffmpeg,
+        "-v",
+        "error",
+        "-i",
+        str(clip_path),
+        "-an",
+        "-vf",
+        f"fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+        "-f",
+        "rawvideo",
+        "-pix_fmt",
+        "rgb24",
+        "-",
+    ]
+    decoded: list[bytes] = []
+    with subprocess.Popen(cmd, stdout=subprocess.PIPE) as proc:
+        while True:
+            buf = proc.stdout.read(frame_bytes)
+            if len(buf) < frame_bytes:
+                break
+            decoded.append(buf)
+        if proc.returncode:
+            raise subprocess.CalledProcessError(proc.returncode, cmd)
+    if not decoded:
+        raise ValueError(f"Video clip produced 0 frames: {clip_path}")
+
+    # Resample smoothly to match Audio-First target_frames without abrupt freeze-frames
+    src_n = len(decoded)
+    indices = np.linspace(0, src_n - 1, target_frames).round().astype(int)
+    for idx in indices:
+        yield decoded[int(idx)]
+
+
+def render(
+    plan,
+    out: Path,
+    ffmpeg: str,
+    font_path: Path | None = None,
+    *,
+    subtitle_mode: str = "ass",
+    ass_path: Path | None = None,
+    shot_clips_dir: Path | None = None,
+):
+    import numpy as np
     from PIL import Image, ImageDraw, ImageFont
 
-    src = Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB")
-    factor = src.width / plan["canvas_width"]
+    src = None if shot_clips_dir else Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB")
+    factor = (src.width / float(plan["canvas_width"])) if src is not None else 1.0
+    base_mul, diag_coord = _build_lighting_lut()
 
     def font(size, index=3):
+        if font_path is None or not font_path.is_file():
+            return ImageFont.load_default()
         return ImageFont.truetype(
             str(font_path), size, index=index if font_path.name == "Songti.ttc" else 0
         )
 
-    def overlay(s):
+    def pil_overlay(s):
         a = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(a)
-        if s["role"] != "reveal":
+        if s["role"] not in {"reveal", "closing_elevation"}:
             for y in range(700, H):
                 d.line(
                     (0, y, W, y), fill=(10, 9, 8, int(224 * ((y - 700) / 380) ** 1.3))
@@ -128,40 +235,86 @@ def render(plan, out, ffmpeg, font_path):
             d.text((178, 981), plan["music_credit"], font=font(24), fill="#bdb3a1")
         return a
 
-    def frame(s, i, layer):
+    def compose_frame(s, i, layer, is_last_shot: bool):
         n, a, b = s["frames"], s["start"], s["end"]
-        t = i / (n - 1)
-        t = t * 0.45 + 0.55 * t * t * (3 - 2 * t)
-        x, y, w = [(aa + (bb - aa) * t) * factor for aa, bb in zip(a, b)]
+        t = i / max(1, n - 1)
+        ease = t * 0.45 + 0.55 * t * t * (3 - 2 * t)
+        x, y, w = [(aa + (bb - aa) * ease) * factor for aa, bb in zip(a, b)]
         h = w * H / W
-        if s["role"] == "reveal":
-            im = Image.new("RGB", (W, H), (17, 16, 15))
-            sw = round(src.width * W / w)
+        role = s.get("role", "")
+        scale = s.get("scale", "")
+        mood = s.get("lighting_mood", "")
+
+        if scale == "full" or role in {"reveal", "intro_reveal", "closing_elevation"}:
+            # Museum dark gallery showcase framing with feathered edges
+            im = Image.new("RGB", (W, H), (15, 14, 13))
+            sw = max(64, min(W, round(src.width * W / max(1.0, w))))
+            # Clamp vertical crop safely
+            y0 = max(0.0, y - h / 2.0)
+            y1 = min(float(src.height), y + h / 2.0)
+            if y1 - y0 < 32:
+                y0, y1 = 0.0, float(src.height)
             side = src.resize(
                 (sw, H),
                 Image.Resampling.BICUBIC,
-                box=(0, y - h / 2, src.width, y + h / 2),
+                box=(0, y0, src.width, y1),
             )
+            feather = max(32, min(175, sw // 5))
             mask = Image.new("L", (sw, 1))
             mask.putdata(
-                [int(255 * min(1, z / 175, (sw - 1 - z) / 175)) for z in range(sw)]
+                [int(255 * min(1.0, z / feather, (sw - 1 - z) / feather)) for z in range(sw)]
             )
-            im.paste(side, (1400 - sw // 2, 0), mask.resize((sw, H)))
+            center_x = 1340 if (subtitle_mode == "pil" and role in {"reveal", "closing_elevation"}) else W // 2
+            im.paste(side, (center_x - sw // 2, 0), mask.resize((sw, H)))
         else:
+            # Clamp close-up/macro box inside image bounds
+            bx0 = max(0.0, min(src.width - 32.0, x - w / 2.0))
+            by0 = max(0.0, min(src.height - 32.0, y - h / 2.0))
+            bx1 = max(bx0 + 32.0, min(float(src.width), x + w / 2.0))
+            by1 = max(by0 + 32.0, min(float(src.height), y + h / 2.0))
             im = src.resize(
                 (W, H),
                 Image.Resampling.BICUBIC,
-                box=(x - w / 2, y - h / 2, x + w / 2, y + h / 2),
+                box=(bx0, by0, bx1, by1),
             )
-        o = layer
-        opacity = min(1, max(0, (i - 4) / 12), max(0, (n - i - 1) / 9))
-        if opacity < 1:
-            o = o.copy()
-            o.putalpha(o.getchannel("A").point(lambda p: p * opacity))
-        im.paste(o, (0, 0), o.getchannel("A"))
-        if s["role"] == "reveal" and n - i < 17:
-            im = im.point(lambda p: p * (n - i) / 17)
+
+        # Apply museum spatial lighting (vignette + spotlight fade-in + subtle specular sweep)
+        arr = np.asarray(im, dtype=np.float32)
+        mul = base_mul
+
+        if mood == "specular_sweep" or mood == "dramatic_macro":
+            # Gentle diagonal metallic sheen sweeping across the artifact surface
+            sweep_pos = -0.85 + 1.70 * ease
+            band = np.exp(-np.square((diag_coord - sweep_pos) / 0.32))
+            lift = 1.0 + (0.11 if mood == "specular_sweep" else 0.08) * band[..., None]
+            arr = arr * (mul * lift)
+        else:
+            arr = arr * mul
+
+        # Opening spotlight fade-in (starts at 0.24 so peak luminance stays > 10, zero black frames)
+        if mood == "spotlight_fade_in" and i < 28:
+            fade = 0.24 + 0.76 * (i / 28.0) ** 0.85
+            arr = arr * fade
+
+        # Closing gentle dim-out on final 16 frames (stays >= 0.18 to avoid black-frame false flags)
+        if is_last_shot and n - i <= 16:
+            fade_out = 0.18 + 0.82 * ((n - i) / 16.0)
+            arr = arr * fade_out
+
+        im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), mode="RGB")
+
+        if subtitle_mode == "pil" and layer is not None:
+            o = layer
+            opacity = min(1, max(0, (i - 4) / 12), max(0, (n - i - 1) / 9))
+            if opacity < 1:
+                o = o.copy()
+                o.putalpha(o.getchannel("A").point(lambda p: p * opacity))
+            im.paste(o, (0, 0), o.getchannel("A"))
         return im
+
+    vf_args: list[str] = []
+    if subtitle_mode == "ass" and ass_path is not None and ass_path.is_file():
+        vf_args = ["-vf", f"ass={_escape_ffmpeg_filter_path(ass_path)}"]
 
     args = [
         ffmpeg,
@@ -179,6 +332,7 @@ def render(plan, out, ffmpeg, font_path):
         "-",
         "-i",
         str(out / "mix.wav"),
+        *vf_args,
         "-c:v",
         "libx264",
         "-threads",
@@ -197,12 +351,36 @@ def render(plan, out, ffmpeg, font_path):
         "+faststart",
         str(out / "film.mp4"),
     ]
+    total_shots = len(plan["shots"])
     with subprocess.Popen(args, stdin=subprocess.PIPE) as proc:
-        for s in plan["shots"]:
+        for idx, s in enumerate(plan["shots"]):
             start = time.monotonic()
-            layer = overlay(s)
-            for i in range(s["frames"]):
-                proc.stdin.write(frame(s, i, layer).tobytes())
+            layer = pil_overlay(s) if subtitle_mode == "pil" else None
+            is_last = idx == total_shots - 1
+            clip_path = None
+            if shot_clips_dir is not None:
+                candidate = shot_clips_dir / f"shot_{idx + 1:02d}.mp4"
+                if candidate.is_file():
+                    clip_path = candidate
+            elif s.get("clip_path") and Path(s["clip_path"]).is_file():
+                clip_path = Path(s["clip_path"])
+
+            if clip_path is not None:
+                s["visual_source"] = str(clip_path)
+                n = s["frames"]
+                for i, raw in enumerate(_iter_video_clip_frames(clip_path, n, ffmpeg, FPS)):
+                    arr = np.frombuffer(raw, dtype=np.uint8).reshape((H, W, 3)).astype(np.float32)
+                    arr = arr * base_mul
+                    if is_last and n - i <= 16:
+                        arr = arr * (0.18 + 0.82 * ((n - i) / 16.0))
+                    proc.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
+            else:
+                if src is None:
+                    src = Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB")
+                    factor = src.width / float(plan["canvas_width"])
+                s["visual_source"] = plan["source"]["rel_path"]
+                for i in range(s["frames"]):
+                    proc.stdin.write(compose_frame(s, i, layer, is_last).tobytes())
             s["encode_seconds"] = round(time.monotonic() - start, 3)
     if proc.returncode:
         raise subprocess.CalledProcessError(proc.returncode, args)
@@ -210,6 +388,23 @@ def render(plan, out, ffmpeg, font_path):
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--artifact",
+        default="tang_gilt_silver_ewer",
+        help="Artifact ID or natural-language query (default: tang_gilt_silver_ewer)",
+    )
+    cli.add_argument(
+        "--planner",
+        choices=["auto", "llm", "offline", "static"],
+        default="auto",
+        help="Narrative planner mode: auto (DeepSeek LLM with KB fallback), llm, offline, or static (legacy ewer.json)",
+    )
+    cli.add_argument(
+        "--target-duration",
+        type=float,
+        default=20.0,
+        help="Target documentary duration in seconds (default: 20.0)",
+    )
     cli.add_argument(
         "--tts-engine",
         choices=["auto", "gemini", "say"],
@@ -224,24 +419,59 @@ def main(argv=None):
         "--recordings", type=Path, help="Directory of voice_01.wav through voice_04.wav"
     )
     cli.add_argument(
+        "--subtitle-mode",
+        choices=["ass", "pil"],
+        default="ass",
+        help="Subtitle rendering stage: ass (late-stage FFmpeg libass + SRT/ASS export) or pil (legacy)",
+    )
+    cli.add_argument(
+        "--subtitle-aligner",
+        choices=["auto", "faster-whisper", "proportional"],
+        default="auto",
+        help="Voice-to-subtitle alignment backend (default: auto -> local faster-whisper)",
+    )
+    cli.add_argument(
+        "--whisper-model",
+        default="small",
+        help="faster-whisper model size (default: small)",
+    )
+    cli.add_argument(
+        "--shot-clips",
+        type=Path,
+        help="Optional directory of model-generated clean clips (shot_01.mp4..shot_04.mp4 from Wan/CausVid) for post-production editing",
+    )
+    cli.add_argument(
         "--font",
         type=Path,
         default=Path("/System/Library/Fonts/Supplemental/Songti.ttc"),
     )
     cli.add_argument("--plan-only", action="store_true")
     a = cli.parse_args(argv)
-    plan = load_plan()
+
+    if a.planner == "static":
+        plan = load_plan()
+    else:
+        plan = plan_documentary_film(
+            a.artifact,
+            planner_mode=a.planner,
+            target_duration_sec=a.target_duration,
+        )
+
     if a.plan_only:
         print(json.dumps(plan, ensure_ascii=False, indent=2))
         return
+
     ffmpeg = _find_ffmpeg()
-    if not ffmpeg or not a.font.is_file():
-        raise RuntimeError(
-            "Install requirements-film.txt and select a Chinese font with --font"
-        )
-    out = VIDEOS_DIR / dt.datetime.now().strftime("ewer_film_%Y%m%d_%H%M%S_%f")
+    if not ffmpeg:
+        raise RuntimeError("Install requirements-film.txt so imageio-ffmpeg is available")
+    if a.subtitle_mode == "pil" and not a.font.is_file():
+        raise RuntimeError("Select a Chinese font with --font when using --subtitle-mode pil")
+
+    prefix = "ewer_film" if plan["artifact_id"] == "tang_gilt_silver_ewer" else f"{plan['artifact_id']}_film"
+    out = VIDEOS_DIR / dt.datetime.now().strftime(f"{prefix}_%Y%m%d_%H%M%S_%f")
     out.mkdir(parents=True)
     print(out, flush=True)
+
     shots = plan["shots"]
     plan["audio"] = prepare_audio(
         shots,
@@ -264,10 +494,30 @@ def main(argv=None):
         voice=(shots[0].get("tts_provider") if shots else None)
         or str(a.recordings or a.voice),
         tts_engine=a.tts_engine,
+        subtitle_mode=a.subtitle_mode,
         rate=a.rate,
     )
+
+    # Automated late-stage subtitle alignment -> subtitles.srt + subtitles.ass
+    sub_meta = build_and_write_subtitles(
+        plan,
+        out,
+        fps=FPS,
+        aligner=a.subtitle_aligner,
+        whisper_model=a.whisper_model,
+    )
+    plan["subtitles"] = sub_meta
+
     mix(ffmpeg, out, shots, AUDIO_DIR / plan["music"], plan["music_offset"], duration)
-    render(plan, out, ffmpeg, a.font)
+    render(
+        plan,
+        out,
+        ffmpeg,
+        a.font,
+        subtitle_mode=a.subtitle_mode,
+        ass_path=out / "subtitles.ass",
+        shot_clips_dir=a.shot_clips,
+    )
     (out / "film_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
     subprocess.run(
         [
