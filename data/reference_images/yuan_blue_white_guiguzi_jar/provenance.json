@@ -1,0 +1,44 @@
+{
+  "artifact_id": "yuan_blue_white_guiguzi_jar",
+  "name_zh": "元青花鬼谷子下山图罐",
+  "updated_at": "2026-12-17T21:46:03",
+  "images": [
+    {
+      "filename": "authentic_01_eskenazi_official.jpg",
+      "rel_path": "data/reference_images/yuan_blue_white_guiguzi_jar/authentic_01_eskenazi_official.jpg",
+      "source_adapter": "eskenazi_official",
+      "detail_page_url": "https://www.eskenazi.co.uk/zh-cn/about/past-highlights/blue-and-white-porcelain-jar",
+      "image_url": "https://www.eskenazi.co.uk/getmedia/f0754841-9a98-4a7a-90fd-a236243d09a6/blue-vases?ext=.jpg",
+      "original_image_url": "https://www.eskenazi.co.uk/getmedia/f0754841-9a98-4a7a-90fd-a236243d09a6/blue-vases?ext=.jpg",
+      "title": "元青花鬼谷子下山图罐（Eskenazi Ltd 官网精品回顾页图片，图片来源标注 Christie's）",
+      "artist_or_institution": "Eskenazi Ltd, London（图片来源标注 Christie's）",
+      "license": "Custodian Official Website Image (Image thanks to Christie's) - Academic Research Use",
+      "width": 474,
+      "height": 637,
+      "size_bytes": 67823,
+      "sha256": "a133fb40db581a2c17b7b04c55ce19b68a8f271622234aa2339ee0f55f073360",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-17T21:45:30",
+      "human_visual_check": "passed",
+      "visual_note": "元青花鬼谷子下山图罐真品参考图：颈部水波纹带、肩部缠枝牡丹带、腹部「鬼谷子下山」主画面（鬼谷子端坐二轮木车、虎豹拉车、苏代护送、山石树木与灵芝云气）、足部仰莲瓣内绘琛宝「八大码」，白地浓艳翠蓝青花带铁锈斑晕散；中性灰背景、柔和均匀布光的文物记录式摄影，无展柜与参观者。"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": [],
+  "rejected_wrong_object_images": [
+    {
+      "filename": "authentic_02_wikipedia_zh_commons.jpg",
+      "source_adapter": "wikipedia_zh_commons",
+      "reason": "wrong_object",
+      "detail": "Walters Art Museum 491913/491914《Pair of Vases with European Women》（明 青花仕女图瓶对），非元青花鬼谷子下山图罐。",
+      "moved_to": "data/reference_images/_rejected_wrong_object/yuan_blue_white_guiguzi_jar/"
+    },
+    {
+      "filename": "authentic_03_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "reason": "wrong_object",
+      "detail": "元景德镇青花罐（1271-1368），仅有缠枝牡丹纹饰，无鬼谷子下山图主体纹样，非本件文物。",
+      "moved_to": "data/reference_images/_rejected_wrong_object/yuan_blue_white_guiguzi_jar/"
+    }
+  ]
+}

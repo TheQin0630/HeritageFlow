@@ -1,0 +1,199 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "yuan_blue_white_guiguzi_jar",
+  "assets": [
+    {
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "rel_path": "data/reference_images/yuan_blue_white_guiguzi_jar/authentic_01_eskenazi_official.jpg",
+      "source_id": "yuan_blue_white_guiguzi_jar__eskenazi_gallery_2022_exhibition",
+      "author": "Eskenazi Ltd, London（图片来源标注 Christie's）",
+      "license": "Custodian Official Website Image (Image thanks to Christie's) - Academic Research Use",
+      "description_url": "https://www.eskenazi.co.uk/zh-cn/about/past-highlights/blue-and-white-porcelain-jar",
+      "width": 474,
+      "height": 637,
+      "sha256": "a133fb40db581a2c17b7b04c55ce19b68a8f271622234aa2339ee0f55f073360",
+      "has_alpha": false,
+      "notes": "元青花鬼谷子下山图罐真品参考图（474x637）。托管方 Eskenazi Ltd 官网「精品回顾」页发布，页面标注 Image thanks to Christie's；中性灰背景、柔和均匀布光的文物记录式摄影，无展柜与参观者。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "yuan_blue_white_guiguzi_jar_full_overview",
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "yuan_blue_white_guiguzi_jar__kb_claim_01",
+        "yuan_blue_white_guiguzi_jar__kb_claim_03"
+      ],
+      "bbox_norm": [
+        0.13,
+        0.2,
+        0.87,
+        0.86
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "derivation_mode": "manual_verified_crop",
+      "notes": "元青花鬼谷子下山图罐全貌（口至足），对应核心特征：鬼谷子坐车。"
+    },
+    {
+      "region_id": "yuan_blue_white_guiguzi_jar_main_scene_detail",
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "part_or_motif": "motif_01",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_blue_white_guiguzi_jar__kb_claim_03"
+      ],
+      "bbox_norm": [
+        0.15,
+        0.37,
+        0.85,
+        0.63
+      ],
+      "min_crop_width": 250,
+      "min_crop_height": 120,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "derivation_mode": "manual_verified_crop",
+      "notes": "腹部主体纹饰「鬼谷子下山图」：鬼谷子端坐二轮木车，虎豹拉车、苏代护送、山石树木灵芝云气。对应核心特征：鬼谷子坐车 / 虎豹拉车 / 苏代护送。"
+    },
+    {
+      "region_id": "yuan_blue_white_guiguzi_jar_tiger_leopard_detail",
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_blue_white_guiguzi_jar__kb_claim_03"
+      ],
+      "bbox_norm": [
+        0.26,
+        0.47,
+        0.62,
+        0.63
+      ],
+      "min_crop_width": 150,
+      "min_crop_height": 80,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "derivation_mode": "manual_verified_crop",
+      "notes": "虎豹拉二轮木车局部（虎豹与车轮），对应核心特征：虎豹拉车。"
+    },
+    {
+      "region_id": "yuan_blue_white_guiguzi_jar_guiguzi_figure_detail",
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "part_or_motif": "motif_03",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_blue_white_guiguzi_jar__kb_claim_03"
+      ],
+      "bbox_norm": [
+        0.55,
+        0.4,
+        0.75,
+        0.55
+      ],
+      "min_crop_width": 90,
+      "min_crop_height": 80,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "derivation_mode": "manual_verified_crop",
+      "notes": "鬼谷子人物局部（端坐车内、白须老者形象，非道教神仙装束），对应核心特征：鬼谷子坐车。"
+    },
+    {
+      "region_id": "yuan_blue_white_guiguzi_jar_neck_band_detail",
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "part_or_motif": "motif_04",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_blue_white_guiguzi_jar__kb_claim_03"
+      ],
+      "bbox_norm": [
+        0.26,
+        0.26,
+        0.74,
+        0.36
+      ],
+      "min_crop_width": 200,
+      "min_crop_height": 40,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "derivation_mode": "manual_verified_crop",
+      "notes": "颈部水波纹带与口沿造型（直口短颈），对应核心特征：纹饰四段之颈部水波纹。"
+    },
+    {
+      "region_id": "yuan_blue_white_guiguzi_jar_shoulder_peony_detail",
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "part_or_motif": "motif_04",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_blue_white_guiguzi_jar__kb_claim_02",
+        "yuan_blue_white_guiguzi_jar__kb_claim_03"
+      ],
+      "bbox_norm": [
+        0.2,
+        0.35,
+        0.8,
+        0.45
+      ],
+      "min_crop_width": 220,
+      "min_crop_height": 45,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "derivation_mode": "manual_verified_crop",
+      "notes": "肩部缠枝牡丹带（苏麻离青发色与铁锈斑晕散在此处最清晰），对应核心特征：缠枝牡丹。"
+    },
+    {
+      "region_id": "yuan_blue_white_guiguzi_jar_foot_detail",
+      "asset_id": "asset_yuan_blue_white_guiguzi_jar_src_01",
+      "part_or_motif": "motif_05",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "yuan_blue_white_guiguzi_jar__kb_claim_03",
+        "yuan_blue_white_guiguzi_jar__kb_claim_04"
+      ],
+      "bbox_norm": [
+        0.24,
+        0.68,
+        0.76,
+        0.82
+      ],
+      "min_crop_width": 200,
+      "min_crop_height": 60,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "derivation_mode": "manual_verified_crop",
+      "notes": "足部仰莲瓣内绘琛宝「八大码」及下腹内收、平砂底无釉。对应核心特征：仰莲瓣纹。"
+    }
+  ]
+}

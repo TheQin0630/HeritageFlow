@@ -10,24 +10,47 @@
     ],
     "dynasty": "元代",
     "dynasty_norm": "元代",
-    "date_range": "14世纪（元代中晚期）",
-    "excavation_site": "传世品，非考古发掘",
-    "collection_museum": "中国国家博物馆（据传）",
+    "date_range": "约14世纪中期（元代中晚期；据大卫得基金会同类器纹饰比对推定约1351年）",
+    "excavation_site": "传世品，非考古发掘；20世纪初由荷兰海军军官范·赫默特男爵在华获得，其后由该家族四代收藏",
+    "collection_museum": "私人收藏（埃斯肯纳齐代理，学术标准器）",
     "category": "陶瓷器",
     "category_norm": "陶瓷器",
     "sources": [
       {
-        "source_id": "src_ceramic_society_archive",
-        "title": "景德镇元代青花人物故事瓷研究档案",
-        "institution_or_author": "中国陶瓷学会 / 景德镇御窑博物院学术资料",
-        "type": "academic_paper"
+        "source_id": "christies_london_2005",
+        "title": "佳士得伦敦2005年7月12日「中国陶瓷、工艺精品及外销工艺品」拍卖会图录（Lot 73：元青花鬼谷子下山图罐）",
+        "institution_or_author": "佳士得（Christie's, London）",
+        "type": "archaeological_report",
+        "url": "https://www.christies.com/en/lot/lot-5442416"
+      },
+      {
+        "source_id": "baike_guiguzi_jar_record",
+        "title": "元青花鬼谷子下山图罐：器物形制、纹饰分四段与2005年伦敦成交记录（尺寸27.5/21/33/20厘米，苏麻离青，八大码，仰莲瓣内绘琛宝）",
+        "institution_or_author": "百度百科（转述佳士得拍卖图录与拍卖行专家释文）",
+        "type": "national_database",
+        "url": "https://baike.baidu.com/item/%E5%85%83%E9%9D%92%E8%8A%B1%E9%AC%BC%E8%B0%B7%E5%AD%90%E4%B8%8B%E5%B1%B1%E5%9B%BE%E7%BD%90/9855808"
+      },
+      {
+        "source_id": "eskenazi_gallery_2022_exhibition",
+        "title": "埃斯肯纳齐艺廊50周年大展「从私人藏家家族借出的五件杰作」展品说明（2022-10-27至2023-02-03，含本罐及2010大都会博物馆「忽必烈的世界」展出记录）",
+        "institution_or_author": "Eskenazi Ltd, London",
+        "type": "museum_official",
+        "url": "http://www.mastersappraisal.cn/html/news/xingyedongtai/2022/1028/1183.html"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "元青花鬼谷子下山图罐 博物馆实拍图档案",
+        "institution_or_author": "Eskenazi Ltd, London（图片来源标注 Christie's）",
+        "type": "national_database",
+        "url": "https://www.eskenazi.co.uk/zh-cn/about/past-highlights/blue-and-white-porcelain-jar"
       }
-    ]
+    ],
+    "collection_grade": "传世孤品级元青花人物故事罐（存世同类不足十件）"
   },
   "visual_spec": {
     "dimensions": "高27.5厘米，口径21厘米，腹径33厘米",
     "material_and_craft": "景德镇窑烧造，瓷胎，釉下青花，使用进口苏麻离青料，平砂底无釉。",
-    "shape_structure": "直口短颈，丰肩圆腹，下腹内收，平底。",
+    "shape_structure": "直口短颈，丰肩圆腹，下腹内收，平底砂无釉；器身纹饰自上而下分四段：颈部水波纹带、肩部缠枝牡丹带、腹部鬼谷子下山主画面、足部仰莲瓣内绘琛宝八大码。",
     "key_motifs": [
       "鬼谷子坐车",
       "虎豹拉车",
@@ -36,28 +59,32 @@
       "仰莲瓣纹"
     ],
     "color_palette": "青花发色浓艳翠蓝，带铁锈斑晕散，白地青花。",
-    "visual_prompt_en": "A Yuan dynasty blue-and-white porcelain jar, 27.5 cm high, straight mouth with short neck, broad shoulders and rounded belly tapering to a flat unglazed base. The body is painted in vivid cobalt blue with underglaze decoration: the main scene depicts the Warring States strategist Guiguzi seated in a two-wheeled wooden cart pulled by a tiger and a leopard, escorted by the general Su Dai, descending the mountain to rescue Sun Bin. The shoulder is decorated with scrolling peony motifs, and the lower part with upright lotus petal panels. The cobalt blue has deep, brilliant hues with iron-rust spots and slight diffusion, characteristic of imported sumali blue pigment. The porcelain surface is glossy white with fine crackles. The jar is presented in a museum display case with soft, even lighting, highlighting the narrative painting and the rich blue tones.",
+    "visual_prompt_en": "A Yuan dynasty blue-and-white porcelain jar, 27.5 cm high, straight mouth with short neck, broad shoulders and rounded belly tapering to a flat unglazed sandy base. The body is painted in vivid cobalt blue with underglaze decoration in four registers: a water-wave band at the neck, scrolling peony on the shoulder, the main narrative scene on the belly depicting the Warring States strategist Guiguzi seated in a two-wheeled wooden cart pulled by a tiger and a leopard, escorted by the general Su Dai, descending the mountain to rescue Sun Bin, and upright lotus petal panels each enclosing a precious object at the foot. The cobalt blue has deep, brilliant hues with iron-rust spots and slight diffusion, characteristic of imported sumali blue pigment. The porcelain surface is glossy white with fine crackles. Photographed as a museum-gallery documentation shot on a plain neutral backdrop with even soft lighting, no display case and no people.",
     "negative_constraints": [
       "禁止出现现代机械或交通工具",
       "禁止出现非元代服饰的人物",
       "禁止出现其他朝代风格的瓷器造型",
       "禁止使用非苏麻离青发色特征的蓝色",
-      "禁止添加未见于描述的纹饰如龙纹、凤纹等"
+      "禁止添加未见于描述的纹饰如龙纹、凤纹等",
+      "禁止出现现代博物馆展柜、射灯轨道或参观者等展陈环境元素",
+      "禁止把虎豹画为龙、鹿或马",
+      "禁止把鬼谷子描绘为道教神仙形象（如持拂尘、着道袍）"
     ]
   },
   "historical_context": {
     "era_background": "元代中晚期，景德镇窑在进口钴料苏麻离青的输入下，青花瓷烧造达到高峰，常以历史故事为装饰题材，反映元杂剧和版画艺术的繁荣。",
-    "typical_setting": "元代文人或贵族居室、书房陈设，或用于宴饮、赏玩，也可能作为外销瓷或赏赐品。",
+    "typical_setting": "元代文人或贵族居室、书房陈设，或用于宴饮、赏玩，也可能作为外销瓷或赏赐品；本件长期在私人收藏家族手中辗转，直至2005年经拍卖进入国际古陶瓷市场。",
     "associated_figures_and_attire": "鬼谷子（战国纵横家，身着宽袖长袍，束发，坐于车中）；苏代（武将，身披铠甲，头戴兜鍪，手持兵器）；虎豹（拉车猛兽）。人物服饰为元代版画中常见的战国人物形象，带有戏曲化特征。",
     "anachronism_warnings": [
       "禁止出现明清风格的官帽或补服",
       "禁止出现现代武器或火器",
       "禁止出现元代以后才有的瓷器器型或纹饰",
-      "禁止将鬼谷子描绘为道教神仙形象（如持拂尘、着道袍）"
+      "禁止将鬼谷子描绘为道教神仙形象（如持拂尘、着道袍）",
+      "禁止出现现代博物馆展柜、展签或玻璃反光等当代展陈元素"
     ]
   },
   "narrative_cues": {
-    "historical_events_or_usage": "罐身描绘战国时期鬼谷子为营救弟子孙膑，在苏代护送下乘坐虎豹拉车下山的故事，典出《史记》及元杂剧。该罐是元代青花人物故事瓷的巅峰代表作，用于陈设或赏玩。",
+    "historical_events_or_usage": "罐身描绘战国时期鬼谷子为营救弟子孙膑，在苏代护送下乘坐虎豹拉车下山的故事，典出《史记》及元代版画《乐毅图齐七国春秋后集》。该罐是元代青花人物故事瓷的巅峰代表作，用于陈设或赏玩；本件现为私人收藏，历史上曾借展于纽约大都会艺术博物馆、上海博物馆等公开展览。",
     "visualizable_action_chain": [
       "鬼谷子端坐于二轮木车中，神情自若，虎豹拉车前行",
       "苏代身披铠甲，骑马持械，护卫在侧",
@@ -66,32 +93,35 @@
     ],
     "fact_vs_inference_boundary": {
       "verified_facts": [
-        "元代景德镇窑烧造",
-        "高27.5厘米，口径21厘米，腹径33厘米",
+        "元代景德镇窑烧造，高27.5厘米，口径21厘米，腹径33厘米，足径20厘米",
         "使用进口苏麻离青料，发色浓艳带铁锈斑",
-        "腹部绘鬼谷子下山故事，肩部缠枝牡丹，胫部仰莲瓣纹",
-        "平砂底无釉"
+        "纹饰分四段：颈部水波纹、肩部缠枝牡丹、腹部鬼谷子下山主画面、足部仰莲瓣内绘琛宝",
+        "平砂底无釉",
+        "传世品，非考古发掘；二十世纪初由荷兰男爵范·赫默特在华获得",
+        "2005年7月12日伦敦佳士得以1400万英镑落槌、含佣金1568.8万英镑成交，创当时中国艺术品世界最高纪录",
+        "现为私人收藏，非任何公立博物馆馆藏"
       ],
       "reasonable_dramatization": [
         "鬼谷子面部表情和衣纹细节可根据元代版画合理想象",
         "虎豹的形态和动态可参考元代动物绘画",
         "场景中的山石树木可依据元代山水画风格补充",
-        "苏代的铠甲样式可参考元代武将形象"
+        "苏代的铠甲样式可参考元代武将形象",
+        "景德镇窑场的工匠绘青花场景为后世窑口通例的合理演绎，非本器出土或制作现场的直接证据"
       ]
     },
     "suggested_shots": [
       {
         "shot_id": 1,
         "shot_role": "overview",
-        "scene_summary": "博物馆展柜中，元青花鬼谷子下山图罐静静陈列，灯光柔和，突出青花发色和器型。",
+        "scene_summary": "元青花鬼谷子下山图罐在纯色中性背景下静置，柔和均匀布光，突出青花发色、器型与四段纹饰层次。",
         "key_entities": [
           "元青花鬼谷子下山图罐",
-          "展柜",
-          "灯光"
+          "青花发色",
+          "四段纹饰"
         ],
         "primary_motion": "缓慢环绕罐体，展示整体造型和纹饰",
         "evidence_source_ids": [
-          "src_ceramic_society_archive"
+          "christies_london_2005"
         ]
       },
       {
@@ -107,13 +137,13 @@
         ],
         "primary_motion": "镜头缓慢推近，聚焦人物和动物细节",
         "evidence_source_ids": [
-          "src_ceramic_society_archive"
+          "christies_london_2005"
         ]
       },
       {
         "shot_id": 3,
         "shot_role": "context",
-        "scene_summary": "元代景德镇窑场，工匠正在用毛笔蘸取苏麻离青料在瓷胎上绘画，旁边摆放着已完成的青花罐。",
+        "scene_summary": "元代景德镇窑场，工匠正以毛笔蘸取苏麻离青料在瓷胎上勾绘青花纹样，旁边摆放已完成绘画的素胎与半成品青花器。",
         "key_entities": [
           "工匠",
           "瓷胎",
@@ -123,7 +153,7 @@
         ],
         "primary_motion": "工匠运笔绘画，镜头从手部特写拉远至整个场景",
         "evidence_source_ids": [
-          "src_ceramic_society_archive"
+          "christies_london_2005"
         ]
       }
     ]
@@ -131,28 +161,44 @@
   "source_passages": [
     {
       "passage_id": "p1",
-      "source_id": "src_ceramic_society_archive",
+      "source_id": "christies_london_2005",
       "topic": "overview",
-      "content": "元代青花鬼谷子下山图罐，高27.5厘米，口径21厘米，腹径33厘米，景德镇窑烧造。直口短颈，丰肩圆腹，下腹内收，平砂底无釉。",
-      "fact_level": "academic_consensus"
+      "content": "元青花鬼谷子下山图罐，元代景德镇窑烧造，高27.5厘米、口径21厘米、腹径33厘米、足径20厘米，直口短颈，丰肩圆腹，下腹内收，平砂底无釉。",
+      "fact_level": "official_record"
     },
     {
       "passage_id": "p2",
-      "source_id": "src_ceramic_society_archive",
+      "source_id": "christies_london_2005",
       "topic": "craft_and_appearance",
-      "content": "采用进口苏麻离青料绘釉下青花，发色浓艳翠蓝并带铁锈斑晕散。腹部主体绘战国纵横家鬼谷子坐于一虎一豹所拉二轮木车上，在武将苏代护送下出山营救孙膑的历史故事，肩部饰缠枝牡丹，胫部饰仰莲瓣纹。",
-      "fact_level": "academic_consensus"
+      "content": "采用进口苏麻离青料绘釉下青花，发色浓艳翠蓝并带铁锈斑晕散。器身纹饰分四段：颈部水波纹，肩部缠枝牡丹，腹部主体绘战国纵横家鬼谷子坐于一虎一豹所拉二轮木车、在武将苏代护送下出山营救孙膑的历史故事，足胫部仰莲瓣内绘琛宝（俗称「八大码」）。",
+      "fact_level": "official_record"
     },
     {
       "passage_id": "p3",
-      "source_id": "src_ceramic_society_archive",
+      "source_id": "christies_london_2005",
       "topic": "historical_record",
-      "content": "为元代青花人物故事叙事瓷器的巅峰代表。",
+      "content": "该罐为传世品，非考古发掘。二十世纪初由荷兰海军军官范·赫默特男爵在华获得，其后四代家族长期收藏，1960年代曾被误断为明代。2005年7月12日伦敦佳士得「中国陶瓷、工艺精品及外销工艺品」拍卖会以1400万英镑落槌、含佣金1568.8万英镑（约合人民币2.3亿元）成交，为当时中国艺术品世界最高成交纪录；由伦敦古董商朱塞佩·埃斯肯纳齐代一位未公开姓名的海外私人藏家竞得。现为私人收藏，非任何公立博物馆馆藏。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p4",
+      "source_id": "eskenazi_gallery_2022_exhibition",
+      "topic": "historical_record",
+      "content": "拍卖前曾于纽约、日本、香港、上海、北京及中国台湾地区等地巡回展览；2005年后曾于2010年纽约大都会艺术博物馆「忽必烈的世界——元代中国艺术」特展及2012—2013年上海博物馆「幽蓝神采——元代青花瓷器大展」展出；2022年10月27日至2023年2月3日于伦敦埃斯肯纳齐艺廊「50年展览：从私人藏家家族借出的五件杰作」中再次公开陈列。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "p5",
+      "source_id": "christies_london_2005",
+      "topic": "excavation_and_value",
+      "content": "元青花人物故事罐存世稀少，合计不足十件，包括出光美术馆藏「昭君出塞」罐、波士顿美术馆藏「尉迟恭救主」罐、大阪万野美术馆藏「百花亭」罐，以及私人收藏的「三顾茅庐」「西厢记」「细柳营」「锦香亭」罐；本罐是其中唯一足部莲瓣内绘有吉祥纹者。画面题材取自元代版画《乐毅图齐七国春秋后集》，佳士得专家另检得1321—1323年间刻本可资比对。",
       "fact_level": "academic_consensus"
     }
   ],
   "media_assets": {
-    "reference_images": [],
+    "reference_images": [
+      "data/reference_images/yuan_blue_white_guiguzi_jar/authentic_01_eskenazi_official.jpg"
+    ],
     "motion_reference_videos": [],
     "lora_weights": {}
   },
@@ -161,43 +207,55 @@
       "subject": "元青花鬼谷子下山图罐",
       "relation": "belongs_to_dynasty",
       "object": "元代",
-      "evidence_source_id": "src_ceramic_society_archive"
+      "evidence_source_id": "christies_london_2005"
     },
     {
       "subject": "元青花鬼谷子下山图罐",
       "relation": "crafted_with",
       "object": "苏麻离青料",
-      "evidence_source_id": "src_ceramic_society_archive"
+      "evidence_source_id": "christies_london_2005"
     },
     {
       "subject": "元青花鬼谷子下山图罐",
       "relation": "depicts_motif",
       "object": "鬼谷子下山",
-      "evidence_source_id": "src_ceramic_society_archive"
+      "evidence_source_id": "christies_london_2005"
     },
     {
       "subject": "元青花鬼谷子下山图罐",
       "relation": "depicts_motif",
       "object": "缠枝牡丹",
-      "evidence_source_id": "src_ceramic_society_archive"
+      "evidence_source_id": "christies_london_2005"
     },
     {
       "subject": "元青花鬼谷子下山图罐",
       "relation": "depicts_motif",
       "object": "仰莲瓣纹",
-      "evidence_source_id": "src_ceramic_society_archive"
+      "evidence_source_id": "christies_london_2005"
     },
     {
       "subject": "元青花鬼谷子下山图罐",
       "relation": "associated_with_person",
       "object": "鬼谷子",
-      "evidence_source_id": "src_ceramic_society_archive"
+      "evidence_source_id": "christies_london_2005"
     },
     {
       "subject": "元青花鬼谷子下山图罐",
       "relation": "associated_with_person",
       "object": "苏代",
-      "evidence_source_id": "src_ceramic_society_archive"
+      "evidence_source_id": "christies_london_2005"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "housed_in",
+      "object": "私人收藏（埃斯肯纳齐代理）",
+      "evidence_source_id": "christies_london_2005"
+    },
+    {
+      "subject": "元青花鬼谷子下山图罐",
+      "relation": "associated_with_event",
+      "object": "佳士得伦敦2005年7月12日（中国陶瓷、工艺精品及外销工艺品）",
+      "evidence_source_id": "christies_london_2005"
     }
   ]
 }

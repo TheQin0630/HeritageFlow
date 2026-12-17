@@ -37,6 +37,8 @@ const ROLE_LABELS: Record<string, string> = {
   museum_documentary: "馆展/考古实拍视频",
   expert_talk: "考古学者讲解视频",
   artifact_footage: "文物实拍视频",
+  artifact_audio_visual_guide: "真品图解说导览视频",
+  local_academic_video: "本机科研专用视频",
   audition_reference: "试听参考",
   two_tone_comparison: "双音对比",
 };
@@ -58,6 +60,7 @@ export const V5EvidenceView: React.FC = () => {
   const [trail, setTrail] = useState(["warring_states_zenghouyi_bells"]);
   const [tab, setTab] = useState<"关系探索" | "区域图像" | "视听资料库">("关系探索");
   const [audioFilter, setAudioFilter] = useState<"all" | "expert_speech" | "bgm" | "timbre_sample" | "narration" | "reference">("all");
+  const [videoFilter, setVideoFilter] = useState<"all" | "live" | "guide">("all");
   const [regionQuery, setRegionQuery] = useState("");
   const [mediaQuery, setMediaQuery] = useState("");
   const current = catalog.find(item => item.artifact_id === trail[trail.length - 1]) ?? catalog[0];
@@ -133,7 +136,12 @@ export const V5EvidenceView: React.FC = () => {
     return hay.includes(mq);
   };
 
-  const visibleVideos = videoAssets.filter(matchMediaQuery);
+  const visibleVideos = videoAssets.filter(item => {
+    if (!matchMediaQuery(item)) return false;
+    if (videoFilter === "live") return item.role !== "artifact_audio_visual_guide";
+    if (videoFilter === "guide") return item.role === "artifact_audio_visual_guide";
+    return true;
+  });
   const visibleVideoRefs = videoReferences.filter(matchMediaQuery);
   const visiblePlayableAudio =
     audioFilter === "reference"
@@ -364,9 +372,32 @@ export const V5EvidenceView: React.FC = () => {
           </div>
 
           <section className="rounded-[14px] border border-[#D2D2D7] bg-white p-5 space-y-4">
-            <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
-              <Film className="h-4 w-4 text-[#0071E3]" />
-              <span>文物实拍与讲解视频库 · {visibleVideos.length} 条本地可播放视频</span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
+                <Film className="h-4 w-4 text-[#0071E3]" />
+                <span>文物视频库 · {visibleVideos.length}/{videoAssets.length} 条本地可播放视频</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    ["all", "全部视频"],
+                    ["live", "馆展/考古实拍"],
+                    ["guide", "真品图解说导览"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    onClick={() => setVideoFilter(key)}
+                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                      videoFilter === key
+                        ? "border-blue-600 bg-blue-600 text-white"
+                        : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
             {visibleVideos.length === 0 ? (
               <div className="text-[13px] text-[#6E6E73]">暂无匹配的本地视频资料</div>
@@ -397,8 +428,20 @@ export const V5EvidenceView: React.FC = () => {
                             {ROLE_LABELS[item.role] || item.role} · 时长 <span className="font-mono">{formatDuration(item.duration_sec)}</span> · 许可 {item.license}
                           </div>
                         </div>
-                        <Badge tone={item.scope === "local_academic_only" ? "amber" : "green"}>
-                          {item.scope === "local_academic_only" ? "本机科研专用" : "本地可播"}
+                        <Badge
+                          tone={
+                            item.scope === "local_academic_only"
+                              ? "amber"
+                              : item.role === "artifact_audio_visual_guide"
+                                ? "neutral"
+                                : "green"
+                          }
+                        >
+                          {item.scope === "local_academic_only"
+                            ? "本机科研专用"
+                            : item.role === "artifact_audio_visual_guide"
+                              ? "真品图导览"
+                              : "实拍视频"}
                         </Badge>
                       </div>
                       {item.historical_boundary_note && (
