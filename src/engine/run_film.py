@@ -33,6 +33,7 @@ from src.engine.film_audio import (
     prepare_audio,
 )
 from src.engine.subtitle_builder import build_and_write_subtitles
+from src.evaluation.av_alignment import evaluate_av_evidence_alignment
 from src.evaluation.check_render import check, film_report
 from src.kb.region_evidence import list_registered_region_ids, sha256_file
 from src.paths import (
@@ -284,8 +285,18 @@ def render(
         hybrid_model_shots=hybrid_model_shots,
     )
     needs_photo = any(c is None for c in shot_clips)
-    src = Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB") if needs_photo else None
-    factor = (src.width / float(plan["canvas_width"])) if src is not None else 1.0
+    img_cache: dict[str, Image.Image] = {}
+
+    def get_shot_image(s: dict) -> tuple[Image.Image, float, str]:
+        rel = str(s.get("image_rel_path") or plan["source"]["rel_path"])
+        if rel not in img_cache:
+            img_cache[rel] = Image.open(ROOT / rel).convert("RGB")
+        im_obj = img_cache[rel]
+        ref_w = float(s.get("image_width") or plan.get("canvas_width") or im_obj.width)
+        return im_obj, (im_obj.width / max(1.0, ref_w)), rel
+
+    if needs_photo:
+        get_shot_image({})
     base_mul, diag_coord = _build_lighting_lut()
 
     def font(size, index=3):
@@ -316,29 +327,33 @@ def render(
             d.text((178, 981), plan["music_credit"], font=font(24), fill="#bdb3a1")
         return a
 
-    def compose_frame(s, i, layer, is_last_shot: bool):
+    def compose_frame(s, i, layer, is_last_shot: bool, shot_src: Image.Image, shot_factor: float):
         n, a, b = s["frames"], s["start"], s["end"]
         t = i / max(1, n - 1)
         ease = t * 0.45 + 0.55 * t * t * (3 - 2 * t)
-        x, y, w = [(aa + (bb - aa) * ease) * factor for aa, bb in zip(a, b)]
+        x, y, w = [(aa + (bb - aa) * ease) * shot_factor for aa, bb in zip(a, b)]
         h = w * H / W
         role = s.get("role", "")
         scale = s.get("scale", "")
         mood = s.get("lighting_mood", "")
+        is_ultrawide = bool(
+            s.get("is_ultrawide_scroll")
+            or (shot_src.width / max(1.0, float(shot_src.height)) > 2.2)
+        )
 
-        if scale == "full" or role in {"reveal", "intro_reveal", "closing_elevation"}:
+        if (scale == "full" or role in {"reveal", "intro_reveal", "closing_elevation"}) and not is_ultrawide:
             # Museum dark gallery showcase framing with feathered edges
             im = Image.new("RGB", (W, H), (15, 14, 13))
-            sw = max(64, min(W, round(src.width * W / max(1.0, w))))
+            sw = max(64, min(W, round(shot_src.width * W / max(1.0, w))))
             # Clamp vertical crop safely
             y0 = max(0.0, y - h / 2.0)
-            y1 = min(float(src.height), y + h / 2.0)
+            y1 = min(float(shot_src.height), y + h / 2.0)
             if y1 - y0 < 32:
-                y0, y1 = 0.0, float(src.height)
-            side = src.resize(
+                y0, y1 = 0.0, float(shot_src.height)
+            side = shot_src.resize(
                 (sw, H),
                 Image.Resampling.BICUBIC,
-                box=(0, y0, src.width, y1),
+                box=(0, y0, shot_src.width, y1),
             )
             feather = max(32, min(175, sw // 5))
             mask = Image.new("L", (sw, 1))
@@ -348,12 +363,12 @@ def render(
             center_x = 1340 if (subtitle_mode == "pil" and role in {"reveal", "closing_elevation"}) else W // 2
             im.paste(side, (center_x - sw // 2, 0), mask.resize((sw, H)))
         else:
-            # Clamp close-up/macro box inside image bounds
-            bx0 = max(0.0, min(src.width - 32.0, x - w / 2.0))
-            by0 = max(0.0, min(src.height - 32.0, y - h / 2.0))
-            bx1 = max(bx0 + 32.0, min(float(src.width), x + w / 2.0))
-            by1 = max(by0 + 32.0, min(float(src.height), y + h / 2.0))
-            im = src.resize(
+            # Clamp close-up/macro/ultrawide-scroll viewport inside image bounds
+            bx0 = max(0.0, min(shot_src.width - 32.0, x - w / 2.0))
+            by0 = max(0.0, min(shot_src.height - 32.0, y - h / 2.0))
+            bx1 = max(bx0 + 32.0, min(float(shot_src.width), x + w / 2.0))
+            by1 = max(by0 + 32.0, min(float(shot_src.height), y + h / 2.0))
+            im = shot_src.resize(
                 (W, H),
                 Image.Resampling.BICUBIC,
                 box=(bx0, by0, bx1, by1),
@@ -450,13 +465,13 @@ def render(
                         arr = arr * (0.18 + 0.82 * ((n - i) / 16.0))
                     proc.stdin.write(np.clip(arr, 0, 255).astype(np.uint8).tobytes())
             else:
-                if src is None:
-                    src = Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB")
-                    factor = src.width / float(plan["canvas_width"])
+                shot_src, shot_factor, shot_rel = get_shot_image(s)
                 s["visual_kind"] = "authentic_photo"
-                s["visual_source"] = plan["source"]["rel_path"]
+                s["visual_source"] = shot_rel
                 for i in range(s["frames"]):
-                    proc.stdin.write(compose_frame(s, i, layer, is_last).tobytes())
+                    proc.stdin.write(
+                        compose_frame(s, i, layer, is_last, shot_src, shot_factor).tobytes()
+                    )
             s["encode_seconds"] = round(time.monotonic() - start, 3)
     if proc.returncode:
         raise subprocess.CalledProcessError(proc.returncode, args)
@@ -542,10 +557,24 @@ def main(argv=None):
         type=Path,
         default=Path("/System/Library/Fonts/Supplemental/Songti.ttc"),
     )
-    cli.add_argument("--video-engine", choices=["wan", "causvid"])
+    cli.add_argument(
+        "--evidence-mode",
+        choices=["region_grounded", "single_primary"],
+        default="region_grounded",
+        help="Visual evidence policy: region_grounded (KG gate + multi-view region selection) or single_primary (ablation baseline A)",
+    )
+    cli.add_argument("--video-engine", choices=["wan", "causvid", "seedance", "gemini"])
     cli.add_argument("--plan-only", action="store_true")
     a = cli.parse_args(argv)
 
+    if not a.plan_only:
+        if a.video_engine == "seedance":
+            from src.engine.seedance import settings
+            settings()
+        elif a.video_engine == "gemini":
+            from src.engine.gemini_video import settings
+            settings()
+        print("正在准备文物资料与分镜…", flush=True)
     if a.plan_file is not None:
         plan = json.loads(a.plan_file.read_text(encoding="utf-8"))
         plan["plan_source"] = str(a.plan_file)
@@ -557,6 +586,7 @@ def main(argv=None):
             a.artifact,
             planner_mode=a.planner,
             target_duration_sec=a.target_duration,
+            evidence_mode=a.evidence_mode,
         )
         plan["plan_source"] = f"dynamic:{a.planner}"
 
@@ -568,7 +598,12 @@ def main(argv=None):
             plan["visual_mode"] = "model"
             print(json.dumps(plan, ensure_ascii=False, indent=2))
             return
-        from src.engine.film_gpu import generate_clips
+        if a.video_engine == "seedance":
+            from src.engine.seedance import generate_clips
+        elif a.video_engine == "gemini":
+            from src.engine.gemini_video import generate_clips
+        else:
+            from src.engine.film_gpu import generate_clips
         a.shot_clips = generate_clips(plan, a.video_engine)
 
     resolved_visual_mode = (
@@ -606,6 +641,7 @@ def main(argv=None):
     print(out, flush=True)
 
     shots = plan["shots"]
+    print("正在生成旁白并计算镜头时长…", flush=True)
     plan["audio"] = prepare_audio(
         shots,
         out,
@@ -635,6 +671,7 @@ def main(argv=None):
     )
 
     # Automated late-stage subtitle alignment -> subtitles.srt + subtitles.ass
+    print("正在对齐字幕…", flush=True)
     sub_meta = build_and_write_subtitles(
         plan,
         out,
@@ -643,7 +680,9 @@ def main(argv=None):
         whisper_model=a.whisper_model,
     )
     plan["subtitles"] = sub_meta
+    plan["av_alignment_metrics"] = evaluate_av_evidence_alignment(plan, sub_meta)
 
+    print("正在混音并合成视频…", flush=True)
     mix(ffmpeg, out, shots, AUDIO_DIR / plan["music"], plan["music_offset"], duration)
     render(
         plan,

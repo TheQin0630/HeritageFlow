@@ -19,6 +19,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+from src.kb.evidence_gate import select_shot_evidence_region
 from src.kb.neo4j_store import Neo4jEvidenceStore
 from src.kb.region_evidence import load_region_registry, sha256_file
 from src.kb.retriever import ArtifactHybridRetriever
@@ -99,16 +100,25 @@ GENERIC_FOCUS_ZONES: dict[str, list[float]] = {
 }
 
 
-def resolve_artifact_id(artifact_or_query: str) -> str:
-    """Resolve either an exact artifact_id or a natural-language query."""
+def resolve_artifact_id(
+    artifact_or_query: str, retriever: ArtifactHybridRetriever | None = None,
+) -> str:
+    """Use the same out-of-KB gate for studio and CLI requests."""
     candidate = artifact_or_query.strip()
-    if (ARTIFACTS_DIR / f"{candidate}.json").is_file():
+    retriever = retriever or ArtifactHybridRetriever()
+    if candidate in retriever.artifacts:
         return candidate
-    retriever = ArtifactHybridRetriever()
-    hits = retriever.retrieve(candidate, top_k=1)
-    if not hits:
-        raise ValueError(f"无法在文物知识库中匹配目标文物: {artifact_or_query}")
-    return str(hits[0]["artifact_id"])
+    pack = retriever.get_knowledge_pack(candidate)
+    if not pack["matched"]:
+        scores = pack.get("confidence")
+        if not scores:
+            raise ValueError(pack["unmatched_reason"])
+        raise ValueError(
+            f"检索相似度不足，无法确定「{candidate}」对应的文物。"
+            f"语义得分 {scores['max_vector_score']:.3f}，关键词得分 {scores['max_bm25_score']:.2f}。"
+            "请补充文物全名，或先在文物档案与入库中添加资料。"
+        )
+    return pack["primary_artifact"]["artifact_id"]
 
 
 def _select_primary_authentic_image(artifact_id: str) -> dict[str, Any]:
@@ -154,15 +164,51 @@ def _select_primary_authentic_image(artifact_id: str) -> dict[str, Any]:
     return best
 
 
-def _select_default_bgm(artifact_id: str) -> dict[str, Any]:
-    """Select a verified BGM track from data/audio/audio_registry.json."""
+def _select_default_bgm(
+    artifact_id: str,
+    meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Select a verified BGM track dynamically matched to artifact category/era."""
     registry = json.loads(AUDIO_REGISTRY_PATH.read_text(encoding="utf-8"))
     assets = registry.get("assets") or []
-    # Prefer music_02 (Guqin Jiukuang) when available, else first bgm asset
+
+    # Painting scrolls and Tang music/dance figurines pair better with Guqin Yangguan Sandie (music_01)
+    cat_blob = " ".join(
+        str(x or "")
+        for x in (
+            artifact_id,
+            (meta or {}).get("category"),
+            (meta or {}).get("name_zh"),
+        )
+    ).lower()
+    prefer_key = (
+        "music_01"
+        if any(
+            k in cat_blob
+            for k in (
+                "han_xizai",
+                "camel_musicians",
+                "scroll",
+                "painting",
+                "书画",
+                "卷",
+                "图",
+                "乐",
+                "琴",
+                "笛",
+                "编钟",
+            )
+        )
+        else "music_02"
+    )
+
     chosen = None
-    for item in assets:
-        if "music_02" in str(item.get("rel_path", "")):
-            chosen = item
+    for key in (prefer_key, "music_02", "music_01"):
+        for item in assets:
+            if key in str(item.get("rel_path", "")):
+                chosen = item
+                break
+        if chosen is not None:
             break
     if chosen is None:
         for item in assets:
@@ -199,16 +245,40 @@ def _collect_evidence_packet(artifact_id: str) -> dict[str, Any]:
     except Exception:
         pass
 
-    # Registered regions for camera grounding
+    # Registered regions & multi-view assets for camera grounding
     regions_map: dict[str, dict[str, Any]] = {}
+    assets_by_id: dict[str, dict[str, Any]] = {}
     try:
         reg_doc = load_region_registry(artifact_id)
+        for a in reg_doc.get("assets") or []:
+            aid = str(a.get("asset_id") or "")
+            rel = str(a.get("rel_path") or "")
+            if not aid or not rel:
+                continue
+            img_path = ROOT / rel
+            if not img_path.is_file():
+                continue
+            w = int(a.get("width") or 0)
+            h = int(a.get("height") or 0)
+            if w <= 0 or h <= 0:
+                w, h = read_image_dimensions(img_path.read_bytes())
+            assets_by_id[aid] = {
+                **a,
+                "asset_id": aid,
+                "rel_path": rel,
+                "width": w,
+                "height": h,
+                "sha256": a.get("sha256") or sha256_file(img_path),
+            }
         for r in reg_doc.get("regions") or []:
             regions_map[str(r["region_id"])] = {
                 "region_id": r["region_id"],
+                "asset_id": r.get("asset_id", ""),
                 "part_or_motif": r.get("part_or_motif", ""),
                 "view_type": r.get("view_type", ""),
                 "bbox_norm": r.get("bbox_norm", [0.0, 0.0, 1.0, 1.0]),
+                "supported_claim_ids": r.get("supported_claim_ids", []),
+                "human_verified": bool(r.get("human_verified", False)),
                 "notes": r.get("notes", ""),
             }
     except Exception:
@@ -228,6 +298,7 @@ def _collect_evidence_packet(artifact_id: str) -> dict[str, Any]:
         "narrative_cues": ncues,
         "graph_context": graph_context,
         "regions": regions_map,
+        "assets_by_id": assets_by_id,
         "film_preset": film_preset,
     }
 
@@ -258,6 +329,24 @@ def solve_camera_trajectory(
 
     # Full-artifact gallery view uses full height + slight breathing room
     if scale == "full":
+        # Ultra-wide handscrolls (e.g. Han Xizai Night Banquet 13898x1200) must pan
+        # across a 16:9 viewport instead of squashing the entire scroll width.
+        if img_w / max(1.0, float(img_h)) > 2.2:
+            view_w = min(img_w * 0.96, img_h * aspect * 0.98)
+            half_w = view_w / 2.0
+            cy_mid = img_h * 0.5
+            if motion in {"push_in", "pan_left"}:
+                # Traditional Chinese handscroll reading direction: right -> left
+                start_cx = max(half_w, img_w * 0.82 - half_w * 0.25)
+                end_cx = max(half_w, min(img_w - half_w, img_w * 0.52))
+            else:
+                start_cx = max(half_w, min(img_w - half_w, img_w * 0.42))
+                end_cx = max(half_w, min(img_w - half_w, img_w * 0.24))
+            return (
+                [round(start_cx, 2), round(cy_mid, 2), round(view_w, 2)],
+                [round(end_cx, 2), round(cy_mid, 2), round(view_w, 2)],
+            )
+
         # Crop width so that full artifact height fits cleanly inside 16:9 canvas
         base_h = img_h * 0.96
         base_w = base_h * aspect
@@ -472,17 +561,27 @@ def plan_documentary_film(
     planner_mode: str = "auto",
     target_duration_sec: float = 20.0,
     content_ratio: dict[str, float] | None = None,
+    evidence_mode: str = "region_grounded",
 ) -> dict[str, Any]:
     """Build a complete, evidence-grounded documentary film plan for any KB artifact.
 
+    `evidence_mode`:
+      - `region_grounded` (default): Knowledge-graph evidence gate + per-shot
+        multi-view authentic image & local region selection.
+      - `single_primary`: Ablation baseline A that locks all shots to the single
+        primary authentic photograph without multi-view switching.
+
     Returns a dictionary directly consumable by `src.engine.run_film`.
     """
+    if evidence_mode not in {"region_grounded", "single_primary"}:
+        raise ValueError(f"Unsupported evidence_mode: {evidence_mode}")
+
     artifact_id = resolve_artifact_id(artifact_or_query)
     ratio = dict(content_ratio or DEFAULT_CONTENT_RATIO)
     packet = _collect_evidence_packet(artifact_id)
     source_img = _select_primary_authentic_image(artifact_id)
-    bgm = _select_default_bgm(artifact_id)
     meta = packet["metadata"]
+    bgm = _select_default_bgm(artifact_id, meta)
 
     use_llm = planner_mode == "llm" or (planner_mode == "auto" and has_valid_llm_key())
     planner_provider = "offline_kb"
@@ -513,10 +612,6 @@ def plan_documentary_film(
         scale = arc["scale"]
         motion = str(item.get("motion") or arc["default_motion"])
         focus_key = str(item.get("focus_region") or "full_artifact")
-        bbox_norm, resolved_region_id = _resolve_focus_bbox(focus_key, packet, role)
-        start_win, end_win = solve_camera_trajectory(
-            img_w, img_h, bbox_norm, scale=scale, motion=motion
-        )
         narration_zh = str(item.get("narration_zh") or "").strip()
         if not narration_zh:
             raise ValueError(f"第 {idx} 镜缺少 narration_zh")
@@ -525,6 +620,36 @@ def plan_documentary_film(
         evidence_facts = [str(f) for f in (item.get("evidence_facts") or []) if str(f).strip()]
         if not evidence_facts:
             evidence_facts = [meta.get("name_zh", artifact_id)]
+
+        grounded = select_shot_evidence_region(
+            artifact_id=artifact_id,
+            shot_role=role,
+            focus_key=focus_key,
+            narration_zh=narration_zh,
+            evidence_facts=evidence_facts,
+            regions=packet.get("regions") or {},
+            assets_by_id=packet.get("assets_by_id") or {},
+            primary_image=source_img,
+            evidence_mode=evidence_mode,
+        )
+        shot_img_rel = grounded["image_rel_path"]
+        shot_img_w = int(grounded["image_width"])
+        shot_img_h = int(grounded["image_height"])
+        shot_img_sha = grounded["image_sha256"]
+        resolved_region_id = grounded["resolved_region_id"]
+        bbox_norm = grounded["bbox_norm"]
+        if bbox_norm is None:
+            bbox_norm, fallback_rid = _resolve_focus_bbox(focus_key, packet, role)
+            if resolved_region_id is None and evidence_mode == "region_grounded":
+                resolved_region_id = fallback_rid
+
+        is_ultrawide_scroll = (shot_img_w / max(1.0, float(shot_img_h))) > 2.2
+        if is_ultrawide_scroll and scale == "full" and motion == "push_in":
+            motion = "pan_left"
+
+        start_win, end_win = solve_camera_trajectory(
+            shot_img_w, shot_img_h, bbox_norm, scale=scale, motion=motion
+        )
 
         shots.append(
             {
@@ -535,6 +660,13 @@ def plan_documentary_film(
                 "lighting_mood": arc["lighting_mood"],
                 "render_mode": arc["render_mode"],
                 "evidence_boundary": arc["evidence_boundary"],
+                "evidence_relation": grounded["evidence_relation"],
+                "grounding_trace": grounded["grounding_trace"],
+                "image_rel_path": shot_img_rel,
+                "image_width": shot_img_w,
+                "image_height": shot_img_h,
+                "image_sha256": shot_img_sha,
+                "is_ultrawide_scroll": is_ultrawide_scroll,
                 "label": str(item.get("label_zh") or arc["narrative_phase"]),
                 "focus_region": focus_key,
                 "resolved_region_id": resolved_region_id,
@@ -563,8 +695,10 @@ def plan_documentary_film(
                     "narration_zh": narration_zh,
                     "duration_sec": seconds,
                     "evidence_boundary": arc["evidence_boundary"],
+                    "evidence_relation": grounded["evidence_relation"],
                     "render_mode": arc["render_mode"],
                     "target_region_id": resolved_region_id,
+                    "target_image_rel_path": shot_img_rel,
                     "verification_checks": [narration_zh],
                 },
             }
@@ -577,8 +711,9 @@ def plan_documentary_film(
     ).strip()
 
     return {
-        "schema_version": "heritageflow_film_v6",
+        "schema_version": "heritageflow_film_v6.2",
         "artifact_id": artifact_id,
+        "evidence_mode": evidence_mode,
         "name": meta.get("name_zh", artifact_id),
         "dynasty": meta.get("dynasty", ""),
         "dynasty_badge": dynasty_badge,
