@@ -1,0 +1,60 @@
+{
+  "artifact_id": "qing_dayu_flood_control_jade_mountain",
+  "name_zh": "清大禹治水图玉山",
+  "updated_at": "2026-12-17T22:05:00",
+  "images": [
+    {
+      "filename": "authentic_01_dpm_official.jpg",
+      "rel_path": "data/reference_images/qing_dayu_flood_control_jade_mountain/authentic_01_dpm_official.jpg",
+      "source_adapter": "dpm_official",
+      "detail_page_url": "https://www.dpm.org.cn/collection/jade/228206.html",
+      "image_url": "https://img.dpm.org.cn/Uploads/Picture/dc/186%5B1024%5D.jpg",
+      "original_image_url": "https://img.dpm.org.cn/Uploads/Picture/dc/186%5B1024%5D.jpg",
+      "title": "故宫博物院数字文物库：青玉大禹治水图山子",
+      "artist_or_institution": "故宫博物院 (The Palace Museum)",
+      "license": "Official Museum Archive (Academic Research Reference)",
+      "width": 670,
+      "height": 1024,
+      "size_bytes": 77485,
+      "sha256": "dd692389826070eabe28a8724b4333f7d109821ede2b14f6fdb057b9cbf9edfa",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-17T22:05:00"
+    },
+    {
+      "filename": "authentic_02_dpm_official.jpg",
+      "rel_path": "data/reference_images/qing_dayu_flood_control_jade_mountain/authentic_02_dpm_official.jpg",
+      "source_adapter": "dpm_official",
+      "detail_page_url": "https://www.dpm.org.cn/collection/jade/228206.html",
+      "image_url": "https://img.dpm.org.cn/Uploads/Picture/dc/188%5B1024%5D.jpg",
+      "original_image_url": "https://img.dpm.org.cn/Uploads/Picture/dc/188%5B1024%5D.jpg",
+      "title": "故宫博物院数字文物库：青玉大禹治水图山子",
+      "artist_or_institution": "故宫博物院 (The Palace Museum)",
+      "license": "Official Museum Archive (Academic Research Reference)",
+      "width": 811,
+      "height": 1024,
+      "size_bytes": 90185,
+      "sha256": "57cbff49622c4ced2475d710747f34abd555246fb9e013071958a3dc75f263bb",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-17T22:05:00"
+    },
+    {
+      "filename": "authentic_03_dpm_official.jpg",
+      "rel_path": "data/reference_images/qing_dayu_flood_control_jade_mountain/authentic_03_dpm_official.jpg",
+      "source_adapter": "dpm_official",
+      "detail_page_url": "https://www.dpm.org.cn/collection/jade/228206.html",
+      "image_url": "https://img.dpm.org.cn/Uploads/Picture/dc/190%5B1024%5D.jpg",
+      "original_image_url": "https://img.dpm.org.cn/Uploads/Picture/dc/190%5B1024%5D.jpg",
+      "title": "故宫博物院数字文物库：青玉大禹治水图山子（细节）",
+      "artist_or_institution": "故宫博物院 (The Palace Museum)",
+      "license": "Official Museum Archive (Academic Research Reference)",
+      "width": 789,
+      "height": 1024,
+      "size_bytes": 75598,
+      "sha256": "ae1383a519eb4f9b61616439fac458c8da2e70db483d6ed17f2298a35e2a2782",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-17T22:07:00"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

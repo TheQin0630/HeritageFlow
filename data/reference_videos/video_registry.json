@@ -129,5 +129,62 @@
       "size_bytes": 4813609,
       "sha256": "4de7099892ab1354c9d2d56a58f0a445a8d53b6b608872b4dbfdd681fb7f5f72"
     }
+  ],
+  "reference_records": [
+    {
+      "video_id": "ref_vid_cctv_zenghouyi_bells",
+      "artifact_id": "warring_states_zenghouyi_bells",
+      "title": "央视网《如果国宝会说话》· 曾侯乙编钟（大陆官方视频参考入口）",
+      "role": "official_reference_video",
+      "video_status": "academic_reference_only",
+      "status_label_zh": "大陆官方视频参考（版权受限，点击外链观看）",
+      "license": "中央广播电视总台版权所有（仅作学术溯源参考，不下载再分发）",
+      "source_url": "https://tv.cctv.com/2018/07/26/VIDEw8y0w4mF02i8a7m180726.shtml",
+      "historical_boundary_note": "央视《如果国宝会说话》第二季官方专题入口；如需本机科研离线对比，请通过合法途径放入 data/ingest/local_academic_only/warring_states_zenghouyi_bells/ 并运行一键导入脚本。"
+    },
+    {
+      "video_id": "ref_vid_hbww_zenghouyi_613",
+      "artifact_id": "warring_states_zenghouyi_bells",
+      "title": "央视新闻：曾侯乙编钟 1:1 复制件 613 条单音数字化采集试听视频",
+      "role": "official_reference_video",
+      "video_status": "academic_reference_only",
+      "status_label_zh": "大陆官方视频参考（复制件，不可再发布）",
+      "license": "央视新闻客户端 / 长江网（未经授权禁止复制）",
+      "source_url": "https://news.cjn.cn/hbpd_19912/wh_19927/202303/t4478736.htm",
+      "historical_boundary_note": "内含 1:1 复制件左侧 20 钟正面敲击试听与湖北省博物馆编钟乐团演奏《竹枝词》视频；明确区分复制件与原件。"
+    },
+    {
+      "video_id": "ref_vid_dpm_dayu_jade",
+      "artifact_id": "qing_dayu_flood_control_jade_mountain",
+      "title": "故宫博物院数字文物库：青玉大禹治水图山子官方藏品档案页",
+      "role": "official_reference_video",
+      "video_status": "academic_reference_only",
+      "status_label_zh": "故宫官方藏品入口",
+      "license": "故宫博物院版权所有（学术溯源参考）",
+      "source_url": "https://www.dpm.org.cn/collection/jade/228206.html",
+      "historical_boundary_note": "故宫博物院官方青玉大禹治水图山子图文与多视角浏览页面。"
+    },
+    {
+      "video_id": "ref_vid_sxhm_silver_ewer",
+      "artifact_id": "tang_gilt_silver_ewer",
+      "title": "陕西历史博物馆官网：唐代鎏金舞马衔杯纹银壶官方珍品档案页",
+      "role": "official_reference_video",
+      "video_status": "academic_reference_only",
+      "status_label_zh": "陕历博官方藏品入口",
+      "license": "陕西历史博物馆版权所有（学术溯源参考）",
+      "source_url": "https://en.sxhm.com/en/new/treasure/detail/18041.html",
+      "historical_boundary_note": "陕西历史博物馆官方镇馆之宝档案页面，可对照本库银壶三镜头区域证据与合成旁白。"
+    },
+    {
+      "video_id": "ref_vid_chnmus_jiahu_flute",
+      "artifact_id": "neolithic_jiahu_bone_flute",
+      "title": "河南博物院官网：贾湖骨笛馆藏与华夏古乐专题入口",
+      "role": "official_reference_video",
+      "video_status": "academic_reference_only",
+      "status_label_zh": "河南博物院官方入口",
+      "license": "河南博物院版权所有（学术溯源参考）",
+      "source_url": "https://www.chnmus.net/",
+      "historical_boundary_note": "河南博物院官方门户与华夏古乐团复原演奏介绍入口，配合本库 Nature 1999 测音文献使用。"
+    }
   ]
 }

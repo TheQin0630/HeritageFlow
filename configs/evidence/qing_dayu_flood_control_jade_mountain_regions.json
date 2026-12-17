@@ -1,0 +1,69 @@
+{
+  "schema_version": "v5_region_evidence_1",
+  "artifact_id": "qing_dayu_flood_control_jade_mountain",
+  "assets": [
+    {
+      "asset_id": "asset_dpm_dayu_jade_full",
+      "rel_path": "data/reference_images/qing_dayu_flood_control_jade_mountain/authentic_01_dpm_official.jpg",
+      "source_id": "dpm_digicol",
+      "author": "故宫博物院 (The Palace Museum)",
+      "license": "Official Museum Archive (Academic Research Reference)",
+      "description_url": "https://www.dpm.org.cn/collection/jade/228206.html",
+      "width": 670,
+      "height": 1024,
+      "sha256": "dd692389826070eabe28a8724b4333f7d109821ede2b14f6fdb057b9cbf9edfa",
+      "has_alpha": false,
+      "notes": "故宫博物院官方青玉大禹治水图山子正面全貌实拍（670x1024，已目视核验）。"
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "qing_dayu_flood_control_jade_mountain_full_overview",
+      "asset_id": "asset_dpm_dayu_jade_full",
+      "part_or_motif": "motif_01",
+      "view_type": "full_artifact",
+      "supported_claim_ids": [
+        "qing_dayu_flood_control_jade_mountain__kb_claim_01"
+      ],
+      "bbox_norm": [
+        0.15,
+        0.04,
+        0.85,
+        0.96
+      ],
+      "min_crop_width": 320,
+      "min_crop_height": 400,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.04,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "故宫官方青玉大禹治水图玉山整玉山子与紫檀木底座全貌（已目视核验）。"
+    },
+    {
+      "region_id": "qing_dayu_flood_control_jade_mountain_detail_focus",
+      "asset_id": "asset_dpm_dayu_jade_full",
+      "part_or_motif": "motif_02",
+      "view_type": "motif_detail_closeup",
+      "supported_claim_ids": [
+        "qing_dayu_flood_control_jade_mountain__kb_claim_02"
+      ],
+      "bbox_norm": [
+        0.24,
+        0.16,
+        0.74,
+        0.62
+      ],
+      "min_crop_width": 256,
+      "min_crop_height": 256,
+      "fit_mode": "contain_pad",
+      "pad_color_hex": "1B1916",
+      "inner_margin_ratio": 0.0,
+      "target_width": 832,
+      "target_height": 480,
+      "human_verified": true,
+      "notes": "山体中上部圆雕开山凿石治水人物群像、苍松瀑布与乾隆印文特写（已目视核验）。"
+    }
+  ]
+}

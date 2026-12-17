@@ -104,6 +104,7 @@ export const V5EvidenceView: React.FC = () => {
   const audioAssets: Array<Record<string, any>> = data?.audio_assets || [];
   const audioReferences: Array<Record<string, any>> = data?.audio_reference_records || [];
   const videoAssets: Array<Record<string, any>> = data?.video_assets || [];
+  const videoReferences: Array<Record<string, any>> = data?.video_reference_records || [];
 
   const rq = regionQuery.trim().toLowerCase();
   const visibleRegistries = rq
@@ -133,6 +134,7 @@ export const V5EvidenceView: React.FC = () => {
   };
 
   const visibleVideos = videoAssets.filter(matchMediaQuery);
+  const visibleVideoRefs = videoReferences.filter(matchMediaQuery);
   const visiblePlayableAudio =
     audioFilter === "reference"
       ? []
@@ -233,6 +235,51 @@ export const V5EvidenceView: React.FC = () => {
             ) : (
               <div className="rounded-[10px] border border-[#F9C6C6] bg-[#FDECEC] p-3 text-[13px] text-[#B42318]">
                 无法读取关系图，请启动 Neo4j 后刷新。区域图像与音频库仍可查看。
+              </div>
+            )}
+
+            {visibleVideoRefs.length > 0 && (
+              <div className="space-y-2.5 pt-2 border-t border-slate-100">
+                <div className="text-[13px] font-semibold text-[#1D1D1F]">
+                  大陆官方视频与馆藏参考入口（版权受限 · 点击外链观看）
+                </div>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {visibleVideoRefs.map(item => (
+                    <div
+                      key={item.video_id}
+                      className="rounded-[12px] border border-blue-100 bg-blue-50/40 p-3.5 space-y-1.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="text-[13px] font-semibold text-[#1D1D1F]">{item.title}</div>
+                        <Badge tone="neutral">{item.status_label_zh || "官方参考"}</Badge>
+                      </div>
+                      <div className="text-[11.5px] text-[#424245]">{item.historical_boundary_note}</div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-[11.5px]">
+                        {item.artifact_id && (
+                          <button
+                            onClick={() => {
+                              setTrail([...trail, item.artifact_id]);
+                              setTab("关系探索");
+                            }}
+                            className="rounded-md border border-blue-200 bg-white px-2 py-0.5 text-[11px] text-blue-700 hover:bg-blue-50"
+                          >
+                            {artifactLabels[item.artifact_id] || item.artifact_id}
+                          </button>
+                        )}
+                        {item.source_url && (
+                          <a
+                            href={item.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="ml-auto inline-flex items-center gap-1 text-blue-700 hover:underline"
+                          >
+                            前往官方页观看 <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </section>
@@ -350,7 +397,9 @@ export const V5EvidenceView: React.FC = () => {
                             {ROLE_LABELS[item.role] || item.role} · 时长 <span className="font-mono">{formatDuration(item.duration_sec)}</span> · 许可 {item.license}
                           </div>
                         </div>
-                        <Badge tone="green">本地可播</Badge>
+                        <Badge tone={item.scope === "local_academic_only" ? "amber" : "green"}>
+                          {item.scope === "local_academic_only" ? "本机科研专用" : "本地可播"}
+                        </Badge>
                       </div>
                       {item.historical_boundary_note && (
                         <div className="text-[11.5px] text-[#6E6E73]">说明：{item.historical_boundary_note}</div>
@@ -381,6 +430,51 @@ export const V5EvidenceView: React.FC = () => {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {visibleVideoRefs.length > 0 && (
+              <div className="space-y-2.5 pt-2 border-t border-slate-100">
+                <div className="text-[13px] font-semibold text-[#1D1D1F]">
+                  大陆官方视频与馆藏参考入口（版权受限 · 点击外链观看）
+                </div>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {visibleVideoRefs.map(item => (
+                    <div
+                      key={item.video_id}
+                      className="rounded-[12px] border border-blue-100 bg-blue-50/40 p-3.5 space-y-1.5"
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="text-[13px] font-semibold text-[#1D1D1F]">{item.title}</div>
+                        <Badge tone="neutral">{item.status_label_zh || "官方参考"}</Badge>
+                      </div>
+                      <div className="text-[11.5px] text-[#424245]">{item.historical_boundary_note}</div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-[11.5px]">
+                        {item.artifact_id && (
+                          <button
+                            onClick={() => {
+                              setTrail([...trail, item.artifact_id]);
+                              setTab("关系探索");
+                            }}
+                            className="rounded-md border border-blue-200 bg-white px-2 py-0.5 text-[11px] text-blue-700 hover:bg-blue-50"
+                          >
+                            {artifactLabels[item.artifact_id] || item.artifact_id}
+                          </button>
+                        )}
+                        {item.source_url && (
+                          <a
+                            href={item.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="ml-auto inline-flex items-center gap-1 text-blue-700 hover:underline"
+                          >
+                            前往官方页观看 <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </section>

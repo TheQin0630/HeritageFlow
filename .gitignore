@@ -19,3 +19,11 @@ data/reference_videos/*/*.mp4
 data/audio/web_playable/
 data/audio/expert_speech/*.m4a
 data/audio/narration/*/*.m4a
+
+# Local academic-only non-redistributable media drop & registries
+data/ingest/local_academic_only/*
+!data/ingest/local_academic_only/README.md
+data/reference_videos/academic_local/
+data/audio/academic_local/
+data/reference_videos/local_academic_registry.json
+data/audio/local_academic_registry.json
