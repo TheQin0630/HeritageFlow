@@ -485,7 +485,7 @@ export interface RenderedFilmItem {
   planner_provider: string | null;
   subtitle_mode: string | null;
   subtitle_aligner: string | null;
-  visual_mode: "model_clips" | "authentic_photo";
+  visual_mode: "photo" | "model" | "hybrid" | "model_clips" | "authentic_photo";
   music_credit: string | null;
   shots: RenderedFilmShot[];
   audit: {

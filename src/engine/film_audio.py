@@ -264,6 +264,7 @@ def prepare_audio(
 
 
 def mix(ffmpeg, directory, shots, music, start, duration):
+    """Mix centered stereo narration with stereo ducked BGM into 48kHz stereo mix.wav."""
     inputs = []
     filters = []
     for k, s in enumerate(shots):
@@ -272,10 +273,16 @@ def mix(ffmpeg, directory, shots, music, start, duration):
     voices = "".join(f"[v{i}]" for i in range(len(shots)))
     filters.extend(
         [
-            f"{voices}amix=inputs={len(shots)}:normalize=0,apad=whole_dur={duration},asplit[voice][key]",
+            # Combine mono narration tracks, add subtle museum-hall ambience, center into stereo
             (
-                f"[{len(shots)}:a]atrim=duration={duration},loudnorm=I=-26:TP=-5:LRA=9,aresample=48000,"
-                f"afade=t=in:d=0.55,afade=t=out:st={duration - 2.0}:d=2.0[bg]"
+                f"{voices}amix=inputs={len(shots)}:normalize=0,apad=whole_dur={duration},"
+                f"aecho=0.8:0.88:28:0.06,pan=stereo|c0=c0|c1=c0,asplit[voice][key]"
+            ),
+            # Preserve stereo soundstage for BGM with loudness normalization and smooth fades
+            (
+                f"[{len(shots)}:a]atrim=duration={duration},loudnorm=I=-26:TP=-5:LRA=9,"
+                f"aresample=48000,aformat=channel_layouts=stereo,"
+                f"afade=t=in:d=0.55,afade=t=out:st={max(0.0, duration - 2.0)}:d=2.0[bg]"
             ),
             "[bg][key]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=520:makeup=1[bed]",
             "[voice][bed]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.88:level=0:latency=1[out]",
@@ -300,6 +307,8 @@ def mix(ffmpeg, directory, shots, music, start, duration):
             str(duration),
             "-ar",
             "48000",
+            "-ac",
+            "2",
             str(directory / "mix.wav"),
         ],
         check=True,

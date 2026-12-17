@@ -18,6 +18,7 @@ export function EwerFilm({ onTaskSubmitted }: { onTaskSubmitted?: (task: Backgro
     "为秦始皇兵马俑跪射俑生成一段20秒的文物介绍视频，突出铠甲细节和鞋底纹理"
   );
   const [planner, setPlanner] = useState<"auto" | "llm" | "offline" | "static">("auto");
+  const [visualMode, setVisualMode] = useState<"photo" | "model" | "hybrid">("photo");
   const [shotClipsDir, setShotClipsDir] = useState("");
   const [task, setTask] = useState<BackgroundTask | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -89,6 +90,7 @@ export function EwerFilm({ onTaskSubmitted }: { onTaskSubmitted?: (task: Backgro
         tts_engine: "auto",
         subtitle_mode: "ass",
         target_duration: 20,
+        visual_mode: shotClipsDir ? visualMode : "photo",
         shot_clips_dir: shotClipsDir || undefined,
       });
       setTask(created);
@@ -175,19 +177,37 @@ export function EwerFilm({ onTaskSubmitted }: { onTaskSubmitted?: (task: Backgro
               <option value="static">银壶静态基准（ewer.json）</option>
             </select>
             {clipDirs.length > 0 && (
-              <select
-                aria-label="画面素材源"
-                value={shotClipsDir}
-                onChange={(e) => setShotClipsDir(e.target.value)}
-                className="rounded-lg border border-[#d2d2d7] bg-white px-3 py-2 text-xs text-[#1d1d1f]"
-              >
-                <option value="">画面源：真品高清实拍</option>
-                {clipDirs.map((d) => (
-                  <option key={d.rel_path} value={d.rel_path}>
-                    模型素材：{d.label}（{d.clip_count}镜）
-                  </option>
-                ))}
-              </select>
+              <>
+                <select
+                  aria-label="画面素材源"
+                  value={shotClipsDir}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setShotClipsDir(val);
+                    if (val && visualMode === "photo") setVisualMode("hybrid");
+                    if (!val) setVisualMode("photo");
+                  }}
+                  className="rounded-lg border border-[#d2d2d7] bg-white px-3 py-2 text-xs text-[#1d1d1f]"
+                >
+                  <option value="">画面源：真品高清实拍</option>
+                  {clipDirs.map((d) => (
+                    <option key={d.rel_path} value={d.rel_path}>
+                      模型素材：{d.label}（{d.clip_count}镜）
+                    </option>
+                  ))}
+                </select>
+                {shotClipsDir && (
+                  <select
+                    aria-label="视觉合成模式"
+                    value={visualMode}
+                    onChange={(e) => setVisualMode(e.target.value as "photo" | "model" | "hybrid")}
+                    className="rounded-lg border border-[#d2d2d7] bg-white px-3 py-2 text-xs text-[#1d1d1f]"
+                  >
+                    <option value="model">全模型模式（缺镜报错）</option>
+                    <option value="hybrid">真品+模型混合模式</option>
+                  </select>
+                )}
+              </>
             )}
             <button
               type="button"
@@ -255,7 +275,11 @@ export function EwerFilm({ onTaskSubmitted }: { onTaskSubmitted?: (task: Backgro
                   {activeFilm.title} · {activeFilm.name}
                 </h4>
                 <span className="rounded-full bg-[#f2f2f7] px-2.5 py-0.5 text-[11px] text-[#3a3a3c]">
-                  {activeFilm.visual_mode === "model_clips" ? "Wan/CausVid 素材合成" : "真品高清实拍"}
+                  {activeFilm.visual_mode === "model" || activeFilm.visual_mode === "model_clips"
+                    ? "全模型生成 (B)"
+                    : activeFilm.visual_mode === "hybrid"
+                      ? "真品+模型混合 (C)"
+                      : "真品高清实拍 (A)"}
                 </span>
                 {activeFilm.planner_provider && (
                   <span className="rounded-full bg-[#f2f2f7] px-2.5 py-0.5 text-[11px] text-[#3a3a3c]">

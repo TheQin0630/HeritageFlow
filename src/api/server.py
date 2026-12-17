@@ -1321,6 +1321,23 @@ def _list_rendered_films() -> list[dict[str, Any]]:
                     str(s.get("visual_source") or "").lower().endswith(".mp4")
                     for s in shots_raw
                 )
+                has_photo = any(
+                    s.get("visual_kind") == "authentic_photo"
+                    or (
+                        s.get("visual_source")
+                        and not str(s.get("visual_source")).lower().endswith(".mp4")
+                    )
+                    for s in shots_raw
+                )
+                declared_vmode = p_data.get("visual_mode")
+                if declared_vmode in {"photo", "model", "hybrid"}:
+                    vmode = declared_vmode
+                elif has_model_clip and has_photo:
+                    vmode = "hybrid"
+                elif has_model_clip:
+                    vmode = "model"
+                else:
+                    vmode = "photo"
                 sub_meta = p_data.get("subtitles") or {}
                 entry.update(
                     {
@@ -1335,7 +1352,7 @@ def _list_rendered_films() -> list[dict[str, Any]]:
                         or ("static_config" if fid.startswith("ewer_film_") else None),
                         "subtitle_mode": p_data.get("subtitle_mode") or "pil",
                         "subtitle_aligner": sub_meta.get("aligner"),
-                        "visual_mode": "model_clips" if has_model_clip else "authentic_photo",
+                        "visual_mode": vmode,
                         "music_credit": p_data.get("music_credit"),
                         "shots": [
                             {
@@ -1933,6 +1950,16 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 ]
 
                 shot_clips_rel = str(body.get("shot_clips_dir") or "").strip()
+                visual_mode = str(body.get("visual_mode") or "auto").strip()
+                if visual_mode not in {"auto", "photo", "model", "hybrid"}:
+                    self._send_json({"error": f"不支持的 visual_mode：{visual_mode}"}, status=400)
+                    return
+                cmd.extend(["--visual-mode", visual_mode])
+
+                hybrid_shots = str(body.get("hybrid_model_shots") or "").strip()
+                if hybrid_shots:
+                    cmd.extend(["--hybrid-model-shots", hybrid_shots])
+
                 if shot_clips_rel:
                     outputs_root = (ROOT / "outputs").resolve()
                     clip_dir = (ROOT / shot_clips_rel).resolve()

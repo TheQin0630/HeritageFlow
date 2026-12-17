@@ -190,6 +190,78 @@ def _iter_video_clip_frames(
         yield decoded[int(idx)]
 
 
+def _parse_shot_index_set(spec: str | None) -> set[int] | None:
+    if not spec:
+        return None
+    out: set[int] = set()
+    for part in str(spec).split(","):
+        p = part.strip()
+        if not p:
+            continue
+        out.add(int(p))
+    return out or None
+
+
+def resolve_shot_visual_sources(
+    shots: list[dict],
+    *,
+    visual_mode: str,
+    shot_clips_dir: Path | None = None,
+    hybrid_model_shots: set[int] | None = None,
+) -> list[Path | None]:
+    """Resolve and validate per-shot visual input paths with zero silent fallback in `model` mode."""
+    if visual_mode not in {"photo", "model", "hybrid"}:
+        raise ValueError(f"Unsupported visual_mode: {visual_mode}")
+
+    resolved: list[Path | None] = []
+    missing: list[str] = []
+    for idx, s in enumerate(shots, 1):
+        if visual_mode == "photo":
+            resolved.append(None)
+            continue
+
+        use_model = (
+            visual_mode == "model"
+            or hybrid_model_shots is None
+            or idx in hybrid_model_shots
+        )
+        if not use_model:
+            resolved.append(None)
+            continue
+
+        clip_path: Path | None = None
+        if shot_clips_dir is not None:
+            cand = shot_clips_dir / f"shot_{idx:02d}.mp4"
+            if cand.is_file():
+                clip_path = cand
+        elif s.get("clip_path") and Path(s["clip_path"]).is_file():
+            clip_path = Path(s["clip_path"])
+
+        if clip_path is None:
+            if visual_mode == "model":
+                expected = (
+                    str(shot_clips_dir / f"shot_{idx:02d}.mp4")
+                    if shot_clips_dir is not None
+                    else f"shot_{idx:02d}.mp4"
+                )
+                missing.append(expected)
+            elif visual_mode == "hybrid" and hybrid_model_shots is not None and idx in hybrid_model_shots:
+                expected = (
+                    str(shot_clips_dir / f"shot_{idx:02d}.mp4")
+                    if shot_clips_dir is not None
+                    else f"shot_{idx:02d}.mp4"
+                )
+                missing.append(expected)
+        resolved.append(clip_path)
+
+    if missing:
+        raise FileNotFoundError(
+            f"visual_mode='{visual_mode}' requires model video clips for all selected shots; "
+            f"missing: {', '.join(missing)}"
+        )
+    return resolved
+
+
 def render(
     plan,
     out: Path,
@@ -199,11 +271,20 @@ def render(
     subtitle_mode: str = "ass",
     ass_path: Path | None = None,
     shot_clips_dir: Path | None = None,
+    visual_mode: str = "photo",
+    hybrid_model_shots: set[int] | None = None,
 ):
     import numpy as np
     from PIL import Image, ImageDraw, ImageFont
 
-    src = None if shot_clips_dir else Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB")
+    shot_clips = resolve_shot_visual_sources(
+        plan["shots"],
+        visual_mode=visual_mode,
+        shot_clips_dir=shot_clips_dir,
+        hybrid_model_shots=hybrid_model_shots,
+    )
+    needs_photo = any(c is None for c in shot_clips)
+    src = Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB") if needs_photo else None
     factor = (src.width / float(plan["canvas_width"])) if src is not None else 1.0
     base_mul, diag_coord = _build_lighting_lut()
 
@@ -353,19 +434,13 @@ def render(
     ]
     total_shots = len(plan["shots"])
     with subprocess.Popen(args, stdin=subprocess.PIPE) as proc:
-        for idx, s in enumerate(plan["shots"]):
+        for idx, (s, clip_path) in enumerate(zip(plan["shots"], shot_clips)):
             start = time.monotonic()
             layer = pil_overlay(s) if subtitle_mode == "pil" else None
             is_last = idx == total_shots - 1
-            clip_path = None
-            if shot_clips_dir is not None:
-                candidate = shot_clips_dir / f"shot_{idx + 1:02d}.mp4"
-                if candidate.is_file():
-                    clip_path = candidate
-            elif s.get("clip_path") and Path(s["clip_path"]).is_file():
-                clip_path = Path(s["clip_path"])
 
             if clip_path is not None:
+                s["visual_kind"] = "model_clip"
                 s["visual_source"] = str(clip_path)
                 n = s["frames"]
                 for i, raw in enumerate(_iter_video_clip_frames(clip_path, n, ffmpeg, FPS)):
@@ -378,6 +453,7 @@ def render(
                 if src is None:
                     src = Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB")
                     factor = src.width / float(plan["canvas_width"])
+                s["visual_kind"] = "authentic_photo"
                 s["visual_source"] = plan["source"]["rel_path"]
                 for i in range(s["frames"]):
                     proc.stdin.write(compose_frame(s, i, layer, is_last).tobytes())
@@ -441,6 +517,27 @@ def main(argv=None):
         help="Optional directory of model-generated clean clips (shot_01.mp4..shot_04.mp4 from Wan/CausVid) for post-production editing",
     )
     cli.add_argument(
+        "--visual-mode",
+        choices=["auto", "photo", "model", "hybrid"],
+        default="auto",
+        help="Visual source policy: photo (all authentic photos), model (strict all model clips, error if any missing), hybrid (per-shot mix), or auto (model if --shot-clips set else photo)",
+    )
+    cli.add_argument(
+        "--hybrid-model-shots",
+        default=None,
+        help="Comma-separated 1-based shot indices to use model clips in hybrid mode (e.g. '2,3')",
+    )
+    cli.add_argument(
+        "--plan-file",
+        type=Path,
+        help="Optional frozen film_plan.json to reuse exact shots/narration across controlled A/B/C experiments",
+    )
+    cli.add_argument(
+        "--output-dir",
+        type=Path,
+        help="Optional explicit output folder name or path (defaults to outputs/videos/<prefix>_<timestamp>)",
+    )
+    cli.add_argument(
         "--font",
         type=Path,
         default=Path("/System/Library/Fonts/Supplemental/Songti.ttc"),
@@ -448,16 +545,36 @@ def main(argv=None):
     cli.add_argument("--plan-only", action="store_true")
     a = cli.parse_args(argv)
 
-    if a.planner == "static":
+    if a.plan_file is not None:
+        plan = json.loads(a.plan_file.read_text(encoding="utf-8"))
+        plan["plan_source"] = str(a.plan_file)
+    elif a.planner == "static":
         plan = load_plan()
+        plan["plan_source"] = "static_ewer"
     else:
         plan = plan_documentary_film(
             a.artifact,
             planner_mode=a.planner,
             target_duration_sec=a.target_duration,
         )
+        plan["plan_source"] = f"dynamic:{a.planner}"
+
+    resolved_visual_mode = (
+        ("model" if a.shot_clips else "photo")
+        if a.visual_mode == "auto"
+        else a.visual_mode
+    )
+    hybrid_shots = _parse_shot_index_set(a.hybrid_model_shots)
+    # Fail fast before TTS if model/hybrid selected shots are missing
+    resolve_shot_visual_sources(
+        plan["shots"],
+        visual_mode=resolved_visual_mode,
+        shot_clips_dir=a.shot_clips,
+        hybrid_model_shots=hybrid_shots,
+    )
 
     if a.plan_only:
+        plan["visual_mode"] = resolved_visual_mode
         print(json.dumps(plan, ensure_ascii=False, indent=2))
         return
 
@@ -467,9 +584,13 @@ def main(argv=None):
     if a.subtitle_mode == "pil" and not a.font.is_file():
         raise RuntimeError("Select a Chinese font with --font when using --subtitle-mode pil")
 
-    prefix = "ewer_film" if plan["artifact_id"] == "tang_gilt_silver_ewer" else f"{plan['artifact_id']}_film"
-    out = VIDEOS_DIR / dt.datetime.now().strftime(f"{prefix}_%Y%m%d_%H%M%S_%f")
-    out.mkdir(parents=True)
+    if a.output_dir is not None:
+        out = a.output_dir if a.output_dir.is_absolute() else (VIDEOS_DIR / a.output_dir)
+        out.mkdir(parents=True, exist_ok=True)
+    else:
+        prefix = "ewer_film" if plan["artifact_id"] == "tang_gilt_silver_ewer" else f"{plan['artifact_id']}_film"
+        out = VIDEOS_DIR / dt.datetime.now().strftime(f"{prefix}_%Y%m%d_%H%M%S_%f")
+        out.mkdir(parents=True)
     print(out, flush=True)
 
     shots = plan["shots"]
@@ -491,6 +612,9 @@ def main(argv=None):
     plan.update(
         fps=FPS,
         duration=duration,
+        audio_channels=2,
+        visual_mode=resolved_visual_mode,
+        hybrid_model_shots=sorted(hybrid_shots) if hybrid_shots else None,
         voice=(shots[0].get("tts_provider") if shots else None)
         or str(a.recordings or a.voice),
         tts_engine=a.tts_engine,
@@ -517,6 +641,8 @@ def main(argv=None):
         subtitle_mode=a.subtitle_mode,
         ass_path=out / "subtitles.ass",
         shot_clips_dir=a.shot_clips,
+        visual_mode=resolved_visual_mode,
+        hybrid_model_shots=hybrid_shots,
     )
     (out / "film_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2))
     subprocess.run(
