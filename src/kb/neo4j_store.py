@@ -163,25 +163,104 @@ class Neo4jEvidenceStore:
             self.run_cypher(stmt)
 
     def import_catalog(self) -> dict[str, int]:
-        """Synchronize catalog relationships in one transaction, retaining evidence edges."""
+        """Synchronize full 63-artifact catalog (Dynasty, Museum, Sources, Passages, Motifs, Claims, VisualAssets) idempotently."""
         rows = []
+        source_rows = []
+        passage_rows = []
+        motif_rows = []
+        claim_rows = []
+        visual_rows = []
+
         for path in sorted(ARTIFACTS_DIR.glob("*.json")):
             record = json.loads(path.read_text(encoding="utf-8"))
+            aid = record["artifact_id"]
             meta = record["metadata"]
+            vspec = record.get("visual_spec", {})
+            ncues = record.get("narrative_cues", {})
             raw = meta["dynasty"].strip()
             dynasty = meta.get("dynasty_norm") or normalize_dynasty(raw)
             if any(marker in raw for marker in ("；", "/", "商周", "汉晋")) or dynasty == "其他":
                 dynasty = raw
             rows.append({
-                "id": record["artifact_id"], "name": meta["name_zh"], "raw": raw,
-                "dynasty": dynasty, "museum": meta["collection_museum"].strip(),
+                "id": aid,
+                "name": meta["name_zh"],
+                "name_en": meta.get("name_en", ""),
+                "raw": raw,
+                "dynasty": dynasty,
+                "museum": meta["collection_museum"].strip(),
+                "category": meta.get("category", ""),
+                "excavation_site": meta.get("excavation_site", ""),
             })
+
+            sources = meta.get("sources", [])
+            primary_source_id = None
+            for src in sources:
+                sid = f"{aid}__{src['source_id']}" if aid != "tang_gilt_silver_ewer" else src["source_id"]
+                if primary_source_id is None:
+                    primary_source_id = sid
+                source_rows.append({
+                    "source_id": sid,
+                    "title": src.get("title", ""),
+                    "institution": src.get("institution_or_author", ""),
+                    "type": src.get("type", ""),
+                    "url": src.get("url", ""),
+                })
+
+            passages = record.get("source_passages", [])
+            for pas in passages:
+                pid = f"{aid}__{pas['passage_id']}" if aid != "tang_gilt_silver_ewer" else pas["passage_id"]
+                sid = f"{aid}__{pas['source_id']}" if aid != "tang_gilt_silver_ewer" else pas["source_id"]
+                passage_rows.append({
+                    "passage_id": pid,
+                    "source_id": sid,
+                    "topic": pas.get("topic", ""),
+                    "content": pas.get("content", ""),
+                    "fact_level": pas.get("fact_level", ""),
+                })
+
+            # Preserve silver ewer's dedicated hand-curated V5 subgraph; enrich all other artifacts from verified KB JSON
+            if aid != "tang_gilt_silver_ewer":
+                for idx, motif_text in enumerate(vspec.get("key_motifs", []), start=1):
+                    mid = f"{aid}__motif_{idx:02d}"
+                    motif_rows.append({
+                        "artifact_id": aid,
+                        "motif_id": mid,
+                        "name_zh": str(motif_text).strip(),
+                        "keywords": [str(motif_text).strip()],
+                    })
+
+                verified_facts = (ncues.get("fact_vs_inference_boundary") or {}).get("verified_facts", [])
+                for idx, fact_text in enumerate(verified_facts, start=1):
+                    cid = f"{aid}__kb_claim_{idx:02d}"
+                    target_mid = f"{aid}__motif_{min(idx, max(1, len(vspec.get('key_motifs', [])))):02d}" if vspec.get("key_motifs") else None
+                    claim_rows.append({
+                        "artifact_id": aid,
+                        "claim_id": cid,
+                        "motif_id": target_mid,
+                        "claim_text_zh": str(fact_text).strip(),
+                        "evidence_boundary": "verified_kb_fact",
+                        "source_id": primary_source_id,
+                    })
+
+                for idx, rel_img in enumerate((record.get("media_assets") or {}).get("reference_images", []), start=1):
+                    visual_rows.append({
+                        "artifact_id": aid,
+                        "asset_id": f"{aid}__ref_img_{idx:02d}",
+                        "rel_path": str(rel_img),
+                        "source_id": primary_source_id,
+                    })
+
         self.ensure_constraints()
-        return self.run_cypher(
+        summary = self.run_cypher(
             """
             UNWIND $rows AS row
             MERGE (a:Artifact {artifact_id: row.id})
-            SET a.name_zh = row.name, a.dynasty = row.raw, a.museum = row.museum
+            SET a.name_zh = row.name,
+                a.name_en = row.name_en,
+                a.dynasty = row.raw,
+                a.museum = row.museum,
+                a.category = row.category,
+                a.excavation_site = row.excavation_site
             MERGE (d:Dynasty {name: row.dynasty})
             MERGE (m:Museum {name: row.museum})
             MERGE (a)-[:BELONGS_TO_DYNASTY]->(d)
@@ -194,6 +273,83 @@ class Neo4jEvidenceStore:
                    count(DISTINCT m) AS museums
             """, {"rows": rows},
         )[0]
+
+        if source_rows:
+            self.run_cypher(
+                """
+                UNWIND $rows AS row
+                MERGE (s:Source {source_id: row.source_id})
+                SET s.title = row.title,
+                    s.institution = row.institution,
+                    s.type = row.type,
+                    s.url = row.url
+                """,
+                {"rows": source_rows},
+            )
+        if passage_rows:
+            self.run_cypher(
+                """
+                UNWIND $rows AS row
+                MERGE (p:Passage {passage_id: row.passage_id})
+                SET p.topic = row.topic,
+                    p.content = row.content,
+                    p.fact_level = row.fact_level
+                WITH p, row
+                MATCH (s:Source {source_id: row.source_id})
+                MERGE (p)-[:FROM_SOURCE]->(s)
+                """,
+                {"rows": passage_rows},
+            )
+        if motif_rows:
+            self.run_cypher(
+                """
+                UNWIND $rows AS row
+                MATCH (a:Artifact {artifact_id: row.artifact_id})
+                MERGE (m:Motif {motif_id: row.motif_id})
+                SET m.name_zh = row.name_zh,
+                    m.keywords = row.keywords
+                MERGE (a)-[:HAS_MOTIF]->(m)
+                """,
+                {"rows": motif_rows},
+            )
+        if claim_rows:
+            self.run_cypher(
+                """
+                UNWIND $rows AS row
+                MERGE (c:Claim {claim_id: row.claim_id})
+                SET c.claim_text_zh = row.claim_text_zh,
+                    c.evidence_boundary = row.evidence_boundary
+                WITH c, row
+                OPTIONAL MATCH (m:Motif {motif_id: row.motif_id})
+                FOREACH (_ IN CASE WHEN m IS NOT NULL THEN [1] ELSE [] END |
+                    MERGE (m)-[:HAS_CLAIM]->(c)
+                )
+                WITH c, row
+                OPTIONAL MATCH (s:Source {source_id: row.source_id})
+                FOREACH (_ IN CASE WHEN s IS NOT NULL THEN [1] ELSE [] END |
+                    MERGE (c)-[:SUPPORTED_BY]->(s)
+                )
+                """,
+                {"rows": claim_rows},
+            )
+        if visual_rows:
+            self.run_cypher(
+                """
+                UNWIND $rows AS row
+                MATCH (a:Artifact {artifact_id: row.artifact_id})
+                MERGE (v:VisualAsset {asset_id: row.asset_id})
+                SET v.rel_path = row.rel_path
+                MERGE (a)-[:HAS_VISUAL_ASSET]->(v)
+                WITH v, row
+                OPTIONAL MATCH (s:Source {source_id: row.source_id})
+                FOREACH (_ IN CASE WHEN s IS NOT NULL THEN [1] ELSE [] END |
+                    MERGE (v)-[:FROM_SOURCE]->(s)
+                )
+                """,
+                {"rows": visual_rows},
+            )
+
+        return summary
 
     def catalog_graph(self, artifact_id: str) -> dict[str, Any] | None:
         rows = self.run_cypher(

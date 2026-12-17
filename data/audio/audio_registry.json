@@ -91,6 +91,91 @@
       "rel_path": "data/audio/bgm/timbre_01.ogg",
       "duration_sec": 11.4177,
       "sha256": "284dd9cbf70a273ebab540fe8cf2a2893ab8ce33bc6844dc04c608349dff2b3c"
+    },
+    {
+      "audio_id": "timbre_dizi_flute",
+      "title": "竹笛 / 横笛音色样本（Dizi Chinese Flute Sample）",
+      "author": "Gorgoroth6669",
+      "license": "CC0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:DiZi_Chinese_Flute_Sample.ogg",
+      "historical_boundary_note": "现代竹笛实录音色样本（CC0），适合《韩熙载夜宴图》清吹等乐舞类文物氛围参考，非古代原声复原",
+      "suitable_artifacts": [
+        "five_dynasties_han_xizai_night_banquet",
+        "tang_sancai_camel_musicians",
+        "tang_zhou_fang_court_ladies_flowers"
+      ],
+      "role": "timbre_sample",
+      "rel_path": "data/audio/bgm/timbre_dizi_flute.ogg",
+      "duration_sec": 17.2823,
+      "sha256": "fa315d87d4b7e9c15b81258e511e4cd9dff4831fb0f124886857dd03b8a67d01"
+    },
+    {
+      "audio_id": "timbre_zhongruan",
+      "title": "中阮弹拨音色样本（Zhongruan）",
+      "author": "TaronjaSatsuma",
+      "license": "CC-BY-SA-4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zhongruan.ogg",
+      "historical_boundary_note": "现代中阮弹拨实录音色样本，适合汉唐至五代乐舞及礼乐类文物氛围参考，非古代原声复原",
+      "suitable_artifacts": [
+        "five_dynasties_han_xizai_night_banquet",
+        "tang_sancai_camel_musicians",
+        "tang_gilt_silver_ewer"
+      ],
+      "role": "timbre_sample",
+      "rel_path": "data/audio/bgm/timbre_zhongruan.ogg",
+      "duration_sec": 31.5293,
+      "sha256": "1ac41973620dd7be0a620c19168edee0ddc531aadbf3b523634948b7323a5bc7"
+    },
+    {
+      "audio_id": "bgm_erhu_erquan_yingyue",
+      "title": "二胡《二泉映月》（现代传统民乐录音）",
+      "author": "Wikimedia Commons contributor (after 阿炳)",
+      "license": "CC-BY-SA-4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E6%B3%89%E6%98%A0%E6%9C%88.ogg",
+      "historical_boundary_note": "现代二胡传统曲目录音，仅作明清书画、陶瓷与人文叙事氛围配乐，非古代同期原声",
+      "suitable_artifacts": [
+        "yuan_huang_gongwang_fuchun_mountains",
+        "ming_chenghua_doucai_chicken_cup",
+        "qing_qianlong_return_capital"
+      ],
+      "role": "bgm",
+      "rel_path": "data/audio/bgm/bgm_erhu_erquan_yingyue.ogg",
+      "duration_sec": 268.1427,
+      "sha256": "7e80091253b3fba7a9a5fca3bddbab6727c419e8ec016d2d8d18602301f704ac"
+    },
+    {
+      "audio_id": "bgm_yudabajiao",
+      "title": "广东传统丝竹《雨打芭蕉》（现代录音）",
+      "author": "Wikimedia Commons contributor (after 丘鹤俦《弦歌必读》)",
+      "license": "CC-BY-SA-4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E9%9B%A8%E6%89%93%E8%8A%AD%E8%95%89.ogg",
+      "historical_boundary_note": "现代丝竹民乐录音，仅作江南山水画卷与园林/春游题材氛围配乐，非隋唐宋原声",
+      "suitable_artifacts": [
+        "sui_spring_excursion",
+        "northern_song_thousand_li_rivers",
+        "song_admonitions_scroll"
+      ],
+      "role": "bgm",
+      "rel_path": "data/audio/bgm/bgm_yudabajiao.ogg",
+      "duration_sec": 254.5593,
+      "sha256": "63d4a70bf7f56b06d4c3c800b8c1fe5c974d6a320209b2d4a8d793b919f51b46"
+    },
+    {
+      "audio_id": "bgm_jiangheshui",
+      "title": "二胡《江河水》（现代传统民乐录音）",
+      "author": "Wikimedia Commons contributor (after 黄海怀改编)",
+      "license": "CC-BY-SA-4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%B1%9F%E6%B2%B3%E6%B0%B4.ogg",
+      "historical_boundary_note": "现代二胡民乐录音，仅作庄重史诗或青铜礼器/边塞文物叙事氛围配乐，非先秦秦汉原声",
+      "suitable_artifacts": [
+        "warring_states_zenghouyi_bells",
+        "han_galloping_horse",
+        "western_zhou_he_zun"
+      ],
+      "role": "bgm",
+      "rel_path": "data/audio/bgm/bgm_jiangheshui.ogg",
+      "duration_sec": 301.963,
+      "sha256": "ad5d178c66dceac6ae259bcd4e31af40472f016600984bb5f6eb1d3bb4c2dcd8"
     }
   ],
   "reference_records": [
