@@ -60,7 +60,6 @@ export const V5EvidenceView: React.FC = () => {
   const [trail, setTrail] = useState(["warring_states_zenghouyi_bells"]);
   const [tab, setTab] = useState<"关系探索" | "区域图像" | "视听资料库">("关系探索");
   const [audioFilter, setAudioFilter] = useState<"all" | "expert_speech" | "bgm" | "timbre_sample" | "narration" | "reference">("all");
-  const [videoFilter, setVideoFilter] = useState<"all" | "live" | "guide">("all");
   const [regionQuery, setRegionQuery] = useState("");
   const [mediaQuery, setMediaQuery] = useState("");
   const current = catalog.find(item => item.artifact_id === trail[trail.length - 1]) ?? catalog[0];
@@ -136,12 +135,7 @@ export const V5EvidenceView: React.FC = () => {
     return hay.includes(mq);
   };
 
-  const visibleVideos = videoAssets.filter(item => {
-    if (!matchMediaQuery(item)) return false;
-    if (videoFilter === "live") return item.role !== "artifact_audio_visual_guide";
-    if (videoFilter === "guide") return item.role === "artifact_audio_visual_guide";
-    return true;
-  });
+  const visibleVideos = videoAssets.filter(matchMediaQuery);
   const visibleVideoRefs = videoReferences.filter(matchMediaQuery);
   const visiblePlayableAudio =
     audioFilter === "reference"
@@ -281,7 +275,27 @@ export const V5EvidenceView: React.FC = () => {
                             rel="noreferrer"
                             className="ml-auto inline-flex items-center gap-1 text-blue-700 hover:underline"
                           >
-                            前往官方页观看 <ExternalLink className="h-3 w-3" />
+                            官方页 <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {item.cctv_search_url && (
+                          <a
+                            href={item.cctv_search_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                          >
+                            央视专题 <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {item.bilibili_search_url && (
+                          <a
+                            href={item.bilibili_search_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                          >
+                            B站讲解 <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
                       </div>
@@ -372,32 +386,9 @@ export const V5EvidenceView: React.FC = () => {
           </div>
 
           <section className="rounded-[14px] border border-[#D2D2D7] bg-white p-5 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
-                <Film className="h-4 w-4 text-[#0071E3]" />
-                <span>文物视频库 · {visibleVideos.length}/{videoAssets.length} 条本地可播放视频</span>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {(
-                  [
-                    ["all", "全部视频"],
-                    ["live", "馆展/考古实拍"],
-                    ["guide", "真品图解说导览"],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    onClick={() => setVideoFilter(key)}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
-                      videoFilter === key
-                        ? "border-blue-600 bg-blue-600 text-white"
-                        : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+            <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
+              <Film className="h-4 w-4 text-[#0071E3]" />
+              <span>文物实拍与讲解视频库 · {visibleVideos.length} 条本地实拍 + {visibleVideoRefs.length} 条大陆官方参考入口</span>
             </div>
             {visibleVideos.length === 0 ? (
               <div className="text-[13px] text-[#6E6E73]">暂无匹配的本地视频资料</div>
@@ -511,7 +502,27 @@ export const V5EvidenceView: React.FC = () => {
                             rel="noreferrer"
                             className="ml-auto inline-flex items-center gap-1 text-blue-700 hover:underline"
                           >
-                            前往官方页观看 <ExternalLink className="h-3 w-3" />
+                            官方页 <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {item.cctv_search_url && (
+                          <a
+                            href={item.cctv_search_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                          >
+                            央视专题 <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {item.bilibili_search_url && (
+                          <a
+                            href={item.bilibili_search_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-blue-700 hover:underline"
+                          >
+                            B站讲解 <ExternalLink className="h-3 w-3" />
                           </a>
                         )}
                       </div>
