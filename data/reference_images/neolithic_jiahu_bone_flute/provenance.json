@@ -1,0 +1,43 @@
+{
+  "artifact_id": "neolithic_jiahu_bone_flute",
+  "name_zh": "贾湖骨笛",
+  "updated_at": "2026-12-17T20:55:32",
+  "images": [
+    {
+      "filename": "authentic_01_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/neolithic_jiahu_bone_flute/authentic_01_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Jiahu_Bone_Flute.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Jiahu_Bone_Flute.jpg",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Jiahu_Bone_Flute.jpg",
+      "title": "File:Jiahu Bone Flute.jpg",
+      "artist_or_institution": "ASHillocks",
+      "license": "CC BY-SA 4.0",
+      "width": 3968,
+      "height": 2976,
+      "size_bytes": 1650110,
+      "sha256": "fd5167d12b5db4e944f4895e9a9b3bee67f1af2b4ffc24242656af2ea6503670",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-17T20:55:32"
+    },
+    {
+      "filename": "authentic_02_wikimedia_commons.jpg",
+      "rel_path": "data/reference_images/neolithic_jiahu_bone_flute/authentic_02_wikimedia_commons.jpg",
+      "source_adapter": "wikimedia_commons",
+      "detail_page_url": "https://commons.wikimedia.org/wiki/File:Neolithic_bone_flute,_Peiligang_Culture,_Wuyang,_Henan,_1987,_earliest_known_musical_instrument.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Neolithic_bone_flute%2C_Peiligang_Culture%2C_Wuyang%2C_Henan%2C_1987%2C_earliest_known_musical_instrument.jpg",
+      "original_image_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Neolithic_bone_flute%2C_Peiligang_Culture%2C_Wuyang%2C_Henan%2C_1987%2C_earliest_known_musical_instrument.jpg",
+      "title": "File:Neolithic bone flute, Peiligang Culture, Wuyang, Henan, 1987, earliest known musical instrument.jpg",
+      "artist_or_institution": "Ismoon",
+      "license": "CC BY-SA 4.0",
+      "width": 1440,
+      "height": 960,
+      "size_bytes": 154593,
+      "sha256": "2f822dba25c904313eebc04648a417ce28f5bfb3ec0615ebe55de082b87d0b4a",
+      "ai_marker_check": "passed",
+      "fetched_at": "2026-12-17T20:55:32"
+    }
+  ],
+  "quarantined_ai_files": [],
+  "blocked_ai_candidates": []
+}

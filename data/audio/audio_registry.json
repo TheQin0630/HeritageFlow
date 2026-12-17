@@ -100,6 +100,7 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:DiZi_Chinese_Flute_Sample.ogg",
       "historical_boundary_note": "现代竹笛实录音色样本（CC0），适合《韩熙载夜宴图》清吹等乐舞类文物氛围参考，非古代原声复原",
       "suitable_artifacts": [
+        "neolithic_jiahu_bone_flute",
         "five_dynasties_han_xizai_night_banquet",
         "tang_sancai_camel_musicians",
         "tang_zhou_fang_court_ladies_flowers"
@@ -206,6 +207,22 @@
       "rel_path": "data/audio/expert_speech/sanxingdui_cass_shi_jinsong.m4a",
       "duration_sec": 245.1331,
       "sha256": "1804c623cf7fa0cb6756b0cb005c75519be33971962df92324fb55266e39ed80"
+    },
+    {
+      "audio_id": "bgm_guqin_zuiyu_changwan",
+      "title": "古琴《醉渔唱晚》（Guqin - Zuiyu Changwan）",
+      "author": "Charlie Huang (Wikimedia Commons)",
+      "license": "CC-BY-SA-3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Guqin-Zuiyu_Changwan.ogg",
+      "historical_boundary_note": "现代古琴演奏录音（CC BY-SA 3.0），绑定唐“九霄环佩”古琴作为同器类音色参考，明确非故宫原琴实录。",
+      "suitable_artifacts": [
+        "tang_jiuxiao_huanpei_guqin",
+        "tang_gilt_silver_ewer"
+      ],
+      "role": "bgm",
+      "rel_path": "data/audio/bgm/bgm_guqin_zuiyu_changwan.ogg",
+      "duration_sec": 286.9551,
+      "sha256": "047c95538c2b37c6bcc4f771b9a804981dff408b56b19b6800fd78154f4bb7d0"
     }
   ],
   "reference_records": [

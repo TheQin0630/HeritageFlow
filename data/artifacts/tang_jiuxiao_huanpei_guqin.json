@@ -1,0 +1,129 @@
+{
+  "artifact_id": "tang_jiuxiao_huanpei_guqin",
+  "metadata": {
+    "name_zh": "唐“九霄环佩”伏羲式古琴",
+    "name_en": "Jiuxiao Huanpei Guqin (Tang Dynasty)",
+    "aliases": [
+      "九霄环佩琴",
+      "唐九霄环佩古琴"
+    ],
+    "dynasty": "唐代",
+    "date_range": "盛唐（约公元756年，肃宗至德元年）",
+    "excavation_site": "传世宫廷旧藏（非考古发掘）",
+    "excavation_year": "传世",
+    "collection_museum": "故宫博物院",
+    "collection_grade": "国家一级文物",
+    "category": "漆木器 / 礼乐器",
+    "sources": [
+      {
+        "source_id": "dpm_jiuxiao_guqin",
+        "title": "“九霄环佩”琴馆藏档案",
+        "institution_or_author": "故宫博物院",
+        "type": "museum_official",
+        "url": "https://www.dpm.org.cn/collection/gear/228945.html"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "九霄环佩琴 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Jiu_Xiao_Huan_Pei.jpg"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "通长124厘米，隐间112.4厘米，额宽21.4厘米，肩宽20.2厘米，尾宽15.2厘米",
+    "material_and_craft": "桐木斫制，通体髹紫漆（鹿角灰胎，间露朱漆），表面发细密小蛇腹断纹兼牛毛断纹；蚌徽十三，紫檀岳山焦尾，琴背龙池上方阴刻篆书“九霄环佩”四字及苏轼、黄庭坚等历代名家题铭",
+    "shape_structure": "伏羲式七弦古琴，琴体宽博浑厚，琴额圆润，项腰各作半月形内收，七弦平张于漆面之上，尽显盛唐雄浑气度",
+    "key_motifs": [
+      "伏羲式宽博琴体与盛唐浑厚造型轮廓",
+      "紫漆鹿角灰胎表面历经千年的小蛇腹断纹与牛毛断纹",
+      "十三枚蚌徽、七根丝弦与琴背“九霄环佩”篆书及历代鉴藏题铭"
+    ],
+    "color_palette": "深沉古栗紫漆与暗朱漆底色，配温润珍珠白蚌徽与古铜金色铭文",
+    "visual_prompt_en": "Tang dynasty Jiuxiao Huanpei Fuxi-style seven-string Chinese guqin zither in the Palace Museum, broad dignified silhouette, aged dark purplish-chestnut lacquer over deer-antler ash ground showing fine snake-belly crackle patina, thirteen mother-of-pearl hui studs along the side, dark museum exhibition lighting",
+    "negative_constraints": [
+      "禁止生成为二十一弦古筝或带琴码的现代筝类乐器",
+      "禁止丢失古琴伏羲式内收项腰轮廓或十三蚌徽",
+      "禁止生成现代亮面新漆质感（必须保留千年古琴漆面断纹）"
+    ]
+  },
+  "historical_context": {
+    "era_background": "盛唐时期古琴斫制艺术达到巅峰，四川雷氏家族（雷威等）所斫之琴被后世誉为神品，“九霄环佩”琴为传世唐琴中最负盛名的代表之一，流传千年至今仍可弹奏。",
+    "typical_setting": "盛唐文人雅集庭院或故宫博物院古琴专题展厅，案头置古琴一床、香炉袅袅。",
+    "associated_figures_and_attire": "唐代抚琴文人或宫廷琴师（着圆领袍或齐胸襦裙），端坐琴案前轻抚七弦。",
+    "anachronism_warnings": [
+      "禁止出现明清家具或现代音乐厅舞台",
+      "禁止将古琴弹奏姿态画成戴义甲弹古筝"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "“九霄环佩”为盛唐雷氏所斫伏羲式名琴，历经宋元明清名家递藏（琴背有苏轼、黄庭坚、乾隆等题刻），声音温劲松透、苍古圆润，是研究唐代音乐声学与漆艺的顶级传世实物。",
+    "visualizable_action_chain": [
+      "缓推长镜头呈现故宫藏“九霄环佩”伏羲式古琴通体轮廓与盛唐浑厚气度",
+      "微距特写深紫古漆表面的小蛇腹断纹、十三枚蚌徽与琴背“九霄环佩”篆书铭文",
+      "画面转入幽静唐风书斋，琴师轻按七弦走音泛音，余韵悠长"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "故宫博物院藏唐代伏羲式古琴，通长124厘米，为盛唐传世名琴代表",
+        "通体髹紫漆、鹿角灰胎，发小蛇腹断纹兼牛毛断纹，镶十三枚蚌徽",
+        "琴背龙池上方刻有篆书“九霄环佩”琴名及历代题刻印记"
+      ],
+      "reasonable_dramatization": [
+        "盛唐文人雅集抚琴的具体人物服饰与庭院陈设",
+        "库内现代古琴录音（如《阳关三叠》《酒狂》《醉渔唱晚》）仅作同器类声学氛围参考，非本床原琴实录"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "artifact_overview",
+        "scene_summary": "暗底展柜中缓推展现唐“九霄环佩”伏羲式古琴通长124厘米的宽博造型与深紫古漆光泽。",
+        "key_entities": [
+          "jiuxiao_huanpei_guqin"
+        ],
+        "primary_motion": "slow sweeping shot along the full length of the Tang dynasty Fuxi-style guqin",
+        "evidence_source_ids": [
+          "dpm_jiuxiao_guqin"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "detail_closeup",
+        "scene_summary": "微距特写琴面千年小蛇腹断纹、温润珍珠白蚌徽与七根丝弦质感。",
+        "key_entities": [
+          "jiuxiao_huanpei_guqin",
+          "lacquer_crackle_and_hui"
+        ],
+        "primary_motion": "macro close-up gliding over the aged purple lacquer crackle and mother-of-pearl hui studs",
+        "evidence_source_ids": [
+          "dpm_jiuxiao_guqin"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "guqin_p1",
+      "source_id": "dpm_jiuxiao_guqin",
+      "topic": "craft_and_appearance",
+      "content": "唐“九霄环佩”琴现藏故宫博物院，伏羲式，通长124厘米，桐木斫制，通体髹紫漆，发小蛇腹断纹兼牛毛断纹，镶十三枚蚌徽，造型宽博浑厚，代表盛唐斫琴最高水准。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "guqin_p2",
+      "source_id": "dpm_jiuxiao_guqin",
+      "topic": "usage_and_ritual",
+      "content": "“九霄环佩”琴历经宋元明清递藏，琴背刻有篆书“九霄环佩”及历代名家题刻，是传世至今仍可弹奏的盛唐古琴珍品，音色松透圆润。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [
+      "data/reference_images/tang_jiuxiao_huanpei_guqin/authentic_01_wikimedia_commons.jpg"
+    ],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}

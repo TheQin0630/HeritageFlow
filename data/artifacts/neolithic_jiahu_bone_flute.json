@@ -1,0 +1,138 @@
+{
+  "artifact_id": "neolithic_jiahu_bone_flute",
+  "metadata": {
+    "name_zh": "贾湖骨笛",
+    "name_en": "Jiahu Bone Flute",
+    "aliases": [
+      "舞阳贾湖骨笛",
+      "七孔骨笛"
+    ],
+    "dynasty": "新石器时代",
+    "date_range": "距今约8000—9000年（裴李岗文化）",
+    "excavation_site": "河南省舞阳县贾湖遗址",
+    "excavation_year": "1986—1987年",
+    "collection_museum": "河南博物院",
+    "collection_grade": "国家一级文物（九大镇院之宝之一）",
+    "category": "骨角器 / 礼乐器",
+    "sources": [
+      {
+        "source_id": "chnmus_jiahu_flute",
+        "title": "贾湖骨笛馆藏档案",
+        "institution_or_author": "河南博物院",
+        "type": "museum_official",
+        "url": "https://www.chnmus.net/"
+      },
+      {
+        "source_id": "nature_1999_jiahu",
+        "title": "Oldest playable musical instruments found at Jiahu early Neolithic site in China",
+        "institution_or_author": "Zhang, Juzhong et al. (Nature 401, 366–368, 1999)",
+        "type": "academic_paper",
+        "url": "https://www.nature.com/articles/43865"
+      },
+      {
+        "source_id": "wikimedia_authentic_photo",
+        "title": "贾湖骨笛 博物馆实拍图档案",
+        "institution_or_author": "Wikimedia Commons (Museum Photograph)",
+        "type": "national_database",
+        "url": "https://commons.wikimedia.org/wiki/File:Jiahu_Bone_Flute.jpg"
+      }
+    ]
+  },
+  "visual_spec": {
+    "dimensions": "代表件（M282:20）长约22.7—23.6厘米，直径约1.1厘米",
+    "material_and_craft": "取丹顶鹤（鹤类）尺骨截去两端关节磨制而成，管身钻有七个等距或微调圆形按音孔，部分骨笛旁侧留有调音小孔及钻孔前的刻画定位线",
+    "shape_structure": "细长微弯的淡米黄色天然骨管，管身光润，正面一字排列七个圆形音孔，吹口位于一端斜切管口处，属竖吹骨笛",
+    "key_motifs": [
+      "丹顶鹤尺骨自然弧度与温润骨质包浆",
+      "管身正面排列整齐的七个圆形按音孔与微调小孔",
+      "钻孔前留下的精密刻画等分定位线"
+    ],
+    "color_palette": "温润象牙米黄与浅褐古骨色，展柜暗色背景衬托骨管细腻肌理",
+    "visual_prompt_en": "Early Neolithic Peiligang culture Jiahu bone flute carved from a red-crowned crane ulna bone, slender pale ivory-ochre bone tube with gentle natural curvature, seven neatly drilled circular finger holes along the front shaft and a tiny tuning hole, fine incised positioning lines, displayed on dark museum velvet",
+    "negative_constraints": [
+      "禁止生成为现代横吹竹笛或带金属按键的西洋长笛",
+      "禁止改变七孔排列或添加后世彩绘纹饰",
+      "禁止呈现为粗大兽骨或现代塑料质感"
+    ]
+  },
+  "historical_context": {
+    "era_background": "距今约8000—9000年的新石器时代早期裴李岗文化时期，先民在淮河上游贾湖聚落已发展出稻作农业、酿酒与成熟的音乐祭祀活动。",
+    "typical_setting": "新石器时代早期贾湖聚落黄昏篝火旁的祭祀与乐舞场景，或河南博物院恒温展柜中的静物特写。",
+    "associated_figures_and_attire": "裴李岗文化先民（麻布或兽皮简朴服饰），持鹤骨竖笛斜吹。",
+    "anachronism_warnings": [
+      "禁止出现青铜器、铁器或商周以后宫廷服饰",
+      "禁止将竖吹骨笛画成现代横吹姿势"
+    ]
+  },
+  "narrative_cues": {
+    "historical_events_or_usage": "贾湖骨笛是目前中国乃至世界上发现年代最早、保存最完整且至今仍可吹奏的多孔吹管乐器，经测音可吹奏六声或七声音阶，改写了中国音乐史起源认知。",
+    "visualizable_action_chain": [
+      "微距缓推展现细长温润的鹤骨笛全貌与自然骨管弧度",
+      "特写管身七个圆形按音孔、微调小孔与八千年前的刻画定位线",
+      "画面转入新石器时代贾湖聚落暮色，先民斜持骨笛竖吹，清越笛音回荡"
+    ],
+    "fact_vs_inference_boundary": {
+      "verified_facts": [
+        "1986—1987年出土于河南舞阳贾湖遗址，属新石器时代早期裴李岗文化，距今约8000—9000年",
+        "以鹤类（丹顶鹤）尺骨制成，典型器物钻有七个圆形音孔，部分带有调音小孔与刻画定位痕",
+        "1999年《Nature》发表测音研究，证实其为迄今发现最早的可吹奏乐器之一，具备演奏多声音阶能力"
+      ],
+      "reasonable_dramatization": [
+        "新石器时代贾湖先民的具体服饰与祭祀吹奏仪式场景",
+        "吹奏时声波与暮色微尘的视觉化表现"
+      ]
+    },
+    "suggested_shots": [
+      {
+        "shot_id": 1,
+        "shot_role": "artifact_overview",
+        "scene_summary": "暗底展柜中微距横移展现贾湖骨笛细长微弯的丹顶鹤尺骨全貌与温润骨质肌理。",
+        "key_entities": [
+          "jiahu_bone_flute"
+        ],
+        "primary_motion": "slow macro tracking shot along the slender pale ivory crane bone flute",
+        "evidence_source_ids": [
+          "chnmus_jiahu_flute",
+          "nature_1999_jiahu"
+        ]
+      },
+      {
+        "shot_id": 2,
+        "shot_role": "detail_closeup",
+        "scene_summary": "极近景特写管身七个圆形按音孔、调音小孔与钻孔前的精密刻画定位线。",
+        "key_entities": [
+          "jiahu_bone_flute",
+          "seven_finger_holes"
+        ],
+        "primary_motion": "macro close-up focusing on the seven drilled finger holes and incised spacing marks",
+        "evidence_source_ids": [
+          "nature_1999_jiahu"
+        ]
+      }
+    ]
+  },
+  "source_passages": [
+    {
+      "passage_id": "jiahu_p1",
+      "source_id": "chnmus_jiahu_flute",
+      "topic": "craft_and_appearance",
+      "content": "贾湖骨笛出土于河南舞阳贾湖新石器时代遗址，距今约8000至9000年，以丹顶鹤尺骨截去两端关节磨制而成，管身钻有七个圆形按音孔及微调小孔，并留有钻孔前的刻画定位线。",
+      "fact_level": "official_record"
+    },
+    {
+      "passage_id": "jiahu_p2",
+      "source_id": "nature_1999_jiahu",
+      "topic": "usage_and_ritual",
+      "content": "1999年《Nature》发表对贾湖骨笛的声学测音研究，证实这批距今约9000年的鹤骨笛至今仍可吹奏，具备演奏多声音阶的能力，是世界音乐史上最早的可吹奏乐器实证之一。",
+      "fact_level": "official_record"
+    }
+  ],
+  "media_assets": {
+    "reference_images": [
+      "data/reference_images/neolithic_jiahu_bone_flute/authentic_01_wikimedia_commons.jpg",
+      "data/reference_images/neolithic_jiahu_bone_flute/authentic_02_wikimedia_commons.jpg"
+    ],
+    "motion_reference_videos": [],
+    "lora_weights": {}
+  }
+}
