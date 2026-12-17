@@ -40,7 +40,6 @@ from src.evaluation.evaluator import (
     evaluate_out_of_kb_rejection,
     evaluate_retrieval,
 )
-from src.evaluation.video_audit import load_assessments, summarize_human_assessments
 from src.kb.batch_ingest import DEFAULT_MANIFEST_PATH, ingest_single_item, load_manifest
 from src.kb.build_index import KB_OVERVIEW_PATH, build_index
 from src.kb.region_evidence import load_region_registry
@@ -60,6 +59,7 @@ from src.kb.taxonomy import (
 from src.kb.validate_kb import basic_validate
 from src.paths import (
     ARTIFACTS_DIR,
+    AUDIO_DIR,
     AUDIO_REGISTRY_PATH,
     CHUNKS_PATH,
     CORPUS_EXTENDED_DIR,
@@ -67,13 +67,14 @@ from src.paths import (
     EVIDENCE_CONFIGS_DIR,
     PLAN_COMPARISONS_DIR,
     REFERENCE_IMAGES_DIR,
+    REFERENCE_VIDEOS_DIR,
     ROOT,
     SCHEMA_PATH,
     TASK_QUEUE_DIR,
+    VIDEO_REGISTRY_PATH,
     VIDEOS_DIR,
     default_video_output_base,
 )
-from src.planner.shot_plan import build_silver_ewer_plan_from_neo4j
 from src.planner.planner import (
     export_causvid_bundle,
     generate_plan,
@@ -1154,8 +1155,8 @@ class WorkbenchState:
 
 
 def _build_v5_overview() -> dict[str, Any]:
-    """Assemble live V5 Neo4j graph, region evidence assets, T8 AV timeline, and T9/T10 audit state."""
-    neo4j_info: dict[str, Any] = {"connected": False, "error": None, "counts": {}, "silver_ewer_plan": None}
+    """Assemble live Neo4j graph counts, region evidence assets, and full audio database."""
+    neo4j_info: dict[str, Any] = {"connected": False, "error": None, "counts": {}}
     try:
         with Neo4jEvidenceStore() as store:
             if store.ping():
@@ -1170,19 +1171,27 @@ def _build_v5_overview() -> dict[str, Any]:
                     CALL { MATCH (r:Region) RETURN count(r) AS regions }
                     CALL { MATCH (v:VisualAsset) RETURN count(v) AS visual_assets }
                     CALL { MATCH (au:AudioAsset) RETURN count(au) AS audio_assets }
+                    CALL { MATCH (vd:VideoAsset) RETURN count(vd) AS video_assets }
                     CALL { MATCH (s:Source) RETURN count(s) AS sources }
-                    RETURN artifacts, dynasties, museums, parts, motifs, claims, regions, visual_assets, audio_assets, sources
+                    RETURN artifacts, dynasties, museums, parts, motifs, claims, regions, visual_assets, audio_assets, video_assets, sources
                     """
                 )
                 neo4j_info["connected"] = True
                 neo4j_info["counts"] = rows[0] if rows else {}
-                plan = build_silver_ewer_plan_from_neo4j(
-                    "请为唐代鎏金舞马衔杯纹银壶生成3个镜头，只介绍实物和舞马纹饰，不要历史复原",
-                    store=store,
-                )
-                neo4j_info["silver_ewer_plan"] = plan.to_dict()
     except (Neo4jConnectionError, Exception) as exc:
         neo4j_info["error"] = str(exc)
+
+    artifact_labels: dict[str, str] = {}
+    if ARTIFACTS_DIR.exists():
+        for af in sorted(ARTIFACTS_DIR.glob("*.json")):
+            try:
+                doc = json.loads(af.read_text(encoding="utf-8"))
+                aid = doc.get("artifact_id")
+                name_zh = (doc.get("metadata") or {}).get("name_zh")
+                if aid and name_zh:
+                    artifact_labels[str(aid)] = str(name_zh)
+            except Exception:
+                continue
 
     region_registries: list[dict[str, Any]] = []
     if EVIDENCE_CONFIGS_DIR.exists():
@@ -1205,38 +1214,49 @@ def _build_v5_overview() -> dict[str, Any]:
                 )
             region_registries.append({"artifact_id": aid, "regions": items})
 
-    av_report_path = VIDEOS_DIR / "silver_ewer_v5_single_var_20261210" / "av_t8" / "silver_ewer_v2_narrated_av_report.json"
-    av_demo: dict[str, Any] | None = None
-    if av_report_path.exists():
-        rep = json.loads(av_report_path.read_text(encoding="utf-8"))
-        mp4_exists = (av_report_path.parent / "silver_ewer_v2_narrated.mp4").exists()
-        av_demo = {
-            **rep,
-            "video_url": "/media/videos/silver_ewer_v5_single_var_20261210/av_t8/silver_ewer_v2_narrated.mp4"
-            if mp4_exists
-            else None,
-        }
+    audio_assets: list[dict[str, Any]] = []
+    audio_reference_records: list[dict[str, Any]] = []
+    for reg_path in (AUDIO_REGISTRY_PATH, AUDIO_DIR / "local_academic_registry.json"):
+        if not reg_path.exists():
+            continue
+        raw_audio = json.loads(reg_path.read_text(encoding="utf-8"))
+        for item in raw_audio.get("assets", []):
+            rel = str(item.get("rel_path", ""))
+            audio_url = None
+            if rel.startswith("data/audio/"):
+                sub = rel[len("data/audio/") :]
+                m4a_companion = AUDIO_DIR / "web_playable" / f"{Path(sub).stem}.m4a"
+                if sub.endswith(".ogg") and m4a_companion.is_file():
+                    audio_url = f"/media/audio/{urllib.parse.quote(f'web_playable/{m4a_companion.name}')}"
+                elif (AUDIO_DIR / sub).is_file():
+                    audio_url = f"/media/audio/{urllib.parse.quote(sub)}"
+            audio_assets.append({**item, "audio_url": audio_url})
+        audio_reference_records.extend(raw_audio.get("reference_records", []))
 
-    audio_assets = []
-    if AUDIO_REGISTRY_PATH.exists():
-        audio_assets = json.loads(AUDIO_REGISTRY_PATH.read_text(encoding="utf-8")).get("assets", [])
-
-    audit_dir = VIDEOS_DIR / "silver_ewer_v5_single_var_20261210"
-    human_audit_path = audit_dir / "human_video_audit.json"
-    vlm_cal_path = audit_dir / "vlm_calibration_report.json"
-    video_audit: dict[str, Any] = {"human_summary": None, "vlm_calibration": None}
-    if human_audit_path.exists():
-        recs = load_assessments(human_audit_path)
-        video_audit["human_summary"] = summarize_human_assessments(recs)
-    if vlm_cal_path.exists():
-        video_audit["vlm_calibration"] = json.loads(vlm_cal_path.read_text(encoding="utf-8"))
+    video_assets: list[dict[str, Any]] = []
+    video_reference_records: list[dict[str, Any]] = []
+    for reg_path in (VIDEO_REGISTRY_PATH, REFERENCE_VIDEOS_DIR / "local_academic_registry.json"):
+        if not reg_path.exists():
+            continue
+        raw_vid = json.loads(reg_path.read_text(encoding="utf-8"))
+        for item in raw_vid.get("assets", []):
+            rel = str(item.get("rel_path", ""))
+            video_url = None
+            if rel.startswith("data/reference_videos/"):
+                sub = rel[len("data/reference_videos/") :]
+                if (REFERENCE_VIDEOS_DIR / sub).is_file():
+                    video_url = f"/media/ref_videos/{urllib.parse.quote(sub)}"
+            video_assets.append({**item, "video_url": video_url})
+        video_reference_records.extend(raw_vid.get("reference_records", []))
 
     return {
         "neo4j": neo4j_info,
+        "artifact_labels": artifact_labels,
         "region_registries": region_registries,
         "audio_assets": audio_assets,
-        "av_demo": av_demo,
-        "video_audit": video_audit,
+        "audio_reference_records": audio_reference_records,
+        "video_assets": video_assets,
+        "video_reference_records": video_reference_records,
     }
 
 
@@ -1321,11 +1341,16 @@ def _film_shot_inputs(shot: dict, plan: dict) -> dict:
         job = next(j for j in config["shots"] if int(j["shot_id"]) == clip_id)
         ref = job.get("ref_image") or job.get("reference_image")
         engine = config.get("engine")
-        model = config.get("model") or {"wan": "Wan2.2-TI2V-5B", "causvid": "CausVid 1.3B"}.get(engine)
+        model = config.get("model") or {
+            "wan": "Wan2.2-TI2V-5B",
+            "causvid": "CausVid 1.3B",
+            "gemini": "Gemini Omni 1.2 Flash",
+            "seedance": "Seedance",
+        }.get(engine)
         info.update(model=model, prompt=job.get("prompt") or job.get("shot_prompt_en"),
                     negative=job.get("negative"), reference_url=image_url(base / ref, VIDEOS_DIR, "/media/videos/") if ref else None,
                     params={k: job.get(k, config.get(k)) for k in
-                            ("seed", "frames", "num_latent_frames", "steps", "guide_scale", "shift", "max_area")
+                            ("duration", "resolution", "seed", "frames", "num_latent_frames", "steps", "guide_scale", "shift", "max_area")
                             if job.get(k, config.get(k)) is not None})
         result = path.with_name(path.stem + "_result.json")
         if result.is_file():
@@ -1344,8 +1369,10 @@ def _list_rendered_films() -> list[dict[str, Any]]:
         return items
     candidates = [
         p.parent
-        for p in VIDEOS_DIR.glob("*_film_*/README.md")
-        if (p.parent / "film.mp4").is_file() and not (p.parent / ".archived").exists()
+        for p in VIDEOS_DIR.glob("*/film_plan.json")
+        if (p.parent / "film.mp4").is_file()
+        and (p.parent / "README.md").is_file()
+        and not (p.parent / ".archived").exists()
     ]
     candidates.sort(key=lambda d: d.stat().st_mtime, reverse=True)
     for folder in candidates:
@@ -1413,6 +1440,8 @@ def _list_rendered_films() -> list[dict[str, Any]]:
                         "subtitle_mode": p_data.get("subtitle_mode") or "pil",
                         "subtitle_aligner": sub_meta.get("aligner"),
                         "visual_mode": vmode,
+                        "evidence_mode": p_data.get("evidence_mode"),
+                        "av_alignment_metrics": p_data.get("av_alignment_metrics"),
                         "video_engine": p_data.get("video_engine"),
                         "music_credit": p_data.get("music_credit"),
                         "shots": [
@@ -1710,6 +1739,22 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                 self._serve_file_with_range(target)
                 return
 
+            if path.startswith("/media/audio/"):
+                target = self._safe_subpath(AUDIO_DIR, path[len("/media/audio/") :])
+                if not target:
+                    self._send_json({"error": "Invalid audio path"}, status=400)
+                    return
+                self._serve_file_with_range(target)
+                return
+
+            if path.startswith("/media/ref_videos/"):
+                target = self._safe_subpath(REFERENCE_VIDEOS_DIR, path[len("/media/ref_videos/") :])
+                if not target:
+                    self._send_json({"error": "Invalid reference video path"}, status=400)
+                    return
+                self._serve_file_with_range(target)
+                return
+
             # Never serve SPA index.html for unknown /api/* routes
             if path.startswith("/api/"):
                 self._send_json({"error": f"Unknown API endpoint: {path}"}, status=404)
@@ -1743,6 +1788,12 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
 
         try:
             body = self._read_json_body()
+            # A third-party web page must not be able to start or replay paid jobs.
+            if path == "/api/films/generate" or path.endswith("/retry"):
+                origin = self.headers.get("Origin")
+                if origin and urllib.parse.urlsplit(origin).hostname not in {"localhost", "127.0.0.1", "::1"}:
+                    self._send_json({"error": "请从本机工作台提交任务"}, status=403)
+                    return
 
             if path == "/api/search":
                 query = (body.get("query") or "").strip()
@@ -1965,12 +2016,20 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     target_duration = 20.0
                 target_duration = max(12.0, min(35.0, target_duration))
 
+                from src.planner.film_narrative_planner import resolve_artifact_id
+
+                try:
+                    resolved_id = resolve_artifact_id(artifact_query, STATE.retriever)
+                except ValueError as exc:
+                    self._send_json({"error": str(exc)}, status=422)
+                    return
+
                 cmd = [
                     _resolve_film_python(),
                     "-m",
                     "src.engine.run_film",
                     "--artifact",
-                    artifact_query,
+                    resolved_id,
                     "--planner",
                     planner,
                     "--target-duration",
@@ -1988,9 +2047,23 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     return
                 engine = body.get("video_engine")
                 if engine is not None:
-                    if engine not in ("causvid", "wan") or shot_clips_rel or visual_mode not in ("auto", "model"):
+                    if engine not in ("causvid", "wan", "seedance", "gemini") or shot_clips_rel or visual_mode not in ("auto", "model"):
                         self._send_json({"error": "请选择单一视频模型，不能同时导入素材"}, status=400)
                         return
+                    if engine == "seedance":
+                        from src.engine.seedance import settings
+                        try:
+                            settings()
+                        except ValueError as exc:
+                            self._send_json({"error": str(exc)}, status=400)
+                            return
+                    elif engine == "gemini":
+                        from src.engine.gemini_video import settings
+                        try:
+                            settings()
+                        except ValueError as exc:
+                            self._send_json({"error": str(exc)}, status=400)
+                            return
                     cmd.extend(["--video-engine", engine])
                 cmd.extend(["--visual-mode", visual_mode])
 

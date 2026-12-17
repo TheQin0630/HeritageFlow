@@ -361,14 +361,15 @@ def solve_camera_trajectory(
             [round(img_w * 0.5, 2), round(img_h * 0.48, 2), round(end_w, 2)],
         )
 
-    # Close-up / macro: compute crop_w that comfortably frames the bbox at 16:9
-    needed_w = max(bw * 1.15, bh * aspect * 1.15)
-    min_w = img_w * (0.34 if scale == "macro" else 0.52)
+    # Close-up / macro: preserve full target feature with comfortable breathing room
+    # (never over-zoom into an unreadable fragment of an already tight crop).
+    needed_w = max(bw * 1.18, bh * aspect * 1.12)
+    min_w = img_w * (0.52 if scale == "macro" else 0.60)
     max_w = img_w * 0.96
     base_w = max(min_w, min(max_w, needed_w))
 
     def clamp_window(tcx: float, tcy: float, tw: float) -> list[float]:
-        tw = max(img_w * 0.28, min(img_w * 0.98, tw))
+        tw = max(img_w * 0.45, min(img_w * 0.98, tw))
         th = tw / aspect
         if th > img_h:
             th = img_h * 0.98
@@ -377,19 +378,19 @@ def solve_camera_trajectory(
         tcy = max(th / 2.0, min(img_h - th / 2.0, tcy))
         return [round(tcx, 2), round(tcy, 2), round(tw, 2)]
 
-    dx = bw * 0.14
+    dx = bw * 0.08
     if motion in {"pan_right", "push_right", "track_motif"}:
         start = clamp_window(cx - dx, cy, base_w * 1.04)
-        end = clamp_window(cx + dx, cy, base_w * 0.88)
+        end = clamp_window(cx + dx, cy, base_w * 0.94)
     elif motion == "push_in":
-        start = clamp_window(cx, cy, base_w * 1.10)
-        end = clamp_window(cx, cy, base_w * 0.88)
+        start = clamp_window(cx, cy, base_w * 1.08)
+        end = clamp_window(cx, cy, base_w * 0.92)
     elif motion == "pull_back":
-        start = clamp_window(cx, cy, base_w * 0.90)
-        end = clamp_window(cx, cy, base_w * 1.08)
+        start = clamp_window(cx, cy, base_w * 0.92)
+        end = clamp_window(cx, cy, base_w * 1.06)
     else:
-        start = clamp_window(cx - dx * 0.6, cy, base_w * 1.02)
-        end = clamp_window(cx + dx * 0.6, cy, base_w * 0.92)
+        start = clamp_window(cx - dx * 0.5, cy, base_w * 1.02)
+        end = clamp_window(cx + dx * 0.5, cy, base_w * 0.94)
     return start, end
 
 
@@ -460,12 +461,14 @@ def _build_llm_messages(
         f"{int(content_ratio['historical_narrative']*100)}% 历史文化叙事 + "
         f"{int(content_ratio['aesthetic_emotion']*100)}% 情感与审美表达。\n"
         "3. 四镜结构必须为：\n"
-        "   - 镜1 (intro_reveal, ~5s, scale=full, motion=push_in)：暗色展台聚光渐亮，呈现文物全貌，点明朝代与文物名称。\n"
-        "   - 镜2 (craft_detail, ~4s, scale=close_up, motion=pan_right)：微距展示器物工艺与局部结构，简洁凝练。\n"
-        "   - 镜3 (motif_narrative, ~6s, scale=macro, motion=track_motif)：沿核心纹饰/标志特征缓慢移动，自然引出背后的历史文化叙事。\n"
-        "   - 镜4 (closing_elevation, ~5s, scale=full, motion=pull_back)：缓慢拉远回到完整器物，给出克制而有余韵的审美与情感升华。\n"
-        "4. 每镜解说词 `narration_zh` 必须为地道、克制、适合纪录片朗读的中文（央视《如果国宝会说话》风格），"
-        "单镜严格控制在 8–16 个汉字（保证四镜总配音时长贴近 20–24 秒），不得编造知识库之外的史实，不得出现英文或括号注释。\n"
+        "   - 镜1 (intro_reveal, ~5s, scale=full, motion=push_in)：先呈现文物正面全貌，用自然白话点明这是什么文物、属于哪个朝代、整体造型特点。\n"
+        "   - 镜2 (craft_detail, ~5s, scale=close_up, motion=pan_right)：引导观众把视线移到具体工艺部位（如“转到背面看…/凑近看…”），讲清肉眼可见的结构或工艺细节。\n"
+        "   - 镜3 (motif_narrative, ~6s, scale=macro, motion=track_motif)：聚焦最具代表性的纹饰或标志细节（如“再往下看…/仔细观察…”），自然带出背后的历史故事或用途。\n"
+        "   - 镜4 (closing_elevation, ~5s, scale=full, motion=pull_back)：镜头缓缓拉远回到完整器物，用一句平实有温度的话总结它的历史价值。\n"
+        "4. 每镜解说词 `narration_zh` 必须采用**自然通顺的博物馆白话导览口吻**（就像资深讲解员站在展柜前带你一步步看细节，例如“转到背面，可以看到肩甲之间用红绳连缀；再往下看，右脚鞋底还刻出了细密的针脚”）：\n"
+        "   - 禁止堆砌生硬的四字骈文或文言腔；\n"
+        "   - 单镜控制在 14–26 个汉字，口语流畅、有清晰的视线引导词；\n"
+        "   - 不得编造知识库之外的史实，不得出现英文或括号注释。\n"
         "5. 输出 JSON Schema：\n"
         "{\n"
         '  "title_zh": "4字以内精炼片名",\n'

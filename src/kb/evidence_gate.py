@@ -276,8 +276,35 @@ def select_shot_evidence_region(
                 },
             }
 
-    # For full shots without explicit view demand or weak match, keep primary full photo
-    if best_candidate is None or (is_full_shot and required_view is None and best_score < 2.0):
+    # For full shots without explicit view demand, keep primary full photo
+    # (e.g., open with front full view on Shot 1 before turning to back view on Shot 2).
+    if is_full_shot and required_view is None:
+        primary_view = infer_asset_view(primary_image)
+        return {
+            "resolved_region_id": None,
+            "bbox_norm": [0.0, 0.0, 1.0, 1.0],
+            "image_rel_path": primary_rel,
+            "image_width": primary_w,
+            "image_height": primary_h,
+            "image_sha256": primary_sha,
+            "evidence_relation": "same_artifact_visible",
+            "grounding_trace": {
+                "mode": evidence_mode,
+                "artifact_id": artifact_id,
+                "required_view": None,
+                "selected_view": primary_view,
+                "view_mismatch": False,
+                "gate_passed": True,
+                "score": 0.0,
+                "matched_terms": [],
+                "switched_from_primary": False,
+            },
+        }
+
+    # For detail shots, require a meaningful semantic/view match (score >= 1.5)
+    # before switching to a tight crop, so unrelated narration never falls into
+    # an overly zoomed-in face/detail cutout.
+    if best_candidate is None or (not is_full_shot and best_score < 1.5) or (is_full_shot and best_score < 2.0):
         primary_view = infer_asset_view(primary_image)
         view_mismatch = bool(
             required_view and primary_view != "general" and primary_view != required_view
