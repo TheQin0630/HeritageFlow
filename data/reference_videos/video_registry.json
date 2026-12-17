@@ -100,6 +100,34 @@
       "duration_sec": 226.1972,
       "size_bytes": 27305418,
       "sha256": "03796ea8a202e9f8f7456880edfd0e84ed71e27f679868a731238531572a5578"
+    },
+    {
+      "video_id": "vid_yungang_grottoes_reopen",
+      "artifact_id": "northern_wei_yungang_cave20_buddha",
+      "title": "云冈石窟保护修复后重新开放实拍专题（Two caves of Yungang Grottoes reopen）",
+      "role": "museum_documentary",
+      "author": "China News Service / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Two_caves_of_Yungang_Grottoes_reopen_after_conservation_work.webm",
+      "historical_boundary_note": "云冈石窟保护工程与洞窟重新开放实拍专题视频（含原声解说，60秒），CC BY 3.0 开放许可，作北魏云冈石窟群语境与实景参考。",
+      "rel_path": "data/reference_videos/northern_wei_yungang_cave20_buddha/yungang_grottoes_reopen.mp4",
+      "duration_sec": 59.9725,
+      "size_bytes": 9340586,
+      "sha256": "24421e5796019b415d8a96ad16ac8e33a4d4f1707e8cff7769b1a9ff70ca7846"
+    },
+    {
+      "video_id": "vid_yungang_cave6_documentary",
+      "artifact_id": "northern_wei_yungang_cave20_buddha",
+      "title": "云冈石窟第六窟现场实拍（无声实景素材）",
+      "role": "artifact_footage",
+      "author": "Wikimedia Commons contributor",
+      "license": "CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%BA%91%E5%86%88_%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F%E4%B9%8B%E7%AC%AC%E5%85%AD%E7%AA%9F.webm",
+      "historical_boundary_note": "云冈石窟第六窟北魏造像实景素材（15.5秒，CC BY-SA 4.0），作云冈石窟北魏雕刻风格与空间语境参考（非第20窟露天大佛本体）。",
+      "rel_path": "data/reference_videos/northern_wei_yungang_cave20_buddha/yungang_cave6.mp4",
+      "duration_sec": 15.45,
+      "size_bytes": 4813609,
+      "sha256": "4de7099892ab1354c9d2d56a58f0a445a8d53b6b608872b4dbfdd681fb7f5f72"
     }
   ]
 }

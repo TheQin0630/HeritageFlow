@@ -58,6 +58,8 @@ export const V5EvidenceView: React.FC = () => {
   const [trail, setTrail] = useState(["warring_states_zenghouyi_bells"]);
   const [tab, setTab] = useState<"关系探索" | "区域图像" | "视听资料库">("关系探索");
   const [audioFilter, setAudioFilter] = useState<"all" | "expert_speech" | "bgm" | "timbre_sample" | "narration" | "reference">("all");
+  const [regionQuery, setRegionQuery] = useState("");
+  const [mediaQuery, setMediaQuery] = useState("");
   const current = catalog.find(item => item.artifact_id === trail[trail.length - 1]) ?? catalog[0];
 
   const load = useCallback(async () => {
@@ -103,11 +105,40 @@ export const V5EvidenceView: React.FC = () => {
   const audioReferences: Array<Record<string, any>> = data?.audio_reference_records || [];
   const videoAssets: Array<Record<string, any>> = data?.video_assets || [];
 
+  const rq = regionQuery.trim().toLowerCase();
+  const visibleRegistries = rq
+    ? registries.filter(reg => {
+        const label = (artifactLabels[reg.artifact_id] || "").toLowerCase();
+        return label.includes(rq) || reg.artifact_id.toLowerCase().includes(rq);
+      })
+    : registries;
+
+  const mq = mediaQuery.trim().toLowerCase();
+  const matchMediaQuery = (item: Record<string, any>) => {
+    if (!mq) return true;
+    const boundIds: string[] = [
+      ...(item.artifact_id ? [item.artifact_id] : []),
+      ...(Array.isArray(item.suitable_artifacts) ? item.suitable_artifacts : []),
+    ];
+    const hay = [
+      item.title || "",
+      item.audio_id || "",
+      item.video_id || "",
+      item.text_zh || "",
+      ...boundIds.map(id => `${id} ${artifactLabels[id] || ""}`),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(mq);
+  };
+
+  const visibleVideos = videoAssets.filter(matchMediaQuery);
   const visiblePlayableAudio =
     audioFilter === "reference"
       ? []
-      : audioAssets.filter(item => audioFilter === "all" || item.role === audioFilter);
-  const visibleReferenceAudio = audioFilter === "all" || audioFilter === "reference" ? audioReferences : [];
+      : audioAssets.filter(item => (audioFilter === "all" || item.role === audioFilter) && matchMediaQuery(item));
+  const visibleReferenceAudio =
+    audioFilter === "all" || audioFilter === "reference" ? audioReferences.filter(matchMediaQuery) : [];
 
   return (
     <div className="space-y-6">
@@ -210,12 +241,21 @@ export const V5EvidenceView: React.FC = () => {
 
       {tab === "区域图像" && (
         <section className="rounded-[14px] border border-[#D2D2D7] bg-white p-5 space-y-4">
-          <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
-            <ImageIcon className="h-4 w-4 text-[#0071E3]" />
-            <span>区域参考图库 · {registries.length} 件文物</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
+              <ImageIcon className="h-4 w-4 text-[#0071E3]" />
+              <span>区域参考图库 · {visibleRegistries.length}/{registries.length} 件文物</span>
+            </div>
+            <input
+              type="search"
+              value={regionQuery}
+              onChange={e => setRegionQuery(e.target.value)}
+              placeholder="按文物名称筛选（如：曾侯乙、银壶、何尊…）"
+              className="w-64 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs focus:border-blue-500 focus:bg-white focus:outline-none"
+            />
           </div>
           <div className="space-y-5">
-            {registries.map(reg => (
+            {visibleRegistries.map(reg => (
               <div key={reg.artifact_id} className="space-y-2.5">
                 <div className="text-[13.5px] font-semibold text-[#1D1D1F]">
                   {artifactLabels[reg.artifact_id] || reg.artifact_id}{" "}
@@ -263,16 +303,29 @@ export const V5EvidenceView: React.FC = () => {
 
       {tab === "视听资料库" && (
         <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#D2D2D7] bg-white px-5 py-3">
+            <span className="text-[13px] font-medium text-[#1D1D1F]">
+              全量视听检索（{visibleVideos.length} 条视频 · {visiblePlayableAudio.length} 条可播音频 · {visibleReferenceAudio.length} 条边界登记）
+            </span>
+            <input
+              type="search"
+              value={mediaQuery}
+              onChange={e => setMediaQuery(e.target.value)}
+              placeholder="按文物/乐器/关键词筛选（如：编钟、何尊、古琴、云冈…）"
+              className="w-72 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs focus:border-blue-500 focus:bg-white focus:outline-none"
+            />
+          </div>
+
           <section className="rounded-[14px] border border-[#D2D2D7] bg-white p-5 space-y-4">
             <div className="flex items-center gap-2 text-[15px] font-semibold text-[#1D1D1F]">
               <Film className="h-4 w-4 text-[#0071E3]" />
-              <span>文物实拍与讲解视频库 · {videoAssets.length} 条本地可播放视频</span>
+              <span>文物实拍与讲解视频库 · {visibleVideos.length} 条本地可播放视频</span>
             </div>
-            {videoAssets.length === 0 ? (
-              <div className="text-[13px] text-[#6E6E73]">暂无本地视频资料</div>
+            {visibleVideos.length === 0 ? (
+              <div className="text-[13px] text-[#6E6E73]">暂无匹配的本地视频资料</div>
             ) : (
               <div className="grid gap-4 md:grid-cols-2">
-                {videoAssets.map(item => (
+                {visibleVideos.map(item => (
                   <div
                     key={item.video_id}
                     className="overflow-hidden rounded-[12px] border border-[#E5E5EA] bg-[#FAFAFC] flex flex-col"
