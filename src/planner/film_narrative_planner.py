@@ -430,6 +430,7 @@ def _build_llm_messages(
     packet: dict[str, Any],
     target_duration_sec: float,
     content_ratio: dict[str, float],
+    user_prompt: str = "",
 ) -> list[dict[str, str]]:
     meta = packet["metadata"]
     vspec = packet["visual_spec"]
@@ -489,13 +490,23 @@ def _build_llm_messages(
         "}"
     )
 
-    user_prompt = (
+    prompt_focus = (user_prompt or "").strip()
+    focus_instruction = (
+        f"\n\n【本次用户特别指定的叙事重点与提示词】：{prompt_focus}\n"
+        "请务必紧扣用户的这一侧重点来选择 4 个镜头的观察顺序、focus_region 与白话解说词，"
+        "让不同提示词产出明显不同的叙事切入点与细节侧重（同时严格以知识库事实为边界，禁止编造史实）。"
+        if prompt_focus
+        else ""
+    )
+
+    user_message = (
         "请基于以下经过核验的博物馆文物知识档案，生成 4 镜约 20 秒的微纪录片叙事分镜 JSON：\n"
         + json.dumps(facts_block, ensure_ascii=False, indent=2)
+        + focus_instruction
     )
     return [
         {"role": "system", "content": system_prompt},
-        {"role": "user", "content": user_prompt},
+        {"role": "user", "content": user_message},
     ]
 
 
@@ -565,6 +576,7 @@ def plan_documentary_film(
     target_duration_sec: float = 20.0,
     content_ratio: dict[str, float] | None = None,
     evidence_mode: str = "region_grounded",
+    user_prompt: str | None = None,
 ) -> dict[str, Any]:
     """Build a complete, evidence-grounded documentary film plan for any KB artifact.
 
@@ -580,6 +592,9 @@ def plan_documentary_film(
         raise ValueError(f"Unsupported evidence_mode: {evidence_mode}")
 
     artifact_id = resolve_artifact_id(artifact_or_query)
+    effective_prompt = (user_prompt or "").strip()
+    if not effective_prompt and artifact_or_query.strip() != artifact_id:
+        effective_prompt = artifact_or_query.strip()
     ratio = dict(content_ratio or DEFAULT_CONTENT_RATIO)
     packet = _collect_evidence_packet(artifact_id)
     source_img = _select_primary_authentic_image(artifact_id)
@@ -591,7 +606,9 @@ def plan_documentary_film(
     raw_llm: dict[str, Any]
     llm_model_name: str | None = None
     if use_llm:
-        messages = _build_llm_messages(packet, target_duration_sec, ratio)
+        messages = _build_llm_messages(
+            packet, target_duration_sec, ratio, user_prompt=effective_prompt
+        )
         resp = call_llm_json(messages, temperature=0.35)
         raw_llm = resp.get("parsed") if isinstance(resp.get("parsed"), dict) else resp
         llm_model_name = resp.get("model")
@@ -716,6 +733,7 @@ def plan_documentary_film(
     return {
         "schema_version": "heritageflow_film_v6.2",
         "artifact_id": artifact_id,
+        "user_prompt": effective_prompt or None,
         "evidence_mode": evidence_mode,
         "name": meta.get("name_zh", artifact_id),
         "dynasty": meta.get("dynasty", ""),

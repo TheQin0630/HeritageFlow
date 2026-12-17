@@ -1440,6 +1440,7 @@ def _list_rendered_films() -> list[dict[str, Any]]:
                         "subtitle_mode": p_data.get("subtitle_mode") or "pil",
                         "subtitle_aligner": sub_meta.get("aligner"),
                         "visual_mode": vmode,
+                        "user_prompt": p_data.get("user_prompt"),
                         "evidence_mode": p_data.get("evidence_mode"),
                         "av_alignment_metrics": p_data.get("av_alignment_metrics"),
                         "video_engine": p_data.get("video_engine"),
@@ -2039,6 +2040,11 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     "--subtitle-mode",
                     subtitle_mode,
                 ]
+                user_prompt = str(body.get("prompt") or "").strip()
+                if not user_prompt and artifact_query != resolved_id:
+                    user_prompt = artifact_query
+                if user_prompt:
+                    cmd.extend(["--prompt", user_prompt])
 
                 shot_clips_rel = str(body.get("shot_clips_dir") or "").strip()
                 visual_mode = str(body.get("visual_mode") or "auto").strip()

@@ -558,6 +558,11 @@ def main(argv=None):
         default=Path("/System/Library/Fonts/Supplemental/Songti.ttc"),
     )
     cli.add_argument(
+        "--prompt",
+        default=None,
+        help="Optional natural-language narrative focus prompt from the user",
+    )
+    cli.add_argument(
         "--evidence-mode",
         choices=["region_grounded", "single_primary"],
         default="region_grounded",
@@ -587,6 +592,7 @@ def main(argv=None):
             planner_mode=a.planner,
             target_duration_sec=a.target_duration,
             evidence_mode=a.evidence_mode,
+            user_prompt=a.prompt,
         )
         plan["plan_source"] = f"dynamic:{a.planner}"
 
