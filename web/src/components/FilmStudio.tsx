@@ -73,15 +73,11 @@ function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,comp
                   {activeFilm.title} · {activeFilm.name}
                 </h4>
                 <span className="rounded-full bg-[#f2f2f7] px-2.5 py-0.5 text-[11px] text-[#3a3a3c]">
-                  {activeFilm.visual_mode === "model" || activeFilm.visual_mode === "model_clips"
-                    ? activeFilm.video_engine === "wan" ? "Wan2.2" : activeFilm.video_engine === "causvid" ? "CausVid" : "全模型生成 (B)"
-                    : activeFilm.visual_mode === "hybrid"
-                      ? "真品+模型混合 (C)"
-                      : "真品图运镜 (A)"}
+                  画面 · {visualLabel(activeFilm)}
                 </span>
                 {activeFilm.planner_provider && (
                   <span className="rounded-full bg-[#f2f2f7] px-2.5 py-0.5 text-[11px] text-[#3a3a3c]">
-                    {activeFilm.planner_provider}
+                    规划 · {activeFilm.planner_provider}
                   </span>
                 )}
               </div>
@@ -126,12 +122,21 @@ function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,comp
 const field = "min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800";
 const secondary = field + " hover:bg-slate-50";
 
+function visualLabel(f: RenderedFilmItem) {
+  if (f.visual_mode === "photo" || f.visual_mode === "authentic_photo") return "真品图运镜";
+  const names = new Set(f.shots.flatMap(s => s.inputs?.model ? [s.inputs.model] : []));
+  const fallback = f.video_engine === "wan" ? "Wan2.2 TI2V-5B"
+    : f.video_engine === "causvid" ? "CausVid 1.3B" : f.video_engine || "模型未记录";
+  const models = names.size ? [...names].join(" + ") : fallback;
+  return f.visual_mode === "hybrid" ? models + " + 真品图运镜" : models;
+}
+
 function filmLabel(f: RenderedFilmItem) {
   const abc = f.film_id.match(/_abc_([ABC])_.*_film_(\d{8})$/);
-  if (abc) return abc[1]+" 组 · "+f.name+" · "+({A:"真品运镜",B:"模型视频",C:"混合镜头"}[abc[1]])+" · "+abc[2];
+  if (abc) return abc[1]+" 组 · "+f.name+" · "+visualLabel(f)+" · "+abc[2];
   const date = f.film_id.match(/_film_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)/);
   const time = date ? `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}:${date[6]}` : f.film_id;
-  return [f.name, time, f.duration && f.duration.toFixed(1)+" 秒"].filter(Boolean).join(" · ");
+  return [f.name, visualLabel(f), time, f.duration && f.duration.toFixed(1)+" 秒"].filter(Boolean).join(" · ");
 }
 
 function useCatalog() {

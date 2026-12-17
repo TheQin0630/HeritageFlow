@@ -1302,6 +1302,15 @@ def _film_shot_inputs(shot: dict, plan: dict) -> dict:
     try:
         clip_id = int(path.stem.removeprefix("shot_"))
         base = path.parent
+        if base.name.endswith("_shots") and (base.parent / "v5_comparison_report.json").is_file():
+            report = json.loads((base.parent / "v5_comparison_report.json").read_text())
+            run = report["runs"][base.name.removesuffix("_shots")]
+            shot = next(j for j in run["shots"] if int(j["shot_id"]) == clip_id)
+            ref = shot.get("reference_image")
+            info.update(model=report.get("base_model"),
+                        reference_url=image_url(ROOT / ref, EVIDENCE_ASSETS_DIR, "/media/evidence/") if ref else None,
+                        params={"seed": report["seed"], "fps": report["fps"], "frames": shot["frames_kept"]})
+            return info
         if base.name == "clips" and (base.parent / "manifest.json").is_file():
             base = base.parent
             config = json.loads((base / "manifest.json").read_text())
@@ -1336,7 +1345,7 @@ def _list_rendered_films() -> list[dict[str, Any]]:
     candidates = [
         p.parent
         for p in VIDEOS_DIR.glob("*_film_*/README.md")
-        if (p.parent / "film.mp4").is_file()
+        if (p.parent / "film.mp4").is_file() and not (p.parent / ".archived").exists()
     ]
     candidates.sort(key=lambda d: d.stat().st_mtime, reverse=True)
     for folder in candidates:
