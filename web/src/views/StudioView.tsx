@@ -19,7 +19,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import { EwerFilm } from "../components/EwerFilm";
+
 import { api } from "../api";
 import { Badge, EmptyState, Panel, PanelHeader, TaskLogCard } from "../components/UiPrimitives";
 import type { ArtifactSummary, BackgroundTask, OverviewData, PlanResponse } from "../types";
@@ -207,8 +207,8 @@ export function StudioView({
       {/* Query & Auto-Wrapping Composer Panel */}
       <Panel>
         <PanelHeader
-          title="知识增强叙事规划与生成工作台"
-          subtitle="直连 src/kb/retriever.py + src/planner/planner.py + run_demo.py，实时执行混合检索、OOK 门控拒识与 CausVid 正向路由编译"
+          title="检索与分镜调试"
+          subtitle="检查知识检索、库外识别与 CausVid 分镜提示词。此处的调试参数独立于短片生成。"
           action={
             <Badge tone={overview?.llm_ready ? "green" : "amber"}>
               {overview?.llm_ready ? `LLM 已就绪 (${overview.llm_model})` : "未检测 LLM Key（支持离线规划）"}
@@ -328,27 +328,6 @@ export function StudioView({
           )}
         </div>
       </Panel>
-
-      {!result && !loading && <EwerFilm onTaskSubmitted={onTaskSubmitted} />}
-
-      {/* Initial empty state */}
-      {!result && !loading && (
-        <EmptyState
-          icon={<Film className="h-6 w-6" />}
-          title="输入文物查询，启动知识增强多镜头叙事编译"
-          description="系统将实时调用 src/kb/retriever.py 执行混合检索与库外拒识门控，再经由 src/planner/planner.py 编译为纯正向 CausVid 分镜协议与 KV-Cache 路由策略。"
-          action={
-            <button
-              type="button"
-              onClick={() => setComposerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#D2D2D7] bg-white px-4 py-2 text-[13px] font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7] active:scale-[0.98]"
-            >
-              <Maximize2 className="h-3.5 w-3.5 text-[#0071E3]" />
-              打开二级编写器，从 60 件馆藏中点选测试
-            </button>
-          }
-        />
-      )}
 
       {/* Out-of-KB Rejection Gate Panel */}
       {result && !result.matched && (

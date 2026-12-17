@@ -1,0 +1,266 @@
+import { useEffect, useState } from "react";
+import { History, Play, RefreshCw } from "lucide-react";
+import { api } from "../api";
+import type { BackgroundTask, RenderedFilmItem, FilmCatalogResponse } from "../types";
+import { Panel } from "./UiPrimitives";
+
+function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,compact?:boolean}) {
+  return (
+          <div className={compact ? "space-y-4" : "grid gap-5 lg:grid-cols-12"}>
+            <div className="space-y-2 lg:col-span-6">
+              <video
+                key={activeFilm.url}
+                className="aspect-video w-full rounded-xl bg-black"
+                controls
+                preload="metadata"
+                aria-label={`${activeFilm.name}有声短片`}
+                src={activeFilm.url}
+              />
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[#54545b]">
+                <a href={activeFilm.url} download className="font-medium text-[#1d1d1f] underline">
+                  下载 1080P 成片
+                </a>
+                {activeFilm.srt_url && (
+                  <a href={activeFilm.srt_url} download className="underline">
+                    下载 SRT 字幕
+                  </a>
+                )}
+                {activeFilm.sheet_url && (
+                  <a href={activeFilm.sheet_url} target="_blank" rel="noreferrer" className="underline">
+                    查看逐秒抽帧表
+                  </a>
+                )}
+                {activeFilm.audit && (
+                  <span className="ml-auto text-[#6e6e73]">
+                    核验：{activeFilm.audit.count}帧 · 黑帧 {activeFilm.audit.black_count} · 重复帧{" "}
+                    {activeFilm.audit.duplicate_count}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-3 lg:col-span-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <h4 className="text-sm font-semibold text-[#1d1d1f]">
+                  {activeFilm.title} · {activeFilm.name}
+                </h4>
+                <span className="rounded-full bg-[#f2f2f7] px-2.5 py-0.5 text-[11px] text-[#3a3a3c]">
+                  {activeFilm.visual_mode === "model" || activeFilm.visual_mode === "model_clips"
+                    ? "全模型生成 (B)"
+                    : activeFilm.visual_mode === "hybrid"
+                      ? "真品+模型混合 (C)"
+                      : "真品图运镜 (A)"}
+                </span>
+                {activeFilm.planner_provider && (
+                  <span className="rounded-full bg-[#f2f2f7] px-2.5 py-0.5 text-[11px] text-[#3a3a3c]">
+                    {activeFilm.planner_provider}
+                  </span>
+                )}
+              </div>
+
+              <p className="text-xs text-[#6e6e73]">
+                配音：{activeFilm.voice || "未知"}
+                {typeof activeFilm.duration === "number"
+                  ? ` · ${activeFilm.duration.toFixed(2)}s`
+                  : ""}
+                {activeFilm.subtitle_mode ? ` · 字幕 ${activeFilm.subtitle_mode.toUpperCase()}` : ""}
+                {activeFilm.subtitle_aligner ? ` (${activeFilm.subtitle_aligner})` : ""}
+              </p>
+
+              {/* 4-Shot Timeline Cards */}
+              {activeFilm.shots.length > 0 && (
+                <div className="space-y-1.5">
+                  {activeFilm.shots.map((shot) => (
+                    <div
+                      key={shot.shot_id}
+                      className="rounded-lg border border-[#ececf0] bg-[#fcfcfd] px-3 py-2 text-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[#6e6e73]">
+                        <span className="font-medium text-[#1d1d1f]">
+                          Shot {shot.shot_id} · {shot.label}
+                        </span>
+                        <span>
+                          {shot.region_id ? `${shot.region_id} · ` : ""}
+                          {shot.duration_sec ? `${shot.duration_sec}s` : ""}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-[#3a3a3c]">{shot.line}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+  );
+}
+
+const field = "min-w-0 max-w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800";
+const secondary = field + " hover:bg-slate-50";
+
+function filmLabel(f: RenderedFilmItem) {
+  const date = f.film_id.match(/_film_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)/);
+  const time = date ? `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}:${date[6]}` : f.film_id;
+  return [f.name, time, f.duration && f.duration.toFixed(1)+" 秒"].filter(Boolean).join(" · ");
+}
+
+function useCatalog() {
+  const [data,setData] = useState<FilmCatalogResponse>();
+  const [error,setError] = useState("");
+  const [version,setVersion] = useState(0);
+  useEffect(()=>{
+    let active=true;
+    api.listFilms().then(result=>{
+      if(active) { setData(result); setError(""); }
+    }).catch(err=>{ if(active) setError(String(err)); });
+    return ()=>{active=false};
+  },[version]);
+  return {data,error,refresh:()=>setVersion(v=>v+1)};
+}
+
+export function FilmLibrary({history=false}:{history?:boolean}) {
+  const {data,error,refresh}=useCatalog();
+  const [left,setLeft]=useState("");
+  const [right,setRight]=useState("");
+  const [compare,setCompare]=useState(false);
+  const films=data?.films ?? [];
+  const first=films.find(f=>f.film_id===left) ?? films[0];
+  const others=films.filter(f=>f!==first);
+  const second=others.find(f=>f.film_id===right) ?? others[0];
+  const dual=compare && !!second;
+  return <Panel className="space-y-5 p-5">
+    <div className="flex flex-wrap items-center gap-3">
+      <h2 className="mr-auto text-lg font-semibold">{history?"成片历史":"成片库"} {data && <span className="text-sm text-slate-500"> / {films.length} 部</span>}</h2>
+      {!history && second && <button className={secondary} aria-pressed={dual} onClick={()=>setCompare(!dual)}>{dual?"返回单片":"并排对比"}</button>}
+      <button aria-label="刷新成片库" className={secondary} onClick={refresh}><RefreshCw size={16}/></button>
+    </div>
+    {error && <p role="alert">{error}</p>}
+    {!first && !error && <p>{data?"暂时没有已完成的短片。":"正在读取成片…"}</p>}
+    <div className={dual?"grid gap-6 lg:grid-cols-2":""}>
+      {(dual?[first,second]:[first]).map((film,i)=>film && <section key={i} className="min-w-0 space-y-4">
+        <select aria-label={i?"对比成片":"选择历史成片"} className={field+" w-full"} value={film.film_id}
+          onChange={e=>(i?setRight:setLeft)(e.target.value)}>
+          {(i?others:films).map(f=><option key={f.film_id} value={f.film_id}>{filmLabel(f)}</option>)}
+        </select>
+        <FilmPlayer activeFilm={film} compact={dual}/>
+      </section>)}
+    </div>
+  </Panel>
+}
+
+export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(task:BackgroundTask)=>void}) {
+  const {data,error,refresh}=useCatalog();
+  const [query,setQuery]=useState("");
+  const [planner,setPlanner]=useState<"auto"|"llm"|"offline"|"static">("auto");
+  const [mode,setMode]=useState<"photo"|"model"|"hybrid">("photo");
+  const [dir,setDir]=useState("");
+  const [duration,setDuration]=useState(20);
+  const [history,setHistory]=useState(false);
+  const [sending,setSending]=useState(false);
+  const [message,setMessage]=useState("");
+  const [current,setCurrent]=useState(task);
+  const [retry,setRetry]=useState(0);
+  useEffect(()=>{
+    if(!task) return;
+    let active=true;
+    let timer:number|undefined;
+    async function poll(id:string) {
+      try {
+        const result=await api.getTask(id);
+        if(!active) return;
+        setMessage("");
+        setCurrent(result);
+        if(["queued","running"].includes(result.status)) timer=window.setTimeout(()=>poll(id),2000);
+        if(result.status==="succeeded") refresh();
+      } catch {
+        if(active) {
+          setMessage("暂时无法读取任务状态，正在重试。");
+          timer=window.setTimeout(()=>poll(id),5000);
+        }
+      }
+    }
+    setCurrent(task);
+    void poll(task.task_id);
+    return ()=>{active=false; window.clearTimeout(timer)};
+  },[task,retry]);
+
+  const busy=sending || current?.status==="running" || current?.status==="queued";
+  // run_film prints its unique output directory. Never substitute the newest catalog entry.
+  const output=current?.logs?.map(line=>line.trim().split("/").pop()).find(id=>id && /_film_\d{8}_\d{6}_\d+$/.test(id));
+  const film=data?.films.find(f=>f.film_id===output);
+  const fixed=planner==="static";
+  async function generate() {
+    setSending(true);
+    setMessage("");
+    try {
+      const created=await api.generateFilm({
+        artifact:fixed?"tang_gilt_silver_ewer":query.trim(), planner,
+        visual_mode:mode, shot_clips_dir:mode==="photo"?undefined:dir,
+        target_duration:duration,tts_engine:"auto",subtitle_mode:"ass"
+      });
+      setCurrent(created);
+      onSubmit(created);
+      setHistory(false);
+    } catch(err) { setMessage(String(err)); }
+    finally { setSending(false); }
+  }
+
+  return <div className="space-y-4">
+    <Panel className="space-y-5 p-5 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold tracking-tight">制作文物短片</h2>
+        <button className={secondary+" flex items-center gap-2"} aria-expanded={history} onClick={()=>setHistory(!history)}>
+          <History size={16}/>{history?"收起历史":"成片历史"}
+        </button>
+      </div>
+      <textarea aria-label="文物与讲解需求" rows={3} className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 p-4 text-base leading-7 focus:bg-white focus:outline-blue-500"
+        placeholder="输入文物名称和想讲的细节，例如：介绍唐代银壶，重点展示舞马口中的酒杯。"
+        value={fixed?"鎏金舞马衔杯纹银壶 · 固定四镜脚本":query} disabled={fixed}
+        onChange={e=>setQuery(e.target.value)}/>
+      <div className="flex flex-wrap items-center gap-2 text-sm text-slate-500">示例
+        {data?.featured_artifacts.map(a=><button key={a.artifact_id} className="rounded-full bg-blue-50 px-3 py-1.5 text-xs text-blue-800 hover:bg-blue-100"
+          onClick={()=>{setQuery(a.sample_query);if(fixed)setPlanner("auto");setDir("");}}>{a.name_zh}</button>)}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="grid min-w-0 gap-2 text-xs text-slate-500">分镜规划
+          <select className={field} value={planner} onChange={e=>setPlanner(e.target.value as typeof planner)}>
+            <option value="auto">自动 · 优先 DeepSeek</option><option value="llm">仅 DeepSeek</option>
+            <option value="offline">离线规则</option><option value="static">银壶固定基准</option>
+          </select>
+        </label>
+        <label className="grid min-w-0 gap-2 text-xs text-slate-500">画面来源
+          <select className={field} value={mode} onChange={e=>{setMode(e.target.value as typeof mode);setDir("");}}>
+            <option value="photo">真品图运镜</option><option value="model">导入模型视频</option><option value="hybrid">真品图与模型混合</option>
+          </select>
+        </label>
+        <label className="grid min-w-0 gap-2 text-xs text-slate-500">目标时长
+          <select className={field} disabled={fixed} value={duration} onChange={e=>setDuration(Number(e.target.value))}>
+            {[15,20,25,30,35].map(n=><option key={n} value={n}>{fixed?"随固定脚本":n+" 秒"}</option>)}
+          </select>
+        </label>
+      </div>
+      {mode!=="photo" && <div className="space-y-2 text-xs text-slate-500">
+        <select aria-label="镜头目录" className={field+" w-full"} value={dir} onChange={e=>setDir(e.target.value)}>
+          <option value="">选择已生成的镜头目录</option>
+          {data?.shot_clip_dirs.map(d=><option key={d.rel_path} disabled={mode==="model" && d.clip_count<4} value={d.rel_path}>{d.rel_path} · {d.clip_count} 镜</option>)}
+        </select>
+        <p>请核对文物和镜头顺序。{mode==="model"?"需要四段完整视频。":"缺少的镜头将使用真品图。"} 这里不会启动视频模型。</p>
+        <button className="text-blue-700" onClick={refresh}>刷新目录</button>
+      </div>}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
+        <p className="text-sm text-slate-500">中文旁白 · 同步字幕 · 配乐 · 1080p</p>
+        <button className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+          disabled={busy || (!fixed&&!query.trim()) || (mode!=="photo"&&!dir)} onClick={generate}>
+          <Play size={15} fill="currentColor"/>{busy?"任务处理中…":"生成有声短片"}
+        </button>
+      </div>
+      {(error||message) && <p role="alert" className="text-sm text-red-700">{error||message} {error && <button onClick={refresh}>重新加载</button>}</p>}
+    </Panel>
+    {current && !sending && <Panel className="space-y-4 p-5">
+      <h3 className="font-semibold" aria-live="polite">本次生成 · {current.status==="succeeded"?"已完成":current.status==="queued"?"排队中":current.status==="running"?"正在合成":"未完成"}</h3>
+      {current.status==="succeeded" ? film ? <FilmPlayer activeFilm={film}/> :
+        <p className="text-sm">正在核对本次结果。若未显示，请打开成片历史或 <button className="text-blue-600" onClick={()=>setRetry(n=>n+1)}>重新匹配</button>。</p>
+        : <p className="text-sm text-slate-600">{busy?"完成后将在这里显示视频。":"请在任务队列查看日志。"}</p>}
+    </Panel>}
+    {history && <FilmLibrary history/>}
+  </div>
+}

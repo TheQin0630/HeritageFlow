@@ -1,3 +1,4 @@
+import { FilmStudio, FilmLibrary } from "./components/FilmStudio";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BarChart3, Database, Film, RefreshCw, Network, Sparkles } from "lucide-react";
 import { api } from "./api";
@@ -58,8 +59,8 @@ const NAV_ITEMS: Array<{
 }> = [
   {
     key: "studio",
-    label: "叙事规划工作台",
-    subtitle: "LLM 规划 · 检索 · 调度",
+    label: "视频创作工作台",
+    subtitle: "有声短片 · 分镜调试",
     icon: Sparkles,
   },
   {
@@ -77,7 +78,7 @@ const NAV_ITEMS: Array<{
   {
     key: "eval",
     label: "评测与视频对比",
-    subtitle: "四路消融 · 指标审计",
+    subtitle: "成片库 · 对比 · 消融实验",
     icon: BarChart3,
   },
 ];
@@ -93,6 +94,9 @@ const EMPTY_TASK_SUMMARY: TaskQueueSummary = {
 };
 
 export default function App() {
+  const [debug, setDebug] = useState(false);
+  const [metrics, setMetrics] = useState(false);
+  const [filmTask, setFilmTask] = useState<BackgroundTask | null>(null);
   const [activeNav, setActiveNav] = useState<NavKey>("studio");
   const [overview, setOverview] = useState<OverviewData | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
@@ -333,11 +337,18 @@ export default function App() {
           <div key={activeNav} className="animate-view-enter">
             <ViewErrorBoundary resetKey={activeNav}>
               {activeNav === "studio" && (
-                <StudioView
+                <div className="space-y-4">
+                <SwitchBar labels={["生成短片","分镜调试"]} second={debug} change={setDebug} />
+                {debug ? <StudioView
                   overview={overview}
                   onNavigateIngest={handleNavigateIngest}
                   onTaskSubmitted={handleTaskSubmitted}
-                />
+                /> : <FilmStudio task={filmTask} onSubmit={task => {
+                  setFilmTask(task);
+                  setSelectedTaskId(task.task_id);
+                  fetchTasks();
+                }} />}
+                </div>
               )}
               {activeNav === "v5" && <V5EvidenceView />}
               {activeNav === "kb" && (
@@ -349,11 +360,22 @@ export default function App() {
                   onTaskSubmitted={handleTaskSubmitted}
                 />
               )}
-              {activeNav === "eval" && <EvaluationView />}
+              {activeNav === "eval" && <div className="space-y-4">
+                <SwitchBar labels={["成片与对比","消融实验与指标"]} second={metrics} change={setMetrics} />
+                {metrics ? <EvaluationView /> : <FilmLibrary />}
+              </div>}
             </ViewErrorBoundary>
           </div>
         </main>
       </div>
     </div>
   );
+}
+
+function SwitchBar({labels,second,change}: {labels:string[],second:boolean,change:(v:boolean)=>void}) {
+  return <div className="inline-flex rounded-xl bg-[#e7e9ee] p-1">
+    {labels.map((label,i) => <button key={label} aria-pressed={second===!!i}
+      className="rounded-lg px-4 py-2 text-sm text-slate-600 aria-pressed:bg-white aria-pressed:text-slate-950 aria-pressed:shadow-sm"
+      onClick={()=>change(!!i)}>{label}</button>)}
+  </div>
 }
