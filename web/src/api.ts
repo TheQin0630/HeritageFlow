@@ -142,6 +142,20 @@ export const api = {
     }>("/api/films/ewer"),
   renderEwerFilm: () => requestJson<BackgroundTask>("/api/films/ewer", { method: "POST", body: "{}" }),
 
+  listFilms: () => requestJson<import("./types").FilmCatalogResponse>("/api/films"),
+  generateFilm: (payload: {
+    artifact: string;
+    planner?: "auto" | "llm" | "offline" | "static";
+    tts_engine?: "auto" | "gemini" | "say";
+    subtitle_mode?: "ass" | "pil";
+    target_duration?: number;
+    shot_clips_dir?: string;
+  }) =>
+    requestJson<BackgroundTask>("/api/films/generate", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
   startRunDemo: (payload: {
     query: string;
     mode: "remote" | "local";

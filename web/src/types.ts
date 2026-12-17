@@ -458,3 +458,58 @@ export interface VideoExperiment {
     }>;
   }>;
 }
+
+export interface RenderedFilmShot {
+  shot_id: number;
+  label: string;
+  role: string;
+  line: string;
+  duration_sec?: number | null;
+  visual_source?: string | null;
+  region_id?: string | null;
+}
+
+export interface RenderedFilmItem {
+  film_id: string;
+  artifact_id: string | null;
+  name: string;
+  title: string;
+  url: string;
+  sheet_url: string | null;
+  srt_url: string | null;
+  ass_url: string | null;
+  readme_url: string | null;
+  voice: string | null;
+  duration: number | null;
+  fps: number;
+  planner_provider: string | null;
+  subtitle_mode: string | null;
+  subtitle_aligner: string | null;
+  visual_mode: "model_clips" | "authentic_photo";
+  music_credit: string | null;
+  shots: RenderedFilmShot[];
+  audit: {
+    count?: number;
+    black_count: number;
+    duplicate_count: number;
+  } | null;
+}
+
+export interface FeaturedFilmArtifact {
+  artifact_id: string;
+  name_zh: string;
+  tag: string;
+  sample_query: string;
+}
+
+export interface ShotClipDirOption {
+  rel_path: string;
+  label: string;
+  clip_count: number;
+}
+
+export interface FilmCatalogResponse {
+  films: RenderedFilmItem[];
+  featured_artifacts: FeaturedFilmArtifact[];
+  shot_clip_dirs: ShotClipDirOption[];
+}

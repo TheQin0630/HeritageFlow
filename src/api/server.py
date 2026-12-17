@@ -1243,6 +1243,148 @@ def _build_v5_overview() -> dict[str, Any]:
 STATE = WorkbenchState()
 
 
+FEATURED_FILM_ARTIFACTS: list[dict[str, Any]] = [
+    {
+        "artifact_id": "tang_gilt_silver_ewer",
+        "name_zh": "鎏金舞马衔杯纹银壶",
+        "tag": "基准成片",
+        "sample_query": "为唐代鎏金舞马衔杯纹银壶生成一段20秒的文物介绍视频，突出提梁银链、舞马纹饰和衔杯细节",
+    },
+    {
+        "artifact_id": "qin_kneeling_archer",
+        "name_zh": "秦始皇陵跪射武士俑",
+        "tag": "阶段一验证",
+        "sample_query": "为秦始皇兵马俑跪射俑生成一段20秒的文物介绍视频，突出铠甲细节和鞋底纹理",
+    },
+    {
+        "artifact_id": "tang_sancai_camel_musicians",
+        "name_zh": "唐三彩载乐骆驼俑",
+        "tag": "阶段一验证",
+        "sample_query": "为唐三彩骆驼载乐俑生成一段20秒的文物介绍视频，突出双峰骆驼、彩毯平台与乐伎歌舞细节",
+    },
+    {
+        "artifact_id": "five_dynasties_han_xizai_night_banquet",
+        "name_zh": "五代顾闳中《韩熙载夜宴图》",
+        "tag": "阶段一验证",
+        "sample_query": "为五代南唐韩熙载夜宴图生成一段20秒的文物介绍视频，依次展现听乐、观舞、清吹与散宴长卷意境",
+    },
+]
+
+
+def _resolve_film_python() -> str:
+    venv_py = ROOT / ".venv-film" / "bin" / "python"
+    if venv_py.is_file():
+        return str(venv_py)
+    return sys.executable
+
+
+def _list_rendered_films() -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    if not VIDEOS_DIR.is_dir():
+        return items
+    candidates = [
+        p.parent
+        for p in VIDEOS_DIR.glob("*_film_*/README.md")
+        if (p.parent / "film.mp4").is_file()
+    ]
+    candidates.sort(key=lambda d: d.stat().st_mtime, reverse=True)
+    for folder in candidates:
+        fid = folder.name
+        plan_file = folder / "film_plan.json"
+        frames_file = folder / "frames.json"
+        entry: dict[str, Any] = {
+            "film_id": fid,
+            "artifact_id": None,
+            "name": fid,
+            "title": fid,
+            "url": f"/media/videos/{fid}/film.mp4",
+            "sheet_url": f"/media/videos/{fid}/film_sheet.jpg" if (folder / "film_sheet.jpg").is_file() else None,
+            "srt_url": f"/media/videos/{fid}/subtitles.srt" if (folder / "subtitles.srt").is_file() else None,
+            "ass_url": f"/media/videos/{fid}/subtitles.ass" if (folder / "subtitles.ass").is_file() else None,
+            "readme_url": f"/media/videos/{fid}/README.md",
+            "voice": None,
+            "duration": None,
+            "fps": 24,
+            "planner_provider": None,
+            "subtitle_mode": None,
+            "subtitle_aligner": None,
+            "visual_mode": "authentic_photo",
+            "music_credit": None,
+            "shots": [],
+            "audit": None,
+        }
+        if plan_file.is_file():
+            try:
+                p_data = json.loads(plan_file.read_text(encoding="utf-8"))
+                shots_raw = p_data.get("shots") or []
+                has_model_clip = any(
+                    str(s.get("visual_source") or "").lower().endswith(".mp4")
+                    for s in shots_raw
+                )
+                sub_meta = p_data.get("subtitles") or {}
+                entry.update(
+                    {
+                        "artifact_id": p_data.get("artifact_id"),
+                        "name": p_data.get("name") or fid,
+                        "title": p_data.get("title") or p_data.get("name") or fid,
+                        "voice": p_data.get("voice"),
+                        "duration": p_data.get("duration"),
+                        "fps": p_data.get("fps") or 24,
+                        "planner_provider": p_data.get("planner_provider")
+                        or p_data.get("planner_used")
+                        or ("static_config" if fid.startswith("ewer_film_") else None),
+                        "subtitle_mode": p_data.get("subtitle_mode") or "pil",
+                        "subtitle_aligner": sub_meta.get("aligner"),
+                        "visual_mode": "model_clips" if has_model_clip else "authentic_photo",
+                        "music_credit": p_data.get("music_credit"),
+                        "shots": [
+                            {
+                                "shot_id": idx,
+                                "label": s.get("label") or f"镜头 {idx}",
+                                "role": s.get("role") or "",
+                                "line": s.get("line") or "",
+                                "duration_sec": round(
+                                    float(s.get("frames", 0)) / float(p_data.get("fps") or 24), 2
+                                )
+                                if s.get("frames")
+                                else s.get("seconds"),
+                                "visual_source": s.get("visual_source"),
+                                "region_id": s.get("region_id")
+                                or (s.get("semantic") or {}).get("target_region_id"),
+                            }
+                            for idx, s in enumerate(shots_raw, 1)
+                        ],
+                    }
+                )
+            except Exception:
+                pass
+        if frames_file.is_file():
+            try:
+                f_data = json.loads(frames_file.read_text(encoding="utf-8"))
+                summary = f_data.get("summary") or {}
+                entry["audit"] = {
+                    "count": summary.get("count"),
+                    "black_count": len(summary.get("black") or []),
+                    "duplicate_count": len(summary.get("duplicate") or []),
+                }
+            except Exception:
+                pass
+        items.append(entry)
+    return items
+
+
+def _discover_shot_clip_dirs() -> list[dict[str, Any]]:
+    dirs: list[dict[str, Any]] = []
+    if not VIDEOS_DIR.is_dir():
+        return dirs
+    for first_clip in sorted(VIDEOS_DIR.rglob("shot_01.mp4")):
+        parent = first_clip.parent
+        rel = str(parent.relative_to(ROOT))
+        count = len(list(parent.glob("shot_*.mp4")))
+        dirs.append({"rel_path": rel, "label": parent.name, "clip_count": count})
+    return dirs
+
+
 class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -1347,6 +1489,16 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
         qs = urllib.parse.parse_qs(parsed.query)
 
         try:
+            if path == "/api/films":
+                self._send_json(
+                    {
+                        "films": _list_rendered_films(),
+                        "featured_artifacts": FEATURED_FILM_ARTIFACTS,
+                        "shot_clip_dirs": _discover_shot_clip_dirs(),
+                    }
+                )
+                return
+
             if path == "/api/films/ewer":
                 completed = sorted(
                     p.parent.name for p in VIDEOS_DIR.glob("ewer_film_*/README.md")
@@ -1734,7 +1886,70 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
             if path == "/api/films/ewer":
                 task = STATE.tasks.enqueue_subprocess(
                     kind="film", title="舞马衔杯 · 有声短片",
-                    cmd=[sys.executable, str(ROOT / "run_demo.py"), "--film", "ewer"],
+                    cmd=[_resolve_film_python(), "-m", "src.engine.run_film", "--planner", "static"],
+                )
+                self._send_json(task, status=202)
+                return
+
+            if path == "/api/films/generate":
+                artifact_query = str(
+                    body.get("artifact") or body.get("query") or "tang_gilt_silver_ewer"
+                ).strip()
+                if not artifact_query:
+                    self._send_json({"error": "artifact 或 query 不能为空"}, status=400)
+                    return
+                planner = str(body.get("planner") or "auto").strip()
+                if planner not in {"auto", "llm", "offline", "static"}:
+                    self._send_json({"error": f"不支持的 planner 模式：{planner}"}, status=400)
+                    return
+                tts_engine = str(body.get("tts_engine") or "auto").strip()
+                if tts_engine not in {"auto", "gemini", "say"}:
+                    self._send_json({"error": f"不支持的 tts_engine：{tts_engine}"}, status=400)
+                    return
+                subtitle_mode = str(body.get("subtitle_mode") or "ass").strip()
+                if subtitle_mode not in {"ass", "pil"}:
+                    self._send_json({"error": f"不支持的 subtitle_mode：{subtitle_mode}"}, status=400)
+                    return
+                try:
+                    target_duration = float(body.get("target_duration") or 20.0)
+                except Exception:
+                    target_duration = 20.0
+                target_duration = max(12.0, min(35.0, target_duration))
+
+                cmd = [
+                    _resolve_film_python(),
+                    "-m",
+                    "src.engine.run_film",
+                    "--artifact",
+                    artifact_query,
+                    "--planner",
+                    planner,
+                    "--target-duration",
+                    f"{target_duration:.1f}",
+                    "--tts-engine",
+                    tts_engine,
+                    "--subtitle-mode",
+                    subtitle_mode,
+                ]
+
+                shot_clips_rel = str(body.get("shot_clips_dir") or "").strip()
+                if shot_clips_rel:
+                    outputs_root = (ROOT / "outputs").resolve()
+                    clip_dir = (ROOT / shot_clips_rel).resolve()
+                    if not (clip_dir == outputs_root or outputs_root in clip_dir.parents) or not clip_dir.is_dir():
+                        self._send_json(
+                            {"error": "shot_clips_dir 必须位于 outputs/ 下的有效目录"},
+                            status=400,
+                        )
+                        return
+                    cmd.extend(["--shot-clips", str(clip_dir)])
+
+                short_label = artifact_query if len(artifact_query) <= 18 else artifact_query[:18] + "…"
+                mode_tag = "模型素材合成" if shot_clips_rel else "有声微纪录片"
+                task = STATE.tasks.enqueue_subprocess(
+                    kind="film",
+                    title=f"{mode_tag} · {short_label}",
+                    cmd=cmd,
                 )
                 self._send_json(task, status=202)
                 return
