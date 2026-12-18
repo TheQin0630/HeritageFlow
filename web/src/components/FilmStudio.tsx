@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { History, Play, RefreshCw } from "lucide-react";
 import { api } from "../api";
 import type { BackgroundTask, RenderedFilmItem, FilmCatalogResponse } from "../types";
@@ -80,7 +80,25 @@ function FilmPlayer({activeFilm,compact=false}:{activeFilm:RenderedFilmItem,comp
                     规划 · {activeFilm.planner_provider}
                   </span>
                 )}
+                {activeFilm.evidence_mode && (
+                  <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] text-blue-800">
+                    {activeFilm.evidence_mode === "region_grounded" ? "知识门控 · 多视角证据" : "消融基线 · 单主图"}
+                  </span>
+                )}
+                {typeof activeFilm.av_alignment_metrics?.evidence_coverage_ratio === "number" && (
+                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] text-emerald-800">
+                    证据覆盖 {(activeFilm.av_alignment_metrics.evidence_coverage_ratio * 100).toFixed(1)}% · 错视角{" "}
+                    {activeFilm.av_alignment_metrics.wrong_view_or_object_count ?? 0}
+                  </span>
+                )}
               </div>
+
+              {activeFilm.user_prompt && (
+                <p className="rounded-lg bg-slate-50 px-3 py-1.5 text-xs text-slate-600">
+                  <span className="font-medium text-slate-800">提示词：</span>
+                  {activeFilm.user_prompt}
+                </p>
+              )}
 
               <p className="text-xs text-[#6e6e73]">
                 配音：{activeFilm.voice || "未知"}
@@ -126,13 +144,17 @@ function visualLabel(f: RenderedFilmItem) {
   if (f.visual_mode === "photo" || f.visual_mode === "authentic_photo") return "真品图运镜";
   const names = new Set(f.shots.flatMap(s => s.inputs?.model ? [s.inputs.model] : []));
   const fallback = f.video_engine === "wan" ? "Wan2.2 TI2V-5B"
-    : f.video_engine === "causvid" ? "CausVid 1.3B" : f.video_engine || "模型未记录";
+    : f.video_engine === "vace" ? "Wan2.1-VACE-1.3B (R2V)"
+    : f.video_engine === "causvid" ? "CausVid 1.3B"
+    : f.video_engine === "gemini" ? "Google Gemini Omni 1.2 Flash"
+    : f.video_engine === "seedance" ? "Seedance"
+    : f.video_engine || "模型未记录";
   const models = names.size ? [...names].join(" + ") : fallback;
   return f.visual_mode === "hybrid" ? models + " + 真品图运镜" : models;
 }
 
 function filmLabel(f: RenderedFilmItem) {
-  const abc = f.film_id.match(/_abc_([ABC])_.*_film_(\d{8})$/);
+  const abc = f.film_id.match(/_abc_([A-E])_.*_film_(\d{8})$/);
   if (abc) return abc[1]+" 组 · "+f.name+" · "+visualLabel(f)+" · "+abc[2];
   const date = f.film_id.match(/_film_(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)/);
   const time = date ? `${date[1]}-${date[2]}-${date[3]} ${date[4]}:${date[5]}:${date[6]}` : f.film_id;
@@ -202,15 +224,21 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
   const {data,error,refresh}=useCatalog();
   const [query,setQuery]=useState("");
   const [planner,setPlanner]=useState<"auto"|"llm"|"offline"|"static">("auto");
-  const [mode,setMode]=useState<"photo"|"model"|"hybrid"|"wan"|"causvid">("photo");
+  const [mode,setMode]=useState<"photo"|"model"|"hybrid"|"wan"|"vace"|"causvid"|"seedance"|"gemini">("photo");
   const importing = mode==="model" || mode==="hybrid";
-  const engine = mode==="wan" || mode==="causvid" ? mode : undefined;
+  const engine = mode==="wan" || mode==="vace" || mode==="causvid" || mode==="seedance" || mode==="gemini" ? mode : undefined;
+  const cloudEngine = engine==="seedance" || engine==="gemini";
   const [dir,setDir]=useState("");
   const [duration,setDuration]=useState(20);
   const [history,setHistory]=useState(false);
   const [sending,setSending]=useState(false);
   const [message,setMessage]=useState("");
   const [current,setCurrent]=useState(task);
+  const terminal=useRef<HTMLPreElement>(null);
+  useEffect(()=>{
+    const el=terminal.current;
+    if(el) el.scrollTop=el.scrollHeight;
+  },[current?.task_id,current?.log_count,current?.logs?.at(-1)]);
   const [retry,setRetry]=useState(0);
   useEffect(()=>{
     if(!task) return;
@@ -283,10 +311,17 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
         </label>
         <label className="grid min-w-0 gap-2 text-xs text-slate-500">视频模型与运镜
           <select className={field} value={mode} onChange={e=>{setMode(e.target.value as typeof mode);setDir("");}}>
-            <optgroup label="生成画面">
+            <optgroup label="仅运镜">
               <option value="photo">真品图运镜 · 本地</option>
-              <option value="causvid">CausVid 1.3B · 3090</option>
-              <option value="wan">Wan2.2 TI2V-5B · 3090</option>
+            </optgroup>
+            <optgroup label="本地模型 · 实验室 3090">
+              <option value="wan">Wan2.2 TI2V-5B（主力推荐） · 3090</option>
+              <option value="vace">Wan2.1-VACE-1.3B（R2V多图对照） · 3090</option>
+              <option value="causvid">CausVid 1.3B（速度基线） · 3090</option>
+            </optgroup>
+            <optgroup label="商业模型 · 云端 API">
+              <option value="gemini">Google Gemini Omni 1.2 Flash · 云端</option>
+              <option value="seedance">Seedance · 火山方舟</option>
             </optgroup>
             <optgroup label="导入已有素材">
               <option value="model">导入全部镜头</option>
@@ -301,8 +336,8 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
         </label>
       </div>
       {!importing && <p className="text-sm leading-6 text-slate-600">
-        {engine ? <>将向实验室 3090 上传逐镜参考图和提示词，生成后自动回收、配音与剪辑。
-          {engine==="wan"?"Wan 每镜 49 帧，约 2 秒，合成时会按旁白拉伸。":"CausVid 每镜约 5 秒。"}
+        {engine==="gemini" ? <>将逐镜上传文物参考图与分镜提示词到 Google Gemini（默认 gemini-omni-1.2-flash，720p），按 Google AI Studio API 用量计费。请在 HeritageFlow/.env 配置 GEMINI_API_KEY（已配置 VLM_API_KEY 时可自动复用）。</> : engine==="seedance" ? <>将逐镜向火山方舟发送文物参考图和分镜提示词，按云端用量计费。取消本地任务不会停止已提交的云端镜头。首次使用请在 HeritageFlow/.env 填写 ARK_API_KEY。</> : engine ? <>将向实验室 3090 上传逐镜参考图和提示词，生成后自动回收、配音与剪辑。
+          {engine==="wan"?"Wan2.2 每镜 49 帧，首帧硬锚定保真度最高。":engine==="vace"?"Wan2.1-VACE-1.3B 支持双参考图（全局+局部），用于开源 R2V 对照。":"CausVid 每镜约 5 秒。"}
           无空闲显卡时任务会报错。</> : "使用真品照片推拉、平移和光影变化，无需远端显卡。"}
       </p>}
       {importing && <div className="space-y-2 text-xs text-slate-500">
@@ -317,16 +352,23 @@ export function FilmStudio({task,onSubmit}:{task:BackgroundTask|null,onSubmit:(t
         <p className="text-sm text-slate-500">中文旁白 · 同步字幕 · 配乐 · 1080p</p>
         <button className="flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
           disabled={busy || (!fixed&&!query.trim()) || (importing&&!dir)} onClick={generate}>
-          <Play size={15} fill="currentColor"/>{busy?"任务处理中…":engine?"提交远端生成":"生成有声短片"}
+          <Play size={15} fill="currentColor"/>{busy?"任务处理中…":cloudEngine?"提交云端生成":engine?"提交远端生成":"生成有声短片"}
         </button>
       </div>
       {(error||message) && <p role="alert" className="text-sm text-red-700">{error||message} {error && <button onClick={refresh}>重新加载</button>}</p>}
     </Panel>
     {current && !sending && <Panel className="space-y-4 p-5">
       <h3 className="font-semibold" aria-live="polite">本次生成 · {current.status==="succeeded"?"已完成":current.status==="queued"?"排队中":current.status==="running"?"正在合成":"未完成"}</h3>
+      <div className="overflow-hidden rounded-xl bg-zinc-950 text-zinc-100">
+        <div className="flex flex-wrap justify-between gap-2 border-b border-white/10 px-4 py-3 text-xs">
+          <span>运行终端 · {current.title}</span>
+          <span className="font-mono text-zinc-400">#{current.task_id} {current.pid ? "PID "+current.pid : ""} {current.return_code != null ? "退出码 "+current.return_code : ""}</span>
+        </div>
+        <pre ref={terminal} role="log" aria-label="短片进程日志" className="max-h-80 min-h-28 overflow-auto whitespace-pre-wrap break-all p-4 font-mono text-xs leading-5">{current.logs?.join("\n") || "等待进程输出…"}</pre>
+      </div>
       {current.status==="succeeded" ? film ? <FilmPlayer activeFilm={film}/> :
         <p className="text-sm">正在核对本次结果。若未显示，请打开成片历史或 <button className="text-blue-600" onClick={()=>setRetry(n=>n+1)}>重新匹配</button>。</p>
-        : <p className="text-sm text-slate-600">{busy?"完成后将在这里显示视频。":"请在任务队列查看日志。"}</p>}
+        : <p className="text-sm text-slate-600">{busy?"完成后将在这里显示视频。":"请查看上方终端日志。"}</p>}
     </Panel>}
     {history && <FilmLibrary history/>}
   </div>

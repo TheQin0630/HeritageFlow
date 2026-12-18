@@ -14,13 +14,15 @@ OPTIONS = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=12", "-o", "ServerAliveI
 
 
 def stage(plan, engine, folder):
-    if engine not in ("wan", "causvid", "seedance", "gemini"):
+    if engine not in ("wan", "vace", "causvid", "seedance", "gemini"):
         raise ValueError("Unknown GPU engine")
     cloud_engine = engine in ("seedance", "gemini")
     folder.mkdir(parents=True, exist_ok=False)
     source = Image.open(ROOT / plan["source"]["rel_path"]).convert("RGB")
     if cloud_engine:
         ImageOps.contain(source, (1920, 1080)).save(folder / "artifact.jpg", quality=96)
+    elif engine == "vace":
+        ImageOps.pad(source, (832, 480), color=(15, 14, 13)).save(folder / "artifact.jpg", quality=96)
     img_cache = {str(plan["source"]["rel_path"]): source}
     jobs = []
     for i, shot in enumerate(plan["shots"], 1):
@@ -46,7 +48,7 @@ def stage(plan, engine, folder):
             max(0, round(x-w/2)), max(0, round(y-h/2)),
             min(shot_src.width, round(x+w/2)), min(shot_src.height, round(y+h/2)),
         )
-        size = (832, 480) if engine == "causvid" else (832, 448)
+        size = (832, 480) if engine in ("causvid", "vace") else (832, 448)
         if cloud_engine:
             size = (1280, 720)
         image = ImageOps.pad(shot_src.crop(box), size, color=(15, 14, 13))
@@ -73,16 +75,47 @@ def stage(plan, engine, folder):
                            f"本镜讲解重点（不生成文字）：{shot.get('line', '')}。参考事实：{facts}。"
                            "保留可见部件的连接、纹饰和细节，文物静止，禁止增加部件或字幕。 " + prompt))
         elif engine == "wan":
-            job.update(prompt=prompt, negative="text, subtitles, watermark, distortion, flicker, morphing",
-                       frames=49, steps=30, guide_scale=5.0, shift=5.0, max_area=399360)
+            wan_prompt = (
+                f"Museum documentary, {shot['scale'].replace('_', ' ')}. "
+                f"Slow {motion}, motorized slider shot, perfectly steady linear camera movement, "
+                "tripod-mounted. Preserve the exact artifact, decoration, texture "
+                "and framing of the reference. Stable light, continuous subtle motion."
+            )
+            job.update(
+                prompt=wan_prompt,
+                negative=(
+                    "text, subtitles, watermark, distortion, flicker, morphing, "
+                    "handheld, camera shake, jitter, wobble"
+                ),
+                frames=121,
+                steps=30,
+                guide_scale=5.0,
+                shift=5.0,
+                max_area=399360,
+            )
+            (path / "job.json").write_text(json.dumps(job))
+        elif engine == "vace":
+            refs = [job["reference_image"]] if full else [job["reference_image"], "artifact.jpg"]
+            job.update(
+                prompt=prompt,
+                reference_images=refs,
+                frames=49,
+                steps=30,
+                guide_scale=5.0,
+                shift=16.0,
+            )
             (path / "job.json").write_text(json.dumps(job))
         else:
             job.update(shot_prompt_en=prompt, reference_fit="pad", num_latent_frames=21,
                        transition_type="cut", kv_cache_policy="reanchor_reference")
         jobs.append(job)
     if not cloud_engine:
-        shutil.copyfile(ENGINE_DIR / "wan_adapter.py" if engine == "wan" else ENGINE_SCRIPT_PATH,
-                    folder / "worker.py")
+        worker_src = (
+            ENGINE_DIR / "wan_adapter.py"
+            if engine == "wan"
+            else (ENGINE_DIR / "vace_adapter.py" if engine == "vace" else ENGINE_SCRIPT_PATH)
+        )
+        shutil.copyfile(worker_src, folder / "worker.py")
     manifest = dict(engine=engine, shots=jobs)
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return manifest
@@ -109,6 +142,13 @@ if [ "$2" = wan ]; then
     cp "$shot/output.mp4" "$job/clips/$(basename "$shot").mp4"
     cp "$shot/result.json" "$job/clips/$(basename "$shot").json"
   done
+elif [ "$2" = vace ]; then
+  export PYTHONPATH="$HOME/projects/hf_wan21_vace/Wan2.1-main"
+  "$HOME/projects/hf_wan22/venv/bin/python" -u "$job/worker.py" --weights "$HOME/projects/hf_wan21_vace/weights" --job-dir "$job"
+  for shot in "$job"/shot_*; do
+    cp "$shot/output.mp4" "$job/clips/$(basename "$shot").mp4"
+    cp "$shot/result.json" "$job/clips/$(basename "$shot").json"
+  done
 else
   cd "$HOME/projects/CausVid"
   export PYTHONPATH="$PWD"
@@ -131,6 +171,8 @@ def generate_clips(plan, engine):
     scp = ["scp", *OPTIONS, "-r"]
     subprocess.run([*ssh, "mkdir", remote], check=True)
     inputs = [folder / "worker.py", folder / "manifest.json", *sorted(folder.glob("shot_*"))]
+    if (folder / "artifact.jpg").is_file():
+        inputs.append(folder / "artifact.jpg")
     subprocess.run([*scp, *inputs, f"{HOST}:{remote}/"], check=True)
     subprocess.run([*ssh, "bash", "-s", "--", remote, engine], input=WORKER, text=True, check=True)
     subprocess.run([*scp, f"{HOST}:{remote}/clips", folder], check=True)

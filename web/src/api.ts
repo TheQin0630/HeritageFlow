@@ -140,7 +140,7 @@ export const api = {
     tts_engine?: "auto" | "gemini" | "say";
     subtitle_mode?: "ass" | "pil";
     target_duration?: number;
-    video_engine?: "wan" | "causvid";
+    video_engine?: "wan" | "vace" | "causvid" | "seedance" | "gemini";
     shot_clips_dir?: string;
     visual_mode?: "auto" | "photo" | "model" | "hybrid";
     hybrid_model_shots?: string;

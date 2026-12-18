@@ -496,8 +496,16 @@ export interface RenderedFilmItem {
   planner_provider: string | null;
   subtitle_mode: string | null;
   subtitle_aligner: string | null;
-  video_engine?: "wan" | "causvid" | null;
+  video_engine?: "wan" | "vace" | "causvid" | "seedance" | "gemini" | null;
   visual_mode: "photo" | "model" | "hybrid" | "model_clips" | "authentic_photo";
+  user_prompt?: string | null;
+  evidence_mode?: "region_grounded" | "single_primary" | string | null;
+  av_alignment_metrics?: {
+    evidence_coverage_ratio?: number;
+    wrong_view_or_object_count?: number;
+    multi_view_switched_shots?: number;
+    mean_abs_keyword_lag_sec?: number;
+  } | null;
   music_credit: string | null;
   shots: RenderedFilmShot[];
   audit: {

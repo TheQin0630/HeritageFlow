@@ -1334,15 +1334,24 @@ def _film_shot_inputs(shot: dict, plan: dict) -> dict:
         if base.name == "clips" and (base.parent / "manifest.json").is_file():
             base = base.parent
             config = json.loads((base / "manifest.json").read_text())
+        elif base.name == "clips" and (base.parent / f"shot_{clip_id:02d}" / "job.json").is_file():
+            base = base.parent
+            job_doc = json.loads((base / f"shot_{clip_id:02d}" / "job.json").read_text())
+            res_doc = json.loads(path.with_suffix(".json").read_text()) if path.with_suffix(".json").is_file() else {}
+            eng = str(res_doc.get("engine") or "vace")
+            config = {"engine": "vace" if "vace" in eng else eng, "shots": [job_doc]}
         else:
             config = json.loads((base / "jobs.json").read_text())
         if config.get("artifact_id") and config["artifact_id"] != plan.get("artifact_id"):
             return info
         job = next(j for j in config["shots"] if int(j["shot_id"]) == clip_id)
-        ref = job.get("ref_image") or job.get("reference_image")
+        ref = job.get("ref_image") or job.get("reference_image") or (
+            (job.get("reference_images") or [None])[0]
+        )
         engine = config.get("engine")
         model = config.get("model") or {
             "wan": "Wan2.2-TI2V-5B",
+            "vace": "Wan2.1-VACE-1.3B",
             "causvid": "CausVid 1.3B",
             "gemini": "Gemini Omni 1.2 Flash",
             "seedance": "Seedance",
@@ -1353,11 +1362,17 @@ def _film_shot_inputs(shot: dict, plan: dict) -> dict:
                             ("duration", "resolution", "seed", "frames", "num_latent_frames", "steps", "guide_scale", "shift", "max_area")
                             if job.get(k, config.get(k)) is not None})
         result = path.with_name(path.stem + "_result.json")
+        if not result.is_file():
+            result = path.with_suffix(".json")
         if result.is_file():
             metrics = json.loads(result.read_text())
-            if metrics.get("file") == path.name and len(metrics.get("shape", [])) == 4:
+            if len(metrics.get("shape", [])) == 4:
                 info["params"].update(width=metrics["shape"][3], height=metrics["shape"][2],
                                       fps=metrics.get("fps"))
+            if metrics.get("inference_sec"):
+                info["params"]["sec"] = round(float(metrics["inference_sec"]), 1)
+            if metrics.get("peak_allocated_bytes"):
+                info["params"]["vram_gb"] = round(float(metrics["peak_allocated_bytes"]) / (1024 ** 3), 2)
     except (OSError, ValueError, KeyError, TypeError, StopIteration, AttributeError):
         pass  # Imported MP4s may not have a recoverable generation manifest.
     return info
@@ -2053,7 +2068,7 @@ class HeritageFlowRequestHandler(BaseHTTPRequestHandler):
                     return
                 engine = body.get("video_engine")
                 if engine is not None:
-                    if engine not in ("causvid", "wan", "seedance", "gemini") or shot_clips_rel or visual_mode not in ("auto", "model"):
+                    if engine not in ("causvid", "wan", "vace", "seedance", "gemini") or shot_clips_rel or visual_mode not in ("auto", "model"):
                         self._send_json({"error": "请选择单一视频模型，不能同时导入素材"}, status=400)
                         return
                     if engine == "seedance":

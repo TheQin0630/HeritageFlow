@@ -147,16 +147,46 @@ def _escape_ffmpeg_filter_path(path: Path) -> str:
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
 
+def _probe_video_duration_sec(clip_path: Path, ffmpeg: str) -> float | None:
+    """Return clip duration in seconds parsed from `ffmpeg -i` stderr, or None."""
+    import re
+
+    proc = subprocess.run(
+        [ffmpeg, "-i", str(clip_path)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", proc.stderr or "")
+    if not m:
+        return None
+    total = int(m.group(1)) * 3600.0 + int(m.group(2)) * 60.0 + float(m.group(3))
+    return total if total > 0 else None
+
+
 def _iter_video_clip_frames(
     clip_path: Path,
     target_frames: int,
     ffmpeg: str,
     fps: int = FPS,
 ):
-    """Decode a generated video clip (Wan/CausVid) to exact 1920x1080 rgb24 target_frames."""
+    """Decode a generated video clip (Wan/CausVid/API) to exact 1920x1080 rgb24 target_frames."""
     import numpy as np
 
     frame_bytes = W * H * 3
+    src_sec = _probe_video_duration_sec(clip_path, ffmpeg)
+    target_sec = target_frames / float(fps)
+    scale_crop = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+    if src_sec is not None and target_sec / src_sec > 1.05:
+        stretch = target_sec / src_sec
+        vf = (
+            f"setpts={stretch:.6f}*PTS,"
+            f"minterpolate=fps={fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
+            f"{scale_crop}"
+        )
+    else:
+        vf = f"fps={fps},{scale_crop}"
+
     cmd = [
         ffmpeg,
         "-v",
@@ -165,7 +195,7 @@ def _iter_video_clip_frames(
         str(clip_path),
         "-an",
         "-vf",
-        f"fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+        vf,
         "-f",
         "rawvideo",
         "-pix_fmt",
@@ -184,8 +214,25 @@ def _iter_video_clip_frames(
     if not decoded:
         raise ValueError(f"Video clip produced 0 frames: {clip_path}")
 
-    # Resample smoothly to match Audio-First target_frames without abrupt freeze-frames
+    # Align smoothly to exact Audio-First target_frames without abrupt freeze-frames
     src_n = len(decoded)
+    if src_n == target_frames:
+        yield from decoded
+        return
+    if src_n < target_frames and src_n > 1:
+        positions = np.linspace(0.0, src_n - 1, target_frames)
+        for pos in positions:
+            i0 = int(pos)
+            i1 = min(src_n - 1, i0 + 1)
+            alpha = float(pos - i0)
+            if alpha <= 1e-3 or i0 == i1:
+                yield decoded[i0]
+            else:
+                f0 = np.frombuffer(decoded[i0], dtype=np.uint8).astype(np.float32)
+                f1 = np.frombuffer(decoded[i1], dtype=np.uint8).astype(np.float32)
+                blended = np.clip((1.0 - alpha) * f0 + alpha * f1, 0, 255).astype(np.uint8)
+                yield blended.tobytes()
+        return
     indices = np.linspace(0, src_n - 1, target_frames).round().astype(int)
     for idx in indices:
         yield decoded[int(idx)]
@@ -568,7 +615,7 @@ def main(argv=None):
         default="region_grounded",
         help="Visual evidence policy: region_grounded (KG gate + multi-view region selection) or single_primary (ablation baseline A)",
     )
-    cli.add_argument("--video-engine", choices=["wan", "causvid", "seedance", "gemini"])
+    cli.add_argument("--video-engine", choices=["wan", "vace", "causvid", "seedance", "gemini"])
     cli.add_argument("--plan-only", action="store_true")
     a = cli.parse_args(argv)
 
